@@ -213,29 +213,7 @@ std::optional<GraphicsFrameState> hardwareGraphics(const ICartridgeBackend &core
         const auto hardware = readGameBoyGraphics(core);
         if (!hardware)
             return {};
-        GraphicsFrameState frame;
-        frame.number = hardware->frame;
-        frame.nativeWidth = 160;
-        frame.nativeHeight = 144;
-        frame.patterns.push_back(
-            {0, 2, TileEncoding::pairedPlanar, {hardware->vram.begin(), hardware->vram.begin() + 4096}});
-        for (unsigned slot = 0; slot < 40; ++slot) {
-            SpritePrimitive p;
-            p.slot = slot;
-            p.x = int(std::to_integer<unsigned>(hardware->oam[slot * 4 + 1])) - 8;
-            p.y = int(std::to_integer<unsigned>(hardware->oam[slot * 4])) - 16;
-            p.width = 8;
-            p.height = (hardware->reg(0x40) & 4) ? 16 : 8;
-            p.pattern = std::to_integer<unsigned>(hardware->oam[slot * 4 + 2]);
-            const auto attributes = std::to_integer<unsigned>(hardware->oam[slot * 4 + 3]);
-            p.palette = (attributes >> 4) & 1;
-            p.priority = attributes >> 7;
-            p.flipX = (attributes & 32) != 0;
-            p.flipY = (attributes & 64) != 0;
-            p.hidden = p.y >= 144 || p.y + int(p.height) <= 0 || p.x >= 160 || p.x + 8 <= 0;
-            frame.sprites.push_back(p);
-        }
-        return frame;
+        return gameBoyGraphicsFrame(*hardware);
     }
 #endif
     return {};

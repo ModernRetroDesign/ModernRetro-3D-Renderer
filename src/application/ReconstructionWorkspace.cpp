@@ -32,6 +32,13 @@ void require(bool condition, std::string_view error) {
     if (!condition)
         throw std::runtime_error(std::string(error));
 }
+const char* coverageName(SpriteSignatureCoverage coverage) {
+    switch(coverage) {
+    case SpriteSignatureCoverage::complete: return "complete source image";
+    case SpriteSignatureCoverage::firstTile: return "first tile only";
+    default: return "address only";
+    }
+}
 MatchSource objectSource(const ObjectState &object, const Observation &observation) {
     MatchSource source;
     source.key = "object/" + std::to_string(object.id.value_or(0));
@@ -597,12 +604,15 @@ void ReconstructionWorkspace::draw(ProfileRuntime &runtime, const FrameState *fr
     if (!visible)
         return;
     ImGui::SetNextWindowPos({16, 16}, ImGuiCond_FirstUseEver);
-    ImGui::SetNextWindowSize({960, 680}, ImGuiCond_FirstUseEver);
+    const float uiScale = std::clamp(ImGui::GetIO().DisplaySize.x / 1920.F, 1.F, 2.F);
+    ImGui::SetNextWindowSize({std::min(960 * uiScale, ImGui::GetIO().DisplaySize.x * .92F),
+                              std::min(680 * uiScale, ImGui::GetIO().DisplaySize.y * .9F)}, ImGuiCond_FirstUseEver);
     ImGui::SetNextWindowBgAlpha(.98F);
     if (!ImGui::Begin("Reconstruction and asset authoring", &visible)) {
         ImGui::End();
         return;
     }
+    ImGui::SetWindowFontScale(uiScale);
     ImGui::TextWrapped("%s / %s / ROM %s", project.context.backend.c_str(), project.context.console.c_str(),
                        project.context.romHash.c_str());
     ImGui::TextWrapped("%s", message.c_str());
@@ -618,7 +628,7 @@ void ReconstructionWorkspace::draw(ProfileRuntime &runtime, const FrameState *fr
     if (ImGui::BeginTabBar("Reconstruction panels")) {
         if (ImGui::BeginTabItem("Source Graphics", nullptr, requestedTab_ == 0 ? ImGuiTabItemFlags_SetSelected : 0)) {
             if (original && width && height)
-                ImGui::Image(ImTextureID(renderer_.atlasPreview(original)), {320, 320.F * height / width});
+                ImGui::Image(ImTextureID(renderer_.atlasPreview(original)), {320 * uiScale, 320.F * uiScale * height / width});
             ImGui::Checkbox("Collect bounded observations", &capture_);
             number("History frame budget", budget_.history, 1, 8);
             number("Sprite analysis budget", budget_.sprites, 1, 512);
@@ -640,12 +650,20 @@ void ReconstructionWorkspace::draw(ProfileRuntime &runtime, const FrameState *fr
                 ImGui::Text("Frame %llu | %zu sprites | %zu tilemaps | %zu geometry draws | camera %s",
                             static_cast<unsigned long long>(o.frame), o.sprites.size(), o.maps.size(),
                             o.geometry ? o.geometry->draws.size() : 0, o.camera ? "decoded" : "unavailable");
+                const auto complete = std::ranges::count(o.sprites, SpriteSignatureCoverage::complete,
+                                                         &SpriteSample::signatureCoverage);
+                const auto partial = std::ranges::count(o.sprites, SpriteSignatureCoverage::firstTile,
+                                                        &SpriteSample::signatureCoverage);
+                ImGui::TextWrapped("Sprite descriptors: %zu complete / %zu first tile only / %zu address only",
+                                   std::size_t(complete), std::size_t(partial), o.sprites.size() - complete - partial);
+                ImGui::TextDisabled("Source coverage does not verify object identity.");
+                ImGui::Text("%u fully transparent primitives omitted from recognition",o.transparentSprites);
                 for (const auto &map : o.maps)
                     ImGui::BulletText("Tilemap %u x %u | cell %.2f %.2f | scroll %.2f %.2f", map.columns, map.rows,
                                       map.cellSize.x, map.cellSize.y, map.scrollOffset.x, map.scrollOffset.y);
                 for (const auto &s : o.sprites)
-                    ImGui::BulletText("%s: %.1f %.1f / %s", s.source.c_str(), s.bounds.min.x, s.bounds.min.y,
-                                      s.graphicsAddress.c_str());
+                    ImGui::BulletText("%s: %.1f %.1f / %s / %s", s.source.c_str(), s.bounds.min.x, s.bounds.min.y,
+                                      s.graphicsAddress.c_str(), coverageName(s.signatureCoverage));
             }
             ImGui::EndTabItem();
         }
@@ -657,6 +675,8 @@ void ReconstructionWorkspace::draw(ProfileRuntime &runtime, const FrameState *fr
                 analyzeRequested_ = true;
             ImGui::Text("%zu sprite groups / %zu geometry clusters / %zu tracks", results_.groups.size(),
                         results_.clusters.size(), tracker_.tracks().size());
+            ImGui::Text("Analysis frame %llu | %.3f ms", static_cast<unsigned long long>(results_.frame),
+                        results_.milliseconds);
             for (unsigned i = 0; i < results_.groups.size(); ++i) {
                 const auto &g = results_.groups[i];
                 bool merge = mergeGroups_.contains(g.key);

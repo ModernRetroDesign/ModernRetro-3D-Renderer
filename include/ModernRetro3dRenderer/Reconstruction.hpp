@@ -73,6 +73,7 @@ struct Observation {
     std::vector<TilemapState> maps;
     std::optional<CameraState> camera;
     std::vector<ObjectState> verifiedObjects;
+    unsigned transparentSprites{}; // Complete source images with no opaque indices; raw capture is unchanged.
 };
 Observation observe2D(analysis::Context, const GraphicsFrameState &, const FrameState *decoded = nullptr);
 std::size_t observationBytes(const Observation &);

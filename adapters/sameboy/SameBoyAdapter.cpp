@@ -52,7 +52,8 @@ constexpr std::array rawRegions{
     RawRegion{MRR_GB_IE, "ie", 0xffff, 1},
     RawRegion{MRR_GB_CART_RAM, "cart-ram", 0xa000, 0x2000},
     RawRegion{MRR_GB_BG_PALETTE, "bg-palette", 0xff69, 64},
-    RawRegion{MRR_GB_OBJ_PALETTE, "obj-palette", 0xff6b, 64}
+    RawRegion{MRR_GB_OBJ_PALETTE, "obj-palette", 0xff6b, 64},
+    RawRegion{MRR_GB_GRAPHICS_MODE, "graphics-mode", 0, 1}
 };
 } // namespace
 
@@ -87,7 +88,8 @@ struct SameBoyAdapter::State {
             auto& output = bytes[i];
             output.clear();
             if (!graphicsEnabled && (spec.native == MRR_GB_VRAM || spec.native == MRR_GB_OAM ||
-                spec.native == MRR_GB_IO || spec.native == MRR_GB_BG_PALETTE || spec.native == MRR_GB_OBJ_PALETTE)) continue;
+                spec.native == MRR_GB_IO || spec.native == MRR_GB_BG_PALETTE || spec.native == MRR_GB_OBJ_PALETTE ||
+                spec.native == MRR_GB_GRAPHICS_MODE)) continue;
             if (!color && (spec.native == MRR_GB_BG_PALETTE || spec.native == MRR_GB_OBJ_PALETTE)) { continue; }
             std::size_t count{};
             std::uint16_t bank{};

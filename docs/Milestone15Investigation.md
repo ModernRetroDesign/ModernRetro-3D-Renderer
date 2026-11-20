@@ -1,6 +1,6 @@
 # Milestone 15: scope and initial Crash 2 investigation
 
-Milestone 15 is **in progress**. Its first investigation reproduced the M14 Crash 2 replay failure and checked upstream compatibility. The user then set the boundary: **emulator-core repair is outside this project; defer further PS1 compatibility development until another emulator backend is integrated**. Existing PS1 functionality and controlled fixtures remain available. This decision does not authorize adding or upgrading an emulator now.
+Milestone 15's initial investigation reproduced the M14 Crash 2 replay failure and checked upstream compatibility. The user then set the boundary: **emulator-core repair is outside this project; defer further PS1 compatibility development until another emulator backend is integrated**. Existing PS1 functionality and controlled fixtures remain available. This decision does not authorize adding or upgrading an emulator now. Subsequent renderer-only work is documented in the [active-goal completion audit](Milestone15CompletionAudit.md); it does not expand PS1 acceptance.
 
 ## Official compatibility cross-check
 

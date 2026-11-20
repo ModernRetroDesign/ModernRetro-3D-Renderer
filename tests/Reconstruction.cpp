@@ -89,6 +89,29 @@ TEST_CASE("Complete sprite descriptors distinguish lower tiles and orient the en
     CHECK(flipped->indices[7 * 8] == 1);
     CHECK(std::ranges::count(flipped->indices, 1) == 1);
 }
+
+TEST_CASE("Only complete fully transparent sprite images are omitted from recognition") {
+    GraphicsFrameState frame;
+    frame.number=1;
+    PatternBank bank{0,2,TileEncoding::nesPlanar,std::vector<std::byte>(32)};
+    bank.bytes[16]=std::byte{0x80}; // Empty upper tile with a nonempty lower tile.
+    frame.patterns.push_back(bank);
+    SpritePrimitive tall;
+    tall.width=8; tall.height=16; tall.patternRowStride=1;
+    auto empty=tall; empty.slot=1; empty.height=8;
+    auto unknown=tall; unknown.slot=2; unknown.width=16; unknown.patternRowStride=0;
+    frame.sprites={tall,empty,unknown};
+    const auto before=frame.patterns[0].bytes;
+    const auto observed=observe2D(sample(1).context,frame);
+    CHECK(observed.transparentSprites==1);
+    REQUIRE(observed.sprites.size()==2);
+    CHECK(observed.sprites[0].source=="sprite/0");
+    CHECK(observed.sprites[0].signatureCoverage==SpriteSignatureCoverage::complete);
+    CHECK(observed.sprites[1].source=="sprite/2");
+    CHECK(observed.sprites[1].signatureCoverage==SpriteSignatureCoverage::firstTile);
+    CHECK(frame.sprites.size()==3);
+    CHECK(frame.patterns[0].bytes==before);
+}
 TEST_CASE("Sprite pattern sampling rejects incomplete and ambiguous layouts without claiming complete signatures") {
     GraphicsFrameState frame;
     frame.number = 1;

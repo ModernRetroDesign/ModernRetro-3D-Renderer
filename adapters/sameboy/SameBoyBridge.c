@@ -9,6 +9,7 @@ struct MrrGb {
     MrrGbAudio audio;
     void *user;
     MrrGbBoundary boundary;
+    uint8_t graphicsMode;
 };
 
 static MrrGb *context(GB_gameboy_t *gb)
@@ -104,6 +105,13 @@ MrrGbBoundary mrrGbStep(MrrGb *core, uint8_t keys)
 
 const void *mrrGbMemory(MrrGb *core, MrrGbRegion region, size_t *size, uint16_t *bank)
 {
+    if (region == MRR_GB_GRAPHICS_MODE) {
+        /* Public read-only API; this is an adapter-owned snapshot byte. */
+        core->graphicsMode = GB_is_cgb_in_cgb_mode(core->gb) ? 1 : 0;
+        *size = 1;
+        *bank = 0;
+        return &core->graphicsMode;
+    }
     static const GB_direct_access_t regions[] = {
         GB_DIRECT_ACCESS_RAM, GB_DIRECT_ACCESS_HRAM, GB_DIRECT_ACCESS_VRAM, GB_DIRECT_ACCESS_OAM,
         GB_DIRECT_ACCESS_IO, GB_DIRECT_ACCESS_IE, GB_DIRECT_ACCESS_CART_RAM, GB_DIRECT_ACCESS_BGP, GB_DIRECT_ACCESS_OBP

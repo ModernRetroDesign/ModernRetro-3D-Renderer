@@ -11,7 +11,7 @@ typedef struct MrrGb MrrGb;
 typedef void (*MrrGbAudio)(void *user, int16_t left, int16_t right);
 typedef enum {
     MRR_GB_WRAM, MRR_GB_HRAM, MRR_GB_VRAM, MRR_GB_OAM, MRR_GB_IO, MRR_GB_IE,
-    MRR_GB_CART_RAM, MRR_GB_BG_PALETTE, MRR_GB_OBJ_PALETTE
+    MRR_GB_CART_RAM, MRR_GB_BG_PALETTE, MRR_GB_OBJ_PALETTE, MRR_GB_GRAPHICS_MODE
 } MrrGbRegion;
 typedef enum {
     MRR_GB_UNAVAILABLE, MRR_GB_RENDERED, MRR_GB_BLANK, MRR_GB_REPEAT

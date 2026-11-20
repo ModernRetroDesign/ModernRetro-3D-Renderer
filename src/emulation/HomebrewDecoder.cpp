@@ -51,7 +51,43 @@ std::optional<GameBoyGraphics> readGameBoyGraphics(const IEmulatorBackend& backe
         !ok(backend.readMemory("oam", 0, out.oam)) || !ok(backend.readMemory("io", 0, out.io))) { return {}; }
     out.colorPalettes = ok(backend.readMemory("bg-palette", 0, out.bgPalette)) &&
         ok(backend.readMemory("obj-palette", 0, out.objectPalette));
+    std::array<std::byte,1> mode{};
+    if (ok(backend.readMemory("graphics-mode",0,mode)) && std::to_integer<unsigned>(mode[0]) <= 1)
+        out.colorMode = mode[0] == std::byte{1};
     return out;
+}
+
+std::optional<GraphicsFrameState> gameBoyGraphicsFrame(const GameBoyGraphics& source) {
+    if (!source.colorMode || (source.vramBytes != 0x2000 && source.vramBytes != 0x4000) ||
+        (*source.colorMode && source.vramBytes != 0x4000)) return {};
+    GraphicsFrameState frame;
+    frame.number = source.frame;
+    frame.nativeWidth = 160;
+    frame.nativeHeight = 144;
+    const unsigned banks = *source.colorMode ? 2 : 1;
+    for (unsigned bank=0;bank<banks;++bank) {
+        const auto begin=source.vram.begin()+bank*0x2000;
+        frame.patterns.push_back({bank,2,TileEncoding::pairedPlanar,{begin,begin+0x1000}});
+    }
+    for (unsigned slot=0;slot<40;++slot) {
+        SpritePrimitive p;
+        p.slot=slot;
+        p.x=int(byte(source.oam,slot*4+1))-8;
+        p.y=int(byte(source.oam,slot*4))-16;
+        p.width=8;
+        p.height=(source.reg(0x40)&4) ? 16 : 8;
+        p.pattern=byte(source.oam,slot*4+2) & (p.height==16 ? 0xfeU : 0xffU);
+        p.patternRowStride=1;
+        const auto attributes=byte(source.oam,slot*4+3);
+        p.patternBank=*source.colorMode ? ((attributes>>3)&1) : 0;
+        p.palette=*source.colorMode ? (attributes&7) : ((attributes>>4)&1);
+        p.priority=attributes>>7;
+        p.flipX=(attributes&32)!=0;
+        p.flipY=(attributes&64)!=0;
+        p.hidden=!(source.reg(0x40)&2) || p.y>=144 || p.y+int(p.height)<=0 || p.x>=160 || p.x+8<=0;
+        frame.sprites.push_back(p);
+    }
+    return frame;
 }
 
 Vec3 skyDockWorld(float x, float y) { return {x * pixel, (originY - y) * pixel, 0}; }

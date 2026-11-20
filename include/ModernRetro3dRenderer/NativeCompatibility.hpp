@@ -43,7 +43,7 @@ struct CommandOptions {
     std::optional<unsigned> repeat;
     bool captures{}, confirmLocalData{}, previewExport{}, observations{}, allowProfileChange{};
     std::filesystem::path firmwareRoot;
-    bool inputDiagnostics{};
+    bool inputDiagnostics{}, benchmarkAnalysis{};
 };
 CommandOptions parseCommand(std::span<const std::string_view>);
 int runInputDiagnostics(const CommandOptions &, const std::function<bool()> &cancelled = {});

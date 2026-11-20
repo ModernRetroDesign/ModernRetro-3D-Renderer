@@ -26,7 +26,7 @@ int main(int argc, char **argv) {
         std::cerr << "Library: --library PATH --scan-only | --catalog FILE --run [--hashes SHA256,...] "
                      "[--systems IDS] [--max-games-per-system 5] [--timeout 90] [--resume]\n"
                      "Local BIOS: --firmware-root PATH. One-manifest authority analysis: --analyze-input "
-                     "--confirm-local-data.\n";
+                     "--confirm-local-data [--benchmark-analysis for frozen NES analysis timings].\n";
         return 2;
     }
 }

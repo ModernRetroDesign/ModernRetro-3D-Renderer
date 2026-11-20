@@ -2,6 +2,7 @@
 
 #include <ModernRetro3dRenderer/Emulator.hpp>
 #include <ModernRetro3dRenderer/FrameState.hpp>
+#include <ModernRetro3dRenderer/GraphicsExtraction.hpp>
 
 #include <array>
 #include <string_view>
@@ -38,6 +39,7 @@ struct GameBoyGraphics {
     std::array<std::byte, 0x80> io{};
     std::array<std::byte, 64> bgPalette{}, objectPalette{};
     bool colorPalettes{};
+    std::optional<bool> colorMode; // Actual CGB operation mode, not just hardware/palette availability.
 
     unsigned reg(unsigned offset) const noexcept {
         return offset < io.size() ? std::to_integer<unsigned>(io[offset]) : 0;
@@ -46,5 +48,7 @@ struct GameBoyGraphics {
     std::span<const std::byte> windowMap() const noexcept;
 };
 std::optional<GameBoyGraphics> readGameBoyGraphics(const IEmulatorBackend& backend);
+// Shared immutable OBJ interpretation. Unknown mode or incomplete VRAM is unavailable.
+std::optional<GraphicsFrameState> gameBoyGraphicsFrame(const GameBoyGraphics&);
 
 } // namespace mrr

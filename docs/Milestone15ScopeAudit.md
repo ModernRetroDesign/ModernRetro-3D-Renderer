@@ -1,6 +1,6 @@
 # Milestone 15 scope audit and recovery
 
-Audit date: November 19, 2026. Scope recovery is complete with the executed results below. Milestone 15 remains in progress.
+Audit date: November 19, 2026. Scope recovery is complete with the executed results below. Subsequent active-goal completion evidence and its limits are in the [final audit](Milestone15CompletionAudit.md).
 
 ## Checkpoint, history and evidence
 
@@ -92,7 +92,7 @@ Fresh results, all executed on the recovery code and explicitly selected depende
 
 The combined suites include SameBoy, ares 2D, N64, controlled PS1, extraction, scene reconstruction, asset replacement, authoring/interchange and 23 GPU-labeled checks. Debug Vulkan used NVIDIA GeForce RTX 5080 with validation and synchronization validation enabled; tests passed without reported validation errors. Release validation was disabled. The existing test environment disables unrelated implicit layers with `VK_LOADER_LAYERS_DISABLE=~implicit~`. These runs overlapped some builds and are regression results, not isolated performance benchmarks. Save-state consistency remains unavailable without an established supported interface. Existing M14 green logs retain their historical identities.
 
-After recovery, the saved complete-sprite correction was verified on real NES, held-out and cross-game observations. Remaining clearly in-scope tasks are direct F10 complete/partial/unavailable descriptor visibility, isolated extraction/reconstruction latency measurements, and longer independently annotated semantic/camera/animation scenarios before accepting commercial mappings or replacements. Previously identified library parsing/reload responsiveness remains legitimate renderer-tool work. Camera/world/animation/asset capabilities retain existing verified-fixture scope; arbitrary commercial semantic correctness has not been established. No broader M15 specification is invented here.
+After recovery, the saved complete-sprite correction was verified on real NES, held-out and cross-game observations. Subsequent work completes [F10 visibility/timings](Milestone15AnalysisDiagnostics.md), [shared Game Boy interpretation](Milestone15GameBoyInterpretation.md) and [independent native-video geometry references with a measured transparent-part correction](Milestone15SpriteReferenceVerification.md). The [active goal acceptance audit](Milestone15CompletionAudit.md) covers its full stated objective. Larger externally annotated semantic/camera/animation corpora, reviewed commercial mappings and catalog responsiveness remain possible follow-up work with their own evidence; those capabilities are not certified here. No broader M15 specification is invented.
 
 ## Completion report
 
@@ -105,4 +105,4 @@ After recovery, the saved complete-sprite correction was verified on real NES, h
 7. **Regressions:** full Release 39/39, Debug 39/39, app-free native 21/21, mock 6/6, source/overlay gates and schema negative tests passed, with the stated comparison limits.
 8. **Upstream:** dedicated `UPSTREAM_EMULATOR_LIMITATION` category, suspected Crash 2 metadata and [public-safe unsubmitted draft](UpstreamCrash2ReportDraft.md). No confirmed stock-frontend bug or new PS1 acceptance claim.
 9. **Permanent rules:** exact required prohibition and emulator authority/minimal instrumentation/pins/regression/classification/licensing/privacy rules in root `AGENTS.md`.
-10. **Remaining M15:** F10 descriptor coverage, measured analysis latency and independently annotated longer gameplay/mapping work; further PS1 retail/core repair remains deferred. Milestone 15 is not declared complete.
+10. **Remaining M15 at recovery:** F10 descriptor coverage, measured analysis latency and independently annotated longer gameplay/mapping work. The linked continuation records subsequent progress; further PS1 retail/core repair remains deferred. Milestone 15 is not declared complete.

@@ -203,11 +203,13 @@
     {
       "path": "adapters/sameboy/SameBoyAdapter.cpp",
       "classification": "B",
-      "sha256Lf": "9404de2273789b320bed6298b3cd859554bba9ea33de3eab41add2a3c231ac53",
-      "reason": "Native public API adapter, controller/audio/video callbacks and copied memory; no upstream source patches.",
-      "publicInterface": "GB_get_direct_access and existing lifecycle/callback APIs; graphics toggle only skips private diagnostic copies.",
+      "sha256Lf": "ccdb4c1c687e3e16252277821844e0ee2bfea51a27220fe4b07d0a5f71490abc",
+      "reason": "Existing public SameBoy APIs only. Graphics-mode snapshot uses GB_is_cgb_in_cgb_mode; reads the native mode and writes only one adapter-owned byte/copy. No core modification or native-state write. Disabled graphics observation skips this query.",
+      "publicInterface": "GB_is_cgb_in_cgb_mode is the sufficient public getter. Physical VRAM size and palette availability do not identify active CGB mode versus DMG compatibility mode; no private-core access or upstream instrumentation is needed.",
       "validation": [
-        "sameboy_headless"
+        "sameboy_headless: DMG and CGB-hardware/DMG-program 96-frame observation-on/off comparisons; actual CGB-program mode assertion",
+        "shared Game Boy OBJ interpretation: independent synthetic pixel oracle for heights, odd tile IDs, both banks, flips, palette and disabled display",
+        "compatibility_gameboy and Vulkan Game Boy/reconstruction regressions"
       ]
     },
     {
@@ -223,21 +225,25 @@
     {
       "path": "adapters/sameboy/SameBoyBridge.c",
       "classification": "B",
-      "sha256Lf": "e6a2e5040b1ebf8f03e03b3558047601e13f863d22098cc85058a2f486dd8b79",
-      "reason": "Native public API adapter, controller/audio/video callbacks and copied memory; no upstream source patches.",
-      "publicInterface": "GB_get_direct_access and existing lifecycle/callback APIs; graphics toggle only skips private diagnostic copies.",
+      "sha256Lf": "52cf08f262cafc8f14da12635fc4104da4d52cb99b71aa87f720a02d93d47891",
+      "reason": "Existing public SameBoy APIs only. Graphics-mode snapshot uses GB_is_cgb_in_cgb_mode; reads the native mode and writes only one adapter-owned byte/copy. No core modification or native-state write. Disabled graphics observation skips this query.",
+      "publicInterface": "GB_is_cgb_in_cgb_mode is the sufficient public getter. Physical VRAM size and palette availability do not identify active CGB mode versus DMG compatibility mode; no private-core access or upstream instrumentation is needed.",
       "validation": [
-        "sameboy_headless"
+        "sameboy_headless: DMG and CGB-hardware/DMG-program 96-frame observation-on/off comparisons; actual CGB-program mode assertion",
+        "shared Game Boy OBJ interpretation: independent synthetic pixel oracle for heights, odd tile IDs, both banks, flips, palette and disabled display",
+        "compatibility_gameboy and Vulkan Game Boy/reconstruction regressions"
       ]
     },
     {
       "path": "adapters/sameboy/SameBoyBridge.h",
       "classification": "B",
-      "sha256Lf": "862c1f86eac7422a523f4303f8ad15cb24d6f4f638ab908d3ca3d12ad07fcd1a",
-      "reason": "Native public API adapter, controller/audio/video callbacks and copied memory; no upstream source patches.",
-      "publicInterface": "GB_get_direct_access and existing lifecycle/callback APIs; graphics toggle only skips private diagnostic copies.",
+      "sha256Lf": "9e0171a3415864625338ef3c2a13d4d80dcf3546714a7f03359c40641cbb512a",
+      "reason": "Existing public SameBoy APIs only. Graphics-mode snapshot uses GB_is_cgb_in_cgb_mode; reads the native mode and writes only one adapter-owned byte/copy. No core modification or native-state write. Disabled graphics observation skips this query.",
+      "publicInterface": "GB_is_cgb_in_cgb_mode is the sufficient public getter. Physical VRAM size and palette availability do not identify active CGB mode versus DMG compatibility mode; no private-core access or upstream instrumentation is needed.",
       "validation": [
-        "sameboy_headless"
+        "sameboy_headless: DMG and CGB-hardware/DMG-program 96-frame observation-on/off comparisons; actual CGB-program mode assertion",
+        "shared Game Boy OBJ interpretation: independent synthetic pixel oracle for heights, odd tile IDs, both banks, flips, palette and disabled display",
+        "compatibility_gameboy and Vulkan Game Boy/reconstruction regressions"
       ]
     },
     {

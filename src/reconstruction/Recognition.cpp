@@ -278,7 +278,13 @@ Observation observe2D(analysis::Context context, const GraphicsFrameState &graph
         sample.palette = sprite.palette;
         sample.priority = sprite.priority;
         auto pixels = spritePatternImage(graphics, sprite);
-        if (pixels) sample.signatureCoverage = SpriteSignatureCoverage::complete;
+        if (pixels) {
+            if(std::ranges::all_of(pixels->indices,[](auto index){return index==0;})) {
+                ++observation.transparentSprites;
+                continue;
+            }
+            sample.signatureCoverage = SpriteSignatureCoverage::complete;
+        }
         else {
             // Retain an explicitly partial descriptor for unqualified large layouts.
             auto first = sprite;

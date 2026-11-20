@@ -1,6 +1,6 @@
 # Milestone 15: complete sprite descriptors
 
-Measured November 19, 2026, after the [scope recovery](Milestone15ScopeAudit.md). This verifies one preserved renderer/analysis correction; Milestone 15 remains in progress.
+Measured November 19, 2026, after the [scope recovery](Milestone15ScopeAudit.md). This records one preserved renderer/analysis correction; the [completion audit](Milestone15CompletionAudit.md) covers subsequent work and final evidence.
 
 ## Change and evidence scope
 
@@ -42,4 +42,4 @@ All runs use the freshly audited ares DLL SHA-256 `c09495c5da7dcc9edad31f845c72a
 
 The rebuilt **Debug Vulkan** application separately completed the existing SMB3 scenario, **864/864 frames**, on RTX 5080 with validation enabled and no reported validation errors (`out/m15-sprite-vulkan.log`, `test-results/m15/sprite-vulkan/`). That manifest verifies original output and extraction; object, camera, replacement and reconstructed-rendering stages remain not tested. It does not promote the source-frame fallback to verified commercial reconstruction.
 
-Remaining: expose complete/partial/unavailable descriptor coverage directly in F10; independently annotate longer held-out semantic/camera/animation examples before accepting mappings; measure analysis latency/performance without concurrent build/test load. Existing native/Vulkan fixture regressions do not establish arbitrary commercial reconstruction or a performance improvement.
+Subsequent continuation completed [F10 coverage/timings](Milestone15AnalysisDiagnostics.md), [Game Boy interpretation](Milestone15GameBoyInterpretation.md) and [native-video geometry references](Milestone15SpriteReferenceVerification.md). Final diagnostics preserve equal 864/894/444-frame authority timelines with zero corrected mismatches/unavailable/filter errors. Their nonempty samples are 7,136 / 7,616 / 1,924, with another 385 / 475 / 1,540 complete transparent parts explicitly omitted; these totals reconcile to the historical raw sample counts above. Current descriptor medians are .039006 / .041288 / .009088 ms per frame, measured as a baseline rather than a speedup claim. Evidence: `test-results/m15/final-{smb3-original,smb3-heldout,smb-crossgame}/`. Existing native/Vulkan fixture regressions do not establish arbitrary commercial reconstruction; general semantic/camera/animation mappings remain unverified and unaccepted.

@@ -1,6 +1,6 @@
 # ModernRetro3dRenderer
 
-Milestone 15 is in progress. The [scope recovery](docs/Milestone15ScopeAudit.md) preserves emulator authority, records native limitations and establishes observation regressions. The saved [complete-sprite descriptor correction](docs/Milestone15SpriteVerification.md) now has measured NES and held-out evidence. Emulator-core repairs and further PS1 retail expansion remain outside the current scope.
+Milestone 15's renderer diagnostics and scoped quality goal is [verified](docs/Milestone15CompletionAudit.md). Native-video references measure corrected sprite-group bounds on original and held-out inputs; F10 exposes source coverage and uncertainty. The [scope recovery](docs/Milestone15ScopeAudit.md) preserves emulator authority. General commercial semantics/world/camera recovery remain unverified; emulator-core repairs and further PS1 retail expansion remain outside the current scope.
 
 ## Local commercial library and diagnostics
 

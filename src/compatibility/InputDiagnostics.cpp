@@ -7,15 +7,126 @@
 #include <ModernRetro3dRenderer/NesGraphics.hpp>
 #endif
 #include "CompatibilityJson.hpp"
+#include <chrono>
 #include <iostream>
 
 namespace mrr::compatibility
 {
 using namespace detail;
 namespace {
+Json visualGroupRows(std::span<const reconstruction::SpriteGroup> groups) {
+    Json rows=Json::array();
+    for(const auto& group:groups)
+        rows.push_back(Json{{"key",group.key},{"members",group.members},{"ambiguous",group.ambiguous},
+            {"status",reconstruction::statusName(group.evidence.status)},{"score",group.evidence.score},
+            {"reasons",group.evidence.reasons},
+            {"boundsXYXY",{group.bounds.min.x,group.bounds.min.y,group.bounds.max.x,group.bounds.max.y}}});
+    return rows;
+}
+reconstruction::Observation legacyTransparentParts(const reconstruction::Observation& corrected,
+                                                   const GraphicsFrameState& source) {
+    // Replay only the removed recognition policy on the same immutable source.
+    // Native observations and production recognition are never changed.
+    auto legacy=corrected;
+    legacy.sprites.clear();
+    legacy.transparentSprites=0;
+    for(const auto& sprite:source.sprites) {
+        if(sprite.hidden) continue;
+        const auto id="sprite/"+std::to_string(sprite.slot);
+        const auto found=std::ranges::find(corrected.sprites,id,&reconstruction::SpriteSample::source);
+        if(found!=corrected.sprites.end()) {legacy.sprites.push_back(*found); continue;}
+        const auto image=spritePatternImage(source,sprite);
+        demand(image && std::ranges::all_of(image->indices,[](auto index){return index==0;}),
+               "Legacy transparency model may restore only proven complete empty source images");
+        reconstruction::SpriteSample sample;
+        sample.source=id;
+        sample.graphicsAddress="pattern/"+std::to_string(sprite.patternBank)+"/"+std::to_string(sprite.pattern);
+        sample.bounds={{float(sprite.x),float(sprite.y),0},
+                       {float(sprite.x+int(sprite.width)),float(sprite.y+int(sprite.height)),0}};
+        sample.palette=sprite.palette; sample.priority=sprite.priority;
+        sample.signature=reconstruction::imageSignature({sprite.width,sprite.height,
+            std::vector<std::uint8_t>(sprite.width*sprite.height*4)});
+        sample.signatureCoverage=reconstruction::SpriteSignatureCoverage::complete;
+        legacy.sprites.push_back(std::move(sample));
+    }
+    return legacy;
+}
+Json benchmarkAnalysis(const ICartridgeBackend& backend, const analysis::Context& context,
+                       const std::vector<GraphicsFrameState>& source,
+                       const std::function<bool()>& cancelled) {
+    using Clock = std::chrono::steady_clock;
+    constexpr unsigned warmups = 8, samples = 64;
+    demand(!source.empty() && source.size() <= 8, "Capture up to eight NES source frames before benchmarking");
+    std::array<std::vector<double>,4> times;
+    std::uint64_t expectedFingerprint{};
+    std::size_t sprites{}, groups{}, ambiguous{}, complete{}, partial{};
+    const auto before = backend.frameNumber();
+    demand(std::holds_alternative<std::uint64_t>(before), "Benchmark frame unavailable");
+    for(unsigned trial=0;trial<warmups+samples;++trial) {
+        if(cancelled && cancelled()) return Json{{"cancelled",true}};
+        const auto extractionBegin=Clock::now();
+        const auto extracted=hardwareGraphics(backend);
+        const auto extractionEnd=Clock::now();
+        demand(extracted && extracted->number==source.back().number,
+               "Frozen extraction frame changed during analysis benchmark");
+        std::vector<reconstruction::Observation> observations;
+        observations.reserve(source.size());
+        const auto begin=Clock::now();
+        for(const auto& frame:source) observations.push_back(reconstruction::observe2D(context,frame));
+        const auto observationEnd=Clock::now();
+        const auto observationMs=std::chrono::duration<double,std::milli>(observationEnd-begin).count();
+        const auto grouped=reconstruction::groupSprites(observations);
+        const auto groupingEnd=Clock::now();
+        reconstruction::VisualTracker tracker;
+        tracker.update(observations.back(),grouped);
+        const auto trackingEnd=Clock::now();
+        // Consume results outside the timing windows, and reject changed output
+        // fingerprints across repetitions on the identical immutable input.
+        std::uint64_t fingerprint=14695981039346656037ULL;
+        const auto mix=[&](std::uint64_t value){fingerprint=(fingerprint^value)*1099511628211ULL;};
+        sprites=complete=partial=0;
+        for(const auto& observation:observations) for(const auto& sprite:observation.sprites) {
+            ++sprites; complete+=sprite.signatureCoverage==reconstruction::SpriteSignatureCoverage::complete;
+            partial+=sprite.signatureCoverage==reconstruction::SpriteSignatureCoverage::firstTile;
+            mix(sprite.signature.exact); mix(sprite.signature.secondary); mix(sprite.signature.paletteIndependent);
+        }
+        groups=grouped.size(); ambiguous=0;
+        for(const auto& group:grouped) {mix(group.signature.exact); mix(group.members.size()); ambiguous+=group.ambiguous;}
+        mix(tracker.tracks().size());
+        if(trial==0) expectedFingerprint=fingerprint;
+        demand(fingerprint==expectedFingerprint,"Frozen analysis output changed across benchmark repetitions");
+        if(trial>=warmups) {
+            times[0].push_back(std::chrono::duration<double,std::milli>(extractionEnd-extractionBegin).count());
+            times[1].push_back(observationMs/static_cast<double>(source.size()));
+            times[2].push_back(std::chrono::duration<double,std::milli>(groupingEnd-observationEnd).count());
+            times[3].push_back(std::chrono::duration<double,std::milli>(trackingEnd-groupingEnd).count());
+        }
+    }
+    demand(backend.frameNumber()==before,"Analysis benchmark advanced the native frame");
+    const auto stats=[](std::vector<double> values) {
+        std::ranges::sort(values);
+        const auto n=values.size();
+        return Json{{"samples",n},{"median",(values[(n-1)/2]+values[n/2])/2},
+                    {"p95",values[(n*95+99)/100-1]},{"maximum",values.back()}};
+    };
+    Json frames=Json::array();
+    for(const auto& frame:source) frames.push_back(frame.number);
+    return Json{{"format","mrr-frozen-analysis-benchmark"},{"version",1},{"cancelled",false},
+                {"context",{{"backend",context.backend},{"system",context.console},{"romSha256",context.romHash},
+                            {"revision",context.revision},{"configuration",context.configuration}}},
+                {"warmups",warmups},{"repetitions",samples},{"sourceFrames",frames},
+                {"nativeFrame",std::get<std::uint64_t>(before)},{"nativeFrameUnchanged",true},
+                {"spriteSamplesPerHistory",sprites},{"completeDescriptors",complete},{"firstTileDescriptors",partial},
+                {"addressOnlyDescriptors",sprites-complete-partial},{"latestFrameGroups",groups},
+                {"ambiguousLatestGroups",ambiguous},{"outputFingerprint",expectedFingerprint},
+                {"extractionMsPerLatestFrame",stats(times[0])},{"observationMsPerFrame",stats(times[1])},
+                {"groupingMsPerHistory",stats(times[2])},{"initialTrackingMsPerPublication",stats(times[3])},
+                {"scope","Frozen NES snapshots only. Extraction decodes the latest published snapshot; observation averages an up-to-eight-frame batch; grouping uses that history; tracking publishes once into a fresh tracker. Excludes emulator stepping, rendering, UI, IO and persistent tracking. Timings are measurements, not correctness or real-time guarantees."}};
+}
 struct SpriteSignatureMeasurements {
     std::uint64_t samples{}, tall{}, flipped{}, referencePixels{}, legacyPixels{},
-        legacyMismatches{}, correctedMismatches{}, unavailable{}, legacyAliases{}, correctedAliases{};
+        legacyMismatches{}, correctedMismatches{}, unavailable{}, legacyAliases{}, correctedAliases{},
+        transparentSprites{}, transparentFilterErrors{};
     Json checkpoints = Json::array();
 #ifdef MRR_HAS_ARES
     void observe(const NesGraphics& source, const analysis::Context& context, bool checkpoint) {
@@ -27,10 +138,17 @@ struct SpriteSignatureMeasurements {
             const auto sample = std::ranges::find(observation.sprites, "sprite/" + std::to_string(sprite.slot),
                                                   &reconstruction::SpriteSample::source);
             RgbaImage expected{sprite.width, sprite.height, std::vector<std::uint8_t>(sprite.width * sprite.height * 4)};
+            bool opaque{};
             for (unsigned y = 0; y < sprite.height; ++y) for (unsigned x = 0; x < sprite.width; ++x) {
                 const auto index = source.spritePixel(sprite.slot, x, y), at = (y * sprite.width + x) * 4;
                 expected.rgba[at] = expected.rgba[at + 1] = expected.rgba[at + 2] = std::uint8_t(index * 85);
                 expected.rgba[at + 3] = index ? 255 : 0;
+                opaque |= index!=0;
+            }
+            if(!opaque) {
+                ++transparentSprites;
+                transparentFilterErrors += sample!=observation.sprites.end();
+                continue;
             }
             auto expectedSignature = reconstruction::imageSignature(expected);
             const auto bank = std::ranges::find(graphics.patterns, sprite.patternBank, &PatternBank::id);
@@ -71,6 +189,7 @@ struct SpriteSignatureMeasurements {
             {"referencePixels",referencePixels},{"legacyRepresentedPixels",legacyPixels},
             {"legacyMismatches",legacyMismatches},{"correctedMismatches",correctedMismatches},
             {"unavailable",unavailable},{"legacyAliasedPairs",legacyAliases},{"correctedAliasedPairs",correctedAliases},
+            {"transparentSpritesFiltered",transparentSprites},{"transparentFilterErrors",transparentFilterErrors},
             {"reference","Pre-existing NES OAM source-index sampler; not palette RGB, semantic labels or perceptual screenshot truth"},
             {"legacyScope","Removed first-tile, unflipped analysis expression on the identical observations"}};
     }
@@ -88,6 +207,8 @@ int runInputDiagnostics(const CommandOptions &options, const std::function<bool(
                                      "--preview-export and supply --confirm-local-data");
     demand(!options.manifest.empty() && options.suite.empty(), "Input diagnostics require one exact-content manifest");
     auto manifest = Manifest::parse(analysis::readLocalJson(options.manifest));
+    demand(!options.benchmarkAnalysis || manifest.system=="nes-ntsc" || manifest.system=="nes-pal" || manifest.system=="famicom",
+           "Frozen analysis benchmarking currently requires an existing NES scenario");
     manifest.repeat = 1;
     manifest.required = {true, false, false, false, false, false};
     manifest.mode = "extraction";
@@ -97,6 +218,10 @@ int runInputDiagnostics(const CommandOptions &options, const std::function<bool(
     std::array<analysis::Recording, 3> recordings;
     std::array<Report, 3> reports;
     std::vector<reconstruction::Observation> graphicsHistory;
+    std::vector<reconstruction::Observation> legacyTransparencyHistory;
+    Json checkpointGroups=Json::array();
+    std::vector<GraphicsFrameState> benchmarkSource;
+    Json benchmark=Json::object();
     std::uint64_t sampledPixels{}, legacyBankErrors{}, correctedBankErrors{};
     SpriteSignatureMeasurements signatures;
     for (unsigned trial = 0; trial < 3; ++trial)
@@ -135,9 +260,25 @@ int runInputDiagnostics(const CommandOptions &options, const std::function<bool(
                     auto observation = reconstruction::observe2D(runner.recording().context, *raw);
                     if (graphicsHistory.empty() || observation.frame > graphicsHistory.back().frame)
                     {
+                        legacyTransparencyHistory.push_back(legacyTransparentParts(observation,*raw));
+                        if(legacyTransparencyHistory.size()>8) legacyTransparencyHistory.erase(legacyTransparencyHistory.begin());
+                        if(options.benchmarkAnalysis) {
+                            benchmarkSource.push_back(*raw);
+                            if(benchmarkSource.size()>8) benchmarkSource.erase(benchmarkSource.begin());
+                        }
                         graphicsHistory.push_back(std::move(observation));
                         if (graphicsHistory.size() > 8)
                             graphicsHistory.erase(graphicsHistory.begin());
+                        if(checkpointGroups.size()<16 &&
+                           std::ranges::binary_search(manifest.checkpoints,unsigned(graphicsHistory.back().frame))) {
+                            Json frames=Json::array();
+                            for(const auto& observed:graphicsHistory) frames.push_back(observed.frame);
+                            checkpointGroups.push_back(Json{{"frame",graphicsHistory.back().frame},{"historyFrames",frames},
+                                {"transparentPrimitivesOmitted",graphicsHistory.back().transparentSprites},
+                                {"videoDigest",runner.latest()->snapshot ? Json(runner.latest()->snapshot->videoDigest) : Json(nullptr)},
+                                {"groups",visualGroupRows(reconstruction::groupSprites(graphicsHistory))},
+                                {"legacyTransparentGroups",visualGroupRows(reconstruction::groupSprites(legacyTransparencyHistory))}});
+                        }
                     }
                 }
 #ifdef MRR_HAS_ARES
@@ -176,6 +317,12 @@ int runInputDiagnostics(const CommandOptions &options, const std::function<bool(
         {
             std::cout << "Input diagnostic trial blocked/failed: " << name(reports[trial].outcome) << '\n';
             return reports[trial].outcome == Outcome::cancelled ? 3 : 2;
+        }
+        if(trial==1 && options.benchmarkAnalysis) {
+            benchmark=benchmarkAnalysis(*host.backend(),runner.recording().context,benchmarkSource,cancelled);
+            benchmark["captureReport"]=reports[trial].id;
+            analysis::writeLocalJson(options.output,"analysis-benchmark.private.json",benchmark.dump(2));
+            if(benchmark.at("cancelled").get<bool>()) return 3;
         }
     }
     // M11 compares complete input/frame timelines, captured RAM and native video.
@@ -261,20 +408,16 @@ int runInputDiagnostics(const CommandOptions &options, const std::function<bool(
     }
     analysis::writeLocalJson(options.output, "memory-candidates.private.json",
                              analysis::serializeCandidates(candidates));
-    Json grouping = {{"frames", graphicsHistory.size()},
+    Json grouping = {{"format","mrr-private-visual-groups"},{"version",1},{"sha256",manifest.sha256},
+                     {"system",manifest.system},{"space","screen"},{"checkpoints",checkpointGroups},
+                     {"legacyTransparencyModel","Removed inclusion of complete zero-index source images, reconstructed in original source order on identical observations; no native fault or altered input"},
+                     {"checkpointLimit",16},{"checkpointLimitReached",checkpointGroups.size()==16},
+                     {"frames", graphicsHistory.size()},
                      {"semanticIdentity", "unavailable; visual grouping candidates only"}};
     if (!graphicsHistory.empty())
     {
         const auto groups = reconstruction::groupSprites(graphicsHistory);
-        Json rows = Json::array();
-        for (const auto &group : groups)
-            rows.push_back(Json{{"key", group.key},
-                                {"members", group.members},
-                                {"ambiguous", group.ambiguous},
-                                {"status", reconstruction::statusName(group.evidence.status)},
-                                {"score", group.evidence.score},
-                                {"reasons", group.evidence.reasons}});
-        grouping["groups"] = rows;
+        grouping["groups"] = visualGroupRows(groups);
         grouping["candidateGroups"] = groups.size();
     }
     analysis::writeLocalJson(options.output, "visual-groups.private.json", grouping.dump(2));
@@ -311,6 +454,7 @@ int runInputDiagnostics(const CommandOptions &options, const std::function<bool(
                       {"legacyBankModelMismatches", legacyBankErrors},
                       {"correctedBankMismatches", correctedBankErrors},
                       {"spriteSignatures", signatures.summary()},
+                      {"analysisBenchmark",benchmark},
                       {"patternReference", "Captured PPU sprite-control state and the pre-existing NES sprite sampler; "
                                            "not semantic or perceptual ground truth"},
                       {"comparedFrames", comparison.compared},
@@ -323,7 +467,7 @@ int runInputDiagnostics(const CommandOptions &options, const std::function<bool(
     std::cout << "Native versus capture observations: " << (comparison.equal ? "equal" : "different") << "; "
               << comparison.compared << " frames; " << candidates.size()
               << " inferred candidates (not semantic ground truth)\n";
-    return comparison.equal && !signatures.correctedMismatches && !signatures.unavailable ?
+    return comparison.equal && !signatures.correctedMismatches && !signatures.unavailable && !signatures.transparentFilterErrors ?
         (controlPrefixEqual && responseFrames ? 0 : 2) : 1;
 }
 } // namespace mrr::compatibility

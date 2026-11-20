@@ -5,6 +5,7 @@
 #include "SameBoyAdapter.hpp"
 #include <ModernRetro3dRenderer/FixedStep.hpp>
 #include <ModernRetro3dRenderer/ProfilePresentation.hpp>
+#include <ModernRetro3dRenderer/Reconstruction.hpp>
 
 #include <algorithm>
 #include <chrono>
@@ -27,9 +28,10 @@ TEST_CASE("SameBoy observation on/off preserves initialized fixture state video 
         std::vector<std::uint64_t> fullWram;
         std::uint64_t readyFrame{};
     };
-    const auto run = [&](bool capture) {
+    const auto run = [&](bool capture, std::string_view system) {
         SameBoyAdapter core;
         REQUIRE(core.initialize() == EmulatorResult<>{});
+        REQUIRE(core.selectSystem(system));
         REQUIRE(core.loadRom(MRR_GB_ROM) == EmulatorResult<>{});
         REQUIRE(core.graphicsCapture(capture));
         const auto regions=std::get<std::span<const MemoryRegion>>(core.memoryRegions());
@@ -39,7 +41,7 @@ TEST_CASE("SameBoy observation on/off preserves initialized fixture state video 
         Replay replay;
         // The original fixture initializes its telemetry, but not unused WRAM.
         // Preserve native randomized power-on data; never seed or overwrite it.
-        for(unsigned i=0;i<120;++i) {
+        for(unsigned i=0;i<600;++i) {
             REQUIRE(core.stepFrame() == EmulatorResult<>{});
             std::array<std::byte,36> state{};
             REQUIRE(core.readMemory("wram",demoMemory.offset,state)==EmulatorResult<>{});
@@ -65,20 +67,81 @@ TEST_CASE("SameBoy observation on/off preserves initialized fixture state video 
         }
         std::array<std::byte,1> pixel{};
         CHECK((core.readMemory("vram",0,pixel)==EmulatorResult<>{})==capture);
+        CHECK((core.readMemory("graphics-mode",0,pixel)==EmulatorResult<>{})==capture);
+        if(capture) CHECK(pixel[0]==std::byte{0}); // Original DMG program, also in CGB compatibility mode.
         const auto frame=core.frameNumber();
         REQUIRE(core.graphicsCapture(!capture));
         CHECK(core.frameNumber()==frame);
         return replay;
     };
-    const auto on=run(true),off=run(false);
+    for(const auto system:{"gameboy","gameboy-color"}) {
+    CAPTURE(system);
+    const auto on=run(true,system),off=run(false,system);
     CHECK(on.readyFrame==off.readyFrame);
     CHECK(on.initialized==off.initialized);
     REQUIRE(on.fullWram.size()==off.fullWram.size());
     unsigned different{};
     for(unsigned i=0;i<on.fullWram.size();++i) different+=on.fullWram[i]!=off.fullWram[i];
-    std::cout << "SameBoy observation: ready at " << on.readyFrame
+    std::cout << "SameBoy observation " << system << ": ready at " << on.readyFrame
               << ", 96 initialized 36-byte fixture-state/video/audio/input frames compared; full WRAM differs in "
               << different << "/96 cold-run frames (native power-on data; full-state equivalence unavailable)\n";
+    }
+}
+
+TEST_CASE("Shared Game Boy OBJ interpretation preserves tall tile pairs flips and actual color mode") {
+    using namespace reconstruction;
+    for(unsigned model=0;model<3;++model) for(const auto height:{8U,16U})
+    for(unsigned flips=0;flips<4;++flips) for(unsigned bankBit=0;bankBit<2;++bankBit) {
+        CAPTURE(model); CAPTURE(height); CAPTURE(flips); CAPTURE(bankBit);
+        GameBoyGraphics source;
+        source.frame=42;
+        source.vramBytes=model ? 0x4000 : 0x2000;
+        source.colorPalettes=model!=0;
+        source.colorMode=model==2; // Includes CGB hardware running a DMG program.
+        source.io[0x40]=std::byte(height==16 ? 6 : 2);
+        source.vram[2*16]=std::byte{0x40}; // Bank 0 upper: index 1 at x=1.
+        source.vram[3*16+1]=std::byte{0x20}; // Bank 0 lower: index 2 at x=2.
+        source.vram[0x2000+2*16+1]=std::byte{0x10}; // Bank 1 upper: index 2 at x=3.
+        source.vram[0x2000+3*16]=std::byte{0x08}; // Bank 1 lower: index 1 at x=4.
+        source.oam[0]=std::byte{32}; source.oam[1]=std::byte{24}; source.oam[2]=std::byte{3};
+        source.oam[3]=std::byte(0x93 | (bankBit<<3) | ((flips&1)<<5) | ((flips&2)<<5));
+        const auto graphics=gameBoyGraphicsFrame(source);
+        REQUIRE(graphics);
+        REQUIRE(graphics->sprites.size()==40);
+        const auto& sprite=graphics->sprites[0];
+        const auto bank=model==2 ? bankBit : 0;
+        CHECK(sprite.patternBank==bank);
+        CHECK(sprite.pattern==(height==16 ? 2 : 3));
+        CHECK(sprite.palette==(model==2 ? 3 : 1));
+        CHECK(sprite.priority==1);
+        CHECK_FALSE(sprite.hidden);
+        const auto pixels=spritePatternImage(*graphics,sprite);
+        REQUIRE(pixels);
+        RgbaImage expected{8,height,std::vector<std::uint8_t>(8*height*4)};
+        for(unsigned y=0;y<height;++y) for(unsigned x=0;x<8;++x) {
+            const auto sx=(flips&1) ? 7-x : x, sy=(flips&2) ? height-1-y : y;
+            unsigned value{};
+            if(height==16 && sy==0 && sx==(bank ? 3U : 1U)) value=bank ? 2 : 1;
+            if(sy==(height==16 ? 8U : 0U) && sx==(bank ? 4U : 2U)) value=bank ? 1 : 2;
+            CHECK(pixels->indices[y*8+x]==value);
+            const auto at=(y*8+x)*4;
+            expected.rgba[at]=expected.rgba[at+1]=expected.rgba[at+2]=std::uint8_t(value*85);
+            expected.rgba[at+3]=value ? 255 : 0;
+        }
+        const auto observation=observe2D({"sameboy","fixture",std::string(64,'0'),"1","original synthetic graphics"},*graphics);
+        REQUIRE(observation.sprites.size()==1);
+        CHECK(observation.sprites[0].signatureCoverage==SpriteSignatureCoverage::complete);
+        CHECK(observation.sprites[0].signature==imageSignature(expected));
+        source.io[0x40]=std::byte{0};
+        CHECK(gameBoyGraphicsFrame(source)->sprites[0].hidden);
+    }
+    GameBoyGraphics missing;
+    missing.vramBytes=0x2000;
+    CHECK_FALSE(gameBoyGraphicsFrame(missing));
+    missing.colorMode=true;
+    CHECK_FALSE(gameBoyGraphicsFrame(missing)); // Missing bank 1, not silently bank 0.
+    missing.colorMode=false; missing.vramBytes=0x3000;
+    CHECK_FALSE(gameBoyGraphicsFrame(missing));
 }
 
 struct CartridgeFixture {
@@ -270,6 +333,8 @@ TEST_CASE("Cartridge validation and CGB physical snapshots support unrecognized 
     CHECK(hw->vramBytes == 0x4000);
     CHECK(hw->vramBank == 1);
     CHECK(hw->colorPalettes);
+    REQUIRE(hw->colorMode.has_value());
+    CHECK(*hw->colorMode);
     const auto regions = std::get<std::span<const MemoryRegion>>(gb.memoryRegions());
     const auto ram = std::ranges::find(regions, "wram", &MemoryRegion::id);
     REQUIRE(ram != regions.end());

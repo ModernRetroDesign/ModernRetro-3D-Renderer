@@ -654,39 +654,7 @@ public:
     std::optional<GraphicsFrameState> rawGraphics() const {
         if (graphicsExtractor_)
             return graphicsExtractor_->extract(core());
-        GraphicsFrameState frame;
-        frame.number = std::get<std::uint64_t>(core().frameNumber());
-        if (core().systemInformation().systemId == "nes-ntsc" || core().systemInformation().systemId == "nes-pal" || core().systemInformation().systemId == "famicom") {
-            const auto g=readNesGraphics(core());
-            return g?std::optional<GraphicsFrameState>(nesGraphicsFrame(*g)):std::nullopt;
-        }
-
-#ifdef MRR_HAS_SAMEBOY
-        if (core().systemInformation().systemId == "gameboy" ||
-            core().systemInformation().systemId == "gameboy-color") {
-            const auto g = readGameBoyGraphics(core());
-            if (!g)
-                return {};
-            frame.nativeWidth = 160;
-            frame.nativeHeight = 144;
-            frame.patterns.push_back({0, 2, TileEncoding::pairedPlanar, {g->vram.begin(), g->vram.begin() + 4096}});
-            for (unsigned i = 0; i < 40; ++i) {
-                SpritePrimitive p;
-                p.slot = i;
-                p.y = int(std::to_integer<unsigned>(g->oam[i * 4])) - 16;
-                p.x = int(std::to_integer<unsigned>(g->oam[i * 4 + 1])) - 8;
-                p.pattern = std::to_integer<unsigned>(g->oam[i * 4 + 2]);
-                p.width = 8;
-                p.height = (g->reg(0x40) & 4) ? 16 : 8;
-                p.hidden = p.y >= 144 || p.y + int(p.height) <= 0 || p.x >= 160 || p.x + 8 <= 0;
-                p.palette = std::to_integer<unsigned>(g->oam[i * 4 + 3]) & 0x10 ? 1 : 0;
-                p.priority = std::to_integer<unsigned>(g->oam[i * 4 + 3]) >> 7;
-                frame.sprites.push_back(p);
-            }
-            return frame;
-        }
-#endif
-        return {};
+        return compatibility::hardwareGraphics(core());
     }
     std::vector<analysis::GraphicsReference> analysisGraphics() const {
         if (state_ && state_->geometry)

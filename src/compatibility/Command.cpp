@@ -32,6 +32,8 @@ CommandOptions parseCommand(std::span<const std::string_view> args) {
             options.firmwareRoot = value();
         else if (arg == "--analyze-input")
             options.inputDiagnostics = true;
+        else if (arg == "--benchmark-analysis")
+            options.benchmarkAnalysis = true;
         else if (arg == "--baseline")
             options.baseline = value();
         else if (arg == "--allow-profile-change")
@@ -59,6 +61,8 @@ CommandOptions parseCommand(std::span<const std::string_view> args) {
     demand(options.manifest.empty() != options.suite.empty(), "Select exactly one compatibility manifest or suite");
     demand(options.suite.empty() || options.content.empty(),
            "An explicit single ROM cannot identify every game in a suite");
+    demand(!options.benchmarkAnalysis || (options.inputDiagnostics && !options.manifest.empty()),
+           "Analysis benchmarking requires --analyze-input and one manifest");
     if (options.profiles.empty()) {
 #ifdef MRR_SOURCE_PROFILE_ROOT
         options.profiles = MRR_SOURCE_PROFILE_ROOT;
