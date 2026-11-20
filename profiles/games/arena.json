@@ -1,0 +1,81 @@
+{
+  "type": "game",
+  "version": 1,
+  "id": "arena",
+  "name": "Mock Arena",
+  "system": "mock-arena",
+  "backends": [
+    "mock-arena"
+  ],
+  "content": [
+    "mock:arena"
+  ],
+  "scene": "courtyard",
+  "coordinates": {
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1
+  },
+  "objects": [
+    {
+      "type": "player",
+      "actor": "player",
+      "key": "pilot"
+    },
+    {
+      "type": "enemy",
+      "actor": "patrol",
+      "key": "patrol"
+    },
+    {
+      "type": "enemy",
+      "actor": "ranged",
+      "key": "ranged"
+    },
+    {
+      "type": "enemy",
+      "actor": "flying",
+      "key": "flying"
+    }
+  ],
+  "animations": [
+    {
+      "state": "attack",
+      "key": "strike"
+    }
+  ],
+  "dimension": "volume",
+  "camera": "presentation",
+  "compatibility": {
+    "systemVersion": 1
+  },
+  "terrain": [
+    {
+      "kind": "floor",
+      "tile": "deck",
+      "group": "structure",
+      "layer": "ground"
+    },
+    {
+      "kind": "wall",
+      "tile": "bulkhead",
+      "group": "structure",
+      "layer": "boundary"
+    },
+    {
+      "kind": "platform",
+      "tile": "stair",
+      "group": "structure",
+      "layer": "raised"
+    },
+    {
+      "kind": "obstacle",
+      "tile": "barrier",
+      "group": "equipment",
+      "layer": "raised"
+    }
+  ]
+}

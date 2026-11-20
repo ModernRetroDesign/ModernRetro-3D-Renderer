@@ -1,0 +1,146 @@
+{
+  "format": "mrr-compatibility-test",
+  "version": 1,
+  "id": "signal-relay-snes-vulkan",
+  "title": "signal-relay-snes original homebrew movement/camera scenario",
+  "system": "snes",
+  "sha256": "7a82ec929fcb698cd4f6ac9fdc3c6ec9c5ecbab6351a95e9d30c729e25c65f95",
+  "backend": "ares",
+  "backendVersion": "v148",
+  "backendCommit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+  "gameProfile": "signal-relay-snes",
+  "visualProfile": "signal-relay-snes-hybrid",
+  "content": "relay.sfc",
+  "initial": "cold-load",
+  "configuration": "default-no-save-data",
+  "mode": "replacement",
+  "warmup": 80,
+  "repeat": 1,
+  "width": 320,
+  "height": 240,
+  "inputs": [
+    {
+      "frames": 24,
+      "input": {
+        "right": true
+      }
+    },
+    {
+      "frames": 1,
+      "input": {
+        "right": true,
+        "primary": true
+      }
+    },
+    {
+      "frames": 39,
+      "input": {
+        "right": true
+      }
+    }
+  ],
+  "checkpoints": [
+    81,
+    96,
+    112,
+    144
+  ],
+  "memory": [
+    {
+      "region": "cpu-ram",
+      "offset": 256,
+      "size": 36
+    }
+  ],
+  "bindings": [
+    {
+      "type": 0,
+      "kind": "sprite",
+      "asset": "robots",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "actor": "player"
+    },
+    {
+      "type": 1,
+      "kind": "sprite",
+      "asset": "robots",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "actor": "patrol"
+    }
+  ],
+  "required": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "cameraOffset": [
+    0,
+    1.6,
+    1.2
+  ],
+  "cameraProjection": 0,
+  "cameraFov": 0.71,
+  "cameraHeight": 14,
+  "allowSourceFallback": false,
+  "captureImages": true,
+  "notes": "Original MIT fixture. Source state is the reference; authored camera offsets are independent expectations, not pixel equality for modern replacements.",
+  "comparisonStart": 81,
+  "comparisonReason": "Native power-on RAM/OAM observations differed in the pre-boot interval. Only the initialized gameplay interval is compared; the full cold-load prefix remains recorded.",
+  "memoryRules": [
+    {
+      "id": "telemetry-version",
+      "location": {
+        "region": "cpu-ram",
+        "offset": 260
+      },
+      "encoding": {
+        "kind": 0,
+        "width": 1,
+        "order": "little"
+      },
+      "enumeration": [
+        1
+      ],
+      "strict": true
+    }
+  ],
+  "performance": [
+    {
+      "stage": "emulation",
+      "relative": 0.5,
+      "absoluteMs": 1,
+      "minimumSamples": 32
+    },
+    {
+      "stage": "diagnostics-wall",
+      "relative": 0.75,
+      "absoluteMs": 0.5,
+      "minimumSamples": 32
+    },
+    {
+      "stage": "memory.private-bytes",
+      "unit": "bytes",
+      "relative": 0.25,
+      "absoluteMs": 0,
+      "absoluteBytes": 67108864,
+      "minimumSamples": 32
+    },
+    {
+      "stage": "gpu-frame",
+      "relative": 0.5,
+      "absoluteMs": 1,
+      "minimumSamples": 32
+    }
+  ]
+}

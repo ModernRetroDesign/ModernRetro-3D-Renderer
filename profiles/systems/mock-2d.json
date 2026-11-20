@@ -1,0 +1,77 @@
+{
+  "type": "system",
+  "version": 1,
+  "id": "mock-2d",
+  "name": "Mock Platformer",
+  "backend": "mock-2d",
+  "coordinates": {
+    "up": "y",
+    "handedness": "right",
+    "units": 1
+  },
+  "nativeResolution": [
+    320,
+    200
+  ],
+  "nativeHz": 60,
+  "capabilities": [
+    {
+      "key": "scene",
+      "status": "inferred",
+      "evidence": "Authored from the mock layout and decoder semantics."
+    },
+    {
+      "key": "objectType",
+      "status": "verified",
+      "evidence": "Published by the mock decoder."
+    },
+    {
+      "key": "actorKind",
+      "status": "unsupported",
+      "evidence": "Current decoder does not publish this source."
+    },
+    {
+      "key": "instance",
+      "status": "verified",
+      "evidence": "Published by the mock decoder."
+    },
+    {
+      "key": "sprite",
+      "status": "verified",
+      "evidence": "Published by the mock decoder."
+    },
+    {
+      "key": "tile",
+      "status": "unsupported",
+      "evidence": "Current decoder does not publish this source."
+    },
+    {
+      "key": "texture",
+      "status": "verified",
+      "evidence": "Published by the mock decoder."
+    },
+    {
+      "key": "geometry",
+      "status": "unsupported",
+      "evidence": "Current decoder does not publish this source."
+    },
+    {
+      "key": "animation",
+      "status": "verified",
+      "evidence": "Published by the mock decoder."
+    },
+    {
+      "key": "group",
+      "status": "unsupported",
+      "evidence": "Current decoder does not publish this source."
+    },
+    {
+      "key": "layer",
+      "status": "unsupported",
+      "evidence": "Current decoder does not publish this source."
+    }
+  ],
+  "defaults": {
+    "mode": "spritesIn3d"
+  }
+}

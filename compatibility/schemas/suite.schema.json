@@ -1,0 +1,2240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mrr:compatibility:suite:1",
+  "title": "ModernRetro3dRenderer compatibility suite version 1",
+  "$ref": "#/$defs/suite",
+  "$defs": {
+    "backend": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "commit": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "binaryDigest": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "commit",
+        "binaryDigest"
+      ],
+      "additionalProperties": false
+    },
+    "stage": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "scenarios": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1024
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1024
+          },
+          "maxItems": 128,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "status",
+        "scenarios",
+        "evidence",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  4,
+                  5
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "scenarios": {
+                "minItems": 1
+              },
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          },
+          "maxItems": 3,
+          "minItems": 3
+        },
+        "target": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          },
+          "maxItems": 3,
+          "minItems": 3
+        },
+        "up": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          },
+          "maxItems": 3,
+          "minItems": 3
+        },
+        "projection": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "fov": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 3.13
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 1000000
+        },
+        "near": {
+          "type": "number",
+          "minimum": 1e-05,
+          "maximum": 1000000
+        },
+        "far": {
+          "type": "number",
+          "minimum": 2e-05,
+          "maximum": 1000000000
+        }
+      },
+      "required": [
+        "eye",
+        "target",
+        "up",
+        "projection",
+        "fov",
+        "height",
+        "near",
+        "far"
+      ],
+      "additionalProperties": false
+    },
+    "bounds": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        },
+        "maxItems": 3,
+        "minItems": 3
+      },
+      "maxItems": 2,
+      "minItems": 2
+    },
+    "encoding": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "fractionalBits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 63
+        },
+        "shift": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 63
+        },
+        "order": {
+          "enum": [
+            "little",
+            "big"
+          ]
+        },
+        "signed": {
+          "type": "boolean"
+        },
+        "mask": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709552000
+        },
+        "scale": {
+          "type": "number",
+          "minimum": -1000000000000000,
+          "maximum": 1000000000000000
+        },
+        "bias": {
+          "type": "number",
+          "minimum": -1000000000000000,
+          "maximum": 1000000000000000
+        }
+      },
+      "required": [
+        "kind",
+        "width"
+      ],
+      "additionalProperties": false
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "region": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709552000
+        },
+        "bank": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "region",
+        "offset"
+      ],
+      "additionalProperties": false
+    },
+    "pointer": {
+      "type": "object",
+      "properties": {
+        "encoding": {
+          "$ref": "#/$defs/encoding"
+        },
+        "mask": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709552000
+        },
+        "base": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709552000
+        },
+        "displacement": {
+          "type": "integer",
+          "minimum": -9223372036854776000,
+          "maximum": 9223372036854776000
+        },
+        "region": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "bank": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "encoding",
+        "mask",
+        "base",
+        "displacement",
+        "region",
+        "bank"
+      ],
+      "additionalProperties": false
+    },
+    "window": {
+      "type": "object",
+      "properties": {
+        "region": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709552000
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16777216
+        },
+        "bank": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "region",
+        "offset",
+        "size"
+      ],
+      "additionalProperties": false
+    },
+    "memoryRule": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "encoding": {
+          "$ref": "#/$defs/encoding"
+        },
+        "pointers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pointer"
+          },
+          "maxItems": 8,
+          "minItems": 0
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": -1000000000000000,
+              "maximum": 1000000000000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": -1000000000000000,
+              "maximum": 1000000000000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maximumDelta": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enumeration": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000000000,
+            "maximum": 1000000000000000
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "signature": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709552000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "signatureBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "strict": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "location",
+        "encoding"
+      ],
+      "additionalProperties": false
+    },
+    "referenceObject": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709552000
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "position": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -1000000000,
+                "maximum": 1000000000
+              },
+              "maxItems": 3,
+              "minItems": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rotation": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -1000000000,
+                "maximum": 1000000000
+              },
+              "maxItems": 3,
+              "minItems": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -1000000000,
+                "maximum": 1000000000
+              },
+              "maxItems": 3,
+              "minItems": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "visible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bounds": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/bounds"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "animation": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 31
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "animationFrame": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "animationSeconds": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "object": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709552000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "enum": [
+            "",
+            "sprite",
+            "mesh",
+            "native",
+            "material",
+            "hide"
+          ]
+        },
+        "asset": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "rule": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "clip": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "offset": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          },
+          "maxItems": 3,
+          "minItems": 3
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 1000
+        },
+        "feet": {
+          "type": "boolean"
+        },
+        "suppressOriginal": {
+          "type": "boolean"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "actor": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "object"
+          ],
+          "properties": {
+            "object": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709552000
+            }
+          }
+        },
+        {
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9
+            }
+          }
+        }
+      ]
+    },
+    "checkpoint": {
+      "type": "object",
+      "properties": {
+        "frame": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/referenceObject"
+          },
+          "maxItems": 512,
+          "minItems": 0
+        },
+        "camera": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/camera"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "primitives": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minimumMeshes": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "videoDigest": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709552000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "referenceImage": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "comparePresentation": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "frame"
+      ],
+      "additionalProperties": false
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "left": {
+          "type": "boolean"
+        },
+        "right": {
+          "type": "boolean"
+        },
+        "jumpPressed": {
+          "type": "boolean"
+        },
+        "run": {
+          "type": "boolean"
+        },
+        "attackPressed": {
+          "type": "boolean"
+        },
+        "shootPressed": {
+          "type": "boolean"
+        },
+        "interactPressed": {
+          "type": "boolean"
+        },
+        "spawnEnemyPressed": {
+          "type": "boolean"
+        },
+        "up": {
+          "type": "boolean"
+        },
+        "down": {
+          "type": "boolean"
+        },
+        "primary": {
+          "type": "boolean"
+        },
+        "secondary": {
+          "type": "boolean"
+        },
+        "select": {
+          "type": "boolean"
+        },
+        "start": {
+          "type": "boolean"
+        },
+        "tertiary": {
+          "type": "boolean"
+        },
+        "faceX": {
+          "type": "boolean"
+        },
+        "faceY": {
+          "type": "boolean"
+        },
+        "shoulderL": {
+          "type": "boolean"
+        },
+        "shoulderR": {
+          "type": "boolean"
+        },
+        "triggerZ": {
+          "type": "boolean"
+        },
+        "cameraUp": {
+          "type": "boolean"
+        },
+        "cameraDown": {
+          "type": "boolean"
+        },
+        "cameraLeft": {
+          "type": "boolean"
+        },
+        "cameraRight": {
+          "type": "boolean"
+        },
+        "triggerL2": {
+          "type": "boolean"
+        },
+        "triggerR2": {
+          "type": "boolean"
+        },
+        "moveX": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "moveZ": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "analogX": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "analogY": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "segment": {
+      "type": "object",
+      "properties": {
+        "frames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "input": {
+          "$ref": "#/$defs/input"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "frames",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "performance": {
+      "type": "object",
+      "properties": {
+        "stage": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "relative": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "absoluteMs": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "minimumSamples": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 4096
+        },
+        "unit": {
+          "enum": [
+            "ms",
+            "bytes"
+          ]
+        },
+        "absoluteBytes": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000000
+        }
+      },
+      "required": [
+        "stage",
+        "relative",
+        "absoluteMs",
+        "minimumSamples"
+      ],
+      "additionalProperties": false
+    },
+    "tolerances": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "camera": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 7
+        },
+        "animationSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "normalizedPosition": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "imageMean": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "maxMovement": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "manifest": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "mrr-compatibility-test"
+        },
+        "version": {
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "contentFormat": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "backend": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "backendVersion": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "backendCommit": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "backendBinaryDigest": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "gameProfile": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "visualProfile": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "gameRevision": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "visualRevision": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "initial": {
+          "enum": [
+            "cold-load",
+            "reset",
+            "save-state",
+            "unavailable"
+          ]
+        },
+        "configuration": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "mode": {
+          "enum": [
+            "original",
+            "extraction",
+            "geometry",
+            "replacement"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "warmup": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4095
+        },
+        "comparisonStart": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "comparisonReason": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2048
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2048
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/segment"
+          },
+          "maxItems": 4096,
+          "minItems": 1
+        },
+        "checkpoints": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4096
+          },
+          "maxItems": 256,
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/checkpoint"
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "memory": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/window"
+          },
+          "maxItems": 64,
+          "minItems": 0
+        },
+        "memoryRules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/memoryRule"
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/binding"
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "performance": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/performance"
+          },
+          "maxItems": 32,
+          "minItems": 0
+        },
+        "tolerances": {
+          "$ref": "#/$defs/tolerances"
+        },
+        "cameraOffset": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          },
+          "maxItems": 3,
+          "minItems": 3
+        },
+        "cameraProjection": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cameraFov": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 3.13
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cameraHeight": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0.001,
+              "maximum": 1000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 6,
+          "minItems": 6
+        },
+        "compareVideo": {
+          "type": "boolean"
+        },
+        "compareMemory": {
+          "type": "boolean"
+        },
+        "compareGraphics": {
+          "type": "boolean"
+        },
+        "requireDeterminism": {
+          "type": "boolean"
+        },
+        "allowSourceFallback": {
+          "type": "boolean"
+        },
+        "captureImages": {
+          "type": "boolean"
+        },
+        "extraction": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "id",
+        "system",
+        "sha256",
+        "backend",
+        "inputs",
+        "checkpoints"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "comparisonStart"
+            ],
+            "properties": {
+              "comparisonStart": {
+                "minimum": 2
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "comparisonReason"
+            ],
+            "properties": {
+              "comparisonReason": {
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "game": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "region": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "revision": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "contentFormat": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "license": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "firmware": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "gameProfile": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "backend": {
+          "$ref": "#/$defs/backend"
+        },
+        "visualProfiles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "maxItems": 64,
+          "minItems": 0
+        },
+        "techniques": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "maxItems": 64,
+          "minItems": 0
+        },
+        "rationale": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "maxItems": 64,
+          "minItems": 0
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stage"
+          },
+          "maxItems": 6,
+          "minItems": 6
+        },
+        "redistributable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "system",
+        "title",
+        "region",
+        "revision",
+        "sha256",
+        "contentFormat",
+        "license",
+        "firmware",
+        "gameProfile",
+        "backend",
+        "visualProfiles",
+        "techniques",
+        "rationale",
+        "stages",
+        "redistributable"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sha256": {
+                "const": ""
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "stages": {
+                "items": {
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        0,
+                        6
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "system": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "backend": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "capabilities": {
+          "type": "object",
+          "maxProperties": 64,
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "maxItems": 64,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "id",
+        "backend",
+        "capabilities",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "database": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "mrr-compatibility-database"
+        },
+        "version": {
+          "const": 1
+        },
+        "games": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/game"
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "systems": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/system"
+          },
+          "maxItems": 32,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "games",
+        "systems"
+      ],
+      "additionalProperties": false
+    },
+    "suite": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "mrr-compatibility-suite"
+        },
+        "version": {
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "maxItems": 128,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "id",
+        "tests"
+      ],
+      "additionalProperties": false
+    },
+    "metric": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "reference": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "unavailable": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": -1000000000000000,
+              "maximum": 1000000000000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "unit",
+        "reference",
+        "unavailable",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "issue": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "subsystem": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "rule": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "asset": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "expected": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "observed": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "severity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "frame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709552000
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1024
+          },
+          "maxItems": 64,
+          "minItems": 0
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "maxItems": 64,
+          "minItems": 0
+        },
+        "hypothesis": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "subsystem",
+        "summary",
+        "source",
+        "rule",
+        "asset",
+        "expected",
+        "observed",
+        "severity",
+        "frame",
+        "evidence",
+        "alternatives",
+        "hypothesis"
+      ],
+      "additionalProperties": false
+    },
+    "presented": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709552000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "track": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709552000
+        },
+        "kind": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "asset": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "rule": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "clip": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "competing": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "maxItems": 64,
+          "minItems": 0
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          },
+          "maxItems": 3,
+          "minItems": 3
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          },
+          "maxItems": 3,
+          "minItems": 3
+        },
+        "scale": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          },
+          "maxItems": 3,
+          "minItems": 3
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000000000,
+            "maximum": 1000000000000000
+          },
+          "maxItems": 2,
+          "minItems": 2
+        },
+        "bounds": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/bounds"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "classification": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "direction": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31
+        },
+        "directions": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "animationFrame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "nativeParts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "animationSeconds": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "ambiguous": {
+          "type": "boolean"
+        },
+        "world": {
+          "type": "boolean"
+        },
+        "actor": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "animationDuration": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 1e-06,
+              "maximum": 1000000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "animationLoop": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "animationTerminalFrame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "directionHysteresis": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 6.2831854
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "distribution": {
+      "type": "object",
+      "properties": {
+        "median": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "p95": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "p99": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65536
+        }
+      },
+      "required": [
+        "median",
+        "p95",
+        "p99",
+        "samples"
+      ],
+      "additionalProperties": false
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "build": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "git": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "os": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "cpu": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "gpu": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "driver": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "renderer": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "configuration": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "validation": {
+          "type": "boolean"
+        },
+        "hardwareRendering": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "build",
+        "git",
+        "os",
+        "cpu",
+        "gpu",
+        "driver",
+        "renderer",
+        "configuration",
+        "validation",
+        "hardwareRendering"
+      ],
+      "additionalProperties": false
+    },
+    "checkpointResult": {
+      "type": "object",
+      "properties": {
+        "step": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "frame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709552000
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/metric"
+          },
+          "maxItems": 2048,
+          "minItems": 0
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/issue"
+          },
+          "maxItems": 1024,
+          "minItems": 0
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/presented"
+          },
+          "maxItems": 512,
+          "minItems": 0
+        },
+        "camera": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/camera"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "videoDigest": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709552000
+        },
+        "memoryDigest": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709552000
+        },
+        "graphicsDigest": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709552000
+        }
+      },
+      "required": [
+        "step",
+        "frame",
+        "metrics",
+        "issues",
+        "objects",
+        "camera",
+        "videoDigest",
+        "memoryDigest",
+        "graphicsDigest"
+      ],
+      "additionalProperties": false
+    },
+    "report": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "mrr-compatibility-report"
+        },
+        "version": {
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "scenario": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "dateUtc": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "system": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "gameProfile": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "visualProfile": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "gameRevision": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "visualRevision": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "initial": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "configuration": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "backend": {
+          "$ref": "#/$defs/backend"
+        },
+        "environment": {
+          "$ref": "#/$defs/environment"
+        },
+        "outcome": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "executed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65536
+        },
+        "planned": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65536
+        },
+        "repetition": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "compared": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65536
+        },
+        "firstDivergence": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stage"
+          },
+          "maxItems": 6,
+          "minItems": 6
+        },
+        "checkpoints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/checkpointResult"
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/issue"
+          },
+          "maxItems": 1024,
+          "minItems": 0
+        },
+        "timingsMs": {
+          "type": "object",
+          "maxProperties": 64,
+          "additionalProperties": {
+            "$ref": "#/$defs/distribution"
+          }
+        },
+        "memoryBytes": {
+          "type": "object",
+          "maxProperties": 64,
+          "additionalProperties": {
+            "$ref": "#/$defs/distribution"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "maxItems": 128,
+          "minItems": 0
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "maxItems": 64,
+          "minItems": 0
+        },
+        "manifest": {
+          "$ref": "#/$defs/manifest"
+        },
+        "observationsIncluded": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "id",
+        "scenario",
+        "dateUtc",
+        "system",
+        "sha256",
+        "backend",
+        "environment",
+        "outcome",
+        "executed",
+        "planned",
+        "repetition",
+        "compared",
+        "firstDivergence",
+        "stages",
+        "checkpoints",
+        "issues",
+        "timingsMs",
+        "limitations",
+        "artifacts",
+        "manifest",
+        "observationsIncluded"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

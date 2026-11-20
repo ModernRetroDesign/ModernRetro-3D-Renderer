@@ -1,0 +1,19 @@
+{
+  "type": "visual",
+  "version": 1,
+  "id": "platformer-mesh",
+  "name": "Platformer · Meshes in 3D",
+  "game": "platformer",
+  "system": "mock-2d",
+  "rendering": {
+    "mode": "meshesIn3d",
+    "characters": "meshes",
+    "world": "original"
+  },
+  "camera": {
+    "mode": "decoded",
+    "projection": "perspective"
+  },
+  "fallback": "original",
+  "rules": []
+}

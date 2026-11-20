@@ -1,0 +1,72 @@
+{
+  "type": "game",
+  "version": 1,
+  "id": "sky-dock",
+  "name": "Sky Dock · Original Game Boy Homebrew",
+  "system": "gameboy",
+  "backends": [
+    "sameboy"
+  ],
+  "content": [
+    "homebrew:sky-dock"
+  ],
+  "romHashes": [
+    "f6fc0e55aca0c710e3c9164aae56682be885495c13d8c0b954de678223a64ca9"
+  ],
+  "scene": "sky-dock",
+  "coordinates": {
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1
+  },
+  "dimension": "plane",
+  "camera": "decoded",
+  "compatibility": {
+    "systemVersion": 1
+  },
+  "decoder": {
+    "id": "mrr-skydock",
+    "region": "wram",
+    "offset": 256,
+    "size": 36,
+    "version": 1
+  },
+  "defaultVisual": "sky-dock-2d",
+  "objects": [
+    {
+      "type": "player",
+      "key": "pilot"
+    },
+    {
+      "type": "enemy",
+      "key": "drone"
+    },
+    {
+      "type": "collectible",
+      "key": "crystal"
+    }
+  ],
+  "tiles": [
+    {
+      "source": 1,
+      "id": "floor",
+      "group": "solid",
+      "layer": "foreground"
+    },
+    {
+      "source": 2,
+      "id": "deck",
+      "group": "platform",
+      "layer": "foreground"
+    },
+    {
+      "source": 3,
+      "id": "star",
+      "group": "scenery",
+      "layer": "background"
+    }
+  ]
+}

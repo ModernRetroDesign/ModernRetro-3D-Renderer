@@ -1,0 +1,182 @@
+{
+  "format": "mrr-reconstruction-project",
+  "version": 1,
+  "context": {
+    "backend": "ares",
+    "configuration": "default snapshot adapter",
+    "console": "nes-ntsc",
+    "revision": "v148",
+    "romHash": "a6f57877fb2686d9086e43baf69249d486037d240e3170320c8d056069d0e71f"
+  },
+  "library": {
+    "format": "mrr-asset-library",
+    "version": 1,
+    "assets": [
+      {
+        "id": "original-workshop-robot",
+        "file": "generated-robot.json",
+        "actor": "original-workshop-robot",
+        "author": "ModernRetro3dRenderer contributors",
+        "license": "MIT",
+        "source": "original-robot.model.json",
+        "contentHash": "",
+        "kind": 1,
+        "dimensions": [
+          1.9739879369735718,
+          1.9739879369735718,
+          0
+        ],
+        "worldScale": 1,
+        "animations": [
+          "attack",
+          "idle",
+          "walk"
+        ],
+        "materialSlots": [],
+        "tags": [
+          "robot",
+          "player",
+          "enemy"
+        ],
+        "modes": [
+          "retro3d",
+          "hybrid"
+        ],
+        "directions": 8,
+        "verifiedType": null,
+        "signature": {
+          "exact": 0,
+          "secondary": 0,
+          "perceptual": 0,
+          "paletteIndependent": 0,
+          "topology": 0,
+          "bytes": 0,
+          "dimensions": [
+            0,
+            0,
+            0
+          ],
+          "witness": []
+        },
+        "available": true,
+        "material": null
+      }
+    ]
+  },
+  "review": {
+    "format": "mrr-reconstruction-review",
+    "version": 1,
+    "entries": [],
+    "history": []
+  },
+  "signatures": {
+    "format": "mrr-graphics-signatures",
+    "version": 1,
+    "records": []
+  },
+  "rules": {
+    "alignmentTolerance": 0.009999999776482582,
+    "author": "ModernRetro3dRenderer contributors",
+    "fallback": "original",
+    "format": "mrr-environment-rules",
+    "id": "original-stone-remaster",
+    "license": "MIT",
+    "requireCamera": true,
+    "rules": [
+      {
+        "category": 0,
+        "color": [
+          0.25,
+          0.44999998807907104,
+          0.550000011920929
+        ],
+        "cornerModule": "",
+        "depth": 2.5,
+        "edgeModule": "",
+        "evidence": {
+          "author": "Original fixture reviewer",
+          "context": {
+            "backend": "ares",
+            "configuration": "default snapshot adapter",
+            "console": "nes-ntsc",
+            "revision": "v148",
+            "romHash": "a6f57877fb2686d9086e43baf69249d486037d240e3170320c8d056069d0e71f"
+          },
+          "contradictions": [],
+          "dependencies": [],
+          "first": 0,
+          "graphics": [],
+          "last": 0,
+          "memory": [],
+          "method": "",
+          "notes": "Accepted after blind tile-neighborhood proposal, then compared with original contact and layout observations",
+          "reasons": [],
+          "rule": "",
+          "score": 0.0,
+          "status": 2
+        },
+        "id": "reviewed-ground",
+        "layer": null,
+        "merge": true,
+        "module": "",
+        "requireCollision": false,
+        "slopeRise": 0.0,
+        "thickness": 0.5,
+        "tiles": [
+          1
+        ],
+        "uvRepeat": 1,
+        "z": 0.0
+      },
+      {
+        "category": 2,
+        "color": [
+          0.6000000238418579,
+          0.4000000059604645,
+          0.20000000298023224
+        ],
+        "cornerModule": "",
+        "depth": 2.5,
+        "edgeModule": "",
+        "evidence": {
+          "author": "Original fixture reviewer",
+          "context": {
+            "backend": "ares",
+            "configuration": "default snapshot adapter",
+            "console": "nes-ntsc",
+            "revision": "v148",
+            "romHash": "a6f57877fb2686d9086e43baf69249d486037d240e3170320c8d056069d0e71f"
+          },
+          "contradictions": [],
+          "dependencies": [],
+          "first": 0,
+          "graphics": [],
+          "last": 0,
+          "memory": [],
+          "method": "",
+          "notes": "Accepted after blind tile-neighborhood proposal, then compared with original contact and layout observations",
+          "reasons": [],
+          "rule": "",
+          "score": 0.0,
+          "status": 2
+        },
+        "id": "reviewed-platform",
+        "layer": null,
+        "merge": true,
+        "module": "",
+        "requireCollision": false,
+        "slopeRise": 0.0,
+        "thickness": 0.25,
+        "tiles": [
+          2
+        ],
+        "uvRepeat": 1,
+        "z": 0.0
+      }
+    ],
+    "seed": 1,
+    "source": "",
+    "structures": "tilemap",
+    "version": 1
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Compatibility correction candidates version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "mrr-compatibility-fix-candidates"
+    },
+    "version": {
+      "const": 1
+    },
+    "suggestions": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "problem",
+          "suspectedCause",
+          "proposedCorrection",
+          "scope",
+          "regressionRisk",
+          "verification",
+          "status",
+          "ranking",
+          "rankingMeaning",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 8192
+          },
+          "problem": {
+            "type": "string",
+            "maxLength": 8192
+          },
+          "suspectedCause": {
+            "type": "string",
+            "maxLength": 8192
+          },
+          "proposedCorrection": {
+            "type": "string",
+            "maxLength": 8192
+          },
+          "scope": {
+            "type": "string",
+            "maxLength": 8192
+          },
+          "regressionRisk": {
+            "type": "string",
+            "maxLength": 8192
+          },
+          "verification": {
+            "type": "string",
+            "maxLength": 8192
+          },
+          "status": {
+            "const": "candidate"
+          },
+          "ranking": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "rankingMeaning": {
+            "const": "heuristic, not probability"
+          },
+          "evidence": {
+            "type": "array",
+            "maxItems": 128,
+            "items": {
+              "type": "string",
+              "maxLength": 2048
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "suggestions"
+  ]
+}

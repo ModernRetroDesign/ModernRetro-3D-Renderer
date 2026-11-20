@@ -1,0 +1,57 @@
+{
+  "type": "game",
+  "version": 1,
+  "id": "n64-demo",
+  "name": "ModernRetro3dRenderer N64 Demo",
+  "system": "n64",
+  "backends": [
+    "ares"
+  ],
+  "content": [
+    "homebrew:n64-demo"
+  ],
+  "romHashes": [
+    "88e9918ce849728b877b6a509b8ef60f23346d69a14304d15e42868a00e188d2"
+  ],
+  "scene": "n64-demo",
+  "coordinates": {
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1
+  },
+  "dimension": "volume",
+  "camera": "decoded",
+  "compatibility": {
+    "systemVersion": 1,
+    "graphicsDecoder": {
+      "version": 1,
+      "id": "mrr-rsp-1",
+      "imemSha256": "5cb67061e8e1021c671f35f0d085aa61911ee14046f57b83e81728db79de9776"
+    }
+  },
+  "decoder": {
+    "id": "mrr-n64-demo",
+    "region": "rdram",
+    "offset": 4096,
+    "size": 1024,
+    "version": 1
+  },
+  "defaultVisual": "n64-original-geometry",
+  "objects": [
+    {
+      "type": "player",
+      "key": "pilot"
+    },
+    {
+      "type": "enemy",
+      "key": "drone"
+    },
+    {
+      "type": "collectible",
+      "key": "crystal"
+    }
+  ]
+}

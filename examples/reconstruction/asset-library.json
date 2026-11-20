@@ -1,0 +1,55 @@
+{
+  "format": "mrr-asset-library",
+  "version": 1,
+  "assets": [
+    {
+      "id": "original-workshop-robot",
+      "file": "generated-robot.json",
+      "actor": "original-workshop-robot",
+      "author": "ModernRetro3dRenderer contributors",
+      "license": "MIT",
+      "source": "original-robot.model.json",
+      "contentHash": "",
+      "kind": 1,
+      "dimensions": [
+        1.9739879369735718,
+        1.9739879369735718,
+        0
+      ],
+      "worldScale": 1,
+      "animations": [
+        "attack",
+        "idle",
+        "walk"
+      ],
+      "materialSlots": [],
+      "tags": [
+        "robot",
+        "player",
+        "enemy"
+      ],
+      "modes": [
+        "retro3d",
+        "hybrid"
+      ],
+      "directions": 8,
+      "verifiedType": null,
+      "signature": {
+        "exact": 0,
+        "secondary": 0,
+        "perceptual": 0,
+        "paletteIndependent": 0,
+        "topology": 0,
+        "bytes": 0,
+        "dimensions": [
+          0,
+          0,
+          0
+        ],
+        "witness": []
+      },
+      "available": true,
+      "material": null
+    }
+  ]
+}

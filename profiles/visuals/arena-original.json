@@ -1,0 +1,19 @@
+{
+  "type": "visual",
+  "version": 1,
+  "id": "arena-original",
+  "game": "arena",
+  "system": "mock-arena",
+  "fallback": "reject",
+  "name": "Arena · Original Meshes",
+  "rendering": {
+    "mode": "enhanced3d",
+    "characters": "meshes",
+    "world": "original"
+  },
+  "camera": {
+    "mode": "follow",
+    "projection": "perspective"
+  },
+  "rules": []
+}

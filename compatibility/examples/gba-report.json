@@ -1,0 +1,1624 @@
+{
+  "artifacts": [
+    "gba-manifest.json"
+  ],
+  "backend": {
+    "binaryDigest": "192314c0d9ffe851ecc74b997fe594d63b48dc325d6c8980f6c577fd5277642d",
+    "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+    "id": "ares",
+    "version": "v148"
+  },
+  "checkpoints": [
+    {
+      "camera": null,
+      "frame": 81,
+      "graphicsDigest": 5509842648924029208,
+      "issues": [],
+      "memoryDigest": 17928231123287557241,
+      "metrics": [
+        {
+          "name": "memory.working-set",
+          "reference": "current process including emulator/driver; not isolated diagnostic overhead",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 257576960.0
+        },
+        {
+          "name": "memory.private-bytes",
+          "reference": "current process private commit",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 471855104.0
+        },
+        {
+          "name": "geometry.source-primitives",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 128.0
+        },
+        {
+          "name": "geometry.unsupported",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "geometry.invalid",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "memory.accounted",
+          "reference": "captured payload accounting; excludes allocator/emulator RSS",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 2124.0
+        },
+        {
+          "name": "gpu.targets",
+          "reference": "renderer-reported targets; not total driver allocation",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 0.0
+        },
+        {
+          "name": "memory.mapping.telemetry-version",
+          "reference": "declared region/bank/encoding; not an inferred root cause",
+          "unavailable": "Captured mapping values omitted by export policy",
+          "unit": "value",
+          "value": null
+        },
+        {
+          "name": "detection.true-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 3.0
+        },
+        {
+          "name": "detection.false-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.false-negative",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.duplicates",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.precision",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "detection.recall",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "position.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "rotation.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "radians",
+          "value": 0.0
+        },
+        {
+          "name": "scale.maximum",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "world units",
+          "value": null
+        },
+        {
+          "name": "geometry.bounds-maximum",
+          "reference": "explicit world bounds reference",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "world units",
+          "value": null
+        },
+        {
+          "name": "classification.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "direction.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.clock-error",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "seconds",
+          "value": null
+        },
+        {
+          "name": "camera.position-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "camera.projection-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "projection units",
+          "value": 0.0
+        },
+        {
+          "name": "position.normalized-viewport",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "viewport fraction",
+          "value": 0.0
+        },
+        {
+          "name": "position.screen-pixels",
+          "reference": "normalized projection error scaled to the larger authored viewport dimension",
+          "unavailable": "",
+          "unit": "manifest viewport pixels",
+          "value": 0.0
+        },
+        {
+          "name": "replacement.missing-binding-sources",
+          "reference": "authored required source bindings",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.observed-clocks",
+          "reference": "actual sprite sampler playback metadata",
+          "unavailable": "",
+          "unit": "count",
+          "value": 2.0
+        },
+        {
+          "name": "animation.completed-one-shots",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.pose-reset-checks",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.identity-switches",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.duplicates-merges",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.lost",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.reacquired",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.ambiguous",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.maximum-duration",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "frames",
+          "value": 80.0
+        }
+      ],
+      "objects": [],
+      "step": 81,
+      "videoDigest": 4870062748062026145
+    },
+    {
+      "camera": null,
+      "frame": 96,
+      "graphicsDigest": 9792394343719945608,
+      "issues": [],
+      "memoryDigest": 12909401195644012258,
+      "metrics": [
+        {
+          "name": "memory.working-set",
+          "reference": "current process including emulator/driver; not isolated diagnostic overhead",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 258285568.0
+        },
+        {
+          "name": "memory.private-bytes",
+          "reference": "current process private commit",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 472436736.0
+        },
+        {
+          "name": "geometry.source-primitives",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 128.0
+        },
+        {
+          "name": "geometry.unsupported",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "geometry.invalid",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "memory.accounted",
+          "reference": "captured payload accounting; excludes allocator/emulator RSS",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 2124.0
+        },
+        {
+          "name": "gpu.targets",
+          "reference": "renderer-reported targets; not total driver allocation",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 0.0
+        },
+        {
+          "name": "memory.mapping.telemetry-version",
+          "reference": "declared region/bank/encoding; not an inferred root cause",
+          "unavailable": "Captured mapping values omitted by export policy",
+          "unit": "value",
+          "value": null
+        },
+        {
+          "name": "detection.true-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 3.0
+        },
+        {
+          "name": "detection.false-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.false-negative",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.duplicates",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.precision",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "detection.recall",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "position.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "rotation.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "radians",
+          "value": 0.0
+        },
+        {
+          "name": "scale.maximum",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "world units",
+          "value": null
+        },
+        {
+          "name": "geometry.bounds-maximum",
+          "reference": "explicit world bounds reference",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "world units",
+          "value": null
+        },
+        {
+          "name": "classification.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "direction.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.clock-error",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "seconds",
+          "value": null
+        },
+        {
+          "name": "camera.position-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "camera.projection-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "projection units",
+          "value": 0.0
+        },
+        {
+          "name": "position.normalized-viewport",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "viewport fraction",
+          "value": 0.0
+        },
+        {
+          "name": "position.screen-pixels",
+          "reference": "normalized projection error scaled to the larger authored viewport dimension",
+          "unavailable": "",
+          "unit": "manifest viewport pixels",
+          "value": 0.0
+        },
+        {
+          "name": "replacement.missing-binding-sources",
+          "reference": "authored required source bindings",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.observed-clocks",
+          "reference": "actual sprite sampler playback metadata",
+          "unavailable": "",
+          "unit": "count",
+          "value": 2.0
+        },
+        {
+          "name": "animation.completed-one-shots",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.pose-reset-checks",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.identity-switches",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.duplicates-merges",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.lost",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.reacquired",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.ambiguous",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.maximum-duration",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "frames",
+          "value": 95.0
+        }
+      ],
+      "objects": [],
+      "step": 96,
+      "videoDigest": 12363476747454251249
+    },
+    {
+      "camera": null,
+      "frame": 112,
+      "graphicsDigest": 13088685947529386435,
+      "issues": [],
+      "memoryDigest": 2741956350510687982,
+      "metrics": [
+        {
+          "name": "memory.working-set",
+          "reference": "current process including emulator/driver; not isolated diagnostic overhead",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 258285568.0
+        },
+        {
+          "name": "memory.private-bytes",
+          "reference": "current process private commit",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 472436736.0
+        },
+        {
+          "name": "geometry.source-primitives",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 128.0
+        },
+        {
+          "name": "geometry.unsupported",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "geometry.invalid",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "memory.accounted",
+          "reference": "captured payload accounting; excludes allocator/emulator RSS",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 2124.0
+        },
+        {
+          "name": "gpu.targets",
+          "reference": "renderer-reported targets; not total driver allocation",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 0.0
+        },
+        {
+          "name": "memory.mapping.telemetry-version",
+          "reference": "declared region/bank/encoding; not an inferred root cause",
+          "unavailable": "Captured mapping values omitted by export policy",
+          "unit": "value",
+          "value": null
+        },
+        {
+          "name": "detection.true-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 3.0
+        },
+        {
+          "name": "detection.false-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.false-negative",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.duplicates",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.precision",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "detection.recall",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "position.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "rotation.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "radians",
+          "value": 0.0
+        },
+        {
+          "name": "scale.maximum",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "world units",
+          "value": null
+        },
+        {
+          "name": "geometry.bounds-maximum",
+          "reference": "explicit world bounds reference",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "world units",
+          "value": null
+        },
+        {
+          "name": "classification.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "direction.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.clock-error",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "seconds",
+          "value": null
+        },
+        {
+          "name": "camera.position-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "camera.projection-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "projection units",
+          "value": 0.0
+        },
+        {
+          "name": "position.normalized-viewport",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "viewport fraction",
+          "value": 0.0
+        },
+        {
+          "name": "position.screen-pixels",
+          "reference": "normalized projection error scaled to the larger authored viewport dimension",
+          "unavailable": "",
+          "unit": "manifest viewport pixels",
+          "value": 0.0
+        },
+        {
+          "name": "replacement.missing-binding-sources",
+          "reference": "authored required source bindings",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.observed-clocks",
+          "reference": "actual sprite sampler playback metadata",
+          "unavailable": "",
+          "unit": "count",
+          "value": 2.0
+        },
+        {
+          "name": "animation.completed-one-shots",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.pose-reset-checks",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.identity-switches",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.duplicates-merges",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.lost",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.reacquired",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.ambiguous",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.maximum-duration",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "frames",
+          "value": 111.0
+        }
+      ],
+      "objects": [],
+      "step": 112,
+      "videoDigest": 11312431954427439329
+    },
+    {
+      "camera": null,
+      "frame": 144,
+      "graphicsDigest": 5180676305378717823,
+      "issues": [],
+      "memoryDigest": 13353046376728585829,
+      "metrics": [
+        {
+          "name": "memory.working-set",
+          "reference": "current process including emulator/driver; not isolated diagnostic overhead",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 258605056.0
+        },
+        {
+          "name": "memory.private-bytes",
+          "reference": "current process private commit",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 472752128.0
+        },
+        {
+          "name": "geometry.source-primitives",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 128.0
+        },
+        {
+          "name": "geometry.unsupported",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "geometry.invalid",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "memory.accounted",
+          "reference": "captured payload accounting; excludes allocator/emulator RSS",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 1572.0
+        },
+        {
+          "name": "gpu.targets",
+          "reference": "renderer-reported targets; not total driver allocation",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 0.0
+        },
+        {
+          "name": "memory.mapping.telemetry-version",
+          "reference": "declared region/bank/encoding; not an inferred root cause",
+          "unavailable": "Captured mapping values omitted by export policy",
+          "unit": "value",
+          "value": null
+        },
+        {
+          "name": "detection.true-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 2.0
+        },
+        {
+          "name": "detection.false-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.false-negative",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.duplicates",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.precision",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "detection.recall",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "position.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "rotation.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "radians",
+          "value": 0.0
+        },
+        {
+          "name": "scale.maximum",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "world units",
+          "value": null
+        },
+        {
+          "name": "geometry.bounds-maximum",
+          "reference": "explicit world bounds reference",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "world units",
+          "value": null
+        },
+        {
+          "name": "classification.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "direction.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.clock-error",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "seconds",
+          "value": null
+        },
+        {
+          "name": "camera.position-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "camera.projection-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "projection units",
+          "value": 0.0
+        },
+        {
+          "name": "position.normalized-viewport",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "viewport fraction",
+          "value": 0.0
+        },
+        {
+          "name": "position.screen-pixels",
+          "reference": "normalized projection error scaled to the larger authored viewport dimension",
+          "unavailable": "",
+          "unit": "manifest viewport pixels",
+          "value": 0.0
+        },
+        {
+          "name": "replacement.missing-binding-sources",
+          "reference": "authored required source bindings",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.observed-clocks",
+          "reference": "actual sprite sampler playback metadata",
+          "unavailable": "",
+          "unit": "count",
+          "value": 2.0
+        },
+        {
+          "name": "animation.completed-one-shots",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.pose-reset-checks",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.identity-switches",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.duplicates-merges",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.lost",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.reacquired",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.ambiguous",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.maximum-duration",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "frames",
+          "value": 143.0
+        }
+      ],
+      "objects": [],
+      "step": 144,
+      "videoDigest": 8103064969390572421
+    }
+  ],
+  "compared": 0,
+  "configuration": "default-no-save-data",
+  "dateUtc": "2026-11-19T16:17:30Z",
+  "environment": {
+    "build": "0.13.0-Debug",
+    "configuration": "default-no-save-data; mode=replacement; viewport=320x240; extraction=on",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700KF; logical processors 24",
+    "driver": "Vulkan encoded driver version 2584608768",
+    "git": "2da26febb648c237e2882bbd3820e539a2f95258",
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "hardwareRendering": true,
+    "os": "Windows NT 10.0.26200",
+    "renderer": "Vulkan",
+    "validation": true
+  },
+  "executed": 144,
+  "firstDivergence": null,
+  "format": "mrr-compatibility-report",
+  "gameProfile": "signal-relay-gba",
+  "gameRevision": "fnv64:4469521187464523905",
+  "id": "signal-relay-gba-vulkan-1795105050103-1",
+  "initial": "cold-load",
+  "issues": [
+    {
+      "alternatives": [],
+      "asset": "",
+      "code": "graphics.source-fallback",
+      "evidence": [],
+      "expected": "",
+      "frame": 1,
+      "hypothesis": false,
+      "observed": "",
+      "rule": "",
+      "severity": 0,
+      "source": "",
+      "subsystem": "extraction",
+      "summary": "Original-video fallback retained"
+    }
+  ],
+  "limitations": [
+    "Initialization uses the adapter's actual cold-load/reset path; no portable save-state API is available",
+    "Native RAM can be withheld during boot; absent bytes are recorded as unavailable, and repeat equality covers only available observations in the declared window",
+    "Emulator commit identifies the declared build pin; the recorded on-disk DLL SHA-256 distinguishes local binaries but does not attest their source build",
+    "Report hardware fields are unavailable where the renderer/platform does not expose them",
+    "Published original-fixture metadata example; captured pixels/recordings remain local and are not included in this source example."
+  ],
+  "manifest": {
+    "allowSourceFallback": false,
+    "backend": "ares",
+    "backendBinaryDigest": "",
+    "backendCommit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+    "backendVersion": "v148",
+    "bindings": [
+      {
+        "actor": "player",
+        "asset": "robots",
+        "clip": "",
+        "feet": false,
+        "kind": "sprite",
+        "object": null,
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "required": true,
+        "rule": "",
+        "scale": 1.0,
+        "suppressOriginal": true,
+        "type": 0
+      },
+      {
+        "actor": "patrol",
+        "asset": "robots",
+        "clip": "",
+        "feet": false,
+        "kind": "sprite",
+        "object": null,
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "required": true,
+        "rule": "",
+        "scale": 1.0,
+        "suppressOriginal": true,
+        "type": 1
+      }
+    ],
+    "cameraFov": 0.7099999785423279,
+    "cameraHeight": 10.0,
+    "cameraOffset": [
+      0.0,
+      1.600000023841858,
+      1.2000000476837158
+    ],
+    "cameraProjection": 0,
+    "captureImages": true,
+    "checkpoints": [
+      81,
+      96,
+      112,
+      144
+    ],
+    "compareGraphics": true,
+    "compareMemory": true,
+    "compareVideo": true,
+    "comparisonReason": "",
+    "comparisonStart": 1,
+    "configuration": "default-no-save-data",
+    "content": "",
+    "contentFormat": "",
+    "extraction": true,
+    "format": "mrr-compatibility-test",
+    "gameProfile": "signal-relay-gba",
+    "gameRevision": "",
+    "height": 240,
+    "id": "signal-relay-gba-vulkan",
+    "initial": "cold-load",
+    "inputs": [
+      {
+        "frames": 24,
+        "input": {
+          "analogX": 0.0,
+          "analogY": 0.0,
+          "attackPressed": false,
+          "cameraDown": false,
+          "cameraLeft": false,
+          "cameraRight": false,
+          "cameraUp": false,
+          "down": false,
+          "faceX": false,
+          "faceY": false,
+          "interactPressed": false,
+          "jumpPressed": false,
+          "left": false,
+          "moveX": 0.0,
+          "moveZ": 0.0,
+          "primary": false,
+          "right": true,
+          "run": false,
+          "secondary": false,
+          "select": false,
+          "shootPressed": false,
+          "shoulderL": false,
+          "shoulderR": false,
+          "spawnEnemyPressed": false,
+          "start": false,
+          "tertiary": false,
+          "triggerL2": false,
+          "triggerR2": false,
+          "triggerZ": false,
+          "up": false
+        },
+        "label": ""
+      },
+      {
+        "frames": 1,
+        "input": {
+          "analogX": 0.0,
+          "analogY": 0.0,
+          "attackPressed": false,
+          "cameraDown": false,
+          "cameraLeft": false,
+          "cameraRight": false,
+          "cameraUp": false,
+          "down": false,
+          "faceX": false,
+          "faceY": false,
+          "interactPressed": false,
+          "jumpPressed": false,
+          "left": false,
+          "moveX": 0.0,
+          "moveZ": 0.0,
+          "primary": true,
+          "right": true,
+          "run": false,
+          "secondary": false,
+          "select": false,
+          "shootPressed": false,
+          "shoulderL": false,
+          "shoulderR": false,
+          "spawnEnemyPressed": false,
+          "start": false,
+          "tertiary": false,
+          "triggerL2": false,
+          "triggerR2": false,
+          "triggerZ": false,
+          "up": false
+        },
+        "label": ""
+      },
+      {
+        "frames": 39,
+        "input": {
+          "analogX": 0.0,
+          "analogY": 0.0,
+          "attackPressed": false,
+          "cameraDown": false,
+          "cameraLeft": false,
+          "cameraRight": false,
+          "cameraUp": false,
+          "down": false,
+          "faceX": false,
+          "faceY": false,
+          "interactPressed": false,
+          "jumpPressed": false,
+          "left": false,
+          "moveX": 0.0,
+          "moveZ": 0.0,
+          "primary": false,
+          "right": true,
+          "run": false,
+          "secondary": false,
+          "select": false,
+          "shootPressed": false,
+          "shoulderL": false,
+          "shoulderR": false,
+          "spawnEnemyPressed": false,
+          "start": false,
+          "tertiary": false,
+          "triggerL2": false,
+          "triggerR2": false,
+          "triggerZ": false,
+          "up": false
+        },
+        "label": ""
+      }
+    ],
+    "memory": [
+      {
+        "bank": null,
+        "offset": 256,
+        "region": "cpu-ram",
+        "size": 36
+      }
+    ],
+    "memoryRules": [
+      {
+        "encoding": {
+          "bias": 0.0,
+          "fractionalBits": 0,
+          "kind": 0,
+          "mask": 18446744073709551615,
+          "order": "little",
+          "scale": 1.0,
+          "shift": 0,
+          "signed": false,
+          "width": 1
+        },
+        "enumeration": [
+          1.0
+        ],
+        "id": "telemetry-version",
+        "location": {
+          "bank": null,
+          "offset": 260,
+          "region": "cpu-ram"
+        },
+        "maximum": null,
+        "maximumDelta": null,
+        "minimum": null,
+        "pointers": [],
+        "signature": null,
+        "signatureBytes": 0,
+        "strict": true
+      }
+    ],
+    "mode": "replacement",
+    "notes": "Original MIT fixture. Source state is the reference; authored camera offsets are independent expectations, not pixel equality for modern replacements.",
+    "performance": [
+      {
+        "absoluteBytes": 0.0,
+        "absoluteMs": 1.0,
+        "minimumSamples": 32,
+        "relative": 0.5,
+        "stage": "emulation",
+        "unit": "ms"
+      },
+      {
+        "absoluteBytes": 0.0,
+        "absoluteMs": 0.5,
+        "minimumSamples": 32,
+        "relative": 0.75,
+        "stage": "diagnostics-wall",
+        "unit": "ms"
+      },
+      {
+        "absoluteBytes": 67108864.0,
+        "absoluteMs": 0.0,
+        "minimumSamples": 32,
+        "relative": 0.25,
+        "stage": "memory.private-bytes",
+        "unit": "bytes"
+      },
+      {
+        "absoluteBytes": 0.0,
+        "absoluteMs": 1.0,
+        "minimumSamples": 32,
+        "relative": 0.5,
+        "stage": "gpu-frame",
+        "unit": "ms"
+      }
+    ],
+    "references": [],
+    "repeat": 1,
+    "requireDeterminism": true,
+    "required": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "sha256": "8f192294bfd6243ee09bcda00bc9ee26b4b33af5c0a966a332d4904f4cd4cd18",
+    "system": "gba",
+    "title": "signal-relay-gba original homebrew movement/camera scenario",
+    "tolerances": {
+      "animationSeconds": 0.025,
+      "camera": 0.02,
+      "imageMean": 0.0,
+      "maxMovement": 1000.0,
+      "normalizedPosition": 0.01,
+      "position": 0.02,
+      "rotation": 0.02,
+      "scale": 0.02
+    },
+    "version": 1,
+    "visualProfile": "signal-relay-gba-hybrid",
+    "visualRevision": "",
+    "warmup": 80,
+    "width": 320
+  },
+  "memoryBytes": {
+    "gpu.targets": {
+      "median": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "samples": 64
+    },
+    "memory.accounted": {
+      "median": 2124.0,
+      "p95": 2124.0,
+      "p99": 2124.0,
+      "samples": 64
+    },
+    "memory.private-bytes": {
+      "median": 472436736.0,
+      "p95": 472440832.0,
+      "p99": 472752128.0,
+      "samples": 64
+    },
+    "memory.working-set": {
+      "median": 258285568.0,
+      "p95": 258293760.0,
+      "p99": 258605056.0,
+      "samples": 64
+    }
+  },
+  "observationsIncluded": false,
+  "outcome": 1,
+  "planned": 144,
+  "repetition": 1,
+  "scenario": "signal-relay-gba-vulkan",
+  "sha256": "8f192294bfd6243ee09bcda00bc9ee26b4b33af5c0a966a332d4904f4cd4cd18",
+  "stages": [
+    {
+      "evidence": [
+        "checkpoint 81 / source frame 81",
+        "checkpoint 96 / source frame 96",
+        "checkpoint 112 / source frame 112",
+        "checkpoint 144 / source frame 144"
+      ],
+      "limitations": [],
+      "scenarios": [
+        "signal-relay-gba-vulkan"
+      ],
+      "status": 4
+    },
+    {
+      "evidence": [
+        "checkpoint 81 / source frame 81",
+        "checkpoint 96 / source frame 96",
+        "checkpoint 112 / source frame 112",
+        "checkpoint 144 / source frame 144"
+      ],
+      "limitations": [],
+      "scenarios": [
+        "signal-relay-gba-vulkan"
+      ],
+      "status": 4
+    },
+    {
+      "evidence": [
+        "checkpoint 81 / source frame 81",
+        "checkpoint 96 / source frame 96",
+        "checkpoint 112 / source frame 112",
+        "checkpoint 144 / source frame 144"
+      ],
+      "limitations": [],
+      "scenarios": [
+        "signal-relay-gba-vulkan"
+      ],
+      "status": 4
+    },
+    {
+      "evidence": [
+        "checkpoint 81 / source frame 81",
+        "checkpoint 96 / source frame 96",
+        "checkpoint 112 / source frame 112",
+        "checkpoint 144 / source frame 144"
+      ],
+      "limitations": [],
+      "scenarios": [
+        "signal-relay-gba-vulkan"
+      ],
+      "status": 4
+    },
+    {
+      "evidence": [
+        "checkpoint 81 / source frame 81",
+        "checkpoint 96 / source frame 96",
+        "checkpoint 112 / source frame 112",
+        "checkpoint 144 / source frame 144"
+      ],
+      "limitations": [],
+      "scenarios": [
+        "signal-relay-gba-vulkan"
+      ],
+      "status": 4
+    },
+    {
+      "evidence": [
+        "checkpoint 81 / source frame 81",
+        "checkpoint 96 / source frame 96",
+        "checkpoint 112 / source frame 112",
+        "checkpoint 144 / source frame 144"
+      ],
+      "limitations": [],
+      "scenarios": [
+        "signal-relay-gba-vulkan"
+      ],
+      "status": 4
+    }
+  ],
+  "system": "gba",
+  "timingsMs": {
+    "asset-mapping": {
+      "median": 0.24649999999999997,
+      "p95": 0.2721,
+      "p99": 0.31010000000000004,
+      "samples": 64
+    },
+    "decoding": {
+      "median": 0.34,
+      "p95": 0.3555,
+      "p99": 0.3811,
+      "samples": 64
+    },
+    "diagnostics-wall": {
+      "median": 0.0969,
+      "p95": 0.8506,
+      "p99": 1.0754,
+      "samples": 64
+    },
+    "emulation": {
+      "median": 4.907,
+      "p95": 5.3771,
+      "p99": 5.6033,
+      "samples": 64
+    },
+    "extraction": {
+      "median": 0.2923,
+      "p95": 0.3099,
+      "p99": 0.7651,
+      "samples": 64
+    },
+    "gpu-frame": {
+      "median": 0.020768,
+      "p95": 0.025536,
+      "p99": 0.089408,
+      "samples": 64
+    },
+    "memory": {
+      "median": 0.1398,
+      "p95": 0.1767,
+      "p99": 0.192,
+      "samples": 64
+    },
+    "native-audio": {
+      "median": 0.0129,
+      "p95": 0.0149,
+      "p99": 0.0161,
+      "samples": 64
+    },
+    "native-core": {
+      "median": 4.562200000000001,
+      "p95": 5.033899999999999,
+      "p99": 5.2569,
+      "samples": 64
+    },
+    "native-pixels": {
+      "median": 0.0254,
+      "p95": 0.0267,
+      "p99": 0.0309,
+      "samples": 64
+    },
+    "native-snapshot": {
+      "median": 0.3009,
+      "p95": 0.3083,
+      "p99": 0.3413,
+      "samples": 64
+    },
+    "reconstruction": {
+      "median": 0.0131,
+      "p95": 0.0173,
+      "p99": 0.0242,
+      "samples": 64
+    },
+    "render-wall": {
+      "median": 3.5498,
+      "p95": 17.5211,
+      "p99": 18.2454,
+      "samples": 64
+    },
+    "scene": {
+      "median": 0.7223,
+      "p95": 0.7872,
+      "p99": 0.8274,
+      "samples": 64
+    },
+    "total-wall": {
+      "median": 10.0529,
+      "p95": 46.5988,
+      "p99": 47.7747,
+      "samples": 64
+    },
+    "tracking": {
+      "median": 0.0285,
+      "p95": 0.0336,
+      "p99": 0.0562,
+      "samples": 64
+    },
+    "vulkan-preparation": {
+      "median": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "samples": 64
+    }
+  },
+  "version": 1,
+  "visualProfile": "signal-relay-gba-hybrid",
+  "visualRevision": "fnv64:18291894900363739440"
+}

@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.28)
+
+file(SIZE "${ROM}" size)
+file(SHA256 "${ROM}" digest)
+if(NOT size EQUAL 40976 OR NOT digest STREQUAL "9f0eae1d16e1ddb6f08f2c4925e7989d7a6ba7d93987bdb6e04af6b5a67d2421")
+    message(FATAL_ERROR "Signal Yard ROM does not match its published build: ${size} bytes, ${digest}")
+endif()
+file(STRINGS "${SYMBOLS}" symbols)
+foreach(symbol IN ITEMS "al 000300 .State" "al 00031E .Commit" "al 000324 .StateEnd")
+    if(NOT symbol IN_LIST symbols)
+        message(FATAL_ERROR "Signal Yard telemetry moved: expected ${symbol}")
+    endif()
+endforeach()

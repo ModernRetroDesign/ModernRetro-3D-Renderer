@@ -1,0 +1,2413 @@
+{
+  "artifacts": [
+    "acceptance-a-fixed-manifest.json"
+  ],
+  "backend": {
+    "binaryDigest": "192314c0d9ffe851ecc74b997fe594d63b48dc325d6c8980f6c577fd5277642d",
+    "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+    "id": "ares",
+    "version": "v148"
+  },
+  "checkpoints": [
+    {
+      "camera": {
+        "eye": [
+          8.0,
+          6.599999904632568,
+          22.200000762939453
+        ],
+        "far": 100.0,
+        "fov": 0.7099999785423279,
+        "height": 15.0,
+        "near": 0.07999999821186066,
+        "projection": 0,
+        "target": [
+          8.0,
+          5.0,
+          0.0
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "frame": 81,
+      "graphicsDigest": 11426395488425379578,
+      "issues": [],
+      "memoryDigest": 11087735456393023089,
+      "metrics": [
+        {
+          "name": "memory.working-set",
+          "reference": "current process including emulator/driver; not isolated diagnostic overhead",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 239054848.0
+        },
+        {
+          "name": "memory.private-bytes",
+          "reference": "current process private commit",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 439418880.0
+        },
+        {
+          "name": "geometry.source-primitives",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 64.0
+        },
+        {
+          "name": "geometry.unsupported",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "geometry.invalid",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "memory.accounted",
+          "reference": "captured payload accounting; excludes allocator/emulator RSS",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 1500.0
+        },
+        {
+          "name": "gpu.targets",
+          "reference": "renderer-reported targets; not total driver allocation",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 0.0
+        },
+        {
+          "name": "memory.mapping.telemetry-version",
+          "reference": "declared region/bank/encoding; not an inferred root cause",
+          "unavailable": "",
+          "unit": "value",
+          "value": 1.0
+        },
+        {
+          "name": "detection.true-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 3.0
+        },
+        {
+          "name": "detection.false-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.false-negative",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.duplicates",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.precision",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "detection.recall",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "position.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "rotation.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "radians",
+          "value": 0.0
+        },
+        {
+          "name": "scale.maximum",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "world units",
+          "value": null
+        },
+        {
+          "name": "geometry.bounds-maximum",
+          "reference": "explicit world bounds reference",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "world units",
+          "value": null
+        },
+        {
+          "name": "classification.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "direction.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.clock-error",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "seconds",
+          "value": null
+        },
+        {
+          "name": "camera.position-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "camera.projection-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "projection units",
+          "value": 0.0
+        },
+        {
+          "name": "position.normalized-viewport",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "viewport fraction",
+          "value": 0.0
+        },
+        {
+          "name": "position.screen-pixels",
+          "reference": "normalized projection error scaled to the larger authored viewport dimension",
+          "unavailable": "",
+          "unit": "manifest viewport pixels",
+          "value": 0.0
+        },
+        {
+          "name": "replacement.missing-binding-sources",
+          "reference": "authored required source bindings",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.observed-clocks",
+          "reference": "actual sprite sampler playback metadata",
+          "unavailable": "",
+          "unit": "count",
+          "value": 2.0
+        },
+        {
+          "name": "animation.completed-one-shots",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.pose-reset-checks",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.identity-switches",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.duplicates-merges",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.lost",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.reacquired",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.ambiguous",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.maximum-duration",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "frames",
+          "value": 78.0
+        }
+      ],
+      "objects": [
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-1 skipped: instance differs (3)",
+            "deck skipped: tile is missing",
+            "floor skipped: tile is missing",
+            "beacon skipped: tile is missing",
+            "crystal matched every required key and selector",
+            "drone skipped: objectType differs (crystal)",
+            "pilot skipped: objectType differs (crystal)",
+            "star skipped: tile is missing",
+            "Appearance: mesh"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "mesh",
+          "nativeParts": 0,
+          "position": [
+            7.125,
+            2.387500047683716,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rule": "crystal",
+          "scale": [
+            0.28999999165534973,
+            0.4300000071525574,
+            0.28999999165534973
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 3,
+          "track": 3,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "player",
+          "ambiguous": false,
+          "animationDuration": 0.53,
+          "animationFrame": 12,
+          "animationLoop": true,
+          "animationSeconds": 1.2812299807815504,
+          "animationTerminalFrame": 28,
+          "asset": "robots",
+          "bounds": [
+            [
+              1.4050111770629883,
+              -0.044799983501434326,
+              -0.09712521731853485
+            ],
+            [
+              2.0949888229370117,
+              0.8511999845504761,
+              0.09712521731853485
+            ]
+          ],
+          "classification": null,
+          "clip": "idle",
+          "competing": [
+            "instance-1 matched every required key and selector",
+            "deck skipped: tile is missing",
+            "floor skipped: tile is missing",
+            "beacon skipped: tile is missing",
+            "crystal skipped: objectType differs (pilot)",
+            "drone skipped: objectType differs (pilot)",
+            "pilot skipped: lower precedence",
+            "star skipped: tile is missing",
+            "Appearance: sprite / robots"
+          ],
+          "direction": 6,
+          "directionHysteresis": 0.05235987901687622,
+          "directions": 8,
+          "kind": "sprite",
+          "nativeParts": 0,
+          "position": [
+            1.75,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            1.5707963705062866,
+            0.0
+          ],
+          "rule": "instance-1",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.7167999744415283,
+            0.8959999680519104
+          ],
+          "source": 1,
+          "track": 1,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "patrol",
+          "ambiguous": false,
+          "animationDuration": 0.37,
+          "animationFrame": 148,
+          "animationLoop": true,
+          "animationSeconds": 1.2812299807815504,
+          "animationTerminalFrame": 164,
+          "asset": "robots",
+          "bounds": [
+            [
+              11.76884651184082,
+              -0.040950000286102295,
+              -0.06617725640535355
+            ],
+            [
+              12.481154441833496,
+              0.7780499458312988,
+              0.06617725640535355
+            ]
+          ],
+          "classification": null,
+          "clip": "patrol",
+          "competing": [
+            "instance-1 skipped: instance differs (2)",
+            "deck skipped: tile is missing",
+            "floor skipped: tile is missing",
+            "beacon skipped: tile is missing",
+            "crystal skipped: objectType differs (drone)",
+            "drone matched every required key and selector",
+            "pilot skipped: objectType differs (drone)",
+            "star skipped: tile is missing",
+            "Appearance: sprite / robots"
+          ],
+          "direction": 1,
+          "directionHysteresis": 0.06981316953897476,
+          "directions": 4,
+          "kind": "sprite",
+          "nativeParts": 0,
+          "position": [
+            12.125,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            -1.5707963705062866,
+            0.0
+          ],
+          "rule": "drone",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.7245000004768372,
+            0.8189999461174011
+          ],
+          "source": 2,
+          "track": 2,
+          "visible": true,
+          "world": true
+        }
+      ],
+      "step": 81,
+      "videoDigest": 8231701924243811444
+    },
+    {
+      "camera": {
+        "eye": [
+          8.0,
+          6.599999904632568,
+          22.200000762939453
+        ],
+        "far": 100.0,
+        "fov": 0.7099999785423279,
+        "height": 15.0,
+        "near": 0.07999999821186066,
+        "projection": 0,
+        "target": [
+          8.0,
+          5.0,
+          0.0
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "frame": 96,
+      "graphicsDigest": 16001499209465559900,
+      "issues": [],
+      "memoryDigest": 8275536254576001512,
+      "metrics": [
+        {
+          "name": "memory.working-set",
+          "reference": "current process including emulator/driver; not isolated diagnostic overhead",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 239804416.0
+        },
+        {
+          "name": "memory.private-bytes",
+          "reference": "current process private commit",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 439930880.0
+        },
+        {
+          "name": "geometry.source-primitives",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 64.0
+        },
+        {
+          "name": "geometry.unsupported",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "geometry.invalid",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "memory.accounted",
+          "reference": "captured payload accounting; excludes allocator/emulator RSS",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 1500.0
+        },
+        {
+          "name": "gpu.targets",
+          "reference": "renderer-reported targets; not total driver allocation",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 0.0
+        },
+        {
+          "name": "memory.mapping.telemetry-version",
+          "reference": "declared region/bank/encoding; not an inferred root cause",
+          "unavailable": "",
+          "unit": "value",
+          "value": 1.0
+        },
+        {
+          "name": "detection.true-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 3.0
+        },
+        {
+          "name": "detection.false-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.false-negative",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.duplicates",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.precision",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "detection.recall",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "position.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "rotation.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "radians",
+          "value": 0.0
+        },
+        {
+          "name": "scale.maximum",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "world units",
+          "value": null
+        },
+        {
+          "name": "geometry.bounds-maximum",
+          "reference": "explicit world bounds reference",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "world units",
+          "value": null
+        },
+        {
+          "name": "classification.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "direction.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.clock-error",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "seconds",
+          "value": null
+        },
+        {
+          "name": "camera.position-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "camera.projection-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "projection units",
+          "value": 0.0
+        },
+        {
+          "name": "position.normalized-viewport",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "viewport fraction",
+          "value": 0.0
+        },
+        {
+          "name": "position.screen-pixels",
+          "reference": "normalized projection error scaled to the larger authored viewport dimension",
+          "unavailable": "",
+          "unit": "manifest viewport pixels",
+          "value": 0.0
+        },
+        {
+          "name": "replacement.missing-binding-sources",
+          "reference": "authored required source bindings",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.observed-clocks",
+          "reference": "actual sprite sampler playback metadata",
+          "unavailable": "",
+          "unit": "count",
+          "value": 2.0
+        },
+        {
+          "name": "animation.completed-one-shots",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.pose-reset-checks",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.identity-switches",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.duplicates-merges",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.lost",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.reacquired",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.ambiguous",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.maximum-duration",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "frames",
+          "value": 93.0
+        }
+      ],
+      "objects": [
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-1 skipped: instance differs (3)",
+            "deck skipped: tile is missing",
+            "floor skipped: tile is missing",
+            "beacon skipped: tile is missing",
+            "crystal matched every required key and selector",
+            "drone skipped: objectType differs (crystal)",
+            "pilot skipped: objectType differs (crystal)",
+            "star skipped: tile is missing",
+            "Appearance: mesh"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "mesh",
+          "nativeParts": 0,
+          "position": [
+            7.125,
+            2.387500047683716,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rule": "crystal",
+          "scale": [
+            0.28999999165534973,
+            0.4300000071525574,
+            0.28999999165534973
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 3,
+          "track": 3,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "player",
+          "ambiguous": false,
+          "animationDuration": 0.4,
+          "animationFrame": 76,
+          "animationLoop": true,
+          "animationSeconds": 0.23295090559664544,
+          "animationTerminalFrame": 92,
+          "asset": "robots",
+          "bounds": [
+            [
+              3.2733633518218994,
+              -0.044799983501434326,
+              -0.06929776817560196
+            ],
+            [
+              3.9766368865966797,
+              0.8511999845504761,
+              0.06929776817560196
+            ]
+          ],
+          "classification": null,
+          "clip": "walk",
+          "competing": [
+            "instance-1 matched every required key and selector",
+            "deck skipped: tile is missing",
+            "floor skipped: tile is missing",
+            "beacon skipped: tile is missing",
+            "crystal skipped: objectType differs (pilot)",
+            "drone skipped: objectType differs (pilot)",
+            "pilot skipped: lower precedence",
+            "star skipped: tile is missing",
+            "Appearance: sprite / robots"
+          ],
+          "direction": 6,
+          "directionHysteresis": 0.05235987901687622,
+          "directions": 8,
+          "kind": "sprite",
+          "nativeParts": 0,
+          "position": [
+            3.625,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            1.5707963705062866,
+            0.0
+          ],
+          "rule": "instance-1",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.7167999744415283,
+            0.8959999680519104
+          ],
+          "source": 1,
+          "track": 1,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "patrol",
+          "ambiguous": false,
+          "animationDuration": 0.37,
+          "animationFrame": 132,
+          "animationLoop": true,
+          "animationSeconds": 1.5308202367779562,
+          "animationTerminalFrame": 164,
+          "asset": "robots",
+          "bounds": [
+            [
+              10.828927040100098,
+              -0.040950000286102295,
+              -0.05148426070809364
+            ],
+            [
+              11.546072959899902,
+              0.7780499458312988,
+              0.05148426070809364
+            ]
+          ],
+          "classification": null,
+          "clip": "patrol",
+          "competing": [
+            "instance-1 skipped: instance differs (2)",
+            "deck skipped: tile is missing",
+            "floor skipped: tile is missing",
+            "beacon skipped: tile is missing",
+            "crystal skipped: objectType differs (drone)",
+            "drone matched every required key and selector",
+            "pilot skipped: objectType differs (drone)",
+            "star skipped: tile is missing",
+            "Appearance: sprite / robots"
+          ],
+          "direction": 1,
+          "directionHysteresis": 0.06981316953897476,
+          "directions": 4,
+          "kind": "sprite",
+          "nativeParts": 0,
+          "position": [
+            11.1875,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            -1.5707963705062866,
+            0.0
+          ],
+          "rule": "drone",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.7245000004768372,
+            0.8189999461174011
+          ],
+          "source": 2,
+          "track": 2,
+          "visible": true,
+          "world": true
+        }
+      ],
+      "step": 96,
+      "videoDigest": 7428627490923995140
+    },
+    {
+      "camera": {
+        "eye": [
+          8.0,
+          6.599999904632568,
+          22.200000762939453
+        ],
+        "far": 100.0,
+        "fov": 0.7099999785423279,
+        "height": 15.0,
+        "near": 0.07999999821186066,
+        "projection": 0,
+        "target": [
+          8.0,
+          5.0,
+          0.0
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "frame": 112,
+      "graphicsDigest": 12201129114861152839,
+      "issues": [],
+      "memoryDigest": 12870357555052622982,
+      "metrics": [
+        {
+          "name": "memory.working-set",
+          "reference": "current process including emulator/driver; not isolated diagnostic overhead",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 239808512.0
+        },
+        {
+          "name": "memory.private-bytes",
+          "reference": "current process private commit",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 439930880.0
+        },
+        {
+          "name": "geometry.source-primitives",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 64.0
+        },
+        {
+          "name": "geometry.unsupported",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "geometry.invalid",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "memory.accounted",
+          "reference": "captured payload accounting; excludes allocator/emulator RSS",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 1500.0
+        },
+        {
+          "name": "gpu.targets",
+          "reference": "renderer-reported targets; not total driver allocation",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 0.0
+        },
+        {
+          "name": "memory.mapping.telemetry-version",
+          "reference": "declared region/bank/encoding; not an inferred root cause",
+          "unavailable": "",
+          "unit": "value",
+          "value": 1.0
+        },
+        {
+          "name": "detection.true-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 3.0
+        },
+        {
+          "name": "detection.false-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.false-negative",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.duplicates",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.precision",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "detection.recall",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "position.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "rotation.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "radians",
+          "value": 0.0
+        },
+        {
+          "name": "scale.maximum",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "world units",
+          "value": null
+        },
+        {
+          "name": "geometry.bounds-maximum",
+          "reference": "explicit world bounds reference",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "world units",
+          "value": null
+        },
+        {
+          "name": "classification.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "direction.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.clock-error",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "seconds",
+          "value": null
+        },
+        {
+          "name": "camera.position-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "camera.projection-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "projection units",
+          "value": 0.0
+        },
+        {
+          "name": "position.normalized-viewport",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "viewport fraction",
+          "value": 0.0
+        },
+        {
+          "name": "position.screen-pixels",
+          "reference": "normalized projection error scaled to the larger authored viewport dimension",
+          "unavailable": "",
+          "unit": "manifest viewport pixels",
+          "value": 0.0
+        },
+        {
+          "name": "replacement.missing-binding-sources",
+          "reference": "authored required source bindings",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.observed-clocks",
+          "reference": "actual sprite sampler playback metadata",
+          "unavailable": "",
+          "unit": "count",
+          "value": 2.0
+        },
+        {
+          "name": "animation.completed-one-shots",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.pose-reset-checks",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.identity-switches",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.duplicates-merges",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.lost",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.reacquired",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.ambiguous",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.maximum-duration",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "frames",
+          "value": 109.0
+        }
+      ],
+      "objects": [
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-1 skipped: instance differs (3)",
+            "deck skipped: tile is missing",
+            "floor skipped: tile is missing",
+            "beacon skipped: tile is missing",
+            "crystal matched every required key and selector",
+            "drone skipped: objectType differs (crystal)",
+            "pilot skipped: objectType differs (crystal)",
+            "star skipped: tile is missing",
+            "Appearance: mesh"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "mesh",
+          "nativeParts": 0,
+          "position": [
+            7.125,
+            2.387500047683716,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rule": "crystal",
+          "scale": [
+            0.28999999165534973,
+            0.4300000071525574,
+            0.28999999165534973
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 3,
+          "track": 3,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "player",
+          "ambiguous": false,
+          "animationDuration": 0.27,
+          "animationFrame": 108,
+          "animationLoop": false,
+          "animationSeconds": 0.09983610239856233,
+          "animationTerminalFrame": 124,
+          "asset": "robots",
+          "bounds": [
+            [
+              5.2686333656311035,
+              2.5802001953125,
+              -0.03812478482723236
+            ],
+            [
+              5.981366157531738,
+              3.4762001037597656,
+              0.03812478482723236
+            ]
+          ],
+          "classification": null,
+          "clip": "jump",
+          "competing": [
+            "instance-1 matched every required key and selector",
+            "deck skipped: tile is missing",
+            "floor skipped: tile is missing",
+            "beacon skipped: tile is missing",
+            "crystal skipped: objectType differs (pilot)",
+            "drone skipped: objectType differs (pilot)",
+            "pilot skipped: lower precedence",
+            "star skipped: tile is missing",
+            "Appearance: sprite / robots"
+          ],
+          "direction": 6,
+          "directionHysteresis": 0.05235987901687622,
+          "directions": 8,
+          "kind": "sprite",
+          "nativeParts": 0,
+          "position": [
+            5.625,
+            2.625,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            1.5707963705062866,
+            0.0
+          ],
+          "rule": "instance-1",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.7167999744415283,
+            0.8959999680519104
+          ],
+          "source": 1,
+          "track": 1,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "patrol",
+          "ambiguous": false,
+          "animationDuration": 0.37,
+          "animationFrame": 164,
+          "animationLoop": true,
+          "animationSeconds": 1.7970498431741224,
+          "animationTerminalFrame": 164,
+          "asset": "robots",
+          "bounds": [
+            [
+              9.826995849609375,
+              -0.040950000286102295,
+              -0.035522643476724625
+            ],
+            [
+              10.548004150390625,
+              0.7780499458312988,
+              0.035522643476724625
+            ]
+          ],
+          "classification": null,
+          "clip": "patrol",
+          "competing": [
+            "instance-1 skipped: instance differs (2)",
+            "deck skipped: tile is missing",
+            "floor skipped: tile is missing",
+            "beacon skipped: tile is missing",
+            "crystal skipped: objectType differs (drone)",
+            "drone matched every required key and selector",
+            "pilot skipped: objectType differs (drone)",
+            "star skipped: tile is missing",
+            "Appearance: sprite / robots"
+          ],
+          "direction": 1,
+          "directionHysteresis": 0.06981316953897476,
+          "directions": 4,
+          "kind": "sprite",
+          "nativeParts": 0,
+          "position": [
+            10.1875,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            -1.5707963705062866,
+            0.0
+          ],
+          "rule": "drone",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.7245000004768372,
+            0.8189999461174011
+          ],
+          "source": 2,
+          "track": 2,
+          "visible": true,
+          "world": true
+        }
+      ],
+      "step": 112,
+      "videoDigest": 5410836980726723460
+    },
+    {
+      "camera": {
+        "eye": [
+          10.125,
+          6.599999904632568,
+          22.200000762939453
+        ],
+        "far": 100.0,
+        "fov": 0.7099999785423279,
+        "height": 15.0,
+        "near": 0.07999999821186066,
+        "projection": 0,
+        "target": [
+          10.125,
+          5.0,
+          0.0
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "frame": 144,
+      "graphicsDigest": 17307828916345954104,
+      "issues": [],
+      "memoryDigest": 3612684406865087163,
+      "metrics": [
+        {
+          "name": "memory.working-set",
+          "reference": "current process including emulator/driver; not isolated diagnostic overhead",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 239874048.0
+        },
+        {
+          "name": "memory.private-bytes",
+          "reference": "current process private commit",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 439930880.0
+        },
+        {
+          "name": "geometry.source-primitives",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 64.0
+        },
+        {
+          "name": "geometry.unsupported",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "geometry.invalid",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "memory.accounted",
+          "reference": "captured payload accounting; excludes allocator/emulator RSS",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 1012.0
+        },
+        {
+          "name": "gpu.targets",
+          "reference": "renderer-reported targets; not total driver allocation",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 0.0
+        },
+        {
+          "name": "memory.mapping.telemetry-version",
+          "reference": "declared region/bank/encoding; not an inferred root cause",
+          "unavailable": "",
+          "unit": "value",
+          "value": 1.0
+        },
+        {
+          "name": "detection.true-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 2.0
+        },
+        {
+          "name": "detection.false-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.false-negative",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.duplicates",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.precision",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "detection.recall",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "position.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "rotation.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "radians",
+          "value": 0.0
+        },
+        {
+          "name": "scale.maximum",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "world units",
+          "value": null
+        },
+        {
+          "name": "geometry.bounds-maximum",
+          "reference": "explicit world bounds reference",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "world units",
+          "value": null
+        },
+        {
+          "name": "classification.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "direction.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.clock-error",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "seconds",
+          "value": null
+        },
+        {
+          "name": "camera.position-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "camera.projection-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "projection units",
+          "value": 0.0
+        },
+        {
+          "name": "position.normalized-viewport",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "viewport fraction",
+          "value": 0.0
+        },
+        {
+          "name": "position.screen-pixels",
+          "reference": "normalized projection error scaled to the larger authored viewport dimension",
+          "unavailable": "",
+          "unit": "manifest viewport pixels",
+          "value": 0.0
+        },
+        {
+          "name": "replacement.missing-binding-sources",
+          "reference": "authored required source bindings",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.observed-clocks",
+          "reference": "actual sprite sampler playback metadata",
+          "unavailable": "",
+          "unit": "count",
+          "value": 2.0
+        },
+        {
+          "name": "animation.completed-one-shots",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.pose-reset-checks",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.identity-switches",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.duplicates-merges",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.lost",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.reacquired",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.ambiguous",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.maximum-duration",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "frames",
+          "value": 141.0
+        }
+      ],
+      "objects": [
+        {
+          "actor": "player",
+          "ambiguous": false,
+          "animationDuration": 0.53,
+          "animationFrame": 12,
+          "animationLoop": true,
+          "animationSeconds": 0.08319675199880194,
+          "animationTerminalFrame": 28,
+          "asset": "robots",
+          "bounds": [
+            [
+              9.266691207885742,
+              0.6427000164985657,
+              -0.008070024661719799
+            ],
+            [
+              9.983309745788574,
+              1.538699984550476,
+              0.008070024661719799
+            ]
+          ],
+          "classification": null,
+          "clip": "idle",
+          "competing": [
+            "instance-1 matched every required key and selector",
+            "deck skipped: tile is missing",
+            "floor skipped: tile is missing",
+            "beacon skipped: tile is missing",
+            "crystal skipped: objectType differs (pilot)",
+            "drone skipped: objectType differs (pilot)",
+            "pilot skipped: lower precedence",
+            "star skipped: tile is missing",
+            "Appearance: sprite / robots"
+          ],
+          "direction": 6,
+          "directionHysteresis": 0.05235987901687622,
+          "directions": 8,
+          "kind": "sprite",
+          "nativeParts": 0,
+          "position": [
+            9.625,
+            0.6875,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            1.5707963705062866,
+            0.0
+          ],
+          "rule": "instance-1",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.7167999744415283,
+            0.8959999680519104
+          ],
+          "source": 1,
+          "track": 1,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "patrol",
+          "ambiguous": false,
+          "animationDuration": 0.37,
+          "animationFrame": 132,
+          "animationLoop": true,
+          "animationSeconds": 2.329509055966455,
+          "animationTerminalFrame": 164,
+          "asset": "robots",
+          "bounds": [
+            [
+              10.325366020202637,
+              -0.040950000286102295,
+              -0.009175686165690422
+            ],
+            [
+              11.049633979797363,
+              0.7780499458312988,
+              0.009175686165690422
+            ]
+          ],
+          "classification": null,
+          "clip": "patrol",
+          "competing": [
+            "instance-1 skipped: instance differs (2)",
+            "deck skipped: tile is missing",
+            "floor skipped: tile is missing",
+            "beacon skipped: tile is missing",
+            "crystal skipped: objectType differs (drone)",
+            "drone matched every required key and selector",
+            "pilot skipped: objectType differs (drone)",
+            "star skipped: tile is missing",
+            "Appearance: sprite / robots"
+          ],
+          "direction": 3,
+          "directionHysteresis": 0.06981316953897476,
+          "directions": 4,
+          "kind": "sprite",
+          "nativeParts": 0,
+          "position": [
+            10.6875,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            1.5707963705062866,
+            0.0
+          ],
+          "rule": "drone",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.7245000004768372,
+            0.8189999461174011
+          ],
+          "source": 2,
+          "track": 2,
+          "visible": true,
+          "world": true
+        }
+      ],
+      "step": 144,
+      "videoDigest": 17765904510618380116
+    }
+  ],
+  "compared": 0,
+  "configuration": "default-no-save-data",
+  "dateUtc": "2026-11-19T16:18:41Z",
+  "environment": {
+    "build": "0.13.0-Release",
+    "configuration": "default-no-save-data; mode=replacement; viewport=256x240; extraction=on",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700KF; logical processors 24",
+    "driver": "Vulkan encoded driver version 2584608768",
+    "git": "2da26febb648c237e2882bbd3820e539a2f95258",
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "hardwareRendering": true,
+    "os": "Windows NT 10.0.26200",
+    "renderer": "Vulkan",
+    "validation": false
+  },
+  "executed": 144,
+  "firstDivergence": null,
+  "format": "mrr-compatibility-report",
+  "gameProfile": "signal-yard",
+  "gameRevision": "fnv64:2863188275750686208",
+  "id": "acceptance-a-fixed-1795105121085-3",
+  "initial": "cold-load",
+  "issues": [
+    {
+      "alternatives": [],
+      "asset": "",
+      "code": "graphics.source-fallback",
+      "evidence": [],
+      "expected": "",
+      "frame": 1,
+      "hypothesis": false,
+      "observed": "",
+      "rule": "",
+      "severity": 0,
+      "source": "",
+      "subsystem": "extraction",
+      "summary": "Original-video fallback retained"
+    },
+    {
+      "alternatives": [],
+      "asset": "",
+      "code": "graphics.source-fallback",
+      "evidence": [],
+      "expected": "",
+      "frame": 2,
+      "hypothesis": false,
+      "observed": "",
+      "rule": "",
+      "severity": 0,
+      "source": "",
+      "subsystem": "extraction",
+      "summary": "Original-video fallback retained"
+    },
+    {
+      "alternatives": [],
+      "asset": "",
+      "code": "graphics.source-fallback",
+      "evidence": [],
+      "expected": "",
+      "frame": 3,
+      "hypothesis": false,
+      "observed": "",
+      "rule": "",
+      "severity": 0,
+      "source": "",
+      "subsystem": "extraction",
+      "summary": "Original-video fallback retained"
+    }
+  ],
+  "limitations": [
+    "Initialization uses the adapter's actual cold-load/reset path; no portable save-state API is available",
+    "Native RAM can be withheld during boot; absent bytes are recorded as unavailable, and repeat equality covers only available observations in the declared window",
+    "Emulator commit identifies the declared build pin; the recorded on-disk DLL SHA-256 distinguishes local binaries but does not attest their source build",
+    "Report hardware fields are unavailable where the renderer/platform does not expose them",
+    "Isolated BUILD_TESTING profile-copy example; not a production profile. Pixels and RAM bytes omitted from this published metadata example."
+  ],
+  "manifest": {
+    "allowSourceFallback": false,
+    "backend": "ares",
+    "backendBinaryDigest": "",
+    "backendCommit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+    "backendVersion": "v148",
+    "bindings": [
+      {
+        "actor": "player",
+        "asset": "robots",
+        "clip": "",
+        "feet": false,
+        "kind": "sprite",
+        "object": null,
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "required": true,
+        "rule": "",
+        "scale": 1.0,
+        "suppressOriginal": true,
+        "type": 0
+      },
+      {
+        "actor": "patrol",
+        "asset": "robots",
+        "clip": "",
+        "feet": false,
+        "kind": "sprite",
+        "object": null,
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "required": true,
+        "rule": "",
+        "scale": 1.0,
+        "suppressOriginal": true,
+        "type": 1
+      }
+    ],
+    "cameraFov": 0.7099999785423279,
+    "cameraHeight": 15.0,
+    "cameraOffset": [
+      0.0,
+      1.600000023841858,
+      1.2000000476837158
+    ],
+    "cameraProjection": 0,
+    "captureImages": true,
+    "checkpoints": [
+      81,
+      96,
+      112,
+      144
+    ],
+    "compareGraphics": true,
+    "compareMemory": true,
+    "compareVideo": true,
+    "comparisonReason": "",
+    "comparisonStart": 1,
+    "configuration": "default-no-save-data",
+    "content": "",
+    "contentFormat": "",
+    "extraction": true,
+    "format": "mrr-compatibility-test",
+    "gameProfile": "signal-yard",
+    "gameRevision": "",
+    "height": 240,
+    "id": "acceptance-a-fixed",
+    "initial": "cold-load",
+    "inputs": [
+      {
+        "frames": 24,
+        "input": {
+          "analogX": 0.0,
+          "analogY": 0.0,
+          "attackPressed": false,
+          "cameraDown": false,
+          "cameraLeft": false,
+          "cameraRight": false,
+          "cameraUp": false,
+          "down": false,
+          "faceX": false,
+          "faceY": false,
+          "interactPressed": false,
+          "jumpPressed": false,
+          "left": false,
+          "moveX": 0.0,
+          "moveZ": 0.0,
+          "primary": false,
+          "right": true,
+          "run": false,
+          "secondary": false,
+          "select": false,
+          "shootPressed": false,
+          "shoulderL": false,
+          "shoulderR": false,
+          "spawnEnemyPressed": false,
+          "start": false,
+          "tertiary": false,
+          "triggerL2": false,
+          "triggerR2": false,
+          "triggerZ": false,
+          "up": false
+        },
+        "label": ""
+      },
+      {
+        "frames": 1,
+        "input": {
+          "analogX": 0.0,
+          "analogY": 0.0,
+          "attackPressed": false,
+          "cameraDown": false,
+          "cameraLeft": false,
+          "cameraRight": false,
+          "cameraUp": false,
+          "down": false,
+          "faceX": false,
+          "faceY": false,
+          "interactPressed": false,
+          "jumpPressed": false,
+          "left": false,
+          "moveX": 0.0,
+          "moveZ": 0.0,
+          "primary": true,
+          "right": true,
+          "run": false,
+          "secondary": false,
+          "select": false,
+          "shootPressed": false,
+          "shoulderL": false,
+          "shoulderR": false,
+          "spawnEnemyPressed": false,
+          "start": false,
+          "tertiary": false,
+          "triggerL2": false,
+          "triggerR2": false,
+          "triggerZ": false,
+          "up": false
+        },
+        "label": ""
+      },
+      {
+        "frames": 39,
+        "input": {
+          "analogX": 0.0,
+          "analogY": 0.0,
+          "attackPressed": false,
+          "cameraDown": false,
+          "cameraLeft": false,
+          "cameraRight": false,
+          "cameraUp": false,
+          "down": false,
+          "faceX": false,
+          "faceY": false,
+          "interactPressed": false,
+          "jumpPressed": false,
+          "left": false,
+          "moveX": 0.0,
+          "moveZ": 0.0,
+          "primary": false,
+          "right": true,
+          "run": false,
+          "secondary": false,
+          "select": false,
+          "shootPressed": false,
+          "shoulderL": false,
+          "shoulderR": false,
+          "spawnEnemyPressed": false,
+          "start": false,
+          "tertiary": false,
+          "triggerL2": false,
+          "triggerR2": false,
+          "triggerZ": false,
+          "up": false
+        },
+        "label": ""
+      }
+    ],
+    "memory": [
+      {
+        "bank": null,
+        "offset": 768,
+        "region": "cpu-ram",
+        "size": 36
+      }
+    ],
+    "memoryRules": [
+      {
+        "encoding": {
+          "bias": 0.0,
+          "fractionalBits": 0,
+          "kind": 0,
+          "mask": 18446744073709551615,
+          "order": "little",
+          "scale": 1.0,
+          "shift": 0,
+          "signed": false,
+          "width": 1
+        },
+        "enumeration": [
+          1.0
+        ],
+        "id": "telemetry-version",
+        "location": {
+          "bank": null,
+          "offset": 772,
+          "region": "cpu-ram"
+        },
+        "maximum": null,
+        "maximumDelta": null,
+        "minimum": null,
+        "pointers": [],
+        "signature": null,
+        "signatureBytes": 0,
+        "strict": true
+      }
+    ],
+    "mode": "replacement",
+    "notes": "Original MIT fixture. Source state is the reference; authored camera offsets are independent expectations, not pixel equality for modern replacements.",
+    "performance": [
+      {
+        "absoluteBytes": 0.0,
+        "absoluteMs": 1.0,
+        "minimumSamples": 32,
+        "relative": 0.5,
+        "stage": "emulation",
+        "unit": "ms"
+      },
+      {
+        "absoluteBytes": 0.0,
+        "absoluteMs": 0.5,
+        "minimumSamples": 32,
+        "relative": 0.75,
+        "stage": "diagnostics-wall",
+        "unit": "ms"
+      },
+      {
+        "absoluteBytes": 67108864.0,
+        "absoluteMs": 0.0,
+        "minimumSamples": 32,
+        "relative": 0.25,
+        "stage": "memory.private-bytes",
+        "unit": "bytes"
+      },
+      {
+        "absoluteBytes": 0.0,
+        "absoluteMs": 1.0,
+        "minimumSamples": 32,
+        "relative": 0.5,
+        "stage": "gpu-frame",
+        "unit": "ms"
+      }
+    ],
+    "references": [],
+    "repeat": 1,
+    "requireDeterminism": true,
+    "required": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "sha256": "9f0eae1d16e1ddb6f08f2c4925e7989d7a6ba7d93987bdb6e04af6b5a67d2421",
+    "system": "nes-ntsc",
+    "title": "signal-yard original homebrew movement/camera scenario",
+    "tolerances": {
+      "animationSeconds": 0.025,
+      "camera": 0.02,
+      "imageMean": 0.0,
+      "maxMovement": 1000.0,
+      "normalizedPosition": 0.01,
+      "position": 0.02,
+      "rotation": 0.02,
+      "scale": 0.02
+    },
+    "version": 1,
+    "visualProfile": "m13-a-fixed",
+    "visualRevision": "",
+    "warmup": 80,
+    "width": 256
+  },
+  "memoryBytes": {
+    "gpu.targets": {
+      "median": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "samples": 64
+    },
+    "memory.accounted": {
+      "median": 1500.0,
+      "p95": 1500.0,
+      "p99": 1500.0,
+      "samples": 64
+    },
+    "memory.private-bytes": {
+      "median": 439930880.0,
+      "p95": 439930880.0,
+      "p99": 439930880.0,
+      "samples": 64
+    },
+    "memory.working-set": {
+      "median": 239808512.0,
+      "p95": 239874048.0,
+      "p99": 239874048.0,
+      "samples": 64
+    }
+  },
+  "observationsIncluded": true,
+  "outcome": 1,
+  "planned": 144,
+  "repetition": 1,
+  "scenario": "acceptance-a-fixed",
+  "sha256": "9f0eae1d16e1ddb6f08f2c4925e7989d7a6ba7d93987bdb6e04af6b5a67d2421",
+  "stages": [
+    {
+      "evidence": [
+        "checkpoint 81 / source frame 81",
+        "checkpoint 96 / source frame 96",
+        "checkpoint 112 / source frame 112",
+        "checkpoint 144 / source frame 144"
+      ],
+      "limitations": [],
+      "scenarios": [
+        "acceptance-a-fixed"
+      ],
+      "status": 4
+    },
+    {
+      "evidence": [
+        "checkpoint 81 / source frame 81",
+        "checkpoint 96 / source frame 96",
+        "checkpoint 112 / source frame 112",
+        "checkpoint 144 / source frame 144"
+      ],
+      "limitations": [],
+      "scenarios": [
+        "acceptance-a-fixed"
+      ],
+      "status": 4
+    },
+    {
+      "evidence": [
+        "checkpoint 81 / source frame 81",
+        "checkpoint 96 / source frame 96",
+        "checkpoint 112 / source frame 112",
+        "checkpoint 144 / source frame 144"
+      ],
+      "limitations": [],
+      "scenarios": [
+        "acceptance-a-fixed"
+      ],
+      "status": 4
+    },
+    {
+      "evidence": [
+        "checkpoint 81 / source frame 81",
+        "checkpoint 96 / source frame 96",
+        "checkpoint 112 / source frame 112",
+        "checkpoint 144 / source frame 144"
+      ],
+      "limitations": [],
+      "scenarios": [
+        "acceptance-a-fixed"
+      ],
+      "status": 4
+    },
+    {
+      "evidence": [
+        "checkpoint 81 / source frame 81",
+        "checkpoint 96 / source frame 96",
+        "checkpoint 112 / source frame 112",
+        "checkpoint 144 / source frame 144"
+      ],
+      "limitations": [],
+      "scenarios": [
+        "acceptance-a-fixed"
+      ],
+      "status": 4
+    },
+    {
+      "evidence": [
+        "checkpoint 81 / source frame 81",
+        "checkpoint 96 / source frame 96",
+        "checkpoint 112 / source frame 112",
+        "checkpoint 144 / source frame 144"
+      ],
+      "limitations": [],
+      "scenarios": [
+        "acceptance-a-fixed"
+      ],
+      "status": 4
+    }
+  ],
+  "system": "nes-ntsc",
+  "timingsMs": {
+    "asset-mapping": {
+      "median": 0.009999999999999998,
+      "p95": 0.012,
+      "p99": 0.0183,
+      "samples": 64
+    },
+    "decoding": {
+      "median": 0.0068,
+      "p95": 0.0081,
+      "p99": 0.0109,
+      "samples": 64
+    },
+    "diagnostics-wall": {
+      "median": 0.0116,
+      "p95": 0.1111,
+      "p99": 0.1673,
+      "samples": 64
+    },
+    "emulation": {
+      "median": 2.9502,
+      "p95": 3.2324,
+      "p99": 3.3099,
+      "samples": 64
+    },
+    "extraction": {
+      "median": 0.0091,
+      "p95": 0.0111,
+      "p99": 0.0131,
+      "samples": 64
+    },
+    "gpu-frame": {
+      "median": 0.0144,
+      "p95": 0.016064,
+      "p99": 0.080384,
+      "samples": 64
+    },
+    "memory": {
+      "median": 0.1878,
+      "p95": 0.1916,
+      "p99": 0.2739,
+      "samples": 64
+    },
+    "native-audio": {
+      "median": 0.0127,
+      "p95": 0.0146,
+      "p99": 0.0181,
+      "samples": 64
+    },
+    "native-core": {
+      "median": 2.8883,
+      "p95": 3.1733,
+      "p99": 3.2483999999999997,
+      "samples": 64
+    },
+    "native-pixels": {
+      "median": 0.0406,
+      "p95": 0.0449,
+      "p99": 0.1041,
+      "samples": 64
+    },
+    "native-snapshot": {
+      "median": 0.0048,
+      "p95": 0.0058,
+      "p99": 0.0059,
+      "samples": 64
+    },
+    "reconstruction": {
+      "median": 0.0039,
+      "p95": 0.006,
+      "p99": 0.0297,
+      "samples": 64
+    },
+    "render-wall": {
+      "median": 5.2988,
+      "p95": 15.3627,
+      "p99": 15.8456,
+      "samples": 64
+    },
+    "scene": {
+      "median": 0.043,
+      "p95": 0.0572,
+      "p99": 0.0714,
+      "samples": 64
+    },
+    "total-wall": {
+      "median": 8.5298,
+      "p95": 18.8498,
+      "p99": 19.2558,
+      "samples": 64
+    },
+    "tracking": {
+      "median": 0.0022,
+      "p95": 0.0027,
+      "p99": 0.0029,
+      "samples": 64
+    },
+    "vulkan-preparation": {
+      "median": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "samples": 64
+    }
+  },
+  "version": 1,
+  "visualProfile": "m13-a-fixed",
+  "visualRevision": "fnv64:13618287653170867694"
+}

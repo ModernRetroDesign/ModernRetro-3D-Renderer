@@ -1,0 +1,254 @@
+{
+  "type": "visual",
+  "version": 1,
+  "id": "sky-dock-2d",
+  "name": "Sky Dock · Enhanced 2D",
+  "game": "sky-dock",
+  "system": "gameboy",
+  "rendering": {
+    "mode": "enhanced2d",
+    "characters": "sprites",
+    "world": "mapped",
+    "lighting": 0.25,
+    "background": [
+      0.028,
+      0.075,
+      0.105
+    ],
+    "filter": "nearest",
+    "shadows": false
+  },
+  "camera": {
+    "mode": "decoded",
+    "projection": "orthographic",
+    "orthoHeight": 9,
+    "fov": 0.71,
+    "offset": [
+      0,
+      0,
+      0
+    ]
+  },
+  "pixels": {
+    "lowResolution": true,
+    "resolution": [
+      320,
+      288
+    ],
+    "preserveAspect": true,
+    "integerScale": false
+  },
+  "fallback": "reject",
+  "assets": [
+    {
+      "id": "robots",
+      "kind": "atlas",
+      "builtin": "demo-robots"
+    }
+  ],
+  "materials": [
+    {
+      "id": "base",
+      "value": {
+        "color": [
+          0.07,
+          0.25,
+          0.27
+        ],
+        "pattern": 0.17
+      }
+    },
+    {
+      "id": "dock",
+      "value": {
+        "color": [
+          0.19,
+          0.65,
+          0.52
+        ],
+        "pattern": 0.17,
+        "emission": 0.16
+      }
+    },
+    {
+      "id": "spark",
+      "value": {
+        "color": [
+          0.63,
+          0.91,
+          0.96
+        ],
+        "emission": 0.86
+      }
+    },
+    {
+      "id": "crystal-glow",
+      "value": {
+        "color": [
+          0.95,
+          0.71,
+          0.2
+        ],
+        "emission": 0.9
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "pilot",
+      "scope": "game",
+      "match": {
+        "objectType": "pilot"
+      },
+      "appearance": {
+        "kind": "sprite",
+        "asset": "robots",
+        "actor": "player",
+        "billboard": "upright",
+        "scale": [
+          0.64,
+          0.64,
+          1
+        ],
+        "aliases": [
+          {
+            "from": "fall",
+            "to": "jump"
+          },
+          {
+            "from": "land",
+            "to": "idle"
+          },
+          {
+            "from": "hurt",
+            "to": "jump"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone",
+      "scope": "game",
+      "match": {
+        "objectType": "drone"
+      },
+      "appearance": {
+        "kind": "sprite",
+        "asset": "robots",
+        "actor": "patrol",
+        "billboard": "upright",
+        "scale": [
+          0.63,
+          0.63,
+          1
+        ],
+        "aliases": [
+          {
+            "from": "walk",
+            "to": "patrol"
+          }
+        ]
+      }
+    },
+    {
+      "id": "crystal",
+      "scope": "game",
+      "match": {
+        "objectType": "crystal"
+      },
+      "appearance": {
+        "kind": "mesh",
+        "primitive": "crystal",
+        "material": "crystal-glow",
+        "scale": [
+          0.29,
+          0.43,
+          0.29
+        ],
+        "offset": [
+          0,
+          0.2,
+          0
+        ]
+      }
+    },
+    {
+      "id": "floor",
+      "scope": "scene",
+      "match": {
+        "scene": "sky-dock",
+        "tile": "floor"
+      },
+      "appearance": {
+        "kind": "mesh",
+        "material": "base",
+        "scale": [
+          1,
+          1,
+          0.25
+        ]
+      }
+    },
+    {
+      "id": "deck",
+      "scope": "scene",
+      "match": {
+        "scene": "sky-dock",
+        "tile": "deck"
+      },
+      "appearance": {
+        "kind": "mesh",
+        "material": "dock",
+        "scale": [
+          1,
+          1,
+          0.32
+        ]
+      }
+    },
+    {
+      "id": "star",
+      "scope": "game",
+      "match": {
+        "tile": "star"
+      },
+      "appearance": {
+        "kind": "mesh",
+        "primitive": "crystal",
+        "material": "spark",
+        "offset": [
+          0,
+          0,
+          -0.3
+        ],
+        "scale": [
+          0.28,
+          0.45,
+          0.28
+        ]
+      }
+    }
+  ],
+  "effects": [
+    {
+      "event": "collectiblePickedUp",
+      "duration": 0.5,
+      "color": [
+        0.45,
+        0.99,
+        0.68
+      ],
+      "size": 0.65
+    },
+    {
+      "event": "death",
+      "duration": 0.28,
+      "color": [
+        0.8,
+        0.27,
+        0.94
+      ],
+      "size": 0.55
+    }
+  ]
+}

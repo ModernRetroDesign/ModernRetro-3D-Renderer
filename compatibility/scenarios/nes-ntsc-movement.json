@@ -1,0 +1,138 @@
+{
+  "format": "mrr-compatibility-test",
+  "version": 1,
+  "id": "signal-yard-movement",
+  "title": "signal-yard original homebrew movement/camera scenario",
+  "system": "nes-ntsc",
+  "sha256": "9f0eae1d16e1ddb6f08f2c4925e7989d7a6ba7d93987bdb6e04af6b5a67d2421",
+  "backend": "ares",
+  "backendVersion": "v148",
+  "backendCommit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+  "gameProfile": "signal-yard",
+  "visualProfile": "signal-yard-hybrid",
+  "content": "signalyard.nes",
+  "initial": "cold-load",
+  "configuration": "default-no-save-data",
+  "mode": "replacement",
+  "warmup": 80,
+  "repeat": 2,
+  "width": 256,
+  "height": 240,
+  "inputs": [
+    {
+      "frames": 24,
+      "input": {
+        "right": true
+      }
+    },
+    {
+      "frames": 1,
+      "input": {
+        "right": true,
+        "primary": true
+      }
+    },
+    {
+      "frames": 39,
+      "input": {
+        "right": true
+      }
+    }
+  ],
+  "checkpoints": [
+    81,
+    96,
+    112,
+    144
+  ],
+  "memory": [
+    {
+      "region": "cpu-ram",
+      "offset": 768,
+      "size": 36
+    }
+  ],
+  "bindings": [
+    {
+      "type": 0,
+      "kind": "sprite",
+      "asset": "robots",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "actor": "player"
+    },
+    {
+      "type": 1,
+      "kind": "sprite",
+      "asset": "robots",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "actor": "patrol"
+    }
+  ],
+  "required": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    false
+  ],
+  "cameraOffset": [
+    0,
+    1.6,
+    1.2
+  ],
+  "cameraProjection": 0,
+  "cameraFov": 0.71,
+  "cameraHeight": 15,
+  "allowSourceFallback": false,
+  "captureImages": true,
+  "notes": "Original MIT fixture. Source state is the reference; authored camera offsets are independent expectations, not pixel equality for modern replacements.",
+  "memoryRules": [
+    {
+      "id": "telemetry-version",
+      "location": {
+        "region": "cpu-ram",
+        "offset": 772
+      },
+      "encoding": {
+        "kind": 0,
+        "width": 1,
+        "order": "little"
+      },
+      "enumeration": [
+        1
+      ],
+      "strict": true
+    }
+  ],
+  "performance": [
+    {
+      "stage": "emulation",
+      "relative": 0.5,
+      "absoluteMs": 1,
+      "minimumSamples": 32
+    },
+    {
+      "stage": "diagnostics-wall",
+      "relative": 0.75,
+      "absoluteMs": 0.5,
+      "minimumSamples": 32
+    },
+    {
+      "stage": "memory.private-bytes",
+      "unit": "bytes",
+      "relative": 0.25,
+      "absoluteMs": 0,
+      "absoluteBytes": 67108864,
+      "minimumSamples": 32
+    }
+  ]
+}

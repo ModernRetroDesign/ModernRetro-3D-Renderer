@@ -1,0 +1,10 @@
+{
+  "format": "mrr-catalog-sources",
+  "version": 1,
+  "notes": "Publisher title/platform references only. Scenario rationales are proposed engineering tests; no commercial game was executed.",
+  "sources": [
+    "https://www.nintendo.com/au/hardware/nintendo-switch-online/classic-games/",
+    "https://www.sega.jp/history/hard/mastersystem/software.html",
+    "https://blog.playstation.com/2018/10/29/announcing-playstation-classics-full-lineup-of-20-games/"
+  ]
+}

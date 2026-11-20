@@ -1,0 +1,3358 @@
+{
+  "version": 1,
+  "texture": "robots.png",
+  "width": 512,
+  "height": 1912,
+  "grid": {
+    "columns": 16,
+    "rows": 47,
+    "frameWidth": 32,
+    "frameHeight": 40
+  },
+  "frames": [
+    {
+      "x": 0,
+      "y": 1880,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "x": 32,
+      "y": 1910,
+      "width": 1,
+      "height": 1
+    }
+  ],
+  "actors": {
+    "player": {
+      "size": [
+        1.12,
+        1.4
+      ],
+      "pivot": [
+        0.5,
+        0.95
+      ],
+      "hysteresisDegrees": 3,
+      "defaultClip": "idle",
+      "clips": {
+        "idle": {
+          "loop": true,
+          "directions": [
+            {
+              "start": 0,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 2,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 4,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 6,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 8,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 10,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 12,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 14,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            }
+          ]
+        },
+        "walk": {
+          "loop": true,
+          "directions": [
+            {
+              "start": 32,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 34,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 36,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 38,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 40,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 42,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 44,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 46,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            }
+          ]
+        },
+        "jump": {
+          "loop": false,
+          "directions": [
+            {
+              "start": 96,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 98,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 100,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 102,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 104,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 106,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 108,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 110,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "roamer": {
+      "size": [
+        1.12,
+        1.4
+      ],
+      "pivot": [
+        0.5,
+        0.95
+      ],
+      "hysteresisDegrees": 3,
+      "defaultClip": "idle",
+      "clips": {
+        "idle": {
+          "loop": true,
+          "directions": [
+            {
+              "start": 0,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 1,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 2,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 3,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 4,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 5,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 6,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 7,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 8,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 9,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 10,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 11,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 12,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 13,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 14,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 15,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            }
+          ]
+        },
+        "walk": {
+          "loop": true,
+          "directions": [
+            {
+              "start": 32,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 33,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 34,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 35,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 36,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 37,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 38,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 39,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 40,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 41,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 42,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 43,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 44,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 45,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 46,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 47,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            }
+          ]
+        },
+        "jump": {
+          "loop": false,
+          "directions": [
+            {
+              "start": 96,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 97,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 98,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 99,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 100,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 101,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 102,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 103,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 104,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 105,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 106,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 107,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 108,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 109,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 110,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 111,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "patrol": {
+      "size": [
+        1.15,
+        1.3
+      ],
+      "pivot": [
+        0.5,
+        0.95
+      ],
+      "hysteresisDegrees": 4,
+      "defaultClip": "patrol",
+      "clips": {
+        "patrol": {
+          "loop": true,
+          "directions": [
+            {
+              "start": 128,
+              "stride": 16,
+              "durationsMs": [
+                120,
+                130,
+                120
+              ]
+            },
+            {
+              "start": 132,
+              "stride": 16,
+              "durationsMs": [
+                120,
+                130,
+                120
+              ]
+            },
+            {
+              "start": 136,
+              "stride": 16,
+              "durationsMs": [
+                120,
+                130,
+                120
+              ]
+            },
+            {
+              "mirrorFrom": 1
+            }
+          ]
+        }
+      }
+    },
+    "arenaPlayer": {
+      "size": [
+        1.12,
+        1.4
+      ],
+      "pivot": [
+        0.5,
+        0.95
+      ],
+      "hysteresisDegrees": 3,
+      "defaultClip": "idle",
+      "clips": {
+        "idle": {
+          "loop": true,
+          "directions": [
+            {
+              "start": 0,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 1,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 2,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 3,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 4,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 5,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 6,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 7,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 8,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 9,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 10,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 11,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 12,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 13,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 14,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            },
+            {
+              "start": 15,
+              "stride": 16,
+              "durationsMs": [
+                330,
+                200
+              ]
+            }
+          ]
+        },
+        "walk": {
+          "loop": true,
+          "directions": [
+            {
+              "start": 32,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 33,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 34,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 35,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 36,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 37,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 38,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 39,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 40,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 41,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 42,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 43,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 44,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 45,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 46,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            },
+            {
+              "start": 47,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                105,
+                95,
+                105
+              ]
+            }
+          ]
+        },
+        "jump": {
+          "loop": false,
+          "directions": [
+            {
+              "start": 96,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 97,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 98,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 99,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 100,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 101,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 102,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 103,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 104,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 105,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 106,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 107,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 108,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 109,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 110,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            },
+            {
+              "start": 111,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                160
+              ]
+            }
+          ]
+        },
+        "run": {
+          "loop": true,
+          "directions": [
+            {
+              "start": 176,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 177,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 178,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 179,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 180,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 181,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 182,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 183,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 184,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 185,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 186,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 187,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 188,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 189,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 190,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 191,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            }
+          ]
+        },
+        "fall": {
+          "loop": false,
+          "directions": [
+            {
+              "start": 208,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 209,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 210,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 211,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 212,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 213,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 214,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 215,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 216,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 217,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 218,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 219,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 220,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 221,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 222,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 223,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            }
+          ]
+        },
+        "land": {
+          "loop": false,
+          "directions": [
+            {
+              "start": 240,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 241,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 242,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 243,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 244,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 245,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 246,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 247,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 248,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 249,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 250,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 251,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 252,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 253,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 254,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 255,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            }
+          ]
+        },
+        "attack": {
+          "loop": false,
+          "directions": [
+            {
+              "start": 272,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 273,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 274,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 275,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 276,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 277,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 278,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 279,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 280,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 281,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 282,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 283,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 284,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 285,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 286,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 287,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            }
+          ]
+        },
+        "hurt": {
+          "loop": false,
+          "directions": [
+            {
+              "start": 304,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 305,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 306,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 307,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 308,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 309,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 310,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 311,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 312,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 313,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 314,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 315,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 316,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 317,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 318,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 319,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            }
+          ]
+        },
+        "death": {
+          "loop": false,
+          "directions": [
+            {
+              "start": 336,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 337,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 338,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 339,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 340,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 341,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 342,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 343,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 344,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 345,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 346,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 347,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 348,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 349,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 350,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            },
+            {
+              "start": 351,
+              "stride": 16,
+              "durationsMs": [
+                85,
+                115
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "arenaPatrol": {
+      "size": [
+        1.18,
+        1.27
+      ],
+      "pivot": [
+        0.5,
+        0.95
+      ],
+      "hysteresisDegrees": 3,
+      "defaultClip": "idle",
+      "clips": {
+        "idle": {
+          "loop": true,
+          "directions": [
+            {
+              "start": 128,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            },
+            {
+              "start": 130,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            },
+            {
+              "start": 132,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            },
+            {
+              "start": 134,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            },
+            {
+              "start": 136,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            },
+            {
+              "start": 138,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            },
+            {
+              "start": 140,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            },
+            {
+              "start": 142,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            }
+          ]
+        },
+        "walk": {
+          "loop": true,
+          "directions": [
+            {
+              "start": 128,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            },
+            {
+              "start": 130,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            },
+            {
+              "start": 132,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            },
+            {
+              "start": 134,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            },
+            {
+              "start": 136,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            },
+            {
+              "start": 138,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            },
+            {
+              "start": 140,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            },
+            {
+              "start": 142,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            }
+          ]
+        },
+        "run": {
+          "loop": true,
+          "directions": [
+            {
+              "start": 128,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            },
+            {
+              "start": 130,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            },
+            {
+              "start": 132,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            },
+            {
+              "start": 134,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            },
+            {
+              "start": 136,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            },
+            {
+              "start": 138,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            },
+            {
+              "start": 140,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            },
+            {
+              "start": 142,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            }
+          ]
+        },
+        "attack": {
+          "loop": false,
+          "directions": [
+            {
+              "start": 368,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 370,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 372,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 374,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 376,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 378,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 380,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 382,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            }
+          ]
+        },
+        "hurt": {
+          "loop": false,
+          "directions": [
+            {
+              "start": 400,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 402,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 404,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 406,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 408,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 410,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 412,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 414,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            }
+          ]
+        },
+        "death": {
+          "loop": false,
+          "directions": [
+            {
+              "start": 432,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 434,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 436,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 438,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 440,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 442,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 444,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 446,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "arenaRanged": {
+      "size": [
+        1.18,
+        1.38
+      ],
+      "pivot": [
+        0.5,
+        0.95
+      ],
+      "hysteresisDegrees": 3,
+      "defaultClip": "idle",
+      "clips": {
+        "idle": {
+          "loop": true,
+          "directions": [
+            {
+              "start": 464,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            },
+            {
+              "start": 466,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            },
+            {
+              "start": 468,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            },
+            {
+              "start": 470,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            },
+            {
+              "start": 472,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            },
+            {
+              "start": 474,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            },
+            {
+              "start": 476,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            },
+            {
+              "start": 478,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            }
+          ]
+        },
+        "walk": {
+          "loop": true,
+          "directions": [
+            {
+              "start": 464,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            },
+            {
+              "start": 466,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            },
+            {
+              "start": 468,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            },
+            {
+              "start": 470,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            },
+            {
+              "start": 472,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            },
+            {
+              "start": 474,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            },
+            {
+              "start": 476,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            },
+            {
+              "start": 478,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            }
+          ]
+        },
+        "run": {
+          "loop": true,
+          "directions": [
+            {
+              "start": 464,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            },
+            {
+              "start": 466,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            },
+            {
+              "start": 468,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            },
+            {
+              "start": 470,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            },
+            {
+              "start": 472,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            },
+            {
+              "start": 474,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            },
+            {
+              "start": 476,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            },
+            {
+              "start": 478,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            }
+          ]
+        },
+        "attack": {
+          "loop": false,
+          "directions": [
+            {
+              "start": 512,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 514,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 516,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 518,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 520,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 522,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 524,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 526,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            }
+          ]
+        },
+        "hurt": {
+          "loop": false,
+          "directions": [
+            {
+              "start": 544,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 546,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 548,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 550,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 552,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 554,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 556,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 558,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            }
+          ]
+        },
+        "death": {
+          "loop": false,
+          "directions": [
+            {
+              "start": 576,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 578,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 580,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 582,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 584,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 586,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 588,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 590,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "arenaFlying": {
+      "size": [
+        1.5,
+        1.18
+      ],
+      "pivot": [
+        0.5,
+        0.95
+      ],
+      "hysteresisDegrees": 3,
+      "defaultClip": "idle",
+      "clips": {
+        "idle": {
+          "loop": true,
+          "directions": [
+            {
+              "start": 608,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            },
+            {
+              "start": 610,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            },
+            {
+              "start": 612,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            },
+            {
+              "start": 614,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            },
+            {
+              "start": 616,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            },
+            {
+              "start": 618,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            },
+            {
+              "start": 620,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            },
+            {
+              "start": 622,
+              "stride": 16,
+              "durationsMs": [
+                250,
+                270
+              ]
+            }
+          ]
+        },
+        "walk": {
+          "loop": true,
+          "directions": [
+            {
+              "start": 608,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            },
+            {
+              "start": 610,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            },
+            {
+              "start": 612,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            },
+            {
+              "start": 614,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            },
+            {
+              "start": 616,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            },
+            {
+              "start": 618,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            },
+            {
+              "start": 620,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            },
+            {
+              "start": 622,
+              "stride": 16,
+              "durationsMs": [
+                110,
+                120,
+                105
+              ]
+            }
+          ]
+        },
+        "run": {
+          "loop": true,
+          "directions": [
+            {
+              "start": 608,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            },
+            {
+              "start": 610,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            },
+            {
+              "start": 612,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            },
+            {
+              "start": 614,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            },
+            {
+              "start": 616,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            },
+            {
+              "start": 618,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            },
+            {
+              "start": 620,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            },
+            {
+              "start": 622,
+              "stride": 16,
+              "durationsMs": [
+                75,
+                80,
+                75
+              ]
+            }
+          ]
+        },
+        "attack": {
+          "loop": false,
+          "directions": [
+            {
+              "start": 656,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 658,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 660,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 662,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 664,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 666,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 668,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 670,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            }
+          ]
+        },
+        "hurt": {
+          "loop": false,
+          "directions": [
+            {
+              "start": 688,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 690,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 692,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 694,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 696,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 698,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 700,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 702,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            }
+          ]
+        },
+        "death": {
+          "loop": false,
+          "directions": [
+            {
+              "start": 720,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 722,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 724,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 726,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 728,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 730,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 732,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            },
+            {
+              "start": 734,
+              "stride": 16,
+              "durationsMs": [
+                95,
+                155
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "groundShadow": {
+      "size": [
+        1,
+        1
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "billboard": "fixed",
+      "defaultClip": "shadow",
+      "clips": {
+        "shadow": {
+          "directions": [
+            {
+              "start": 752,
+              "durationsMs": [
+                1000
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

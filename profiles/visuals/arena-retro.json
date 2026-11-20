@@ -1,0 +1,148 @@
+{
+  "type": "visual",
+  "version": 1,
+  "id": "arena-retro",
+  "game": "arena",
+  "system": "mock-arena",
+  "fallback": "reject",
+  "name": "Arena · Retro Sprites",
+  "rendering": {
+    "mode": "retro3d",
+    "characters": "sprites",
+    "world": "original",
+    "background": [
+      0.035,
+      0.028,
+      0.073
+    ],
+    "filter": "nearest",
+    "shadowOpacity": 0.61
+  },
+  "camera": {
+    "mode": "follow",
+    "projection": "orthographic",
+    "orthoHeight": 8.5,
+    "distance": 8.6,
+    "pitch": 0.64,
+    "smoothing": 10
+  },
+  "pixels": {
+    "lowResolution": true,
+    "resolution": [
+      320,
+      200
+    ],
+    "integerScale": true,
+    "snap": true,
+    "preserveAspect": true
+  },
+  "assets": [
+    {
+      "id": "robots",
+      "kind": "atlas",
+      "builtin": "demo-robots"
+    }
+  ],
+  "rules": [
+    {
+      "id": "pilot-sprite",
+      "scope": "game",
+      "requires": [
+        "animation"
+      ],
+      "match": {
+        "objectType": "pilot"
+      },
+      "appearance": {
+        "kind": "sprite",
+        "asset": "robots",
+        "actor": "arenaPlayer",
+        "billboard": "upright",
+        "aliases": [
+          {
+            "from": "strike",
+            "to": "attack"
+          }
+        ]
+      }
+    },
+    {
+      "id": "patrol-sprite",
+      "scope": "game",
+      "requires": [
+        "animation"
+      ],
+      "match": {
+        "objectType": "patrol"
+      },
+      "appearance": {
+        "kind": "sprite",
+        "asset": "robots",
+        "actor": "arenaPatrol",
+        "billboard": "upright",
+        "aliases": [
+          {
+            "from": "strike",
+            "to": "attack"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ranged-sprite",
+      "scope": "game",
+      "requires": [
+        "animation"
+      ],
+      "match": {
+        "objectType": "ranged"
+      },
+      "appearance": {
+        "kind": "sprite",
+        "asset": "robots",
+        "actor": "arenaRanged",
+        "billboard": "upright",
+        "aliases": [
+          {
+            "from": "strike",
+            "to": "attack"
+          }
+        ]
+      }
+    },
+    {
+      "id": "flying-sprite",
+      "scope": "game",
+      "requires": [
+        "animation"
+      ],
+      "match": {
+        "objectType": "flying"
+      },
+      "appearance": {
+        "kind": "sprite",
+        "asset": "robots",
+        "actor": "arenaFlying",
+        "billboard": "upright",
+        "aliases": [
+          {
+            "from": "strike",
+            "to": "attack"
+          }
+        ]
+      }
+    }
+  ],
+  "effects": [
+    {
+      "event": "damage",
+      "duration": 0.24,
+      "size": 0.9,
+      "color": [
+        1,
+        0.19,
+        0.62
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "format": "mrr-compatibility-suite",
+  "version": 1,
+  "id": "public-gpu",
+  "tests": [
+    "scenarios/gba-vulkan.json",
+    "scenarios/genesis-vulkan.json",
+    "scenarios/master-system-vulkan.json",
+    "scenarios/snes-vulkan.json",
+    "scenarios/nes-ntsc-vulkan.json",
+    "scenarios/gameboy-vulkan.json",
+    "scenarios/n64-vulkan.json",
+    "scenarios/ps1-vulkan.json"
+  ]
+}

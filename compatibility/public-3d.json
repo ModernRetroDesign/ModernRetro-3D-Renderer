@@ -1,0 +1,9 @@
+{
+  "format": "mrr-compatibility-suite",
+  "version": 1,
+  "id": "public-3d",
+  "tests": [
+    "scenarios/n64-movement.json",
+    "scenarios/ps1-movement.json"
+  ]
+}

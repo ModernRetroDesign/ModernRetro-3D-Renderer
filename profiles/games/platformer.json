@@ -1,0 +1,29 @@
+{
+  "type": "game",
+  "version": 1,
+  "id": "platformer",
+  "name": "Mock Platformer",
+  "system": "mock-2d",
+  "backends": [
+    "mock-2d"
+  ],
+  "content": [
+    "mock:platformer"
+  ],
+  "scene": "traverse",
+  "coordinates": {
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1
+  },
+  "objects": [],
+  "animations": [],
+  "dimension": "plane",
+  "camera": "decoded",
+  "compatibility": {
+    "systemVersion": 1
+  }
+}

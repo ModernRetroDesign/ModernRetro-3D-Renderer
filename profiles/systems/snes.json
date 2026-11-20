@@ -1,0 +1,106 @@
+{
+  "type": "system",
+  "version": 1,
+  "id": "snes",
+  "name": "Super Nintendo (NTSC)",
+  "backend": "ares",
+  "coordinates": {
+    "up": "y",
+    "handedness": "right",
+    "units": 1
+  },
+  "nativeResolution": [
+    256,
+    224
+  ],
+  "nativeHz": 60.098478,
+  "capabilities": [
+    {
+      "key": "scene",
+      "status": "verified",
+      "evidence": "Signal Relay telemetry and the captured visible frame provide this profile key."
+    },
+    {
+      "key": "objectType",
+      "status": "verified",
+      "evidence": "Signal Relay telemetry and the captured visible frame provide this profile key."
+    },
+    {
+      "key": "actorKind",
+      "status": "inferred",
+      "evidence": "Signal Relay telemetry and the captured visible frame provide this profile key."
+    },
+    {
+      "key": "instance",
+      "status": "verified",
+      "evidence": "Signal Relay telemetry and the captured visible frame provide this profile key."
+    },
+    {
+      "key": "sprite",
+      "status": "verified",
+      "evidence": "Standard sprite slots are matched to ROM-published IDs for Signal Relay."
+    },
+    {
+      "key": "texture",
+      "status": "inferred",
+      "evidence": "Signal Relay telemetry and the captured visible frame provide this profile key."
+    },
+    {
+      "key": "tile",
+      "status": "verified",
+      "evidence": "The extractor reads the controlled game hardware tilemaps."
+    },
+    {
+      "key": "group",
+      "status": "inferred",
+      "evidence": "Signal Relay telemetry and the captured visible frame provide this profile key."
+    },
+    {
+      "key": "layer",
+      "status": "inferred",
+      "evidence": "Signal Relay telemetry and the captured visible frame provide this profile key."
+    },
+    {
+      "key": "animation",
+      "status": "verified",
+      "evidence": "Signal Relay telemetry and the captured visible frame provide this profile key."
+    },
+    {
+      "key": "geometry",
+      "status": "unsupported",
+      "evidence": "The video hardware exposes bitmaps, sprites or tiles."
+    }
+  ],
+  "memoryRegions": [
+    {
+      "id": "cpu-ram",
+      "start": 8257536,
+      "size": 131072,
+      "access": "read"
+    },
+    {
+      "id": "vram",
+      "start": 0,
+      "size": 65536,
+      "access": "read"
+    },
+    {
+      "id": "palette",
+      "start": 0,
+      "size": 512,
+      "access": "read"
+    },
+    {
+      "id": "oam",
+      "start": 0,
+      "size": 544,
+      "access": "read"
+    },
+    {
+      "id": "ppu-state",
+      "start": 0,
+      "size": 64,
+      "access": "read"
+    }
+  ]
+}

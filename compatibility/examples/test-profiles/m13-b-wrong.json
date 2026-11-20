@@ -1,0 +1,202 @@
+{
+  "assets": [
+    {
+      "builtin": "demo-robots",
+      "id": "robots",
+      "kind": "atlas"
+    },
+    {
+      "file": "assets/barricade.mesh.json",
+      "id": "armor",
+      "kind": "mesh"
+    },
+    {
+      "dimensions": [
+        16,
+        16
+      ],
+      "file": "assets/industrial.rgba",
+      "id": "panels",
+      "kind": "texture"
+    }
+  ],
+  "camera": {
+    "fov": 0.927295218,
+    "mode": "decoded",
+    "projection": "perspective"
+  },
+  "fallback": "original",
+  "game": "n64-demo",
+  "graphics": {
+    "bloomIntensity": 0.14,
+    "enabled": true,
+    "exposure": 1.1,
+    "fogDensity": 0.018,
+    "quality": 2,
+    "ssr": true
+  },
+  "id": "m13-b-wrong",
+  "lights": [
+    {
+      "direction": [
+        -0.4,
+        -0.85,
+        -0.3
+      ],
+      "intensity": 2.5,
+      "shadow": true,
+      "type": "directional"
+    },
+    {
+      "color": [
+        0.1,
+        0.6,
+        1
+      ],
+      "intensity": 65,
+      "position": [
+        2,
+        3,
+        2
+      ],
+      "range": 14,
+      "type": "point"
+    },
+    {
+      "color": [
+        1,
+        0.45,
+        0.1
+      ],
+      "direction": [
+        0.4,
+        -1,
+        -0.5
+      ],
+      "intensity": 140,
+      "position": [
+        -3,
+        8,
+        4
+      ],
+      "range": 20,
+      "shadow": true,
+      "type": "spot"
+    }
+  ],
+  "materials": [
+    {
+      "id": "modern-prop",
+      "value": {
+        "color": [
+          0.6,
+          0.8,
+          0.9
+        ],
+        "metallic": 0.55,
+        "roughness": 0.35,
+        "texture": "panels"
+      }
+    }
+  ],
+  "name": "N64 · Sprites",
+  "pixels": {
+    "integerScale": false,
+    "lowResolution": false,
+    "preserveAspect": true,
+    "resolution": [
+      320,
+      240
+    ]
+  },
+  "rendering": {
+    "background": [
+      0.0094,
+      0.0094,
+      0.0094
+    ],
+    "characters": "mixed",
+    "lighting": 0.8,
+    "mode": "enhanced3d",
+    "shadows": true,
+    "world": "original"
+  },
+  "rules": [
+    {
+      "appearance": {
+        "kind": "material",
+        "material": "modern-prop"
+      },
+      "id": "prop-material",
+      "match": {
+        "instance": 10
+      },
+      "scope": "instance"
+    },
+    {
+      "appearance": {
+        "actor": "arenaPlayer",
+        "asset": "robots",
+        "billboard": "upright",
+        "kind": "sprite",
+        "offset": [
+          0,
+          -1,
+          0
+        ],
+        "spriteLighting": "directional",
+        "spriteShadow": "contact"
+      },
+      "id": "pilot-replacement",
+      "match": {
+        "objectType": "pilot"
+      },
+      "scope": "game"
+    },
+    {
+      "appearance": {
+        "actor": "arenaPatrol",
+        "asset": "robots",
+        "billboard": "upright",
+        "kind": "sprite",
+        "offset": [
+          0,
+          -1,
+          0
+        ],
+        "spriteLighting": "directional",
+        "spriteShadow": "contact"
+      },
+      "id": "drone-replacement",
+      "match": {
+        "objectType": "drone"
+      },
+      "scope": "game"
+    },
+    {
+      "appearance": {
+        "asset": "armor",
+        "kind": "mesh",
+        "offset": [
+          3.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.699999988079071,
+          0.699999988079071,
+          0.699999988079071
+        ]
+      },
+      "id": "instance-6",
+      "match": {
+        "instance": 6
+      },
+      "priority": 100,
+      "scope": "instance"
+    }
+  ],
+  "system": "n64",
+  "type": "visual",
+  "version": 1
+}

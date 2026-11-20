@@ -1,0 +1,4107 @@
+{
+  "artifacts": [
+    "acceptance-b-wrong-manifest.json"
+  ],
+  "backend": {
+    "binaryDigest": "192314c0d9ffe851ecc74b997fe594d63b48dc325d6c8980f6c577fd5277642d",
+    "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+    "id": "ares",
+    "version": "v148"
+  },
+  "checkpoints": [
+    {
+      "camera": {
+        "eye": [
+          0.0,
+          9.0,
+          13.859375
+        ],
+        "far": 100.0,
+        "fov": 0.9272952079772949,
+        "height": 8.0,
+        "near": 0.25,
+        "projection": 0,
+        "target": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "up": [
+          0.0,
+          0.8662109375,
+          -0.5
+        ]
+      },
+      "frame": 81,
+      "graphicsDigest": 3559090007126896187,
+      "issues": [
+        {
+          "alternatives": [],
+          "asset": "",
+          "code": "object.position",
+          "evidence": [],
+          "expected": "",
+          "frame": 81,
+          "hypothesis": false,
+          "observed": "",
+          "rule": "",
+          "severity": 2,
+          "source": "6",
+          "subsystem": "reconstruction",
+          "summary": "Position exceeds authored world-space tolerance"
+        },
+        {
+          "alternatives": [],
+          "asset": "",
+          "code": "camera.projected-position",
+          "evidence": [],
+          "expected": "",
+          "frame": 81,
+          "hypothesis": false,
+          "observed": "",
+          "rule": "",
+          "severity": 2,
+          "source": "",
+          "subsystem": "camera",
+          "summary": "Projected alignment exceeds normalized viewport threshold"
+        }
+      ],
+      "memoryDigest": 12367640360944133064,
+      "metrics": [
+        {
+          "name": "memory.working-set",
+          "reference": "current process including emulator/driver; not isolated diagnostic overhead",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 774127616.0
+        },
+        {
+          "name": "memory.private-bytes",
+          "reference": "current process private commit",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 1305038848.0
+        },
+        {
+          "name": "geometry.source-primitives",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 123.0
+        },
+        {
+          "name": "geometry.unsupported",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "geometry.invalid",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "memory.accounted",
+          "reference": "captured payload accounting; excludes allocator/emulator RSS",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 5904.0
+        },
+        {
+          "name": "gpu.targets",
+          "reference": "renderer-reported targets; not total driver allocation",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 33816576.0
+        },
+        {
+          "name": "memory.mapping.telemetry-version",
+          "reference": "declared region/bank/encoding; not an inferred root cause",
+          "unavailable": "",
+          "unit": "value",
+          "value": 1.0
+        },
+        {
+          "name": "detection.true-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 10.0
+        },
+        {
+          "name": "detection.false-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.false-negative",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.duplicates",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.precision",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "detection.recall",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "position.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 3.0
+        },
+        {
+          "name": "rotation.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "radians",
+          "value": 0.0
+        },
+        {
+          "name": "scale.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "geometry.bounds-maximum",
+          "reference": "explicit world bounds reference",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "world units",
+          "value": null
+        },
+        {
+          "name": "classification.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "direction.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.clock-error",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "seconds",
+          "value": null
+        },
+        {
+          "name": "camera.position-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "camera.projection-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "projection units",
+          "value": 0.0
+        },
+        {
+          "name": "position.normalized-viewport",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "viewport fraction",
+          "value": 0.14060240983963013
+        },
+        {
+          "name": "position.screen-pixels",
+          "reference": "normalized projection error scaled to the larger authored viewport dimension",
+          "unavailable": "",
+          "unit": "manifest viewport pixels",
+          "value": 44.99277114868164
+        },
+        {
+          "name": "replacement.missing-binding-sources",
+          "reference": "authored required source bindings",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.observed-clocks",
+          "reference": "actual sprite sampler playback metadata",
+          "unavailable": "",
+          "unit": "count",
+          "value": 2.0
+        },
+        {
+          "name": "animation.completed-one-shots",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.pose-reset-checks",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.identity-switches",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.duplicates-merges",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.lost",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.reacquired",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.ambiguous",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.maximum-duration",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "frames",
+          "value": 64.0
+        }
+      ],
+      "objects": [
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (1)",
+            "prop-material skipped: instance differs (1)",
+            "drone-replacement skipped: objectType differs (platform)",
+            "pilot-replacement skipped: objectType differs (platform)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            24.0,
+            0.5,
+            24.0
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 1,
+          "track": 1,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (2)",
+            "prop-material skipped: instance differs (2)",
+            "drone-replacement skipped: objectType differs (platform)",
+            "pilot-replacement skipped: objectType differs (platform)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            -12.0,
+            2.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            1.0,
+            4.0,
+            24.0
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 2,
+          "track": 2,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (3)",
+            "prop-material skipped: instance differs (3)",
+            "drone-replacement skipped: objectType differs (platform)",
+            "pilot-replacement skipped: objectType differs (platform)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            12.0,
+            2.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            1.0,
+            4.0,
+            24.0
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 3,
+          "track": 3,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (4)",
+            "prop-material skipped: instance differs (4)",
+            "drone-replacement skipped: objectType differs (platform)",
+            "pilot-replacement skipped: objectType differs (platform)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            0.0,
+            2.0,
+            12.0
+          ],
+          "rotation": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            24.0,
+            4.0,
+            1.0
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 4,
+          "track": 4,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (5)",
+            "prop-material skipped: instance differs (5)",
+            "drone-replacement skipped: objectType differs (platform)",
+            "pilot-replacement skipped: objectType differs (platform)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            3.0,
+            1.0,
+            2.0
+          ],
+          "rotation": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            4.0,
+            2.0,
+            4.0
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 5,
+          "track": 5,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (9)",
+            "prop-material skipped: instance differs (9)",
+            "drone-replacement skipped: objectType differs (crystal)",
+            "pilot-replacement skipped: objectType differs (crystal)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            3.0,
+            3.0,
+            2.0
+          ],
+          "rotation": [
+            0.0,
+            1.5707963705062866,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 9,
+          "track": 9,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "modern-prop",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (10)",
+            "prop-material matched every required key and selector",
+            "drone-replacement skipped: objectType differs (other)",
+            "pilot-replacement skipped: objectType differs (other)",
+            "Appearance: material"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "material",
+          "nativeParts": 1,
+          "position": [
+            -4.0,
+            2.0,
+            -3.0
+          ],
+          "rotation": [
+            0.0,
+            0.7853981852531433,
+            0.0
+          ],
+          "rule": "prop-material",
+          "scale": [
+            1.9942620992660522,
+            2.0,
+            1.9942620992660522
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 10,
+          "track": 10,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "armor",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 matched every required key and selector",
+            "prop-material skipped: instance differs (6)",
+            "drone-replacement skipped: objectType differs (pilot)",
+            "pilot-replacement skipped: lower precedence",
+            "Appearance: mesh / armor"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "mesh",
+          "nativeParts": 0,
+          "position": [
+            3.0,
+            1.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rule": "instance-6",
+          "scale": [
+            0.699999988079071,
+            1.399999976158142,
+            0.699999988079071
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 6,
+          "track": 6,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "arenaPatrol",
+          "ambiguous": false,
+          "animationDuration": 0.335,
+          "animationFrame": 138,
+          "animationLoop": true,
+          "animationSeconds": 1.0530503358060515,
+          "animationTerminalFrame": 170,
+          "asset": "robots",
+          "bounds": [
+            [
+              -7.21930456161499,
+              -0.0635000467300415,
+              4.642434597015381
+            ],
+            [
+              -6.280694961547852,
+              1.2064999341964722,
+              5.357565402984619
+            ]
+          ],
+          "classification": null,
+          "clip": "walk",
+          "competing": [
+            "instance-6 skipped: instance differs (7)",
+            "prop-material skipped: instance differs (7)",
+            "drone-replacement matched every required key and selector",
+            "pilot-replacement skipped: objectType differs (drone)",
+            "Appearance: sprite / robots"
+          ],
+          "direction": 5,
+          "directionHysteresis": 0.05235987901687622,
+          "directions": 8,
+          "kind": "sprite",
+          "nativeParts": 0,
+          "position": [
+            -6.75,
+            0.0,
+            5.0
+          ],
+          "rotation": [
+            0.0,
+            -3.1415927410125732,
+            0.0
+          ],
+          "rule": "drone-replacement",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            1.1799999475479126,
+            1.2699999809265137
+          ],
+          "source": 7,
+          "track": 7,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "arenaPatrol",
+          "ambiguous": false,
+          "animationDuration": 0.335,
+          "animationFrame": 136,
+          "animationLoop": true,
+          "animationSeconds": 1.0530503358060515,
+          "animationTerminalFrame": 168,
+          "asset": "robots",
+          "bounds": [
+            [
+              5.435214042663574,
+              -0.0635000467300415,
+              -6.17063570022583
+            ],
+            [
+              6.564786434173584,
+              1.2064999341964722,
+              -5.82936429977417
+            ]
+          ],
+          "classification": null,
+          "clip": "walk",
+          "competing": [
+            "instance-6 skipped: instance differs (8)",
+            "prop-material skipped: instance differs (8)",
+            "drone-replacement matched every required key and selector",
+            "pilot-replacement skipped: objectType differs (drone)",
+            "Appearance: sprite / robots"
+          ],
+          "direction": 4,
+          "directionHysteresis": 0.05235987901687622,
+          "directions": 8,
+          "kind": "sprite",
+          "nativeParts": 0,
+          "position": [
+            6.0,
+            0.0,
+            -6.0
+          ],
+          "rotation": [
+            0.0,
+            -3.1415927410125732,
+            0.0
+          ],
+          "rule": "drone-replacement",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            1.1799999475479126,
+            1.2699999809265137
+          ],
+          "source": 8,
+          "track": 8,
+          "visible": true,
+          "world": true
+        }
+      ],
+      "step": 81,
+      "videoDigest": 7840472331322039397
+    },
+    {
+      "camera": {
+        "eye": [
+          6.5625,
+          12.57421875,
+          8.078125
+        ],
+        "far": 100.0,
+        "fov": 0.9272952079772949,
+        "height": 8.0,
+        "near": 0.25,
+        "projection": 0,
+        "target": [
+          6.5625,
+          4.57421875,
+          -5.78125
+        ],
+        "up": [
+          0.0,
+          0.8662109375,
+          -0.5
+        ]
+      },
+      "frame": 96,
+      "graphicsDigest": 4913560234269716953,
+      "issues": [
+        {
+          "alternatives": [],
+          "asset": "",
+          "code": "object.position",
+          "evidence": [],
+          "expected": "",
+          "frame": 96,
+          "hypothesis": false,
+          "observed": "",
+          "rule": "",
+          "severity": 2,
+          "source": "6",
+          "subsystem": "reconstruction",
+          "summary": "Position exceeds authored world-space tolerance"
+        },
+        {
+          "alternatives": [],
+          "asset": "",
+          "code": "camera.projected-position",
+          "evidence": [],
+          "expected": "",
+          "frame": 96,
+          "hypothesis": false,
+          "observed": "",
+          "rule": "",
+          "severity": 2,
+          "source": "",
+          "subsystem": "camera",
+          "summary": "Projected alignment exceeds normalized viewport threshold"
+        }
+      ],
+      "memoryDigest": 16504884465070802447,
+      "metrics": [
+        {
+          "name": "memory.working-set",
+          "reference": "current process including emulator/driver; not isolated diagnostic overhead",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 775127040.0
+        },
+        {
+          "name": "memory.private-bytes",
+          "reference": "current process private commit",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 1305686016.0
+        },
+        {
+          "name": "geometry.source-primitives",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 84.0
+        },
+        {
+          "name": "geometry.unsupported",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "geometry.invalid",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "memory.accounted",
+          "reference": "captured payload accounting; excludes allocator/emulator RSS",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 5904.0
+        },
+        {
+          "name": "gpu.targets",
+          "reference": "renderer-reported targets; not total driver allocation",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 33816576.0
+        },
+        {
+          "name": "memory.mapping.telemetry-version",
+          "reference": "declared region/bank/encoding; not an inferred root cause",
+          "unavailable": "",
+          "unit": "value",
+          "value": 1.0
+        },
+        {
+          "name": "detection.true-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 10.0
+        },
+        {
+          "name": "detection.false-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.false-negative",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.duplicates",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.precision",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "detection.recall",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "position.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 3.0
+        },
+        {
+          "name": "rotation.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "radians",
+          "value": 0.0
+        },
+        {
+          "name": "scale.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "geometry.bounds-maximum",
+          "reference": "explicit world bounds reference",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "world units",
+          "value": null
+        },
+        {
+          "name": "classification.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "direction.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.clock-error",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "seconds",
+          "value": null
+        },
+        {
+          "name": "camera.position-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "camera.projection-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "projection units",
+          "value": 0.0
+        },
+        {
+          "name": "position.normalized-viewport",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "viewport fraction",
+          "value": 0.14060240983963013
+        },
+        {
+          "name": "position.screen-pixels",
+          "reference": "normalized projection error scaled to the larger authored viewport dimension",
+          "unavailable": "",
+          "unit": "manifest viewport pixels",
+          "value": 44.99277114868164
+        },
+        {
+          "name": "replacement.missing-binding-sources",
+          "reference": "authored required source bindings",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.observed-clocks",
+          "reference": "actual sprite sampler playback metadata",
+          "unavailable": "",
+          "unit": "count",
+          "value": 2.0
+        },
+        {
+          "name": "animation.completed-one-shots",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.pose-reset-checks",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.identity-switches",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.duplicates-merges",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.lost",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.reacquired",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.ambiguous",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.maximum-duration",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "frames",
+          "value": 79.0
+        }
+      ],
+      "objects": [
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (1)",
+            "prop-material skipped: instance differs (1)",
+            "drone-replacement skipped: objectType differs (platform)",
+            "pilot-replacement skipped: objectType differs (platform)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            24.0,
+            0.5,
+            24.0
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 1,
+          "track": 1,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (2)",
+            "prop-material skipped: instance differs (2)",
+            "drone-replacement skipped: objectType differs (platform)",
+            "pilot-replacement skipped: objectType differs (platform)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            -12.0,
+            2.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            1.0,
+            4.0,
+            24.0
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 2,
+          "track": 2,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (3)",
+            "prop-material skipped: instance differs (3)",
+            "drone-replacement skipped: objectType differs (platform)",
+            "pilot-replacement skipped: objectType differs (platform)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            12.0,
+            2.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            1.0,
+            4.0,
+            24.0
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 3,
+          "track": 3,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (4)",
+            "prop-material skipped: instance differs (4)",
+            "drone-replacement skipped: objectType differs (platform)",
+            "pilot-replacement skipped: objectType differs (platform)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            0.0,
+            2.0,
+            12.0
+          ],
+          "rotation": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            24.0,
+            4.0,
+            1.0
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 4,
+          "track": 4,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (5)",
+            "prop-material skipped: instance differs (5)",
+            "drone-replacement skipped: objectType differs (platform)",
+            "pilot-replacement skipped: objectType differs (platform)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            3.0,
+            1.0,
+            2.0
+          ],
+          "rotation": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            4.0,
+            2.0,
+            4.0
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 5,
+          "track": 5,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (9)",
+            "prop-material skipped: instance differs (9)",
+            "drone-replacement skipped: objectType differs (crystal)",
+            "pilot-replacement skipped: objectType differs (crystal)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            3.0,
+            3.0,
+            2.0
+          ],
+          "rotation": [
+            0.0,
+            2.062605619430542,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            0.9926487803459167,
+            1.0,
+            0.9926487803459167
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 9,
+          "track": 9,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "modern-prop",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (10)",
+            "prop-material matched every required key and selector",
+            "drone-replacement skipped: objectType differs (other)",
+            "pilot-replacement skipped: objectType differs (other)",
+            "Appearance: material"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "material",
+          "nativeParts": 1,
+          "position": [
+            -4.0,
+            2.0,
+            -3.0
+          ],
+          "rotation": [
+            0.0,
+            1.0290318727493286,
+            0.0
+          ],
+          "rule": "prop-material",
+          "scale": [
+            1.9923330545425415,
+            2.0,
+            1.9923330545425415
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 10,
+          "track": 10,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "armor",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 matched every required key and selector",
+            "prop-material skipped: instance differs (6)",
+            "drone-replacement skipped: objectType differs (pilot)",
+            "pilot-replacement skipped: lower precedence",
+            "Appearance: mesh / armor"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "mesh",
+          "nativeParts": 0,
+          "position": [
+            9.5625,
+            4.57421875,
+            -5.78125
+          ],
+          "rotation": [
+            0.0,
+            1.5707963705062866,
+            0.0
+          ],
+          "rule": "instance-6",
+          "scale": [
+            0.699999988079071,
+            1.399999976158142,
+            0.699999988079071
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 6,
+          "track": 6,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "arenaPatrol",
+          "ambiguous": false,
+          "animationDuration": 0.335,
+          "animationFrame": 172,
+          "animationLoop": true,
+          "animationSeconds": 1.3037766062360638,
+          "animationTerminalFrame": 172,
+          "asset": "robots",
+          "bounds": [
+            [
+              -7.424795150756836,
+              -0.0635000467300415,
+              4.424034595489502
+            ],
+            [
+              -7.168954849243164,
+              1.2064999341964722,
+              5.575965881347656
+            ]
+          ],
+          "classification": null,
+          "clip": "walk",
+          "competing": [
+            "instance-6 skipped: instance differs (7)",
+            "prop-material skipped: instance differs (7)",
+            "drone-replacement matched every required key and selector",
+            "pilot-replacement skipped: objectType differs (drone)",
+            "Appearance: sprite / robots"
+          ],
+          "direction": 6,
+          "directionHysteresis": 0.05235987901687622,
+          "directions": 8,
+          "kind": "sprite",
+          "nativeParts": 0,
+          "position": [
+            -7.296875,
+            0.0,
+            5.0
+          ],
+          "rotation": [
+            0.0,
+            -3.1415927410125732,
+            0.0
+          ],
+          "rule": "drone-replacement",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            1.1799999475479126,
+            1.2699999809265137
+          ],
+          "source": 7,
+          "track": 7,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "arenaPatrol",
+          "ambiguous": false,
+          "animationDuration": 0.335,
+          "animationFrame": 168,
+          "animationLoop": true,
+          "animationSeconds": 1.3037766062360638,
+          "animationTerminalFrame": 168,
+          "asset": "robots",
+          "bounds": [
+            [
+              5.410431385040283,
+              -0.0635000467300415,
+              -6.647554874420166
+            ],
+            [
+              6.589568614959717,
+              1.2064999341964722,
+              -6.602444648742676
+            ]
+          ],
+          "classification": null,
+          "clip": "walk",
+          "competing": [
+            "instance-6 skipped: instance differs (8)",
+            "prop-material skipped: instance differs (8)",
+            "drone-replacement matched every required key and selector",
+            "pilot-replacement skipped: objectType differs (drone)",
+            "Appearance: sprite / robots"
+          ],
+          "direction": 4,
+          "directionHysteresis": 0.05235987901687622,
+          "directions": 8,
+          "kind": "sprite",
+          "nativeParts": 0,
+          "position": [
+            6.0,
+            0.0,
+            -6.625
+          ],
+          "rotation": [
+            0.0,
+            -3.1415927410125732,
+            0.0
+          ],
+          "rule": "drone-replacement",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            1.1799999475479126,
+            1.2699999809265137
+          ],
+          "source": 8,
+          "track": 8,
+          "visible": true,
+          "world": true
+        }
+      ],
+      "step": 96,
+      "videoDigest": 8145180087567571837
+    },
+    {
+      "camera": {
+        "eye": [
+          12.484375,
+          13.453125,
+          6.71875
+        ],
+        "far": 100.0,
+        "fov": 0.9272952079772949,
+        "height": 8.0,
+        "near": 0.25,
+        "projection": 0,
+        "target": [
+          6.5625,
+          5.453125,
+          -5.78125
+        ],
+        "up": [
+          -0.2138671875,
+          0.8662109375,
+          -0.451171875
+        ]
+      },
+      "frame": 112,
+      "graphicsDigest": 17684016454550809726,
+      "issues": [
+        {
+          "alternatives": [],
+          "asset": "",
+          "code": "object.position",
+          "evidence": [],
+          "expected": "",
+          "frame": 112,
+          "hypothesis": false,
+          "observed": "",
+          "rule": "",
+          "severity": 2,
+          "source": "6",
+          "subsystem": "reconstruction",
+          "summary": "Position exceeds authored world-space tolerance"
+        },
+        {
+          "alternatives": [],
+          "asset": "",
+          "code": "camera.projected-position",
+          "evidence": [],
+          "expected": "",
+          "frame": 112,
+          "hypothesis": false,
+          "observed": "",
+          "rule": "",
+          "severity": 2,
+          "source": "",
+          "subsystem": "camera",
+          "summary": "Projected alignment exceeds normalized viewport threshold"
+        }
+      ],
+      "memoryDigest": 11670652961255646866,
+      "metrics": [
+        {
+          "name": "memory.working-set",
+          "reference": "current process including emulator/driver; not isolated diagnostic overhead",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 775438336.0
+        },
+        {
+          "name": "memory.private-bytes",
+          "reference": "current process private commit",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 1306411008.0
+        },
+        {
+          "name": "geometry.source-primitives",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 108.0
+        },
+        {
+          "name": "geometry.unsupported",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "geometry.invalid",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "memory.accounted",
+          "reference": "captured payload accounting; excludes allocator/emulator RSS",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 5904.0
+        },
+        {
+          "name": "gpu.targets",
+          "reference": "renderer-reported targets; not total driver allocation",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 33816576.0
+        },
+        {
+          "name": "memory.mapping.telemetry-version",
+          "reference": "declared region/bank/encoding; not an inferred root cause",
+          "unavailable": "",
+          "unit": "value",
+          "value": 1.0
+        },
+        {
+          "name": "detection.true-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 10.0
+        },
+        {
+          "name": "detection.false-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.false-negative",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.duplicates",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.precision",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "detection.recall",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "position.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 3.0
+        },
+        {
+          "name": "rotation.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "radians",
+          "value": 0.0
+        },
+        {
+          "name": "scale.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "geometry.bounds-maximum",
+          "reference": "explicit world bounds reference",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "world units",
+          "value": null
+        },
+        {
+          "name": "classification.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "direction.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.clock-error",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "seconds",
+          "value": null
+        },
+        {
+          "name": "camera.position-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "camera.projection-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "projection units",
+          "value": 0.0
+        },
+        {
+          "name": "position.normalized-viewport",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "viewport fraction",
+          "value": 0.14345063781705067
+        },
+        {
+          "name": "position.screen-pixels",
+          "reference": "normalized projection error scaled to the larger authored viewport dimension",
+          "unavailable": "",
+          "unit": "manifest viewport pixels",
+          "value": 45.904204101456216
+        },
+        {
+          "name": "replacement.missing-binding-sources",
+          "reference": "authored required source bindings",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.observed-clocks",
+          "reference": "actual sprite sampler playback metadata",
+          "unavailable": "",
+          "unit": "count",
+          "value": 2.0
+        },
+        {
+          "name": "animation.completed-one-shots",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.pose-reset-checks",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.identity-switches",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.duplicates-merges",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.lost",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.reacquired",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.ambiguous",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.maximum-duration",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "frames",
+          "value": 95.0
+        }
+      ],
+      "objects": [
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (1)",
+            "prop-material skipped: instance differs (1)",
+            "drone-replacement skipped: objectType differs (platform)",
+            "pilot-replacement skipped: objectType differs (platform)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            24.0,
+            0.5,
+            24.0
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 1,
+          "track": 1,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (2)",
+            "prop-material skipped: instance differs (2)",
+            "drone-replacement skipped: objectType differs (platform)",
+            "pilot-replacement skipped: objectType differs (platform)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            -12.0,
+            2.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            1.0,
+            4.0,
+            24.0
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 2,
+          "track": 2,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (3)",
+            "prop-material skipped: instance differs (3)",
+            "drone-replacement skipped: objectType differs (platform)",
+            "pilot-replacement skipped: objectType differs (platform)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            12.0,
+            2.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            1.0,
+            4.0,
+            24.0
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 3,
+          "track": 3,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (4)",
+            "prop-material skipped: instance differs (4)",
+            "drone-replacement skipped: objectType differs (platform)",
+            "pilot-replacement skipped: objectType differs (platform)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            0.0,
+            2.0,
+            12.0
+          ],
+          "rotation": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            24.0,
+            4.0,
+            1.0
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 4,
+          "track": 4,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (5)",
+            "prop-material skipped: instance differs (5)",
+            "drone-replacement skipped: objectType differs (platform)",
+            "pilot-replacement skipped: objectType differs (platform)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            3.0,
+            1.0,
+            2.0
+          ],
+          "rotation": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            4.0,
+            2.0,
+            4.0
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 5,
+          "track": 5,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (9)",
+            "prop-material skipped: instance differs (9)",
+            "drone-replacement skipped: objectType differs (crystal)",
+            "pilot-replacement skipped: objectType differs (crystal)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            3.0,
+            3.0,
+            2.0
+          ],
+          "rotation": [
+            0.0,
+            2.5012362003326416,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            0.9937549233436584,
+            1.0,
+            0.9937549233436584
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 9,
+          "track": 9,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "modern-prop",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (10)",
+            "prop-material matched every required key and selector",
+            "drone-replacement skipped: objectType differs (other)",
+            "pilot-replacement skipped: objectType differs (other)",
+            "Appearance: material"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "material",
+          "nativeParts": 1,
+          "position": [
+            -4.0,
+            2.0,
+            -3.0
+          ],
+          "rotation": [
+            0.0,
+            1.2502833604812622,
+            0.0
+          ],
+          "rule": "prop-material",
+          "scale": [
+            1.9961893558502197,
+            2.0,
+            1.9961893558502197
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 10,
+          "track": 10,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "armor",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 matched every required key and selector",
+            "prop-material skipped: instance differs (6)",
+            "drone-replacement skipped: objectType differs (pilot)",
+            "pilot-replacement skipped: lower precedence",
+            "Appearance: mesh / armor"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "mesh",
+          "nativeParts": 0,
+          "position": [
+            9.5625,
+            5.453125,
+            -5.78125
+          ],
+          "rotation": [
+            0.0,
+            1.5707963705062866,
+            0.0
+          ],
+          "rule": "instance-6",
+          "scale": [
+            0.699999988079071,
+            1.399999976158142,
+            0.699999988079071
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 6,
+          "track": 6,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "arenaPatrol",
+          "ambiguous": false,
+          "animationDuration": 0.335,
+          "animationFrame": 172,
+          "animationLoop": true,
+          "animationSeconds": 1.5712179613614101,
+          "animationTerminalFrame": 172,
+          "asset": "robots",
+          "bounds": [
+            [
+              -7.838902950286865,
+              -0.0635000467300415,
+              4.412108898162842
+            ],
+            [
+              -7.739222049713135,
+              1.2064999341964722,
+              5.587891101837158
+            ]
+          ],
+          "classification": null,
+          "clip": "walk",
+          "competing": [
+            "instance-6 skipped: instance differs (7)",
+            "prop-material skipped: instance differs (7)",
+            "drone-replacement matched every required key and selector",
+            "pilot-replacement skipped: objectType differs (drone)",
+            "Appearance: sprite / robots"
+          ],
+          "direction": 6,
+          "directionHysteresis": 0.05235987901687622,
+          "directions": 8,
+          "kind": "sprite",
+          "nativeParts": 0,
+          "position": [
+            -7.7890625,
+            0.0,
+            5.0
+          ],
+          "rotation": [
+            0.0,
+            -3.1415927410125732,
+            0.0
+          ],
+          "rule": "drone-replacement",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            1.1799999475479126,
+            1.2699999809265137
+          ],
+          "source": 7,
+          "track": 7,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "arenaPatrol",
+          "ambiguous": false,
+          "animationDuration": 0.335,
+          "animationFrame": 168,
+          "animationLoop": true,
+          "animationSeconds": 1.5712179613614101,
+          "animationTerminalFrame": 168,
+          "asset": "robots",
+          "bounds": [
+            [
+              5.465275287628174,
+              -0.0635000467300415,
+              -7.436837673187256
+            ],
+            [
+              6.534724712371826,
+              1.2064999341964722,
+              -6.938161849975586
+            ]
+          ],
+          "classification": null,
+          "clip": "walk",
+          "competing": [
+            "instance-6 skipped: instance differs (8)",
+            "prop-material skipped: instance differs (8)",
+            "drone-replacement matched every required key and selector",
+            "pilot-replacement skipped: objectType differs (drone)",
+            "Appearance: sprite / robots"
+          ],
+          "direction": 4,
+          "directionHysteresis": 0.05235987901687622,
+          "directions": 8,
+          "kind": "sprite",
+          "nativeParts": 0,
+          "position": [
+            6.0,
+            0.0,
+            -7.1875
+          ],
+          "rotation": [
+            0.0,
+            -3.1415927410125732,
+            0.0
+          ],
+          "rule": "drone-replacement",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            1.1799999475479126,
+            1.2699999809265137
+          ],
+          "source": 8,
+          "track": 8,
+          "visible": true,
+          "world": true
+        }
+      ],
+      "step": 112,
+      "videoDigest": 1520997923466558997
+    },
+    {
+      "camera": {
+        "eye": [
+          19.59375,
+          9.546875,
+          -1.109375
+        ],
+        "far": 100.0,
+        "fov": 0.9272952079772949,
+        "height": 8.0,
+        "near": 0.25,
+        "projection": 0,
+        "target": [
+          6.5625,
+          1.546875,
+          -5.78125
+        ],
+        "up": [
+          -0.4697265625,
+          0.8662109375,
+          -0.1689453125
+        ]
+      },
+      "frame": 144,
+      "graphicsDigest": 16848482827417717801,
+      "issues": [
+        {
+          "alternatives": [],
+          "asset": "",
+          "code": "object.position",
+          "evidence": [],
+          "expected": "",
+          "frame": 144,
+          "hypothesis": false,
+          "observed": "",
+          "rule": "",
+          "severity": 2,
+          "source": "6",
+          "subsystem": "reconstruction",
+          "summary": "Position exceeds authored world-space tolerance"
+        },
+        {
+          "alternatives": [],
+          "asset": "",
+          "code": "camera.projected-position",
+          "evidence": [],
+          "expected": "",
+          "frame": 144,
+          "hypothesis": false,
+          "observed": "",
+          "rule": "",
+          "severity": 2,
+          "source": "",
+          "subsystem": "camera",
+          "summary": "Projected alignment exceeds normalized viewport threshold"
+        }
+      ],
+      "memoryDigest": 13447460936015867211,
+      "metrics": [
+        {
+          "name": "memory.working-set",
+          "reference": "current process including emulator/driver; not isolated diagnostic overhead",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 775450624.0
+        },
+        {
+          "name": "memory.private-bytes",
+          "reference": "current process private commit",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 1306411008.0
+        },
+        {
+          "name": "geometry.source-primitives",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 126.0
+        },
+        {
+          "name": "geometry.unsupported",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "geometry.invalid",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "memory.accounted",
+          "reference": "captured payload accounting; excludes allocator/emulator RSS",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 5904.0
+        },
+        {
+          "name": "gpu.targets",
+          "reference": "renderer-reported targets; not total driver allocation",
+          "unavailable": "",
+          "unit": "bytes",
+          "value": 33816576.0
+        },
+        {
+          "name": "memory.mapping.telemetry-version",
+          "reference": "declared region/bank/encoding; not an inferred root cause",
+          "unavailable": "",
+          "unit": "value",
+          "value": 1.0
+        },
+        {
+          "name": "detection.true-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 10.0
+        },
+        {
+          "name": "detection.false-positive",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.false-negative",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.duplicates",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "detection.precision",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "detection.recall",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "name": "position.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 3.0
+        },
+        {
+          "name": "rotation.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "radians",
+          "value": 0.0
+        },
+        {
+          "name": "scale.maximum",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "geometry.bounds-maximum",
+          "reference": "explicit world bounds reference",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "world units",
+          "value": null
+        },
+        {
+          "name": "classification.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "direction.incorrect",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "name": "animation.clock-error",
+          "reference": "verified source observation",
+          "unavailable": "Reference/observation unavailable",
+          "unit": "seconds",
+          "value": null
+        },
+        {
+          "name": "camera.position-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "world units",
+          "value": 0.0
+        },
+        {
+          "name": "camera.projection-error",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "projection units",
+          "value": 0.0
+        },
+        {
+          "name": "position.normalized-viewport",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "viewport fraction",
+          "value": 0.11842435354205803
+        },
+        {
+          "name": "position.screen-pixels",
+          "reference": "normalized projection error scaled to the larger authored viewport dimension",
+          "unavailable": "",
+          "unit": "manifest viewport pixels",
+          "value": 37.89579313345857
+        },
+        {
+          "name": "replacement.missing-binding-sources",
+          "reference": "authored required source bindings",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.observed-clocks",
+          "reference": "actual sprite sampler playback metadata",
+          "unavailable": "",
+          "unit": "count",
+          "value": 2.0
+        },
+        {
+          "name": "animation.completed-one-shots",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "animation.pose-reset-checks",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.identity-switches",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.duplicates-merges",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.lost",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.reacquired",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.ambiguous",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "count",
+          "value": 0.0
+        },
+        {
+          "name": "tracking.maximum-duration",
+          "reference": "verified source observation",
+          "unavailable": "",
+          "unit": "frames",
+          "value": 127.0
+        }
+      ],
+      "objects": [
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (1)",
+            "prop-material skipped: instance differs (1)",
+            "drone-replacement skipped: objectType differs (platform)",
+            "pilot-replacement skipped: objectType differs (platform)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            24.0,
+            0.5,
+            24.0
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 1,
+          "track": 1,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (2)",
+            "prop-material skipped: instance differs (2)",
+            "drone-replacement skipped: objectType differs (platform)",
+            "pilot-replacement skipped: objectType differs (platform)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            -12.0,
+            2.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            1.0,
+            4.0,
+            24.0
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 2,
+          "track": 2,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (3)",
+            "prop-material skipped: instance differs (3)",
+            "drone-replacement skipped: objectType differs (platform)",
+            "pilot-replacement skipped: objectType differs (platform)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            12.0,
+            2.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            1.0,
+            4.0,
+            24.0
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 3,
+          "track": 3,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (4)",
+            "prop-material skipped: instance differs (4)",
+            "drone-replacement skipped: objectType differs (platform)",
+            "pilot-replacement skipped: objectType differs (platform)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            0.0,
+            2.0,
+            12.0
+          ],
+          "rotation": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            24.0,
+            4.0,
+            1.0
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 4,
+          "track": 4,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (5)",
+            "prop-material skipped: instance differs (5)",
+            "drone-replacement skipped: objectType differs (platform)",
+            "pilot-replacement skipped: objectType differs (platform)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            3.0,
+            1.0,
+            2.0
+          ],
+          "rotation": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            4.0,
+            2.0,
+            4.0
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 5,
+          "track": 5,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (9)",
+            "prop-material skipped: instance differs (9)",
+            "drone-replacement skipped: objectType differs (crystal)",
+            "pilot-replacement skipped: objectType differs (crystal)",
+            "Fallback: original"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "native",
+          "nativeParts": 1,
+          "position": [
+            3.0,
+            3.0,
+            2.0
+          ],
+          "rotation": [
+            0.0,
+            -2.991926670074463,
+            0.0
+          ],
+          "rule": "",
+          "scale": [
+            0.9955037832260132,
+            1.0,
+            0.9955037832260132
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 9,
+          "track": 9,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "modern-prop",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 skipped: instance differs (10)",
+            "prop-material matched every required key and selector",
+            "drone-replacement skipped: objectType differs (other)",
+            "pilot-replacement skipped: objectType differs (other)",
+            "Appearance: material"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "material",
+          "nativeParts": 1,
+          "position": [
+            -4.0,
+            2.0,
+            -3.0
+          ],
+          "rotation": [
+            0.0,
+            1.645168662071228,
+            0.0
+          ],
+          "rule": "prop-material",
+          "scale": [
+            1.99770987033844,
+            2.0,
+            1.99770987033844
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 10,
+          "track": 10,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "",
+          "ambiguous": false,
+          "animationDuration": null,
+          "animationFrame": 0,
+          "animationLoop": null,
+          "animationSeconds": null,
+          "animationTerminalFrame": 0,
+          "asset": "armor",
+          "bounds": null,
+          "classification": null,
+          "clip": "",
+          "competing": [
+            "instance-6 matched every required key and selector",
+            "prop-material skipped: instance differs (6)",
+            "drone-replacement skipped: objectType differs (pilot)",
+            "pilot-replacement skipped: lower precedence",
+            "Appearance: mesh / armor"
+          ],
+          "direction": 0,
+          "directionHysteresis": 0.0,
+          "directions": 1,
+          "kind": "mesh",
+          "nativeParts": 0,
+          "position": [
+            9.5625,
+            1.546875,
+            -5.78125
+          ],
+          "rotation": [
+            0.0,
+            1.5707963705062866,
+            0.0
+          ],
+          "rule": "instance-6",
+          "scale": [
+            0.699999988079071,
+            1.399999976158142,
+            0.699999988079071
+          ],
+          "size": [
+            0.0,
+            0.0
+          ],
+          "source": 6,
+          "track": 6,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "arenaPatrol",
+          "ambiguous": false,
+          "animationDuration": 0.335,
+          "animationFrame": 140,
+          "animationLoop": true,
+          "animationSeconds": 2.1061006716121033,
+          "animationTerminalFrame": 172,
+          "asset": "robots",
+          "bounds": [
+            [
+              -8.788741111755371,
+              -0.0635000467300415,
+              4.423324108123779
+            ],
+            [
+              -8.539384841918945,
+              1.2064999341964722,
+              5.576676368713379
+            ]
+          ],
+          "classification": null,
+          "clip": "walk",
+          "competing": [
+            "instance-6 skipped: instance differs (7)",
+            "prop-material skipped: instance differs (7)",
+            "drone-replacement matched every required key and selector",
+            "pilot-replacement skipped: objectType differs (drone)",
+            "Appearance: sprite / robots"
+          ],
+          "direction": 6,
+          "directionHysteresis": 0.05235987901687622,
+          "directions": 8,
+          "kind": "sprite",
+          "nativeParts": 0,
+          "position": [
+            -8.6640625,
+            0.0,
+            5.0
+          ],
+          "rotation": [
+            0.0,
+            -3.1415927410125732,
+            0.0
+          ],
+          "rule": "drone-replacement",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            1.1799999475479126,
+            1.2699999809265137
+          ],
+          "source": 7,
+          "track": 7,
+          "visible": true,
+          "world": true
+        },
+        {
+          "actor": "arenaPatrol",
+          "ambiguous": false,
+          "animationDuration": 0.335,
+          "animationFrame": 138,
+          "animationLoop": true,
+          "animationSeconds": 2.1061006716121033,
+          "animationTerminalFrame": 170,
+          "asset": "robots",
+          "bounds": [
+            [
+              5.727518081665039,
+              -0.0635000467300415,
+              -8.710809707641602
+            ],
+            [
+              6.272482395172119,
+              1.2064999341964722,
+              -7.66418981552124
+            ]
+          ],
+          "classification": null,
+          "clip": "walk",
+          "competing": [
+            "instance-6 skipped: instance differs (8)",
+            "prop-material skipped: instance differs (8)",
+            "drone-replacement matched every required key and selector",
+            "pilot-replacement skipped: objectType differs (drone)",
+            "Appearance: sprite / robots"
+          ],
+          "direction": 5,
+          "directionHysteresis": 0.05235987901687622,
+          "directions": 8,
+          "kind": "sprite",
+          "nativeParts": 0,
+          "position": [
+            6.0,
+            0.0,
+            -8.1875
+          ],
+          "rotation": [
+            0.0,
+            -3.1415927410125732,
+            0.0
+          ],
+          "rule": "drone-replacement",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            1.1799999475479126,
+            1.2699999809265137
+          ],
+          "source": 8,
+          "track": 8,
+          "visible": true,
+          "world": true
+        }
+      ],
+      "step": 144,
+      "videoDigest": 16740277752459245533
+    }
+  ],
+  "compared": 0,
+  "configuration": "default-no-save-data",
+  "dateUtc": "2026-11-19T16:18:47Z",
+  "environment": {
+    "build": "0.13.0-Release",
+    "configuration": "default-no-save-data; mode=replacement; viewport=320x240; extraction=on",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700KF; logical processors 24",
+    "driver": "Vulkan encoded driver version 2584608768",
+    "git": "2da26febb648c237e2882bbd3820e539a2f95258",
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "hardwareRendering": true,
+    "os": "Windows NT 10.0.26200",
+    "renderer": "Vulkan",
+    "validation": false
+  },
+  "executed": 144,
+  "firstDivergence": null,
+  "format": "mrr-compatibility-report",
+  "gameProfile": "n64-demo",
+  "gameRevision": "fnv64:18191035868866797544",
+  "id": "acceptance-b-wrong-1795105127134-6",
+  "initial": "cold-load",
+  "issues": [
+    {
+      "alternatives": [],
+      "asset": "",
+      "code": "graphics.source-fallback",
+      "evidence": [],
+      "expected": "",
+      "frame": 1,
+      "hypothesis": false,
+      "observed": "",
+      "rule": "",
+      "severity": 0,
+      "source": "",
+      "subsystem": "extraction",
+      "summary": "No completed N64 graphics packet"
+    },
+    {
+      "alternatives": [],
+      "asset": "",
+      "code": "graphics.source-fallback",
+      "evidence": [],
+      "expected": "",
+      "frame": 2,
+      "hypothesis": false,
+      "observed": "",
+      "rule": "",
+      "severity": 0,
+      "source": "",
+      "subsystem": "extraction",
+      "summary": "No completed N64 graphics packet"
+    },
+    {
+      "alternatives": [],
+      "asset": "",
+      "code": "graphics.source-fallback",
+      "evidence": [],
+      "expected": "",
+      "frame": 3,
+      "hypothesis": false,
+      "observed": "",
+      "rule": "",
+      "severity": 0,
+      "source": "",
+      "subsystem": "extraction",
+      "summary": "No completed N64 graphics packet"
+    },
+    {
+      "alternatives": [],
+      "asset": "",
+      "code": "graphics.source-fallback",
+      "evidence": [],
+      "expected": "",
+      "frame": 4,
+      "hypothesis": false,
+      "observed": "",
+      "rule": "",
+      "severity": 0,
+      "source": "",
+      "subsystem": "extraction",
+      "summary": "No completed N64 graphics packet"
+    },
+    {
+      "alternatives": [],
+      "asset": "",
+      "code": "graphics.source-fallback",
+      "evidence": [],
+      "expected": "",
+      "frame": 5,
+      "hypothesis": false,
+      "observed": "",
+      "rule": "",
+      "severity": 0,
+      "source": "",
+      "subsystem": "extraction",
+      "summary": "No completed N64 graphics packet"
+    },
+    {
+      "alternatives": [],
+      "asset": "",
+      "code": "graphics.source-fallback",
+      "evidence": [],
+      "expected": "",
+      "frame": 6,
+      "hypothesis": false,
+      "observed": "",
+      "rule": "",
+      "severity": 0,
+      "source": "",
+      "subsystem": "extraction",
+      "summary": "No completed N64 graphics packet"
+    },
+    {
+      "alternatives": [],
+      "asset": "",
+      "code": "graphics.source-fallback",
+      "evidence": [],
+      "expected": "",
+      "frame": 7,
+      "hypothesis": false,
+      "observed": "",
+      "rule": "",
+      "severity": 0,
+      "source": "",
+      "subsystem": "extraction",
+      "summary": "No completed N64 graphics packet"
+    },
+    {
+      "alternatives": [],
+      "asset": "",
+      "code": "graphics.source-fallback",
+      "evidence": [],
+      "expected": "",
+      "frame": 8,
+      "hypothesis": false,
+      "observed": "",
+      "rule": "",
+      "severity": 0,
+      "source": "",
+      "subsystem": "extraction",
+      "summary": "No completed N64 graphics packet"
+    },
+    {
+      "alternatives": [],
+      "asset": "",
+      "code": "graphics.source-fallback",
+      "evidence": [],
+      "expected": "",
+      "frame": 9,
+      "hypothesis": false,
+      "observed": "",
+      "rule": "",
+      "severity": 0,
+      "source": "",
+      "subsystem": "extraction",
+      "summary": "No completed N64 graphics packet"
+    },
+    {
+      "alternatives": [],
+      "asset": "",
+      "code": "graphics.source-fallback",
+      "evidence": [],
+      "expected": "",
+      "frame": 10,
+      "hypothesis": false,
+      "observed": "",
+      "rule": "",
+      "severity": 0,
+      "source": "",
+      "subsystem": "extraction",
+      "summary": "No completed N64 graphics packet"
+    },
+    {
+      "alternatives": [],
+      "asset": "",
+      "code": "graphics.source-fallback",
+      "evidence": [],
+      "expected": "",
+      "frame": 11,
+      "hypothesis": false,
+      "observed": "",
+      "rule": "",
+      "severity": 0,
+      "source": "",
+      "subsystem": "extraction",
+      "summary": "No completed N64 graphics packet"
+    },
+    {
+      "alternatives": [],
+      "asset": "",
+      "code": "graphics.source-fallback",
+      "evidence": [],
+      "expected": "",
+      "frame": 12,
+      "hypothesis": false,
+      "observed": "",
+      "rule": "",
+      "severity": 0,
+      "source": "",
+      "subsystem": "extraction",
+      "summary": "No completed N64 graphics packet"
+    },
+    {
+      "alternatives": [],
+      "asset": "",
+      "code": "graphics.source-fallback",
+      "evidence": [],
+      "expected": "",
+      "frame": 13,
+      "hypothesis": false,
+      "observed": "",
+      "rule": "",
+      "severity": 0,
+      "source": "",
+      "subsystem": "extraction",
+      "summary": "No completed N64 graphics packet"
+    },
+    {
+      "alternatives": [],
+      "asset": "",
+      "code": "graphics.source-fallback",
+      "evidence": [],
+      "expected": "",
+      "frame": 14,
+      "hypothesis": false,
+      "observed": "",
+      "rule": "",
+      "severity": 0,
+      "source": "",
+      "subsystem": "extraction",
+      "summary": "No completed N64 graphics packet"
+    },
+    {
+      "alternatives": [],
+      "asset": "",
+      "code": "graphics.source-fallback",
+      "evidence": [],
+      "expected": "",
+      "frame": 15,
+      "hypothesis": false,
+      "observed": "",
+      "rule": "",
+      "severity": 0,
+      "source": "",
+      "subsystem": "extraction",
+      "summary": "No completed N64 graphics packet"
+    },
+    {
+      "alternatives": [],
+      "asset": "",
+      "code": "graphics.source-fallback",
+      "evidence": [],
+      "expected": "",
+      "frame": 16,
+      "hypothesis": false,
+      "observed": "",
+      "rule": "",
+      "severity": 0,
+      "source": "",
+      "subsystem": "extraction",
+      "summary": "No completed N64 graphics packet"
+    },
+    {
+      "alternatives": [],
+      "asset": "",
+      "code": "graphics.source-fallback",
+      "evidence": [],
+      "expected": "",
+      "frame": 17,
+      "hypothesis": false,
+      "observed": "",
+      "rule": "",
+      "severity": 0,
+      "source": "",
+      "subsystem": "extraction",
+      "summary": "Unsupported RSP microcode; captured RDP primitives have screen-space provenance"
+    }
+  ],
+  "limitations": [
+    "Initialization uses the adapter's actual cold-load/reset path; no portable save-state API is available",
+    "Native RAM can be withheld during boot; absent bytes are recorded as unavailable, and repeat equality covers only available observations in the declared window",
+    "Emulator commit identifies the declared build pin; the recorded on-disk DLL SHA-256 distinguishes local binaries but does not attest their source build",
+    "Report hardware fields are unavailable where the renderer/platform does not expose them",
+    "N64 verified world interpretation is limited to recognized graphics protocols; unknown microcode retains native output",
+    "Isolated BUILD_TESTING profile-copy example; not a production profile. Pixels and RAM bytes omitted from this published metadata example."
+  ],
+  "manifest": {
+    "allowSourceFallback": true,
+    "backend": "ares",
+    "backendBinaryDigest": "",
+    "backendCommit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+    "backendVersion": "v148",
+    "bindings": [
+      {
+        "actor": "",
+        "asset": "armor",
+        "clip": "",
+        "feet": false,
+        "kind": "mesh",
+        "object": 6,
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "required": true,
+        "rule": "",
+        "scale": 0.699999988079071,
+        "suppressOriginal": true,
+        "type": null
+      }
+    ],
+    "cameraFov": null,
+    "cameraHeight": null,
+    "cameraOffset": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "cameraProjection": 0,
+    "captureImages": true,
+    "checkpoints": [
+      81,
+      96,
+      112,
+      144
+    ],
+    "compareGraphics": true,
+    "compareMemory": true,
+    "compareVideo": false,
+    "comparisonReason": "",
+    "comparisonStart": 1,
+    "configuration": "default-no-save-data",
+    "content": "",
+    "contentFormat": "",
+    "extraction": true,
+    "format": "mrr-compatibility-test",
+    "gameProfile": "n64-demo",
+    "gameRevision": "",
+    "height": 240,
+    "id": "acceptance-b-wrong",
+    "initial": "cold-load",
+    "inputs": [
+      {
+        "frames": 6,
+        "input": {
+          "analogX": 0.30000001192092896,
+          "analogY": 0.20000000298023224,
+          "attackPressed": false,
+          "cameraDown": false,
+          "cameraLeft": false,
+          "cameraRight": false,
+          "cameraUp": false,
+          "down": false,
+          "faceX": false,
+          "faceY": false,
+          "interactPressed": false,
+          "jumpPressed": false,
+          "left": false,
+          "moveX": 0.0,
+          "moveZ": 0.0,
+          "primary": true,
+          "right": true,
+          "run": false,
+          "secondary": false,
+          "select": false,
+          "shootPressed": false,
+          "shoulderL": false,
+          "shoulderR": false,
+          "spawnEnemyPressed": false,
+          "start": false,
+          "tertiary": false,
+          "triggerL2": false,
+          "triggerR2": false,
+          "triggerZ": false,
+          "up": true
+        },
+        "label": ""
+      },
+      {
+        "frames": 10,
+        "input": {
+          "analogX": 0.30000001192092896,
+          "analogY": 0.20000000298023224,
+          "attackPressed": false,
+          "cameraDown": false,
+          "cameraLeft": false,
+          "cameraRight": false,
+          "cameraUp": false,
+          "down": false,
+          "faceX": false,
+          "faceY": false,
+          "interactPressed": false,
+          "jumpPressed": false,
+          "left": false,
+          "moveX": 0.0,
+          "moveZ": 0.0,
+          "primary": false,
+          "right": true,
+          "run": false,
+          "secondary": false,
+          "select": false,
+          "shootPressed": false,
+          "shoulderL": false,
+          "shoulderR": false,
+          "spawnEnemyPressed": false,
+          "start": false,
+          "tertiary": false,
+          "triggerL2": false,
+          "triggerR2": false,
+          "triggerZ": false,
+          "up": true
+        },
+        "label": ""
+      },
+      {
+        "frames": 48,
+        "input": {
+          "analogX": 0.0,
+          "analogY": 0.0,
+          "attackPressed": false,
+          "cameraDown": false,
+          "cameraLeft": false,
+          "cameraRight": true,
+          "cameraUp": false,
+          "down": false,
+          "faceX": false,
+          "faceY": false,
+          "interactPressed": false,
+          "jumpPressed": false,
+          "left": false,
+          "moveX": 0.0,
+          "moveZ": 0.0,
+          "primary": false,
+          "right": false,
+          "run": false,
+          "secondary": false,
+          "select": false,
+          "shootPressed": false,
+          "shoulderL": false,
+          "shoulderR": false,
+          "spawnEnemyPressed": false,
+          "start": false,
+          "tertiary": false,
+          "triggerL2": false,
+          "triggerR2": false,
+          "triggerZ": false,
+          "up": false
+        },
+        "label": ""
+      }
+    ],
+    "memory": [
+      {
+        "bank": null,
+        "offset": 4096,
+        "region": "rdram",
+        "size": 1024
+      }
+    ],
+    "memoryRules": [
+      {
+        "encoding": {
+          "bias": 0.0,
+          "fractionalBits": 0,
+          "kind": 0,
+          "mask": 18446744073709551615,
+          "order": "big",
+          "scale": 1.0,
+          "shift": 0,
+          "signed": false,
+          "width": 4
+        },
+        "enumeration": [
+          1.0
+        ],
+        "id": "telemetry-version",
+        "location": {
+          "bank": null,
+          "offset": 4100,
+          "region": "rdram"
+        },
+        "maximum": null,
+        "maximumDelta": null,
+        "minimum": null,
+        "pointers": [],
+        "signature": null,
+        "signatureBytes": 0,
+        "strict": true
+      }
+    ],
+    "mode": "replacement",
+    "notes": "Original MIT fixture. Source state is the reference; authored camera offsets are independent expectations, not pixel equality for modern replacements. Native GPU framebuffer hashes are recorded but excluded from cross-configuration equality; compare selected RAM and graphics observations. World interpretation retains original protocol/metadata limits.",
+    "performance": [
+      {
+        "absoluteBytes": 0.0,
+        "absoluteMs": 1.0,
+        "minimumSamples": 32,
+        "relative": 0.5,
+        "stage": "emulation",
+        "unit": "ms"
+      },
+      {
+        "absoluteBytes": 0.0,
+        "absoluteMs": 0.5,
+        "minimumSamples": 32,
+        "relative": 0.75,
+        "stage": "diagnostics-wall",
+        "unit": "ms"
+      },
+      {
+        "absoluteBytes": 67108864.0,
+        "absoluteMs": 0.0,
+        "minimumSamples": 32,
+        "relative": 0.25,
+        "stage": "memory.private-bytes",
+        "unit": "bytes"
+      },
+      {
+        "absoluteBytes": 0.0,
+        "absoluteMs": 1.0,
+        "minimumSamples": 32,
+        "relative": 0.5,
+        "stage": "gpu-frame",
+        "unit": "ms"
+      }
+    ],
+    "references": [],
+    "repeat": 1,
+    "requireDeterminism": true,
+    "required": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "sha256": "88e9918ce849728b877b6a509b8ef60f23346d69a14304d15e42868a00e188d2",
+    "system": "n64",
+    "title": "n64-demo original homebrew movement/camera scenario",
+    "tolerances": {
+      "animationSeconds": 0.025,
+      "camera": 0.02,
+      "imageMean": 0.0,
+      "maxMovement": 1000.0,
+      "normalizedPosition": 0.01,
+      "position": 0.02,
+      "rotation": 0.02,
+      "scale": 0.02
+    },
+    "version": 1,
+    "visualProfile": "m13-b-wrong",
+    "visualRevision": "",
+    "warmup": 80,
+    "width": 320
+  },
+  "memoryBytes": {
+    "gpu.targets": {
+      "median": 33816576.0,
+      "p95": 33816576.0,
+      "p99": 33816576.0,
+      "samples": 64
+    },
+    "memory.accounted": {
+      "median": 5904.0,
+      "p95": 5904.0,
+      "p99": 5904.0,
+      "samples": 64
+    },
+    "memory.private-bytes": {
+      "median": 1306411008.0,
+      "p95": 1306411008.0,
+      "p99": 1306411008.0,
+      "samples": 64
+    },
+    "memory.working-set": {
+      "median": 775438336.0,
+      "p95": 775450624.0,
+      "p99": 775450624.0,
+      "samples": 64
+    }
+  },
+  "observationsIncluded": true,
+  "outcome": 2,
+  "planned": 144,
+  "repetition": 1,
+  "scenario": "acceptance-b-wrong",
+  "sha256": "88e9918ce849728b877b6a509b8ef60f23346d69a14304d15e42868a00e188d2",
+  "stages": [
+    {
+      "evidence": [
+        "checkpoint 81 / source frame 81",
+        "checkpoint 96 / source frame 96",
+        "checkpoint 112 / source frame 112",
+        "checkpoint 144 / source frame 144"
+      ],
+      "limitations": [],
+      "scenarios": [
+        "acceptance-b-wrong"
+      ],
+      "status": 4
+    },
+    {
+      "evidence": [
+        "checkpoint 81 / source frame 81",
+        "checkpoint 96 / source frame 96",
+        "checkpoint 112 / source frame 112",
+        "checkpoint 144 / source frame 144"
+      ],
+      "limitations": [],
+      "scenarios": [
+        "acceptance-b-wrong"
+      ],
+      "status": 4
+    },
+    {
+      "evidence": [
+        "checkpoint 81 / source frame 81",
+        "checkpoint 96 / source frame 96",
+        "checkpoint 112 / source frame 112",
+        "checkpoint 144 / source frame 144"
+      ],
+      "limitations": [],
+      "scenarios": [
+        "acceptance-b-wrong"
+      ],
+      "status": 4
+    },
+    {
+      "evidence": [
+        "checkpoint 81 / source frame 81",
+        "checkpoint 96 / source frame 96",
+        "checkpoint 112 / source frame 112",
+        "checkpoint 144 / source frame 144"
+      ],
+      "limitations": [],
+      "scenarios": [
+        "acceptance-b-wrong"
+      ],
+      "status": 5
+    },
+    {
+      "evidence": [
+        "checkpoint 81 / source frame 81",
+        "checkpoint 96 / source frame 96",
+        "checkpoint 112 / source frame 112",
+        "checkpoint 144 / source frame 144"
+      ],
+      "limitations": [],
+      "scenarios": [
+        "acceptance-b-wrong"
+      ],
+      "status": 4
+    },
+    {
+      "evidence": [
+        "checkpoint 81 / source frame 81",
+        "checkpoint 96 / source frame 96",
+        "checkpoint 112 / source frame 112",
+        "checkpoint 144 / source frame 144"
+      ],
+      "limitations": [],
+      "scenarios": [
+        "acceptance-b-wrong"
+      ],
+      "status": 5
+    }
+  ],
+  "system": "n64",
+  "timingsMs": {
+    "asset-mapping": {
+      "median": 0.015000000000000001,
+      "p95": 0.018000000000000002,
+      "p99": 0.02,
+      "samples": 64
+    },
+    "decoding": {
+      "median": 0.0318,
+      "p95": 0.0412,
+      "p99": 0.0583,
+      "samples": 64
+    },
+    "diagnostics-wall": {
+      "median": 0.0139,
+      "p95": 0.1561,
+      "p99": 0.234,
+      "samples": 64
+    },
+    "emulation": {
+      "median": 12.5744,
+      "p95": 13.3854,
+      "p99": 13.4984,
+      "samples": 64
+    },
+    "extraction": {
+      "median": 0.0713,
+      "p95": 0.0896,
+      "p99": 0.1347,
+      "samples": 64
+    },
+    "gpu-frame": {
+      "median": 0.142624,
+      "p95": 0.17104,
+      "p99": 0.234272,
+      "samples": 64
+    },
+    "memory": {
+      "median": 0.2358,
+      "p95": 0.2489,
+      "p99": 0.2678,
+      "samples": 64
+    },
+    "native-audio": {
+      "median": 0.0129,
+      "p95": 0.0146,
+      "p99": 0.0173,
+      "samples": 64
+    },
+    "native-core": {
+      "median": 11.866,
+      "p95": 12.5977,
+      "p99": 12.7035,
+      "samples": 64
+    },
+    "native-pixels": {
+      "median": 0.0533,
+      "p95": 0.0589,
+      "p99": 0.0687,
+      "samples": 64
+    },
+    "native-snapshot": {
+      "median": 0.6311,
+      "p95": 0.6863,
+      "p99": 0.766,
+      "samples": 64
+    },
+    "reconstruction": {
+      "median": 0.0002,
+      "p95": 0.0003,
+      "p99": 0.0004,
+      "samples": 64
+    },
+    "render-wall": {
+      "median": 0.1863,
+      "p95": 10.5594,
+      "p99": 10.8394,
+      "samples": 64
+    },
+    "scene": {
+      "median": 0.0822,
+      "p95": 0.0948,
+      "p99": 0.144,
+      "samples": 64
+    },
+    "total-wall": {
+      "median": 13.3102,
+      "p95": 22.8258,
+      "p99": 24.6027,
+      "samples": 64
+    },
+    "tracking": {
+      "median": 0.0061,
+      "p95": 0.0069,
+      "p99": 0.0108,
+      "samples": 64
+    },
+    "vulkan-preparation": {
+      "median": 0.0093,
+      "p95": 0.0111,
+      "p99": 0.0132,
+      "samples": 64
+    }
+  },
+  "version": 1,
+  "visualProfile": "m13-b-wrong",
+  "visualRevision": "fnv64:2483461375290236113"
+}

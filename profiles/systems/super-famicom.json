@@ -1,0 +1,106 @@
+{
+  "type": "system",
+  "version": 1,
+  "id": "super-famicom",
+  "name": "Super Famicom (NTSC)",
+  "backend": "ares",
+  "coordinates": {
+    "up": "y",
+    "handedness": "right",
+    "units": 1
+  },
+  "nativeResolution": [
+    256,
+    224
+  ],
+  "nativeHz": 60.098478,
+  "capabilities": [
+    {
+      "key": "scene",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    },
+    {
+      "key": "objectType",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    },
+    {
+      "key": "actorKind",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    },
+    {
+      "key": "instance",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    },
+    {
+      "key": "sprite",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    },
+    {
+      "key": "texture",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    },
+    {
+      "key": "tile",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    },
+    {
+      "key": "group",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    },
+    {
+      "key": "layer",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    },
+    {
+      "key": "animation",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    },
+    {
+      "key": "geometry",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    }
+  ],
+  "memoryRegions": [
+    {
+      "id": "cpu-ram",
+      "start": 8257536,
+      "size": 131072,
+      "access": "read"
+    },
+    {
+      "id": "vram",
+      "start": 0,
+      "size": 65536,
+      "access": "read"
+    },
+    {
+      "id": "palette",
+      "start": 0,
+      "size": 512,
+      "access": "read"
+    },
+    {
+      "id": "oam",
+      "start": 0,
+      "size": 544,
+      "access": "read"
+    },
+    {
+      "id": "ppu-state",
+      "start": 0,
+      "size": 64,
+      "access": "read"
+    }
+  ]
+}

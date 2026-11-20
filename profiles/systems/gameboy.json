@@ -1,0 +1,106 @@
+{
+  "type": "system",
+  "version": 1,
+  "id": "gameboy",
+  "name": "Nintendo Game Boy",
+  "backend": "sameboy",
+  "coordinates": {
+    "up": "y",
+    "handedness": "right",
+    "units": 1
+  },
+  "nativeResolution": [
+    160,
+    144
+  ],
+  "nativeHz": 59.7275005696,
+  "capabilities": [
+    {
+      "key": "scene",
+      "status": "verified",
+      "evidence": "Sky Dock level is published by the verified decoder."
+    },
+    {
+      "key": "objectType",
+      "status": "verified",
+      "evidence": "Verified game-specific telemetry, when a matching decoder is active."
+    },
+    {
+      "key": "actorKind",
+      "status": "inferred",
+      "evidence": "Actor roles are interpreted by the matched decoder."
+    },
+    {
+      "key": "instance",
+      "status": "verified",
+      "evidence": "The Sky Dock ROM publishes distinct object IDs."
+    },
+    {
+      "key": "sprite",
+      "status": "verified",
+      "evidence": "Sky Dock object references are verified against hardware tile IDs."
+    },
+    {
+      "key": "texture",
+      "status": "inferred",
+      "evidence": "The published sprite source is Game Boy OAM."
+    },
+    {
+      "key": "tile",
+      "status": "verified",
+      "evidence": "Tile IDs come from the scanned background map."
+    },
+    {
+      "key": "group",
+      "status": "inferred",
+      "evidence": "Game profile aliases define groups for known tile IDs."
+    },
+    {
+      "key": "layer",
+      "status": "inferred",
+      "evidence": "Authored layer assignments for the verified tilemap."
+    },
+    {
+      "key": "animation",
+      "status": "verified",
+      "evidence": "The Sky Dock ROM publishes explicit actor actions."
+    },
+    {
+      "key": "geometry",
+      "status": "unsupported",
+      "evidence": "No native geometry signatures are published."
+    }
+  ],
+  "memoryRegions": [
+    {
+      "id": "wram",
+      "start": 49152,
+      "size": 8192,
+      "access": "read"
+    },
+    {
+      "id": "vram",
+      "start": 32768,
+      "size": 8192,
+      "access": "read"
+    },
+    {
+      "id": "hram",
+      "start": 65408,
+      "size": 127,
+      "access": "read"
+    },
+    {
+      "id": "oam",
+      "start": 65024,
+      "size": 160,
+      "access": "read"
+    },
+    {
+      "id": "io",
+      "start": 65280,
+      "size": 128,
+      "access": "read"
+    }
+  ]
+}

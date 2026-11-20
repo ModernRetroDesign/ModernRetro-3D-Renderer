@@ -1,0 +1,21 @@
+{
+  "format": "mrr-compatibility-fix-candidates",
+  "version": 1,
+  "suggestions": [
+    {
+      "id": "format-example",
+      "status": "candidate",
+      "problem": "Formatting example, not a measured defect",
+      "suspectedCause": "Not asserted",
+      "proposedCorrection": "Review source evidence before authoring a candidate",
+      "scope": "Original fixture metadata example",
+      "regressionRisk": "Unknown until tested",
+      "verification": "Rerun an exact-content scenario with independent references",
+      "ranking": 0.5,
+      "rankingMeaning": "heuristic, not probability",
+      "evidence": [
+        "Schema-format example only"
+      ]
+    }
+  ]
+}

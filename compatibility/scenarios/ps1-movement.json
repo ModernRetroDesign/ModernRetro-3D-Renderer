@@ -1,0 +1,142 @@
+{
+  "format": "mrr-compatibility-test",
+  "version": 1,
+  "id": "ps1-demo-movement",
+  "title": "ps1-demo original homebrew movement/camera scenario",
+  "system": "ps1",
+  "sha256": "60f61148ffd9a13fb40611509e50035348af0d4e06a02617a97a03ca7cc459dd",
+  "backend": "ares",
+  "backendVersion": "v148",
+  "backendCommit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+  "gameProfile": "ps1-demo",
+  "visualProfile": "ps1-sprites",
+  "content": "ModernRetro3dRendererPS1Demo.exe",
+  "initial": "cold-load",
+  "configuration": "default-no-save-data",
+  "mode": "replacement",
+  "warmup": 80,
+  "repeat": 2,
+  "width": 320,
+  "height": 240,
+  "inputs": [
+    {
+      "frames": 6,
+      "input": {
+        "right": true,
+        "up": true,
+        "primary": true,
+        "analogX": 0.3,
+        "analogY": 0.2
+      }
+    },
+    {
+      "frames": 10,
+      "input": {
+        "right": true,
+        "up": true,
+        "analogX": 0.3,
+        "analogY": 0.2
+      }
+    },
+    {
+      "frames": 48,
+      "input": {
+        "shoulderR": true
+      }
+    }
+  ],
+  "checkpoints": [
+    81,
+    112,
+    144
+  ],
+  "memory": [
+    {
+      "region": "cpu-ram",
+      "offset": 4096,
+      "size": 1024
+    }
+  ],
+  "bindings": [
+    {
+      "type": 0,
+      "kind": "sprite",
+      "asset": "robots",
+      "offset": [
+        0,
+        -1,
+        0
+      ],
+      "actor": "arenaPlayer"
+    },
+    {
+      "type": 1,
+      "kind": "sprite",
+      "asset": "robots",
+      "offset": [
+        0,
+        -1,
+        0
+      ],
+      "actor": "arenaPatrol"
+    }
+  ],
+  "required": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    false
+  ],
+  "cameraOffset": [
+    0,
+    0,
+    0
+  ],
+  "cameraProjection": 0,
+  "allowSourceFallback": true,
+  "captureImages": true,
+  "notes": "Original MIT fixture. Source state is the reference; authored camera offsets are independent expectations, not pixel equality for modern replacements. Native GPU framebuffer hashes are recorded but excluded from cross-configuration equality; compare selected RAM and graphics observations. World interpretation retains original protocol/metadata limits. Checkpoints select completed, qualified packets. Transitional ambiguous GPU/GTE frames retain original-video fallback and are reported; they are not verified world reconstruction.",
+  "compareVideo": false,
+  "memoryRules": [
+    {
+      "id": "telemetry-version",
+      "location": {
+        "region": "cpu-ram",
+        "offset": 4100
+      },
+      "encoding": {
+        "kind": 0,
+        "width": 4,
+        "order": "little"
+      },
+      "enumeration": [
+        1
+      ],
+      "strict": true
+    }
+  ],
+  "performance": [
+    {
+      "stage": "emulation",
+      "relative": 0.5,
+      "absoluteMs": 1,
+      "minimumSamples": 32
+    },
+    {
+      "stage": "diagnostics-wall",
+      "relative": 0.75,
+      "absoluteMs": 0.5,
+      "minimumSamples": 32
+    },
+    {
+      "stage": "memory.private-bytes",
+      "unit": "bytes",
+      "relative": 0.25,
+      "absoluteMs": 0,
+      "absoluteBytes": 67108864,
+      "minimumSamples": 32
+    }
+  ]
+}

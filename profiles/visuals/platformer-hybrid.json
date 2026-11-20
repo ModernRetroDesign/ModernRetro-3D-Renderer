@@ -1,0 +1,19 @@
+{
+  "type": "visual",
+  "version": 1,
+  "id": "platformer-hybrid",
+  "name": "Platformer · Sprites in 3D",
+  "game": "platformer",
+  "system": "mock-2d",
+  "rendering": {
+    "mode": "spritesIn3d",
+    "characters": "sprites",
+    "world": "original"
+  },
+  "camera": {
+    "mode": "decoded",
+    "projection": "perspective"
+  },
+  "fallback": "original",
+  "rules": []
+}

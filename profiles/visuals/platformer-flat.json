@@ -1,0 +1,19 @@
+{
+  "type": "visual",
+  "version": 1,
+  "id": "platformer-flat",
+  "name": "Platformer · Enhanced 2D",
+  "game": "platformer",
+  "system": "mock-2d",
+  "rendering": {
+    "mode": "enhanced2d",
+    "characters": "sprites",
+    "world": "original"
+  },
+  "camera": {
+    "mode": "side",
+    "projection": "orthographic"
+  },
+  "fallback": "original",
+  "rules": []
+}

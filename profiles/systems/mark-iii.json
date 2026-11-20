@@ -1,0 +1,106 @@
+{
+  "type": "system",
+  "version": 1,
+  "id": "mark-iii",
+  "name": "Sega Mark III (NTSC-J)",
+  "backend": "ares",
+  "coordinates": {
+    "up": "y",
+    "handedness": "right",
+    "units": 1
+  },
+  "nativeResolution": [
+    256,
+    192
+  ],
+  "nativeHz": 59.922751,
+  "capabilities": [
+    {
+      "key": "scene",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    },
+    {
+      "key": "objectType",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    },
+    {
+      "key": "actorKind",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    },
+    {
+      "key": "instance",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    },
+    {
+      "key": "sprite",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    },
+    {
+      "key": "texture",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    },
+    {
+      "key": "tile",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    },
+    {
+      "key": "group",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    },
+    {
+      "key": "layer",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    },
+    {
+      "key": "animation",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    },
+    {
+      "key": "geometry",
+      "status": "unsupported",
+      "evidence": "Original video and hardware inspection available."
+    }
+  ],
+  "memoryRegions": [
+    {
+      "id": "cpu-ram",
+      "start": 49152,
+      "size": 8192,
+      "access": "read"
+    },
+    {
+      "id": "vram",
+      "start": 0,
+      "size": 16384,
+      "access": "read"
+    },
+    {
+      "id": "palette",
+      "start": 0,
+      "size": 32,
+      "access": "read"
+    },
+    {
+      "id": "sprite-table",
+      "start": 0,
+      "size": 256,
+      "access": "read"
+    },
+    {
+      "id": "vdp-state",
+      "start": 0,
+      "size": 12,
+      "access": "read"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "type": "system",
+  "version": 1,
+  "id": "gameboy-color",
+  "name": "Nintendo Game Boy Color",
+  "backend": "sameboy",
+  "coordinates": {
+    "up": "y",
+    "handedness": "right",
+    "units": 1
+  },
+  "nativeResolution": [
+    160,
+    144
+  ],
+  "nativeHz": 59.7275005696,
+  "capabilities": [
+    {
+      "key": "scene",
+      "status": "unsupported",
+      "evidence": "No game-specific Color decoder is bundled. Hardware video and memory are available."
+    },
+    {
+      "key": "objectType",
+      "status": "unsupported",
+      "evidence": "No game-specific Color decoder is bundled. Hardware video and memory are available."
+    },
+    {
+      "key": "actorKind",
+      "status": "unsupported",
+      "evidence": "No game-specific Color decoder is bundled. Hardware video and memory are available."
+    },
+    {
+      "key": "instance",
+      "status": "unsupported",
+      "evidence": "No game-specific Color decoder is bundled. Hardware video and memory are available."
+    },
+    {
+      "key": "sprite",
+      "status": "unsupported",
+      "evidence": "No game-specific Color decoder is bundled. Hardware video and memory are available."
+    },
+    {
+      "key": "texture",
+      "status": "unsupported",
+      "evidence": "No game-specific Color decoder is bundled. Hardware video and memory are available."
+    },
+    {
+      "key": "tile",
+      "status": "unsupported",
+      "evidence": "No game-specific Color decoder is bundled. Hardware video and memory are available."
+    },
+    {
+      "key": "group",
+      "status": "unsupported",
+      "evidence": "No game-specific Color decoder is bundled. Hardware video and memory are available."
+    },
+    {
+      "key": "layer",
+      "status": "unsupported",
+      "evidence": "No game-specific Color decoder is bundled. Hardware video and memory are available."
+    },
+    {
+      "key": "animation",
+      "status": "unsupported",
+      "evidence": "No game-specific Color decoder is bundled. Hardware video and memory are available."
+    },
+    {
+      "key": "geometry",
+      "status": "unsupported",
+      "evidence": "No game-specific Color decoder is bundled. Hardware video and memory are available."
+    }
+  ],
+  "memoryRegions": [
+    {
+      "id": "wram",
+      "start": 49152,
+      "size": 32768,
+      "access": "read"
+    },
+    {
+      "id": "vram",
+      "start": 32768,
+      "size": 16384,
+      "access": "read"
+    },
+    {
+      "id": "hram",
+      "start": 65408,
+      "size": 127,
+      "access": "read"
+    },
+    {
+      "id": "oam",
+      "start": 65024,
+      "size": 160,
+      "access": "read"
+    },
+    {
+      "id": "io",
+      "start": 65280,
+      "size": 128,
+      "access": "read"
+    }
+  ]
+}

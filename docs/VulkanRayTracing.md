@@ -1,0 +1,7 @@
+# Vulkan ray tracing status
+
+The renderer queries the physical device's Vulkan version, acceleration-structure, ray-query, ray-tracing-pipeline and buffer-device-address feature structures when available. It also checks deferred-host-operations extension presence and exposes descriptor, storage-buffer, push-constant, image, acceleration-structure geometry and recursion limits.
+
+Hardware support and the active renderer are reported separately. The tested RTX 5080 reports acceleration structures, ray queries, ray pipelines, buffer addresses and deferred host operations. The implemented renderer uses raster shadow maps. Acceleration-structure construction, ray visibility shaders, ray-traced shadows and reflections remain unimplemented. `requestRayTracing` resolves to the raster fallback and Ultra runs on the raster path.
+
+A future ray-query implementation must enable the relevant feature and extension dependency chain, supply BLAS/TLAS storage and scratch alignment, and synchronize build writes with shader reads. Vulkan 1.2 can supply several promoted dependencies, while older API paths need their explicit extensions. Feature enumeration alone cannot establish a working ray-tracing path. [Khronos ray-tracing guide](https://docs.vulkan.org/guide/latest/extensions/ray_tracing.html) · [Acceleration-structure requirements](https://docs.vulkan.org/spec/latest/chapters/accelstructures.html)

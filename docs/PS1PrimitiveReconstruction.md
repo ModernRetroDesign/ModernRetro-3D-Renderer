@@ -1,0 +1,11 @@
+# PS1 primitive reconstruction
+
+`Ps1GraphicsExtractor` implements the existing `IGraphics3DExtractor`. `Graphics3DFrame` now also carries ordered screen `SourcePrimitive` records, multiple owned `CapturedTexture` images and an optional list of world draws in source submission order. The N64 decoder keeps its independent RSP/RDP protocol and existing interfaces.
+
+Raw GP0 vertices are screen coordinates with no world depth or camera. GTE observations contain actual transform inputs and projected outputs. For the hash-scoped original program, inputs are known world vectors and a separate telemetry/identity contract documents rigid objects. Recovery checks every input against that contract with a 0.055-world-unit tolerance for 1/32-unit quantization, and requires each world GPU vertex to match a captured GTE screen result exactly. It rejects ambiguous matches.
+
+Recovered triangle vertices come from GTE input vectors; vertex colors and UVs come from actual GPU packets. Object IDs, visibility and translations are explicitly homebrew metadata. Y rotation is measured from the submitted world basis; local mesh vertices are obtained by its inverse rigid transform. Cross-product normals are inferred and labeled accordingly. Geometry and camera provenance remain `knownHomebrewDebug` (metadata-assisted), rather than pretending these associations are universal GPU facts.
+
+All visible world geometry is assembled from actually submitted polygons. Culled source faces are absent; free/orbit views can expose missing faces. Modern replacement meshes can provide complete authored shapes at verified object transforms. Source geometry can change topology as the camera moves, and content signatures control cached GPU mesh lifetime. The shared presentation cache allows at most 256 meshes; rigid/source topology resources are reused when identical and retired between frames.
+
+The source-order world profile retains one draw per captured world polygon and disables Z testing/writes. Modern profiles group source polygons per object and use the normal depth-buffer pipeline. Original pixels remain the reference for screen-only fixtures, exact blend/mask/edge behavior and affine texture interpolation. This distinction is visible in the inspector and compatibility documentation.

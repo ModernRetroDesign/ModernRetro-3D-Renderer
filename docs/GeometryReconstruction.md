@@ -1,0 +1,15 @@
+# Geometry reconstruction
+
+The common `Graphics3DFrame`/`GeometryDraw` layer is independent of ares and Vulkan. It carries indexed vertices with position, normal, UV and RGB; rigid model transforms; bounds; source IDs; visibility; material/texture references; frame association; and explicit coordinate/provenance/confidence fields. `FrameState::geometry` owns the immutable observation. `IGraphics3DExtractor` reports capabilities instead of requiring uniform console data.
+
+For the verified N64 task, the source model has eight submitted local vertices and 36 submitted indices. The decoder expands triangles to allow face normals and face color attributes, validates indices, recovers rigid yaw/scale from submitted world edges, and checks every reconstructed world vertex. Maximum accepted model/world error is 0.04 units, accounting for Q8 quantization and the ROM's integer sine approximation. It does not invent a missing matrix for arbitrary RDP output.
+
+Normals are inferred from triangle cross products. Face RGB weights and per-triangle UVs follow the pinned original game's graphics convention and are explicitly marked inferred rather than native per-vertex attributes. Positions/topology and camera retain command-stream provenance. Per-field provenance remains available in the common observation; the inspector distinguishes source geometry/camera from inferred normals and authored classifications.
+
+RDP edge coefficients reconstruct separate screen-space triangle observations. At the initial test camera, unclipped interior native vertices agree with projection of captured source geometry within 1.26 pixels (test limit 2 pixels). Frustum-generated intersections are excluded from that vertex correspondence test. Rasterization, finite precision, clipping arithmetic, affine native UV interpolation, dither and finite/infinite depth mapping can differ from conventional Vulkan drawing. Pixel-perfect emulation remains the original framebuffer mode.
+
+`GeometryPresentation` uses the existing renderer mesh and texture upload APIs. Geometry signatures cover local vertices and indices; rigid translation/rotation/visibility changes reuse GPU buffers. Texture identities include content bytes, so modifications invalidate cached resources. Cache ownership is bounded to 32 source meshes and 16 textures, with unused entries retired between frames. Native RDP capture is bounded separately to 8192 words, and the original game bounds generated triangles to 256. Unsupported/overflowed observations use native video.
+
+The current N64 protocol verifies rigid meshes. General skinned meshes, arbitrary deforming microcode, particle classification and topology inference are not implemented. Common mesh data and content signatures can represent changed vertices, but no universal dynamic-N64 decoder is claimed. Geometry-only objects are supported; semantic character identity requires an exact game decoder and explicit source IDs.
+
+[Capture protocol](GraphicsCaptureProtocol.md) · [Mesh replacements](MeshReplacement.md) · [Rendering architecture](RenderingArchitecture.md)

@@ -1,0 +1,289 @@
+{
+  "allowSourceFallback": false,
+  "backend": "sameboy",
+  "backendBinaryDigest": "1accc1351650ac38772974098b43e38cacd2cca6ffbae9b10bfa1cf5011f807b",
+  "backendCommit": "ea667ad79aa28409f034b1fd6da7304e1844750d",
+  "backendVersion": "1.0.5",
+  "bindings": [
+    {
+      "actor": "player",
+      "asset": "robots",
+      "clip": "",
+      "feet": false,
+      "kind": "sprite",
+      "object": null,
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "required": true,
+      "rule": "",
+      "scale": 1.0,
+      "suppressOriginal": true,
+      "type": 0
+    },
+    {
+      "actor": "patrol",
+      "asset": "robots",
+      "clip": "",
+      "feet": false,
+      "kind": "sprite",
+      "object": null,
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "required": true,
+      "rule": "",
+      "scale": 1.0,
+      "suppressOriginal": true,
+      "type": 1
+    }
+  ],
+  "cameraFov": 0.7099999785423279,
+  "cameraHeight": 9.0,
+  "cameraOffset": [
+    0.0,
+    1.600000023841858,
+    1.2000000476837158
+  ],
+  "cameraProjection": 0,
+  "captureImages": true,
+  "checkpoints": [
+    561,
+    576,
+    592,
+    624
+  ],
+  "compareGraphics": true,
+  "compareMemory": true,
+  "compareVideo": true,
+  "comparisonReason": "Native power-on RAM/OAM observations differed in the pre-boot interval. Only the initialized gameplay interval is compared; the full cold-load prefix remains recorded.",
+  "comparisonStart": 561,
+  "configuration": "default-no-save-data",
+  "content": "",
+  "contentFormat": "",
+  "extraction": true,
+  "format": "mrr-compatibility-test",
+  "gameProfile": "sky-dock",
+  "gameRevision": "fnv64:14883712331764075327",
+  "height": 144,
+  "id": "sky-dock-vulkan",
+  "initial": "cold-load",
+  "inputs": [
+    {
+      "frames": 24,
+      "input": {
+        "analogX": 0.0,
+        "analogY": 0.0,
+        "attackPressed": false,
+        "cameraDown": false,
+        "cameraLeft": false,
+        "cameraRight": false,
+        "cameraUp": false,
+        "down": false,
+        "faceX": false,
+        "faceY": false,
+        "interactPressed": false,
+        "jumpPressed": false,
+        "left": false,
+        "moveX": 0.0,
+        "moveZ": 0.0,
+        "primary": false,
+        "right": true,
+        "run": false,
+        "secondary": false,
+        "select": false,
+        "shootPressed": false,
+        "shoulderL": false,
+        "shoulderR": false,
+        "spawnEnemyPressed": false,
+        "start": false,
+        "tertiary": false,
+        "triggerL2": false,
+        "triggerR2": false,
+        "triggerZ": false,
+        "up": false
+      },
+      "label": ""
+    },
+    {
+      "frames": 1,
+      "input": {
+        "analogX": 0.0,
+        "analogY": 0.0,
+        "attackPressed": false,
+        "cameraDown": false,
+        "cameraLeft": false,
+        "cameraRight": false,
+        "cameraUp": false,
+        "down": false,
+        "faceX": false,
+        "faceY": false,
+        "interactPressed": false,
+        "jumpPressed": false,
+        "left": false,
+        "moveX": 0.0,
+        "moveZ": 0.0,
+        "primary": true,
+        "right": true,
+        "run": false,
+        "secondary": false,
+        "select": false,
+        "shootPressed": false,
+        "shoulderL": false,
+        "shoulderR": false,
+        "spawnEnemyPressed": false,
+        "start": false,
+        "tertiary": false,
+        "triggerL2": false,
+        "triggerR2": false,
+        "triggerZ": false,
+        "up": false
+      },
+      "label": ""
+    },
+    {
+      "frames": 39,
+      "input": {
+        "analogX": 0.0,
+        "analogY": 0.0,
+        "attackPressed": false,
+        "cameraDown": false,
+        "cameraLeft": false,
+        "cameraRight": false,
+        "cameraUp": false,
+        "down": false,
+        "faceX": false,
+        "faceY": false,
+        "interactPressed": false,
+        "jumpPressed": false,
+        "left": false,
+        "moveX": 0.0,
+        "moveZ": 0.0,
+        "primary": false,
+        "right": true,
+        "run": false,
+        "secondary": false,
+        "select": false,
+        "shootPressed": false,
+        "shoulderL": false,
+        "shoulderR": false,
+        "spawnEnemyPressed": false,
+        "start": false,
+        "tertiary": false,
+        "triggerL2": false,
+        "triggerR2": false,
+        "triggerZ": false,
+        "up": false
+      },
+      "label": ""
+    }
+  ],
+  "memory": [
+    {
+      "bank": null,
+      "offset": 256,
+      "region": "wram",
+      "size": 36
+    }
+  ],
+  "memoryRules": [
+    {
+      "encoding": {
+        "bias": 0.0,
+        "fractionalBits": 0,
+        "kind": 0,
+        "mask": 18446744073709551615,
+        "order": "little",
+        "scale": 1.0,
+        "shift": 0,
+        "signed": false,
+        "width": 1
+      },
+      "enumeration": [
+        1.0
+      ],
+      "id": "telemetry-version",
+      "location": {
+        "bank": null,
+        "offset": 260,
+        "region": "wram"
+      },
+      "maximum": null,
+      "maximumDelta": null,
+      "minimum": null,
+      "pointers": [],
+      "signature": null,
+      "signatureBytes": 0,
+      "strict": true
+    }
+  ],
+  "mode": "replacement",
+  "notes": "Original MIT fixture. Source state is the reference; authored camera offsets are independent expectations, not pixel equality for modern replacements.\nReproduction of sky-dock-vulkan-1795105061485-6; passed. Preserve full cold-load input prefix; hashes do not contain ROM data.",
+  "performance": [
+    {
+      "absoluteBytes": 0.0,
+      "absoluteMs": 1.0,
+      "minimumSamples": 32,
+      "relative": 0.5,
+      "stage": "emulation",
+      "unit": "ms"
+    },
+    {
+      "absoluteBytes": 0.0,
+      "absoluteMs": 0.5,
+      "minimumSamples": 32,
+      "relative": 0.75,
+      "stage": "diagnostics-wall",
+      "unit": "ms"
+    },
+    {
+      "absoluteBytes": 67108864.0,
+      "absoluteMs": 0.0,
+      "minimumSamples": 32,
+      "relative": 0.25,
+      "stage": "memory.private-bytes",
+      "unit": "bytes"
+    },
+    {
+      "absoluteBytes": 0.0,
+      "absoluteMs": 1.0,
+      "minimumSamples": 32,
+      "relative": 0.5,
+      "stage": "gpu-frame",
+      "unit": "ms"
+    }
+  ],
+  "references": [],
+  "repeat": 1,
+  "requireDeterminism": true,
+  "required": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "sha256": "f6fc0e55aca0c710e3c9164aae56682be885495c13d8c0b954de678223a64ca9",
+  "system": "gameboy",
+  "title": "sky-dock original homebrew movement/camera scenario",
+  "tolerances": {
+    "animationSeconds": 0.025,
+    "camera": 0.02,
+    "imageMean": 0.0,
+    "maxMovement": 1000.0,
+    "normalizedPosition": 0.01,
+    "position": 0.02,
+    "rotation": 0.02,
+    "scale": 0.02
+  },
+  "version": 1,
+  "visualProfile": "sky-dock-hybrid",
+  "visualRevision": "fnv64:9235427941306896673",
+  "warmup": 560,
+  "width": 160
+}

@@ -1,0 +1,8 @@
+{
+  "format": "mrr-compatibility-suite",
+  "version": 1,
+  "id": "public-gb",
+  "tests": [
+    "scenarios/gameboy-movement.json"
+  ]
+}

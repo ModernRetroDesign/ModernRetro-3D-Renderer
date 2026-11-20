@@ -1,0 +1,140 @@
+{
+  "format": "mrr-compatibility-test",
+  "version": 1,
+  "id": "sky-dock-movement",
+  "title": "sky-dock original homebrew movement/camera scenario",
+  "system": "gameboy",
+  "sha256": "f6fc0e55aca0c710e3c9164aae56682be885495c13d8c0b954de678223a64ca9",
+  "backend": "sameboy",
+  "backendVersion": "1.0.5",
+  "backendCommit": "ea667ad79aa28409f034b1fd6da7304e1844750d",
+  "gameProfile": "sky-dock",
+  "visualProfile": "sky-dock-hybrid",
+  "content": "skydock.gb",
+  "initial": "cold-load",
+  "configuration": "default-no-save-data",
+  "mode": "replacement",
+  "warmup": 560,
+  "repeat": 2,
+  "width": 160,
+  "height": 144,
+  "inputs": [
+    {
+      "frames": 24,
+      "input": {
+        "right": true
+      }
+    },
+    {
+      "frames": 1,
+      "input": {
+        "right": true,
+        "primary": true
+      }
+    },
+    {
+      "frames": 39,
+      "input": {
+        "right": true
+      }
+    }
+  ],
+  "checkpoints": [
+    561,
+    576,
+    592,
+    624
+  ],
+  "memory": [
+    {
+      "region": "wram",
+      "offset": 256,
+      "size": 36
+    }
+  ],
+  "bindings": [
+    {
+      "type": 0,
+      "kind": "sprite",
+      "asset": "robots",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "actor": "player"
+    },
+    {
+      "type": 1,
+      "kind": "sprite",
+      "asset": "robots",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "actor": "patrol"
+    }
+  ],
+  "required": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    false
+  ],
+  "cameraOffset": [
+    0,
+    1.6,
+    1.2
+  ],
+  "cameraProjection": 0,
+  "cameraFov": 0.71,
+  "cameraHeight": 9,
+  "allowSourceFallback": false,
+  "captureImages": true,
+  "notes": "Original MIT fixture. Source state is the reference; authored camera offsets are independent expectations, not pixel equality for modern replacements.",
+  "comparisonStart": 561,
+  "comparisonReason": "Native power-on RAM/OAM observations differed in the pre-boot interval. Only the initialized gameplay interval is compared; the full cold-load prefix remains recorded.",
+  "memoryRules": [
+    {
+      "id": "telemetry-version",
+      "location": {
+        "region": "wram",
+        "offset": 260
+      },
+      "encoding": {
+        "kind": 0,
+        "width": 1,
+        "order": "little"
+      },
+      "enumeration": [
+        1
+      ],
+      "strict": true
+    }
+  ],
+  "performance": [
+    {
+      "stage": "emulation",
+      "relative": 0.5,
+      "absoluteMs": 1,
+      "minimumSamples": 32
+    },
+    {
+      "stage": "diagnostics-wall",
+      "relative": 0.75,
+      "absoluteMs": 0.5,
+      "minimumSamples": 32
+    },
+    {
+      "stage": "memory.private-bytes",
+      "unit": "bytes",
+      "relative": 0.25,
+      "absoluteMs": 0,
+      "absoluteBytes": 67108864,
+      "minimumSamples": 32
+    }
+  ]
+}

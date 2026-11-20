@@ -1,0 +1,92 @@
+{
+  "type": "system",
+  "version": 1,
+  "id": "n64",
+  "name": "Nintendo 64 \u00b7 MRR direct-boot family",
+  "backend": "ares",
+  "coordinates": {
+    "up": "y",
+    "handedness": "right",
+    "units": 1
+  },
+  "nativeResolution": [
+    320,
+    240
+  ],
+  "nativeHz": 59.82617875168516,
+  "capabilities": [
+    {
+      "key": "scene",
+      "status": "verified",
+      "evidence": "Original MRR-RSP-1 task and hash-scoped telemetry agree at VI."
+    },
+    {
+      "key": "objectType",
+      "status": "verified",
+      "evidence": "Original MRR-RSP-1 task and hash-scoped telemetry agree at VI."
+    },
+    {
+      "key": "actorKind",
+      "status": "verified",
+      "evidence": "Original MRR-RSP-1 task and hash-scoped telemetry agree at VI."
+    },
+    {
+      "key": "instance",
+      "status": "verified",
+      "evidence": "Original MRR-RSP-1 task and hash-scoped telemetry agree at VI."
+    },
+    {
+      "key": "animation",
+      "status": "verified",
+      "evidence": "Original MRR-RSP-1 task and hash-scoped telemetry agree at VI."
+    },
+    {
+      "key": "geometry",
+      "status": "verified",
+      "evidence": "Original MRR-RSP-1 task and hash-scoped telemetry agree at VI."
+    },
+    {
+      "key": "texture",
+      "status": "verified",
+      "evidence": "Original MRR-RSP-1 task and hash-scoped telemetry agree at VI."
+    }
+  ],
+  "memoryRegions": [
+    {
+      "id": "rdram",
+      "start": 0,
+      "size": 4194304,
+      "access": "read"
+    },
+    {
+      "id": "rsp-imem",
+      "start": 67112960,
+      "size": 4096,
+      "access": "read"
+    },
+    {
+      "id": "n64-task",
+      "start": 0,
+      "size": 4096,
+      "access": "read"
+    },
+    {
+      "id": "n64-rdp",
+      "start": 0,
+      "size": 32768,
+      "access": "read"
+    },
+    {
+      "id": "n64-capture-state",
+      "start": 0,
+      "size": 32,
+      "access": "read"
+    },
+    {
+      "id": "n64-rsp-imem",
+      "start": 0,
+      "size": 4096,
+      "access": "read"
+    }
+  ]
+}

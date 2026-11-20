@@ -1,0 +1,48 @@
+{
+  "type": "visual",
+  "version": 1,
+  "id": "n64-debug-geometry",
+  "name": "N64 \u00b7 Geometry diagnostics",
+  "game": "n64-demo",
+  "system": "n64",
+  "fallback": "original",
+  "rendering": {
+    "mode": "retro3d",
+    "characters": "mixed",
+    "world": "original",
+    "background": [
+      0.0094,
+      0.0094,
+      0.0094
+    ],
+    "lighting": 0,
+    "shadows": false
+  },
+  "camera": {
+    "mode": "decoded",
+    "projection": "perspective",
+    "fov": 0.927295218
+  },
+  "pixels": {
+    "lowResolution": false,
+    "resolution": [
+      320,
+      240
+    ],
+    "preserveAspect": true,
+    "integerScale": false
+  },
+  "assets": [],
+  "materials": [],
+  "rules": [],
+  "graphics": {
+    "enabled": true,
+    "pbr": false,
+    "debug": 1,
+    "shadows": false,
+    "bloom": false,
+    "fog": false,
+    "reflections": false,
+    "toneMap": 0
+  }
+}

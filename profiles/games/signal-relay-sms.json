@@ -1,0 +1,78 @@
+{
+  "type": "game",
+  "version": 1,
+  "id": "signal-relay-sms",
+  "name": "Signal Relay · Master System",
+  "system": "master-system",
+  "backends": [
+    "ares"
+  ],
+  "content": [
+    "homebrew:signal-relay-sms"
+  ],
+  "romHashes": [
+    "72b1e85b6844a7eae310ea1c8ae176e991692b9ef4ce019bfb072238f0785ecc"
+  ],
+  "scene": "signal-relay-sms",
+  "coordinates": {
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1
+  },
+  "dimension": "plane",
+  "camera": "decoded",
+  "compatibility": {
+    "systemVersion": 1
+  },
+  "decoder": {
+    "id": "mrr-signal-relay",
+    "region": "cpu-ram",
+    "offset": 256,
+    "size": 36,
+    "version": 1
+  },
+  "defaultVisual": "signal-relay-sms-2d",
+  "objects": [
+    {
+      "type": "player",
+      "key": "pilot"
+    },
+    {
+      "type": "enemy",
+      "key": "drone"
+    },
+    {
+      "type": "collectible",
+      "key": "crystal"
+    }
+  ],
+  "tiles": [
+    {
+      "source": 1,
+      "id": "floor",
+      "group": "solid",
+      "layer": "foreground"
+    },
+    {
+      "source": 2,
+      "id": "deck",
+      "group": "platform",
+      "layer": "foreground"
+    },
+    {
+      "source": 3,
+      "id": "star",
+      "group": "scenery",
+      "layer": "background"
+    },
+    {
+      "source": 4,
+      "id": "beacon",
+      "group": "scenery",
+      "layer": "background"
+    }
+  ]
+}

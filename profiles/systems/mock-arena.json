@@ -1,0 +1,77 @@
+{
+  "type": "system",
+  "version": 1,
+  "id": "mock-arena",
+  "name": "Mock Arena",
+  "backend": "mock-arena",
+  "coordinates": {
+    "up": "y",
+    "handedness": "right",
+    "units": 1
+  },
+  "nativeResolution": [
+    320,
+    200
+  ],
+  "nativeHz": 60,
+  "capabilities": [
+    {
+      "key": "scene",
+      "status": "inferred",
+      "evidence": "Authored from the mock layout and decoder semantics."
+    },
+    {
+      "key": "objectType",
+      "status": "verified",
+      "evidence": "Published by the mock decoder."
+    },
+    {
+      "key": "actorKind",
+      "status": "verified",
+      "evidence": "Published by the mock decoder."
+    },
+    {
+      "key": "instance",
+      "status": "verified",
+      "evidence": "Published by the mock decoder."
+    },
+    {
+      "key": "sprite",
+      "status": "unsupported",
+      "evidence": "Current decoder does not publish this source."
+    },
+    {
+      "key": "tile",
+      "status": "inferred",
+      "evidence": "Authored from the mock layout and decoder semantics."
+    },
+    {
+      "key": "texture",
+      "status": "unsupported",
+      "evidence": "Current decoder does not publish this source."
+    },
+    {
+      "key": "geometry",
+      "status": "unsupported",
+      "evidence": "Current decoder does not publish this source."
+    },
+    {
+      "key": "animation",
+      "status": "verified",
+      "evidence": "Published by the mock decoder."
+    },
+    {
+      "key": "group",
+      "status": "inferred",
+      "evidence": "Authored from the mock layout and decoder semantics."
+    },
+    {
+      "key": "layer",
+      "status": "inferred",
+      "evidence": "Authored from the mock layout and decoder semantics."
+    }
+  ],
+  "defaults": {
+    "mode": "enhanced3d"
+  }
+}

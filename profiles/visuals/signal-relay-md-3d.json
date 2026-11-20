@@ -1,0 +1,305 @@
+{
+  "type": "visual",
+  "version": 1,
+  "id": "signal-relay-md-3d",
+  "name": "Signal Relay · Full 3D",
+  "game": "signal-relay-md",
+  "system": "genesis",
+  "rendering": {
+    "mode": "meshesIn3d",
+    "characters": "meshes",
+    "world": "mapped",
+    "lighting": 1,
+    "background": [
+      0.019,
+      0.029,
+      0.083
+    ],
+    "filter": "nearest",
+    "shadows": false
+  },
+  "camera": {
+    "mode": "decoded",
+    "projection": "perspective",
+    "orthoHeight": 14,
+    "fov": 0.71,
+    "offset": [
+      0,
+      1.6,
+      1.2
+    ]
+  },
+  "pixels": {
+    "lowResolution": false,
+    "resolution": [
+      640,
+      448
+    ],
+    "preserveAspect": true,
+    "integerScale": false
+  },
+  "fallback": "reject",
+  "assets": [
+    {
+      "id": "pilot-model",
+      "kind": "mesh",
+      "file": "assets/skydock-pilot.mesh.json"
+    },
+    {
+      "id": "drone-model",
+      "kind": "mesh",
+      "file": "assets/skydock-drone.mesh.json"
+    },
+    {
+      "id": "panel",
+      "kind": "texture",
+      "file": "assets/industrial.rgba",
+      "dimensions": [
+        16,
+        16
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "base",
+      "value": {
+        "color": [
+          0.1,
+          0.24,
+          0.4
+        ],
+        "pattern": 0.17,
+        "texture": "panel"
+      }
+    },
+    {
+      "id": "dock",
+      "value": {
+        "color": [
+          0.88,
+          0.44,
+          0.15
+        ],
+        "pattern": 0.17,
+        "emission": 0.16
+      }
+    },
+    {
+      "id": "spark",
+      "value": {
+        "color": [
+          0.67,
+          0.84,
+          0.98
+        ],
+        "emission": 0.86
+      }
+    },
+    {
+      "id": "crystal-glow",
+      "value": {
+        "color": [
+          0.95,
+          0.71,
+          0.2
+        ],
+        "emission": 0.9
+      }
+    },
+    {
+      "id": "pilot-metal",
+      "value": {
+        "color": [
+          0.95,
+          0.4,
+          0.098
+        ],
+        "pattern": 0.16,
+        "emission": 0.08
+      }
+    },
+    {
+      "id": "drone-metal",
+      "value": {
+        "color": [
+          0.59,
+          0.26,
+          0.75
+        ],
+        "pattern": 0.13,
+        "emission": 0.12
+      }
+    },
+    {
+      "id": "beacon-steel",
+      "value": {
+        "color": [
+          0.29,
+          0.39,
+          0.6
+        ],
+        "pattern": 0.25,
+        "emission": 0.09
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "pilot",
+      "scope": "game",
+      "match": {
+        "objectType": "pilot"
+      },
+      "appearance": {
+        "kind": "mesh",
+        "asset": "pilot-model",
+        "material": "pilot-metal",
+        "scale": [
+          0.64,
+          0.64,
+          0.64
+        ]
+      }
+    },
+    {
+      "id": "drone",
+      "scope": "game",
+      "match": {
+        "objectType": "drone"
+      },
+      "appearance": {
+        "kind": "mesh",
+        "asset": "drone-model",
+        "material": "drone-metal",
+        "scale": [
+          0.65,
+          0.65,
+          0.65
+        ]
+      }
+    },
+    {
+      "id": "crystal",
+      "scope": "game",
+      "match": {
+        "objectType": "crystal"
+      },
+      "appearance": {
+        "kind": "mesh",
+        "primitive": "crystal",
+        "material": "crystal-glow",
+        "scale": [
+          0.29,
+          0.43,
+          0.29
+        ],
+        "offset": [
+          0,
+          0.2,
+          0
+        ]
+      }
+    },
+    {
+      "id": "floor",
+      "scope": "scene",
+      "match": {
+        "scene": "signal-relay-md",
+        "tile": "floor"
+      },
+      "appearance": {
+        "kind": "mesh",
+        "material": "base",
+        "scale": [
+          1,
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "id": "deck",
+      "scope": "scene",
+      "match": {
+        "scene": "signal-relay-md",
+        "tile": "deck"
+      },
+      "appearance": {
+        "kind": "mesh",
+        "material": "dock",
+        "scale": [
+          1,
+          1,
+          3.7
+        ]
+      }
+    },
+    {
+      "id": "star",
+      "scope": "game",
+      "match": {
+        "tile": "star"
+      },
+      "appearance": {
+        "kind": "mesh",
+        "primitive": "crystal",
+        "material": "spark",
+        "offset": [
+          0,
+          0,
+          -2.3
+        ],
+        "scale": [
+          0.28,
+          0.45,
+          0.28
+        ]
+      }
+    },
+    {
+      "id": "beacon",
+      "scope": "game",
+      "match": {
+        "tile": "beacon"
+      },
+      "appearance": {
+        "kind": "mesh",
+        "primitive": "box",
+        "material": "beacon-steel",
+        "offset": [
+          0,
+          0,
+          -2.4
+        ],
+        "scale": [
+          0.82,
+          1,
+          5.8
+        ]
+      }
+    }
+  ],
+  "effects": [
+    {
+      "event": "collectiblePickedUp",
+      "duration": 0.5,
+      "color": [
+        0.45,
+        0.99,
+        0.68
+      ],
+      "size": 0.65
+    },
+    {
+      "event": "death",
+      "duration": 0.28,
+      "color": [
+        0.8,
+        0.27,
+        0.94
+      ],
+      "size": 0.55
+    }
+  ]
+}

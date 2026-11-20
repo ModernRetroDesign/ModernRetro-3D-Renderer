@@ -1,0 +1,78 @@
+{
+  "type": "game",
+  "version": 1,
+  "id": "signal-relay-snes",
+  "name": "Signal Relay · Super Nintendo (NTSC)",
+  "system": "snes",
+  "backends": [
+    "ares"
+  ],
+  "content": [
+    "homebrew:signal-relay-snes"
+  ],
+  "romHashes": [
+    "7a82ec929fcb698cd4f6ac9fdc3c6ec9c5ecbab6351a95e9d30c729e25c65f95"
+  ],
+  "scene": "signal-relay-snes",
+  "coordinates": {
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1
+  },
+  "dimension": "plane",
+  "camera": "decoded",
+  "compatibility": {
+    "systemVersion": 1
+  },
+  "decoder": {
+    "id": "mrr-signal-relay",
+    "region": "cpu-ram",
+    "offset": 256,
+    "size": 36,
+    "version": 1
+  },
+  "defaultVisual": "signal-relay-snes-2d",
+  "objects": [
+    {
+      "type": "player",
+      "key": "pilot"
+    },
+    {
+      "type": "enemy",
+      "key": "drone"
+    },
+    {
+      "type": "collectible",
+      "key": "crystal"
+    }
+  ],
+  "tiles": [
+    {
+      "source": 1,
+      "id": "floor",
+      "group": "solid",
+      "layer": "foreground"
+    },
+    {
+      "source": 2,
+      "id": "deck",
+      "group": "platform",
+      "layer": "foreground"
+    },
+    {
+      "source": 3,
+      "id": "star",
+      "group": "scenery",
+      "layer": "background"
+    },
+    {
+      "source": 4,
+      "id": "beacon",
+      "group": "scenery",
+      "layer": "background"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "type": "game",
+  "version": 1,
+  "id": "ps1-demo",
+  "name": "ModernRetro3dRenderer PS1 Demo",
+  "system": "ps1",
+  "backends": [
+    "ares"
+  ],
+  "content": [
+    "homebrew:ps1-demo"
+  ],
+  "romHashes": [
+    "60f61148ffd9a13fb40611509e50035348af0d4e06a02617a97a03ca7cc459dd"
+  ],
+  "scene": "ps1-demo",
+  "coordinates": {
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1
+  },
+  "dimension": "volume",
+  "camera": "decoded",
+  "compatibility": {
+    "systemVersion": 1
+  },
+  "decoder": {
+    "id": "mrr-ps1-demo",
+    "region": "cpu-ram",
+    "offset": 4096,
+    "size": 1024,
+    "version": 1
+  },
+  "defaultVisual": "ps1-original-geometry",
+  "objects": [
+    {
+      "type": "player",
+      "key": "pilot"
+    },
+    {
+      "type": "enemy",
+      "key": "drone"
+    },
+    {
+      "type": "collectible",
+      "key": "crystal"
+    }
+  ]
+}

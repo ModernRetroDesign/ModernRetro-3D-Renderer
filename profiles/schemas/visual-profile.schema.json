@@ -1,0 +1,1236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MRR visual profile v1",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "visual"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 140
+    },
+    "game": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+    },
+    "system": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+    },
+    "rendering": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "enhanced2d",
+            "spritesIn3d",
+            "meshesIn3d",
+            "roamingSprites",
+            "retro3d",
+            "enhanced3d"
+          ]
+        },
+        "characters": {
+          "enum": [
+            "sprites",
+            "meshes",
+            "mixed"
+          ]
+        },
+        "world": {
+          "enum": [
+            "original",
+            "mapped",
+            "hidden"
+          ]
+        },
+        "background": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "lighting": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "filter": {
+          "enum": [
+            "nearest",
+            "linear"
+          ]
+        },
+        "blend": {
+          "enum": [
+            "alpha",
+            "cutout"
+          ]
+        },
+        "cutoff": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "shadows": {
+          "type": "boolean"
+        },
+        "shadowSize": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 4
+        },
+        "shadowOpacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "spriteLighting": {
+          "enum": [
+            "unlit",
+            "ambient",
+            "directional",
+            "emissive"
+          ]
+        },
+        "spriteShadow": {
+          "enum": [
+            "none",
+            "contact",
+            "billboard",
+            "proxy"
+          ]
+        }
+      },
+      "required": [
+        "mode",
+        "characters",
+        "world"
+      ],
+      "additionalProperties": false
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "follow",
+            "side",
+            "fixed",
+            "free",
+            "decoded"
+          ]
+        },
+        "projection": {
+          "enum": [
+            "perspective",
+            "orthographic"
+          ]
+        },
+        "target": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "offset": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -32,
+            "maximum": 32
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "distance": {
+          "type": "number",
+          "minimum": 2.5,
+          "maximum": 16
+        },
+        "fov": {
+          "type": "number",
+          "minimum": 0.15,
+          "maximum": 2.5
+        },
+        "orthoHeight": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "near": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 5
+        },
+        "far": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "pitch": {
+          "type": "number",
+          "minimum": 0.06,
+          "maximum": 1.35
+        },
+        "pitchLimits": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0.06,
+            "maximum": 1.35
+          }
+        },
+        "yawLimits": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": -6.284,
+            "maximum": 6.284
+          }
+        },
+        "yaw": {
+          "type": "number",
+          "minimum": -6.284,
+          "maximum": 6.284
+        },
+        "smoothing": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 80
+        },
+        "avoidWalls": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mode",
+        "projection"
+      ],
+      "additionalProperties": false
+    },
+    "pixels": {
+      "type": "object",
+      "properties": {
+        "lowResolution": {
+          "type": "boolean"
+        },
+        "resolution": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 64,
+            "maximum": 2048
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "preserveAspect": {
+          "type": "boolean"
+        },
+        "integerScale": {
+          "type": "boolean"
+        },
+        "snap": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+          },
+          "kind": {
+            "enum": [
+              "atlas",
+              "mesh",
+              "texture"
+            ]
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "builtin": {
+            "enum": [
+              "demo-robots"
+            ]
+          },
+          "dimensions": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "colorSpace": {
+            "enum": [
+              "srgb",
+              "linear"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "kind"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 32
+    },
+    "backgroundLayers": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+          },
+          "texture": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": -32,
+            "maximum": 32
+          },
+          "origin": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": -8,
+              "maximum": 8
+            }
+          },
+          "size": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 8
+            }
+          },
+          "parallax": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "tint": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "filter": {
+            "enum": [
+              "nearest",
+              "linear"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "texture"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "color": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "texture": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+              },
+              "pattern": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "emission": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 50
+              },
+              "filter": {
+                "enum": [
+                  "nearest",
+                  "linear"
+                ]
+              },
+              "metallic": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "occlusion": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "opacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "alphaCutoff": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "normalScale": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4
+              },
+              "alphaMode": {
+                "enum": [
+                  "opaque",
+                  "mask",
+                  "blend"
+                ]
+              },
+              "doubleSided": {
+                "type": "boolean"
+              },
+              "castShadow": {
+                "type": "boolean"
+              },
+              "normalTexture": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+              },
+              "ormTexture": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+              },
+              "emissiveTexture": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+              },
+              "uvScale": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": 0.01,
+                  "maximum": 64
+                }
+              },
+              "uvOffset": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "emissiveColor": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 8
+                }
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 32
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+          },
+          "scope": {
+            "enum": [
+              "instance",
+              "scene",
+              "game",
+              "system"
+            ]
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": -100,
+            "maximum": 100
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "scene",
+                "objectType",
+                "actorKind",
+                "instance",
+                "sprite",
+                "tile",
+                "texture",
+                "geometry",
+                "animation",
+                "group",
+                "layer"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 12,
+            "uniqueItems": true
+          },
+          "match": {
+            "type": "object",
+            "properties": {
+              "scene": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+              },
+              "system": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+              },
+              "game": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+              },
+              "objectType": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+              },
+              "actorKind": {
+                "enum": [
+                  "player",
+                  "patrol",
+                  "ranged",
+                  "flying"
+                ]
+              },
+              "instance": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4294967295
+              },
+              "sprite": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 140
+              },
+              "tile": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+              },
+              "texture": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 140
+              },
+              "geometry": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 140
+              },
+              "animation": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+              },
+              "group": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+              },
+              "layer": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "appearance": {
+            "$ref": "#/$defs/replacement"
+          }
+        },
+        "required": [
+          "id",
+          "scope",
+          "match",
+          "appearance"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 128
+    },
+    "fallback": {
+      "enum": [
+        "original",
+        "genericMesh",
+        "genericSprite",
+        "hide",
+        "reject"
+      ]
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "enum": [
+              "melee",
+              "damage",
+              "death",
+              "projectileFired",
+              "collectiblePickedUp",
+              "healthPickedUp",
+              "gateOpened",
+              "checkpointReached",
+              "respawned",
+              "switchActivated"
+            ]
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "color": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "duration": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 2
+          },
+          "size": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 4
+          }
+        },
+        "required": [
+          "event"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 32
+    },
+    "defaults": {
+      "$ref": "#/$defs/replacement"
+    },
+    "graphics": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "pbr": {
+          "type": "boolean"
+        },
+        "shadows": {
+          "type": "boolean"
+        },
+        "bloom": {
+          "type": "boolean"
+        },
+        "fog": {
+          "type": "boolean"
+        },
+        "reflections": {
+          "type": "boolean"
+        },
+        "ssr": {
+          "type": "boolean"
+        },
+        "requestRayTracing": {
+          "type": "boolean"
+        },
+        "debug": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "quality": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "default": 2
+        },
+        "toneMap": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "shadowResolution": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        },
+        "shadowCascades": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "bloomIterations": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "maxLights": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "particleBudget": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "exposure": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 20
+        },
+        "contrast": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "saturation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "bloomThreshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "bloomIntensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "bloomRadius": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 8
+        },
+        "shadowBias": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.1
+        },
+        "normalBias": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+        },
+        "shadowDistance": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 200
+        },
+        "fogDensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "fogStart": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "reflectionIntensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "tint": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 8
+          }
+        },
+        "ambient": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 8
+          }
+        },
+        "fogColor": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 8
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "lights": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "directional",
+              "point",
+              "spot"
+            ]
+          },
+          "position": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            }
+          },
+          "direction": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            }
+          },
+          "color": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8
+            }
+          },
+          "intensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "range": {
+            "type": "number",
+            "minimum": 0.11,
+            "maximum": 1000
+          },
+          "innerCone": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1.49
+          },
+          "outerCone": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 1.5
+          },
+          "shadow": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "environment": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+    },
+    "reconstruction": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "rulePack": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "mappings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "maxLength": 512
+              },
+              "asset": {
+                "type": "string",
+                "maxLength": 128
+              },
+              "status": {
+                "enum": [
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "author": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "notes": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "evidence": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "source",
+              "asset",
+              "status",
+              "author",
+              "notes",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 256
+        }
+      },
+      "required": [
+        "version",
+        "rulePack",
+        "mappings"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "version",
+    "id",
+    "name",
+    "game",
+    "system",
+    "rendering",
+    "camera",
+    "fallback",
+    "rules"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "replacement": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "sprite",
+            "mesh",
+            "material",
+            "original",
+            "hide"
+          ]
+        },
+        "asset": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+        },
+        "actor": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+        },
+        "material": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+        },
+        "primitive": {
+          "enum": [
+            "box",
+            "crystal"
+          ]
+        },
+        "billboard": {
+          "enum": [
+            "upright",
+            "screen",
+            "fixed"
+          ]
+        },
+        "filter": {
+          "enum": [
+            "nearest",
+            "linear"
+          ]
+        },
+        "blend": {
+          "enum": [
+            "cutout",
+            "alpha"
+          ]
+        },
+        "cutoff": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "tint": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "lighting": {
+          "type": "boolean"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 32
+        },
+        "animationRate": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 8
+        },
+        "directions": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "repeat": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "variant": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+        },
+        "offset": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -64,
+            "maximum": 64
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -6.284,
+            "maximum": 6.284
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "scale": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 64
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "spriteLighting": {
+          "enum": [
+            "unlit",
+            "ambient",
+            "directional",
+            "emissive"
+          ]
+        },
+        "spriteShadow": {
+          "enum": [
+            "none",
+            "contact",
+            "billboard",
+            "proxy"
+          ]
+        },
+        "proxyScale": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 20
+          }
+        },
+        "proxyShape": {
+          "enum": [
+            "box",
+            "crystal"
+          ]
+        },
+        "shadowGround": {
+          "type": "number",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "shadowSize": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 10
+        },
+        "anchor": {
+          "enum": [
+            "origin",
+            "native-feet"
+          ]
+        },
+        "fallbackClip": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

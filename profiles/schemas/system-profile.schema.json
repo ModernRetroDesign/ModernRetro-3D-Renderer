@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MRR system profile v1",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "system"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 140
+    },
+    "backend": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+    },
+    "coordinates": {
+      "type": "object",
+      "properties": {
+        "up": {
+          "enum": [
+            "y"
+          ]
+        },
+        "handedness": {
+          "enum": [
+            "right"
+          ]
+        },
+        "units": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "up",
+        "handedness",
+        "units"
+      ],
+      "additionalProperties": false
+    },
+    "nativeResolution": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8192
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "nativeHz": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 240
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "enum": [
+              "scene",
+              "objectType",
+              "actorKind",
+              "instance",
+              "sprite",
+              "tile",
+              "texture",
+              "geometry",
+              "animation",
+              "group",
+              "layer"
+            ]
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "inferred",
+              "unsupported"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 140
+          }
+        },
+        "required": [
+          "key",
+          "status",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 16
+    },
+    "memoryRegions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4294967295
+          },
+          "access": {
+            "enum": [
+              "read"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "start",
+          "size",
+          "access"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 32
+    },
+    "defaults": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "enhanced2d",
+            "spritesIn3d",
+            "meshesIn3d",
+            "roamingSprites",
+            "retro3d",
+            "enhanced3d"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "version",
+    "id",
+    "name",
+    "backend",
+    "coordinates",
+    "nativeResolution",
+    "nativeHz",
+    "capabilities"
+  ],
+  "additionalProperties": false
+}

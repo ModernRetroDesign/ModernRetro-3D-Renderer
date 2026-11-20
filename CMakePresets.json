@@ -1,0 +1,40 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "windows",
+      "displayName": "Windows x64 (Visual Studio 2022)",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/out/build/windows"
+    },
+    {
+      "name": "windows-core",
+      "inherits": "windows",
+      "binaryDir": "${sourceDir}/out/build/windows-core",
+      "cacheVariables": {"MRR_BUILD_APP": "OFF"}
+    },
+    {
+      "name": "ninja",
+      "displayName": "Ninja Multi-Config",
+      "generator": "Ninja Multi-Config",
+      "binaryDir": "${sourceDir}/out/build/ninja"
+    },
+    {
+      "name": "ninja-core",
+      "inherits": "ninja",
+      "binaryDir": "${sourceDir}/out/build/ninja-core",
+      "cacheVariables": {"MRR_BUILD_APP": "OFF"}
+    }
+  ],
+  "buildPresets": [
+    {"name": "debug", "configurePreset": "windows", "configuration": "Debug"},
+    {"name": "release", "configurePreset": "windows", "configuration": "Release"},
+    {"name": "core-debug", "configurePreset": "windows-core", "configuration": "Debug"}
+  ],
+  "testPresets": [
+    {"name": "debug", "configurePreset": "windows", "configuration": "Debug", "output": {"outputOnFailure": true}},
+    {"name": "release", "configurePreset": "windows", "configuration": "Release", "output": {"outputOnFailure": true}},
+    {"name": "core-debug", "configurePreset": "windows-core", "configuration": "Debug", "output": {"outputOnFailure": true}}
+  ]
+}

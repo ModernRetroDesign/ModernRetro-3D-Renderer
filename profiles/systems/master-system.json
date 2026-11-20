@@ -1,0 +1,106 @@
+{
+  "type": "system",
+  "version": 1,
+  "id": "master-system",
+  "name": "Sega Master System (NTSC-U)",
+  "backend": "ares",
+  "coordinates": {
+    "up": "y",
+    "handedness": "right",
+    "units": 1
+  },
+  "nativeResolution": [
+    256,
+    192
+  ],
+  "nativeHz": 59.922751,
+  "capabilities": [
+    {
+      "key": "scene",
+      "status": "verified",
+      "evidence": "Signal Relay telemetry and the captured Mode 4 frame provide this profile key."
+    },
+    {
+      "key": "objectType",
+      "status": "verified",
+      "evidence": "Signal Relay telemetry and the captured Mode 4 frame provide this profile key."
+    },
+    {
+      "key": "actorKind",
+      "status": "inferred",
+      "evidence": "Signal Relay telemetry and the captured Mode 4 frame provide this profile key."
+    },
+    {
+      "key": "instance",
+      "status": "verified",
+      "evidence": "Signal Relay telemetry and the captured Mode 4 frame provide this profile key."
+    },
+    {
+      "key": "sprite",
+      "status": "verified",
+      "evidence": "Mode 4 sprite slots are matched with ROM-published object IDs."
+    },
+    {
+      "key": "texture",
+      "status": "inferred",
+      "evidence": "Signal Relay telemetry and the captured Mode 4 frame provide this profile key."
+    },
+    {
+      "key": "tile",
+      "status": "verified",
+      "evidence": "Mode 4 tile references come from the VDP name table."
+    },
+    {
+      "key": "group",
+      "status": "inferred",
+      "evidence": "Signal Relay telemetry and the captured Mode 4 frame provide this profile key."
+    },
+    {
+      "key": "layer",
+      "status": "inferred",
+      "evidence": "Signal Relay telemetry and the captured Mode 4 frame provide this profile key."
+    },
+    {
+      "key": "animation",
+      "status": "verified",
+      "evidence": "Signal Relay telemetry and the captured Mode 4 frame provide this profile key."
+    },
+    {
+      "key": "geometry",
+      "status": "unsupported",
+      "evidence": "Master System output contains tiles and sprites."
+    }
+  ],
+  "memoryRegions": [
+    {
+      "id": "cpu-ram",
+      "start": 49152,
+      "size": 8192,
+      "access": "read"
+    },
+    {
+      "id": "vram",
+      "start": 0,
+      "size": 16384,
+      "access": "read"
+    },
+    {
+      "id": "palette",
+      "start": 0,
+      "size": 32,
+      "access": "read"
+    },
+    {
+      "id": "sprite-table",
+      "start": 0,
+      "size": 256,
+      "access": "read"
+    },
+    {
+      "id": "vdp-state",
+      "start": 0,
+      "size": 12,
+      "access": "read"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "type": "game",
+  "version": 1,
+  "id": "signal-relay-md",
+  "name": "Signal Relay · Sega Genesis (NTSC-U)",
+  "system": "genesis",
+  "backends": [
+    "ares"
+  ],
+  "content": [
+    "homebrew:signal-relay-md"
+  ],
+  "romHashes": [
+    "78aab756f71b4e0b6c3dfb4985a193bf5e236d5b7342ca065ee0ffc25212d67a"
+  ],
+  "scene": "signal-relay-md",
+  "coordinates": {
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1
+  },
+  "dimension": "plane",
+  "camera": "decoded",
+  "compatibility": {
+    "systemVersion": 1
+  },
+  "decoder": {
+    "id": "mrr-signal-relay",
+    "region": "cpu-ram",
+    "offset": 256,
+    "size": 36,
+    "version": 1
+  },
+  "defaultVisual": "signal-relay-md-2d",
+  "objects": [
+    {
+      "type": "player",
+      "key": "pilot"
+    },
+    {
+      "type": "enemy",
+      "key": "drone"
+    },
+    {
+      "type": "collectible",
+      "key": "crystal"
+    }
+  ],
+  "tiles": [
+    {
+      "source": 1,
+      "id": "floor",
+      "group": "solid",
+      "layer": "foreground"
+    },
+    {
+      "source": 2,
+      "id": "deck",
+      "group": "platform",
+      "layer": "foreground"
+    },
+    {
+      "source": 3,
+      "id": "star",
+      "group": "scenery",
+      "layer": "background"
+    },
+    {
+      "source": 4,
+      "id": "beacon",
+      "group": "scenery",
+      "layer": "background"
+    }
+  ]
+}

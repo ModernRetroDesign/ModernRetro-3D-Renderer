@@ -1,0 +1,459 @@
+{
+  "version": 1,
+  "levels": {
+    "1": "Original framebuffer",
+    "2": "Hardware inspection",
+    "3": "Game-specific scene",
+    "4": "Replacement presentation",
+    "5": "Validated visual remaster"
+  },
+  "backends": {
+    "sameboy": {
+      "version": "1.0.5",
+      "revision": "ea667ad79aa28409f034b1fd6da7304e1844750d"
+    },
+    "ares": {
+      "version": "148",
+      "revision": "0aafd85789215e84e1e43415c07d4c88461b7899"
+    }
+  },
+  "systems": [
+    {
+      "system": "gameboy",
+      "family": "Game Boy",
+      "backend": "sameboy",
+      "controller": "A, B, Start, Select and D-pad",
+      "formats": [
+        "raw GB cartridge with a validated header and supported mapper"
+      ],
+      "memory": [
+        "wram",
+        "vram",
+        "oam",
+        "io",
+        "cart-ram"
+      ],
+      "graphics": {
+        "dmgTilemapsSprites": "verified",
+        "rasterEvents": "unavailable"
+      },
+      "saveData": "verified-battery-buffer",
+      "level": 2,
+      "video": "verified",
+      "audio": "verified-samples",
+      "semanticScene": "game-profile-specific",
+      "replacementRendering": "game-profile-specific",
+      "saveStates": "unavailable",
+      "issues": [
+        "Host file persistence is not implemented."
+      ]
+    },
+    {
+      "system": "gameboy-color",
+      "family": "Game Boy Color",
+      "backend": "sameboy",
+      "controller": "A, B, Start, Select and D-pad",
+      "formats": [
+        "raw CGB-compatible cartridge with a validated header and supported mapper"
+      ],
+      "memory": [
+        "wram",
+        "vram",
+        "oam",
+        "io",
+        "bg-palette",
+        "obj-palette",
+        "cart-ram"
+      ],
+      "graphics": {
+        "colorMemory": "verified",
+        "replacement": "unsupported"
+      },
+      "saveData": "conditional-battery-buffer",
+      "level": 2,
+      "video": "verified",
+      "audio": "supported-capture",
+      "semanticScene": "game-profile-specific",
+      "replacementRendering": "game-profile-specific",
+      "saveStates": "unavailable",
+      "issues": [
+        "Sky Dock replacement profiles target the DMG system."
+      ]
+    },
+    {
+      "system": "nes-ntsc",
+      "family": "NES",
+      "variants": [
+        "famicom",
+        "nes-pal"
+      ],
+      "backend": "ares",
+      "controller": "A, B, Start, Select and D-pad",
+      "formats": [
+        "legacy iNES mapper 0 with CHR ROM"
+      ],
+      "memory": [
+        "cpu-ram",
+        "chr-rom",
+        "ciram",
+        "palette",
+        "oam",
+        "ppu-state",
+        "cartridge-wiring"
+      ],
+      "graphics": {
+        "patternTablesSpritesScrolling": "verified",
+        "rasterEvents": "unavailable"
+      },
+      "level": 2,
+      "video": "verified",
+      "audio": "verified-samples",
+      "semanticScene": "game-profile-specific",
+      "replacementRendering": "game-profile-specific",
+      "saveData": "unsupported",
+      "saveStates": "unavailable",
+      "issues": [
+        "Regional variants use original output."
+      ]
+    },
+    {
+      "system": "master-system",
+      "family": "Master System",
+      "variants": [
+        "mark-iii"
+      ],
+      "backend": "ares",
+      "controller": "1, 2, console Pause and D-pad",
+      "formats": [
+        "raw TMR SEGA Master System cartridge"
+      ],
+      "memory": [
+        "cpu-ram",
+        "vram",
+        "palette",
+        "sprite-table",
+        "vdp-state"
+      ],
+      "graphics": {
+        "mode4": "verified",
+        "tms9918Extraction": "unsupported",
+        "rasterEvents": "unavailable"
+      },
+      "level": 2,
+      "video": "verified",
+      "audio": "verified-samples",
+      "semanticScene": "game-profile-specific",
+      "replacementRendering": "game-profile-specific",
+      "saveData": "unsupported",
+      "saveStates": "unavailable",
+      "issues": [
+        "Mode 4 covers the 192-line fixture. Mark III is an original-output variant."
+      ]
+    },
+    {
+      "system": "genesis",
+      "family": "Genesis",
+      "variants": [
+        "mega-drive"
+      ],
+      "backend": "ares",
+      "controller": "A, B, C, Start and D-pad",
+      "formats": [
+        "raw big-endian SEGA ROM-only cartridge"
+      ],
+      "memory": [
+        "cpu-ram",
+        "vram",
+        "palette",
+        "vsram",
+        "sprite-table",
+        "vdp-state"
+      ],
+      "graphics": {
+        "mode5PlanesWindowLinkedSprites": "verified",
+        "lineColumnScroll": "partial",
+        "interlaceRasterEvents": "unavailable"
+      },
+      "level": 2,
+      "video": "verified",
+      "audio": "verified-samples",
+      "semanticScene": "game-profile-specific",
+      "replacementRendering": "game-profile-specific",
+      "saveData": "unsupported",
+      "saveStates": "unavailable",
+      "issues": [
+        "The adapter connects a standard three-button controller. Mega Drive is an original-output variant."
+      ]
+    },
+    {
+      "system": "snes",
+      "family": "SNES",
+      "variants": [
+        "super-famicom"
+      ],
+      "backend": "ares",
+      "controller": "A, B, X, Y, L, R, Start, Select and D-pad",
+      "formats": [
+        "headerless ROM-only LoROM"
+      ],
+      "memory": [
+        "cpu-ram",
+        "vram",
+        "palette",
+        "oam",
+        "ppu-state"
+      ],
+      "graphics": {
+        "mode1": "verified",
+        "mode7Metadata": "verified",
+        "mode7Composition": "partial",
+        "mosaicColorMathWindowingAndRasterEvents": "unavailable"
+      },
+      "level": 2,
+      "video": "verified",
+      "audio": "verified-stream-silent-demo",
+      "semanticScene": "game-profile-specific",
+      "replacementRendering": "game-profile-specific",
+      "saveData": "unsupported",
+      "saveStates": "unavailable",
+      "issues": [
+        "Original SPC bootstrap remains idle. Super Famicom is an original-output variant."
+      ],
+      "diagnostics": [
+        {
+          "rom": "mode7.sfc",
+          "sha256": "b3d141087111ca1d2d613db35fd2e20ad16888022ddfbaf88388dc71772aab6a",
+          "features": [
+            "signed matrix, center and scroll",
+            "indexed tile map and pattern bytes",
+            "native raster"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "gba",
+      "family": "Game Boy Advance",
+      "backend": "ares",
+      "controller": "A, B, L, R, Start, Select and D-pad",
+      "formats": [
+        "raw MRRPORT bare-metal homebrew ROM with a verified GBA header checksum"
+      ],
+      "memory": [
+        "cpu-ram",
+        "iwram",
+        "vram",
+        "palette",
+        "oam",
+        "ppu-state"
+      ],
+      "graphics": {
+        "mode1TextAndAffine": "verified",
+        "affineObj": "verified",
+        "mode3Bitmap": "verified",
+        "mode4Mode5Bitmap": "unverified",
+        "rasterEventsBlendingWindows": "unavailable"
+      },
+      "level": 2,
+      "video": "verified",
+      "audio": "verified-samples",
+      "semanticScene": "game-profile-specific",
+      "replacementRendering": "game-profile-specific",
+      "saveData": "unsupported",
+      "saveStates": "unavailable",
+      "issues": [
+        "The original entry stub provides no firmware calls or interrupt vectors. Mode 3 diagnostic uses original output."
+      ]
+    },
+    {
+      "system": "n64",
+      "family": "Nintendo 64",
+      "backend": "ares",
+      "controller": "Analog stick, D-pad, A/B/Z/Start, L/R and four C buttons",
+      "formats": [
+        "128 KiB big-endian MRRN64 direct-boot cartridge family"
+      ],
+      "memory": [
+        "rdram",
+        "rsp-imem",
+        "n64-task",
+        "n64-rdp",
+        "n64-capture-state",
+        "n64-rsp-imem"
+      ],
+      "graphics": {
+        "MRR_RSP_1": "verified",
+        "RDP_screen_triangles": "verified",
+        "RGBA16_8x8": "verified",
+        "F3DEX": "unsupported",
+        "other_microcode": "unsupported"
+      },
+      "saveData": "unavailable",
+      "level": 2,
+      "video": "verified-controlled-family",
+      "audio": "connected-silent-fixture",
+      "semanticScene": "game-profile-specific",
+      "replacementRendering": "game-profile-specific",
+      "saveStates": "unavailable",
+      "issues": [
+        "Native N64 graphics requires paraLLEl-RDP and a supported Vulkan driver.",
+        "Original direct boot does not support Nintendo IPL3/retail ROM boot.",
+        "Only the original MRR graphics protocol and scoped RGBA16 texture path are verified."
+      ]
+    },
+    {
+      "system": "ps1",
+      "family": "PlayStation",
+      "backend": "ares",
+      "controller": "Digital pad: D-pad, Cross/Circle/Square/Triangle, L1/L2/R1/R2, Start/Select",
+      "formats": [
+        "MRR-marked bare-metal PS-X EXE; no BIOS services"
+      ],
+      "memory": [
+        "cpu-ram",
+        "scratchpad",
+        "vram",
+        "ps1-gpu",
+        "ps1-gte",
+        "ps1-gp0",
+        "ps1-dma",
+        "ps1-capture-state"
+      ],
+      "graphics": {
+        "GP0_screen_primitives": "verified",
+        "GTE_RTPS_RTPT": "verified",
+        "CLUT4_CLUT8_RGB555": "verified",
+        "world": "metadata-assisted"
+      },
+      "saveData": "unavailable",
+      "level": 2,
+      "video": "verified-controlled-family",
+      "audio": "connected-silent-fixture",
+      "semanticScene": "game-profile-specific",
+      "replacementRendering": "game-profile-specific",
+      "saveStates": "unavailable",
+      "issues": [
+        "Original reset stub is not a general BIOS.",
+        "No retail disc or BIOS service compatibility claim.",
+        "GPU-only primitives have screen-space provenance.",
+        "Modern depth/lighting differs from PS1 source order, affine texturing and blend arithmetic."
+      ]
+    }
+  ],
+  "games": [
+    {
+      "profile": "signal-relay-gba",
+      "system": "gba",
+      "backend": "ares",
+      "sha256": "8f192294bfd6243ee09bcda00bc9ee26b4b33af5c0a966a332d4904f4cd4cd18",
+      "level": 5,
+      "semanticScene": "verified",
+      "replacementModes": [
+        "enhanced-2d",
+        "hybrid-2.5d",
+        "full-3d"
+      ],
+      "sourceComparison": "verified"
+    },
+    {
+      "profile": "signal-relay-md",
+      "system": "genesis",
+      "backend": "ares",
+      "sha256": "78aab756f71b4e0b6c3dfb4985a193bf5e236d5b7342ca065ee0ffc25212d67a",
+      "level": 5,
+      "semanticScene": "verified",
+      "replacementModes": [
+        "enhanced-2d",
+        "hybrid-2.5d",
+        "full-3d"
+      ],
+      "sourceComparison": "verified"
+    },
+    {
+      "profile": "signal-relay-sms",
+      "system": "master-system",
+      "backend": "ares",
+      "sha256": "72b1e85b6844a7eae310ea1c8ae176e991692b9ef4ce019bfb072238f0785ecc",
+      "level": 5,
+      "semanticScene": "verified",
+      "replacementModes": [
+        "enhanced-2d",
+        "hybrid-2.5d",
+        "full-3d"
+      ],
+      "sourceComparison": "verified"
+    },
+    {
+      "profile": "signal-relay-snes",
+      "system": "snes",
+      "backend": "ares",
+      "sha256": "7a82ec929fcb698cd4f6ac9fdc3c6ec9c5ecbab6351a95e9d30c729e25c65f95",
+      "level": 5,
+      "semanticScene": "verified",
+      "replacementModes": [
+        "enhanced-2d",
+        "hybrid-2.5d",
+        "full-3d"
+      ],
+      "sourceComparison": "verified"
+    },
+    {
+      "profile": "signal-yard",
+      "system": "nes-ntsc",
+      "backend": "ares",
+      "sha256": "9f0eae1d16e1ddb6f08f2c4925e7989d7a6ba7d93987bdb6e04af6b5a67d2421",
+      "level": 5,
+      "semanticScene": "verified",
+      "replacementModes": [
+        "enhanced-2d",
+        "hybrid-2.5d",
+        "full-3d"
+      ],
+      "sourceComparison": "verified"
+    },
+    {
+      "profile": "sky-dock",
+      "system": "gameboy",
+      "backend": "sameboy",
+      "sha256": "f6fc0e55aca0c710e3c9164aae56682be885495c13d8c0b954de678223a64ca9",
+      "level": 5,
+      "semanticScene": "verified",
+      "replacementModes": [
+        "enhanced-2d",
+        "hybrid-2.5d",
+        "full-3d"
+      ],
+      "sourceComparison": "verified"
+    },
+    {
+      "profile": "n64-demo",
+      "system": "n64",
+      "backend": "ares",
+      "sha256": "88e9918ce849728b877b6a509b8ef60f23346d69a14304d15e42868a00e188d2",
+      "level": 5,
+      "semanticScene": "verified",
+      "replacementModes": [
+        "original-geometry",
+        "modern-meshes",
+        "directional-sprites",
+        "hybrid"
+      ],
+      "sourceComparison": "verified"
+    },
+    {
+      "profile": "ps1-demo",
+      "system": "ps1",
+      "backend": "ares",
+      "sha256": "60f61148ffd9a13fb40611509e50035348af0d4e06a02617a97a03ca7cc459dd",
+      "level": 5,
+      "semanticScene": "verified",
+      "replacementModes": [
+        "original-geometry",
+        "modern-meshes",
+        "directional-sprites",
+        "hybrid"
+      ],
+      "sourceComparison": "verified"
+    }
+  ]
+}

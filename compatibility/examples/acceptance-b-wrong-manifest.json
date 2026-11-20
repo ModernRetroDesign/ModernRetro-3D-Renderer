@@ -1,0 +1,196 @@
+{
+  "allowSourceFallback": true,
+  "backend": "ares",
+  "backendBinaryDigest": "192314c0d9ffe851ecc74b997fe594d63b48dc325d6c8980f6c577fd5277642d",
+  "backendCommit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+  "backendVersion": "v148",
+  "bindings": [
+    {
+      "actor": "",
+      "asset": "armor",
+      "clip": "",
+      "feet": false,
+      "kind": "mesh",
+      "object": 6,
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "required": true,
+      "rule": "",
+      "scale": 0.699999988079071,
+      "suppressOriginal": true,
+      "type": null
+    }
+  ],
+  "cameraFov": null,
+  "cameraHeight": null,
+  "cameraOffset": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "cameraProjection": 0,
+  "captureImages": true,
+  "checkpoints": [
+    81
+  ],
+  "compareGraphics": true,
+  "compareMemory": true,
+  "compareVideo": false,
+  "comparisonReason": "",
+  "comparisonStart": 1,
+  "configuration": "default-no-save-data",
+  "content": "",
+  "contentFormat": "",
+  "extraction": true,
+  "format": "mrr-compatibility-test",
+  "gameProfile": "n64-demo",
+  "gameRevision": "fnv64:18191035868866797544",
+  "height": 240,
+  "id": "acceptance-b-wrong",
+  "initial": "cold-load",
+  "inputs": [
+    {
+      "frames": 1,
+      "input": {
+        "analogX": 0.30000001192092896,
+        "analogY": 0.20000000298023224,
+        "attackPressed": false,
+        "cameraDown": false,
+        "cameraLeft": false,
+        "cameraRight": false,
+        "cameraUp": false,
+        "down": false,
+        "faceX": false,
+        "faceY": false,
+        "interactPressed": false,
+        "jumpPressed": false,
+        "left": false,
+        "moveX": 0.0,
+        "moveZ": 0.0,
+        "primary": true,
+        "right": true,
+        "run": false,
+        "secondary": false,
+        "select": false,
+        "shootPressed": false,
+        "shoulderL": false,
+        "shoulderR": false,
+        "spawnEnemyPressed": false,
+        "start": false,
+        "tertiary": false,
+        "triggerL2": false,
+        "triggerR2": false,
+        "triggerZ": false,
+        "up": true
+      },
+      "label": ""
+    }
+  ],
+  "memory": [
+    {
+      "bank": null,
+      "offset": 4096,
+      "region": "rdram",
+      "size": 1024
+    }
+  ],
+  "memoryRules": [
+    {
+      "encoding": {
+        "bias": 0.0,
+        "fractionalBits": 0,
+        "kind": 0,
+        "mask": 18446744073709551615,
+        "order": "big",
+        "scale": 1.0,
+        "shift": 0,
+        "signed": false,
+        "width": 4
+      },
+      "enumeration": [
+        1.0
+      ],
+      "id": "telemetry-version",
+      "location": {
+        "bank": null,
+        "offset": 4100,
+        "region": "rdram"
+      },
+      "maximum": null,
+      "maximumDelta": null,
+      "minimum": null,
+      "pointers": [],
+      "signature": null,
+      "signatureBytes": 0,
+      "strict": true
+    }
+  ],
+  "mode": "replacement",
+  "notes": "Original MIT fixture. Source state is the reference; authored camera offsets are independent expectations, not pixel equality for modern replacements. Native GPU framebuffer hashes are recorded but excluded from cross-configuration equality; compare selected RAM and graphics observations. World interpretation retains original protocol/metadata limits.\nReproduction of acceptance-b-wrong-1795105127134-6; failed. Preserve full cold-load input prefix; hashes do not contain ROM data.",
+  "performance": [
+    {
+      "absoluteBytes": 0.0,
+      "absoluteMs": 1.0,
+      "minimumSamples": 32,
+      "relative": 0.5,
+      "stage": "emulation",
+      "unit": "ms"
+    },
+    {
+      "absoluteBytes": 0.0,
+      "absoluteMs": 0.5,
+      "minimumSamples": 32,
+      "relative": 0.75,
+      "stage": "diagnostics-wall",
+      "unit": "ms"
+    },
+    {
+      "absoluteBytes": 67108864.0,
+      "absoluteMs": 0.0,
+      "minimumSamples": 32,
+      "relative": 0.25,
+      "stage": "memory.private-bytes",
+      "unit": "bytes"
+    },
+    {
+      "absoluteBytes": 0.0,
+      "absoluteMs": 1.0,
+      "minimumSamples": 32,
+      "relative": 0.5,
+      "stage": "gpu-frame",
+      "unit": "ms"
+    }
+  ],
+  "references": [],
+  "repeat": 1,
+  "requireDeterminism": true,
+  "required": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "sha256": "88e9918ce849728b877b6a509b8ef60f23346d69a14304d15e42868a00e188d2",
+  "system": "n64",
+  "title": "n64-demo original homebrew movement/camera scenario",
+  "tolerances": {
+    "animationSeconds": 0.025,
+    "camera": 0.02,
+    "imageMean": 0.0,
+    "maxMovement": 1000.0,
+    "normalizedPosition": 0.01,
+    "position": 0.02,
+    "rotation": 0.02,
+    "scale": 0.02
+  },
+  "version": 1,
+  "visualProfile": "m13-b-wrong",
+  "visualRevision": "fnv64:2483461375290236113",
+  "warmup": 80,
+  "width": 320
+}

@@ -1,0 +1,230 @@
+{
+  "type": "visual",
+  "version": 1,
+  "id": "arena-hybrid",
+  "game": "arena",
+  "system": "mock-arena",
+  "fallback": "reject",
+  "name": "Arena · Industrial Hybrid",
+  "rendering": {
+    "mode": "enhanced3d",
+    "characters": "mixed",
+    "world": "mapped",
+    "background": [
+      0.017,
+      0.051,
+      0.063
+    ],
+    "lighting": 0.87,
+    "shadows": true
+  },
+  "camera": {
+    "mode": "follow",
+    "projection": "perspective",
+    "distance": 7.7,
+    "fov": 0.79,
+    "pitch": 0.55,
+    "smoothing": 14
+  },
+  "assets": [
+    {
+      "id": "robots",
+      "kind": "atlas",
+      "builtin": "demo-robots"
+    },
+    {
+      "id": "armor",
+      "kind": "mesh",
+      "file": "assets/barricade.mesh.json"
+    },
+    {
+      "id": "panels",
+      "kind": "texture",
+      "file": "assets/industrial.rgba",
+      "dimensions": [
+        16,
+        16
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "cladding",
+      "value": {
+        "color": [
+          0.65,
+          0.94,
+          0.86
+        ],
+        "emission": 0.14,
+        "texture": "panels",
+        "filter": "linear"
+      }
+    },
+    {
+      "id": "deck",
+      "value": {
+        "color": [
+          0.12,
+          0.35,
+          0.41
+        ],
+        "pattern": 0.28,
+        "emission": 0.18
+      }
+    },
+    {
+      "id": "access",
+      "value": {
+        "color": [
+          0.95,
+          0.64,
+          0.23
+        ],
+        "emission": 0.45,
+        "texture": "panels",
+        "filter": "nearest"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "pilot-sprite",
+      "scope": "game",
+      "requires": [
+        "animation"
+      ],
+      "match": {
+        "objectType": "pilot"
+      },
+      "appearance": {
+        "kind": "sprite",
+        "asset": "robots",
+        "actor": "arenaPlayer",
+        "billboard": "upright",
+        "aliases": [
+          {
+            "from": "strike",
+            "to": "attack"
+          }
+        ]
+      }
+    },
+    {
+      "id": "flying-sprite",
+      "scope": "game",
+      "requires": [
+        "animation"
+      ],
+      "match": {
+        "objectType": "flying"
+      },
+      "appearance": {
+        "kind": "sprite",
+        "asset": "robots",
+        "actor": "arenaFlying",
+        "billboard": "upright",
+        "aliases": [
+          {
+            "from": "strike",
+            "to": "attack"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wall-cladding",
+      "scope": "scene",
+      "match": {
+        "scene": "courtyard",
+        "tile": "bulkhead"
+      },
+      "appearance": {
+        "kind": "material",
+        "material": "cladding",
+        "repeat": [
+          4,
+          2
+        ],
+        "variant": "sea-glass"
+      }
+    },
+    {
+      "id": "barricades",
+      "scope": "scene",
+      "match": {
+        "scene": "courtyard",
+        "tile": "barrier"
+      },
+      "appearance": {
+        "kind": "mesh",
+        "asset": "armor",
+        "material": "access",
+        "scale": [
+          1.07,
+          1,
+          1.07
+        ]
+      }
+    },
+    {
+      "id": "deck-material",
+      "scope": "game",
+      "match": {
+        "tile": "deck"
+      },
+      "appearance": {
+        "kind": "material",
+        "material": "deck"
+      }
+    },
+    {
+      "id": "plasma",
+      "scope": "game",
+      "match": {
+        "objectType": "projectile"
+      },
+      "appearance": {
+        "kind": "mesh",
+        "primitive": "crystal",
+        "offset": [
+          0,
+          0.01,
+          0
+        ],
+        "scale": [
+          0.24,
+          0.24,
+          0.24
+        ],
+        "tint": [
+          0.12,
+          0.85,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "effects": [
+    {
+      "event": "projectileFired",
+      "duration": 0.24,
+      "size": 0.8,
+      "color": [
+        0.13,
+        0.9,
+        1
+      ]
+    },
+    {
+      "event": "collectiblePickedUp",
+      "size": 1.6,
+      "color": [
+        0.12,
+        0.95,
+        0.75
+      ]
+    }
+  ]
+}

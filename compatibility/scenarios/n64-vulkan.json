@@ -1,0 +1,149 @@
+{
+  "format": "mrr-compatibility-test",
+  "version": 1,
+  "id": "n64-demo-vulkan",
+  "title": "n64-demo original homebrew movement/camera scenario",
+  "system": "n64",
+  "sha256": "88e9918ce849728b877b6a509b8ef60f23346d69a14304d15e42868a00e188d2",
+  "backend": "ares",
+  "backendVersion": "v148",
+  "backendCommit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+  "gameProfile": "n64-demo",
+  "visualProfile": "n64-sprites",
+  "content": "ModernRetro3dRendererN64Demo.z64",
+  "initial": "cold-load",
+  "configuration": "default-no-save-data",
+  "mode": "replacement",
+  "warmup": 80,
+  "repeat": 1,
+  "width": 320,
+  "height": 240,
+  "inputs": [
+    {
+      "frames": 6,
+      "input": {
+        "right": true,
+        "up": true,
+        "primary": true,
+        "analogX": 0.3,
+        "analogY": 0.2
+      }
+    },
+    {
+      "frames": 10,
+      "input": {
+        "right": true,
+        "up": true,
+        "analogX": 0.3,
+        "analogY": 0.2
+      }
+    },
+    {
+      "frames": 48,
+      "input": {
+        "cameraRight": true
+      }
+    }
+  ],
+  "checkpoints": [
+    81,
+    96,
+    112,
+    144
+  ],
+  "memory": [
+    {
+      "region": "rdram",
+      "offset": 4096,
+      "size": 1024
+    }
+  ],
+  "bindings": [
+    {
+      "type": 0,
+      "kind": "sprite",
+      "asset": "robots",
+      "offset": [
+        0,
+        -1,
+        0
+      ],
+      "actor": "arenaPlayer"
+    },
+    {
+      "type": 1,
+      "kind": "sprite",
+      "asset": "robots",
+      "offset": [
+        0,
+        -1,
+        0
+      ],
+      "actor": "arenaPatrol"
+    }
+  ],
+  "required": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "cameraOffset": [
+    0,
+    0,
+    0
+  ],
+  "cameraProjection": 0,
+  "allowSourceFallback": true,
+  "captureImages": true,
+  "notes": "Original MIT fixture. Source state is the reference; authored camera offsets are independent expectations, not pixel equality for modern replacements. Native GPU framebuffer hashes are recorded but excluded from cross-configuration equality; compare selected RAM and graphics observations. World interpretation retains original protocol/metadata limits.",
+  "compareVideo": false,
+  "memoryRules": [
+    {
+      "id": "telemetry-version",
+      "location": {
+        "region": "rdram",
+        "offset": 4100
+      },
+      "encoding": {
+        "kind": 0,
+        "width": 4,
+        "order": "big"
+      },
+      "enumeration": [
+        1
+      ],
+      "strict": true
+    }
+  ],
+  "performance": [
+    {
+      "stage": "emulation",
+      "relative": 0.5,
+      "absoluteMs": 1,
+      "minimumSamples": 32
+    },
+    {
+      "stage": "diagnostics-wall",
+      "relative": 0.75,
+      "absoluteMs": 0.5,
+      "minimumSamples": 32
+    },
+    {
+      "stage": "memory.private-bytes",
+      "unit": "bytes",
+      "relative": 0.25,
+      "absoluteMs": 0,
+      "absoluteBytes": 67108864,
+      "minimumSamples": 32
+    },
+    {
+      "stage": "gpu-frame",
+      "relative": 0.5,
+      "absoluteMs": 1,
+      "minimumSamples": 32
+    }
+  ]
+}

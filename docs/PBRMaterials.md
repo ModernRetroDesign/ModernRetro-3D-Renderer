@@ -1,0 +1,9 @@
+# Physically based materials
+
+The advanced mesh shader implements metallic-roughness shading with GGX distribution, Schlick Fresnel and a Smith-Schlick geometry term. Diffuse and specular operate in scene-linear RGB. Base-color and emissive textures use sRGB image formats. Normal and ORM data maps require `colorSpace: "linear"` in their texture assets. ORM channels are occlusion, roughness and metallic. Roughness is clamped to 0.045 inside the BRDF.
+
+A material supplies color, metallic, roughness, occlusion multiplier, emissive color and intensity, normal scale, opacity, alpha cutoff, opaque/mask/blend mode, double-sided behavior and shadow participation. UV scale and offset apply before sampling. Tangent-space normals use derivatives of position and UV. The fallback values are dielectric metallic=0, roughness=0.75 and full opacity. Missing texture handles use white samples and missing normal maps keep the geometric normal.
+
+Visual profiles retain their version 1 schema with optional fields. The original sample maps are reproduced by `python tools/generate_materials.py`. The material showroom has stone, polished metal, weathered metal, plastic, fabric, emissive and transparent examples.
+
+A scoped glTF 2.0 reader imports one static triangle primitive from one external buffer. It supports float positions, normals and UV0, integer indices, metallic-roughness factors, base-color and emissive factors, alpha modes and double-sided materials. Buffer views and indices are bounded. Node transforms must be baked. Visual-profile material maps provide textures for imported meshes. GLB, embedded images, glTF texture loading, skinning, animation, sparse accessors and required material extensions remain outside this reader. [Khronos material specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) · [Material profile example](../profiles/visuals/arena-modern-hybrid.json)

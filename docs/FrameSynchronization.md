@@ -1,0 +1,11 @@
+# Frame synchronization
+
+SDL polls input and the application advances the shared `FixedStep` accumulator at the active emulator's rate. SameBoy uses **262144 / 4389 Hz**, approximately **59.7275 Hz**, and steps with `GB_run_frame`. ares reports its nominal PPU rate from the loaded region, **60.0985 Hz** for NTSC or **50.0070 Hz** for PAL. The render loop can draw zero or more times per completed emulation step. A single-step command while paused advances one native frame. Reset clears queued input, audio, presentation history and the wall-clock accumulator.
+
+The adapter publishes one host frame number for video and memory after each step. The ROM tick is separate. Boot and blanking can produce frames without a new tick. Signal Yard polls the controller in vblank, so an input sample can affect the next visible interval. The debugger captures NES memory before vblank and pairs it with that interval's image. Side-by-side comparison draws the latest completed native and replacement frame at the source's actual dimensions. Replacement-only mode can interpolate positions and camera while running. Unknown ROMs and startup use the original view. [NES sampling boundary](NESGraphicsExtraction.md)
+
+The renderer reuses one sampled framebuffer image, descriptor and upload buffer. Updates are recorded before drawing once the previous Vulkan frame fence has completed. A catch-up batch displays its last completed video frame and consumes each generated audio batch once. A repeated video frame retains its pixels. Vulkan never steps the emulator. Visual activation and reload occur at a frame boundary and keep the current emulator instance and game frame.
+
+The console session reuses the composed scene when it renders the same snapshot again without interpolation. Within a theme, fixed tile meshes are cached until the map or scene changes. Animated objects and tile sprites can still update with each emulated frame.
+
+The desktop panel reports CPU time for stepping, decoding, scene composition and rendering including any presentation wait. ares also reports native execution, snapshot, pixel extraction and audio delivery time. The Vulkan smoke report averages 54 Game Boy frames or 64 NES frames. Hardware, build configuration and presentation settings affect those measurements. [Development status](../DEVELOPMENT_STATUS.md)

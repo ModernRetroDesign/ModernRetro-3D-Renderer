@@ -1,0 +1,118 @@
+{
+  "type": "system",
+  "version": 1,
+  "id": "nes-pal",
+  "name": "Nintendo Entertainment System (PAL)",
+  "backend": "ares",
+  "coordinates": {
+    "up": "y",
+    "handedness": "right",
+    "units": 1
+  },
+  "nativeResolution": [
+    256,
+    240
+  ],
+  "nativeHz": 50.0069789,
+  "capabilities": [
+    {
+      "key": "scene",
+      "status": "unsupported",
+      "evidence": "This variant uses the original framebuffer and hardware inspection."
+    },
+    {
+      "key": "objectType",
+      "status": "unsupported",
+      "evidence": "This variant uses the original framebuffer and hardware inspection."
+    },
+    {
+      "key": "actorKind",
+      "status": "unsupported",
+      "evidence": "This variant uses the original framebuffer and hardware inspection."
+    },
+    {
+      "key": "instance",
+      "status": "unsupported",
+      "evidence": "This variant uses the original framebuffer and hardware inspection."
+    },
+    {
+      "key": "sprite",
+      "status": "unsupported",
+      "evidence": "This variant uses the original framebuffer and hardware inspection."
+    },
+    {
+      "key": "texture",
+      "status": "unsupported",
+      "evidence": "This variant uses the original framebuffer and hardware inspection."
+    },
+    {
+      "key": "tile",
+      "status": "unsupported",
+      "evidence": "This variant uses the original framebuffer and hardware inspection."
+    },
+    {
+      "key": "group",
+      "status": "unsupported",
+      "evidence": "This variant uses the original framebuffer and hardware inspection."
+    },
+    {
+      "key": "layer",
+      "status": "unsupported",
+      "evidence": "This variant uses the original framebuffer and hardware inspection."
+    },
+    {
+      "key": "animation",
+      "status": "unsupported",
+      "evidence": "This variant uses the original framebuffer and hardware inspection."
+    },
+    {
+      "key": "geometry",
+      "status": "unsupported",
+      "evidence": "This variant uses the original framebuffer and hardware inspection."
+    }
+  ],
+  "memoryRegions": [
+    {
+      "id": "cpu-ram",
+      "start": 0,
+      "size": 2048,
+      "access": "read"
+    },
+    {
+      "id": "ciram",
+      "start": 8192,
+      "size": 2048,
+      "access": "read"
+    },
+    {
+      "id": "chr-rom",
+      "start": 0,
+      "size": 8192,
+      "access": "read"
+    },
+    {
+      "id": "palette",
+      "start": 16128,
+      "size": 32,
+      "access": "read"
+    },
+    {
+      "id": "oam",
+      "start": 0,
+      "size": 256,
+      "access": "read"
+    },
+    {
+      "id": "ppu-state",
+      "start": 0,
+      "size": 8,
+      "access": "read"
+    },
+    {
+      "id": "cartridge-wiring",
+      "start": 0,
+      "size": 1,
+      "access": "read"
+    }
+  ]
+}

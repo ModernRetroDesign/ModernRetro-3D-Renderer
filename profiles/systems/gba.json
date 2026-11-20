@@ -1,0 +1,112 @@
+{
+  "type": "system",
+  "version": 1,
+  "id": "gba",
+  "name": "Game Boy Advance",
+  "backend": "ares",
+  "coordinates": {
+    "up": "y",
+    "handedness": "right",
+    "units": 1
+  },
+  "nativeResolution": [
+    240,
+    160
+  ],
+  "nativeHz": 59.72750057,
+  "capabilities": [
+    {
+      "key": "scene",
+      "status": "verified",
+      "evidence": "Signal Relay telemetry and the captured visible frame provide this profile key."
+    },
+    {
+      "key": "objectType",
+      "status": "verified",
+      "evidence": "Signal Relay telemetry and the captured visible frame provide this profile key."
+    },
+    {
+      "key": "actorKind",
+      "status": "inferred",
+      "evidence": "Signal Relay telemetry and the captured visible frame provide this profile key."
+    },
+    {
+      "key": "instance",
+      "status": "verified",
+      "evidence": "Signal Relay telemetry and the captured visible frame provide this profile key."
+    },
+    {
+      "key": "sprite",
+      "status": "verified",
+      "evidence": "Standard sprite slots are matched to ROM-published IDs for Signal Relay."
+    },
+    {
+      "key": "texture",
+      "status": "inferred",
+      "evidence": "Signal Relay telemetry and the captured visible frame provide this profile key."
+    },
+    {
+      "key": "tile",
+      "status": "verified",
+      "evidence": "The extractor reads the controlled game hardware tilemaps."
+    },
+    {
+      "key": "group",
+      "status": "inferred",
+      "evidence": "Signal Relay telemetry and the captured visible frame provide this profile key."
+    },
+    {
+      "key": "layer",
+      "status": "inferred",
+      "evidence": "Signal Relay telemetry and the captured visible frame provide this profile key."
+    },
+    {
+      "key": "animation",
+      "status": "verified",
+      "evidence": "Signal Relay telemetry and the captured visible frame provide this profile key."
+    },
+    {
+      "key": "geometry",
+      "status": "unsupported",
+      "evidence": "The video hardware exposes bitmaps, sprites or tiles."
+    }
+  ],
+  "memoryRegions": [
+    {
+      "id": "cpu-ram",
+      "start": 33554432,
+      "size": 262144,
+      "access": "read"
+    },
+    {
+      "id": "iwram",
+      "start": 50331648,
+      "size": 32768,
+      "access": "read"
+    },
+    {
+      "id": "vram",
+      "start": 100663296,
+      "size": 98304,
+      "access": "read"
+    },
+    {
+      "id": "palette",
+      "start": 83886080,
+      "size": 1024,
+      "access": "read"
+    },
+    {
+      "id": "oam",
+      "start": 117440512,
+      "size": 1024,
+      "access": "read"
+    },
+    {
+      "id": "ppu-state",
+      "start": 67108864,
+      "size": 120,
+      "access": "read"
+    }
+  ]
+}

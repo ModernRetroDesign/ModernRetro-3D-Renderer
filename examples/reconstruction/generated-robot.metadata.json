@@ -1,0 +1,23 @@
+{
+  "author": "ModernRetro3dRenderer contributors",
+  "convention": "0 camera +Z; increasing angles toward +X, matching selectDirection",
+  "digest": 2431472760328221889,
+  "directions": 8,
+  "dither": false,
+  "durationMs": 400,
+  "elevation": 0.18000000715255737,
+  "format": "mrr-baked-sprites",
+  "frames": 48,
+  "license": "MIT",
+  "model": "original-workshop-robot",
+  "pivot": [
+    0.5,
+    0.8979074954986572
+  ],
+  "quantizationLevels": 8,
+  "source": "original procedural mesh-pose fixture",
+  "sourceCapability": "static mesh / supplied mesh-pose sequences; no skeletal evaluator",
+  "upscale": 1,
+  "version": 1,
+  "worldFrameHeight": 1.9739879369735718
+}

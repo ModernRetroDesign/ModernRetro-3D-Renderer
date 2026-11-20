@@ -1,0 +1,87 @@
+{
+  "assets": [
+    {
+      "builtin": "demo-robots",
+      "id": "robots",
+      "kind": "atlas"
+    }
+  ],
+  "camera": {
+    "fov": 0.927295218,
+    "mode": "decoded",
+    "orthoHeight": 15,
+    "projection": "orthographic"
+  },
+  "fallback": "original",
+  "game": "m11-authored-signal-yard",
+  "id": "m11-authored-signal-yard-visual",
+  "name": "Blind discovery authoring acceptance · Authored",
+  "pixels": {
+    "integerScale": false,
+    "lowResolution": false,
+    "preserveAspect": true,
+    "resolution": [
+      256,
+      240
+    ]
+  },
+  "rendering": {
+    "background": [
+      0.015,
+      0.025,
+      0.045
+    ],
+    "characters": "mixed",
+    "lighting": 0.8,
+    "mode": "spritesIn3d",
+    "shadows": false,
+    "world": "original"
+  },
+  "rules": [
+    {
+      "appearance": {
+        "actor": "arenaPlayer",
+        "animationRate": 1,
+        "asset": "robots",
+        "billboard": "upright",
+        "directions": 8,
+        "kind": "sprite",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "spriteLighting": "directional"
+      },
+      "id": "pilot-replacement",
+      "match": {
+        "objectType": "player"
+      },
+      "scope": "game"
+    },
+    {
+      "appearance": {
+        "actor": "arenaPatrol",
+        "animationRate": 1,
+        "asset": "robots",
+        "billboard": "upright",
+        "directions": 8,
+        "kind": "sprite",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "spriteLighting": "directional"
+      },
+      "id": "patrol-replacement",
+      "match": {
+        "objectType": "enemy"
+      },
+      "scope": "game"
+    }
+  ],
+  "system": "nes-ntsc",
+  "type": "visual",
+  "version": 1
+}

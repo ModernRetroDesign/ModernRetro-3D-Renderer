@@ -1,0 +1,450 @@
+{
+  "backends": [
+    "ares"
+  ],
+  "camera": "decoded",
+  "compatibility": {
+    "systemVersion": 1
+  },
+  "content": [
+    "analysis:m11-authored-signal-yard"
+  ],
+  "coordinates": {
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1
+  },
+  "decoder": {
+    "id": "mrr-declarative",
+    "offset": 782,
+    "region": "cpu-ram",
+    "rules": {
+      "camera": {
+        "existing": false,
+        "fields": {
+          "eyeX": {
+            "constant": null,
+            "encoding": {
+              "bias": 8.0,
+              "fractionalBits": 0,
+              "kind": 0,
+              "mask": 18446744073709551615,
+              "order": "little",
+              "scale": 0.0625,
+              "shift": 0,
+              "signed": false,
+              "width": 1
+            },
+            "evidence": "Independent homebrew oracle and held-out hardware alignment after candidate search; 9 frame-stamped numeric samples; total change magnitude 56.000000; Directional agreement 4, opposite orientation 0, stable still samples 2/2; Both movement directions observed; reversibility supported; Repeated action consistency in 4 labels; Graphics delta correlation 1.000000 with sprite/0 (64-reference budget); Screen alignment and causal identity require separate verification",
+            "indexed": true,
+            "location": {
+              "bank": 0,
+              "offset": 792,
+              "region": "cpu-ram"
+            },
+            "pointers": [],
+            "review": 3
+          },
+          "eyeY": {
+            "constant": {
+              "type": 2,
+              "value": "5"
+            },
+            "encoding": {
+              "bias": 0.0,
+              "fractionalBits": 0,
+              "kind": 0,
+              "mask": 18446744073709551615,
+              "order": "little",
+              "scale": 1.0,
+              "shift": 0,
+              "signed": false,
+              "width": 1
+            },
+            "evidence": "Authored presentation constant",
+            "indexed": false,
+            "location": {
+              "bank": null,
+              "offset": 0,
+              "region": ""
+            },
+            "pointers": [],
+            "review": 3
+          },
+          "eyeZ": {
+            "constant": {
+              "type": 2,
+              "value": "21"
+            },
+            "encoding": {
+              "bias": 0.0,
+              "fractionalBits": 0,
+              "kind": 0,
+              "mask": 18446744073709551615,
+              "order": "little",
+              "scale": 1.0,
+              "shift": 0,
+              "signed": false,
+              "width": 1
+            },
+            "evidence": "Authored presentation constant",
+            "indexed": false,
+            "location": {
+              "bank": null,
+              "offset": 0,
+              "region": ""
+            },
+            "pointers": [],
+            "review": 3
+          },
+          "orthoHeight": {
+            "constant": {
+              "type": 2,
+              "value": "15"
+            },
+            "encoding": {
+              "bias": 0.0,
+              "fractionalBits": 0,
+              "kind": 0,
+              "mask": 18446744073709551615,
+              "order": "little",
+              "scale": 1.0,
+              "shift": 0,
+              "signed": false,
+              "width": 1
+            },
+            "evidence": "Authored presentation constant",
+            "indexed": false,
+            "location": {
+              "bank": null,
+              "offset": 0,
+              "region": ""
+            },
+            "pointers": [],
+            "review": 3
+          },
+          "targetX": {
+            "constant": null,
+            "encoding": {
+              "bias": 8.0,
+              "fractionalBits": 0,
+              "kind": 0,
+              "mask": 18446744073709551615,
+              "order": "little",
+              "scale": 0.0625,
+              "shift": 0,
+              "signed": false,
+              "width": 1
+            },
+            "evidence": "Independent homebrew oracle and held-out hardware alignment after candidate search; 9 frame-stamped numeric samples; total change magnitude 56.000000; Directional agreement 4, opposite orientation 0, stable still samples 2/2; Both movement directions observed; reversibility supported; Repeated action consistency in 4 labels; Graphics delta correlation 1.000000 with sprite/0 (64-reference budget); Screen alignment and causal identity require separate verification",
+            "indexed": true,
+            "location": {
+              "bank": 0,
+              "offset": 792,
+              "region": "cpu-ram"
+            },
+            "pointers": [],
+            "review": 3
+          },
+          "targetY": {
+            "constant": {
+              "type": 2,
+              "value": "5"
+            },
+            "encoding": {
+              "bias": 0.0,
+              "fractionalBits": 0,
+              "kind": 0,
+              "mask": 18446744073709551615,
+              "order": "little",
+              "scale": 1.0,
+              "shift": 0,
+              "signed": false,
+              "width": 1
+            },
+            "evidence": "Authored presentation constant",
+            "indexed": false,
+            "location": {
+              "bank": null,
+              "offset": 0,
+              "region": ""
+            },
+            "pointers": [],
+            "review": 3
+          },
+          "targetZ": {
+            "constant": {
+              "type": 2,
+              "value": "0"
+            },
+            "encoding": {
+              "bias": 0.0,
+              "fractionalBits": 0,
+              "kind": 0,
+              "mask": 18446744073709551615,
+              "order": "little",
+              "scale": 1.0,
+              "shift": 0,
+              "signed": false,
+              "width": 1
+            },
+            "evidence": "Authored presentation constant",
+            "indexed": false,
+            "location": {
+              "bank": null,
+              "offset": 0,
+              "region": ""
+            },
+            "pointers": [],
+            "review": 3
+          }
+        },
+        "projection": 1
+      },
+      "complete": true,
+      "dimension": "plane",
+      "existingGeometry": false,
+      "objects": [
+        {
+          "actor": 0,
+          "animations": [
+            {
+              "action": 1,
+              "clip": "walk",
+              "directions": 8,
+              "loop": true,
+              "oneShot": false,
+              "rate": 1.0,
+              "when": [
+                {
+                  "field": "action",
+                  "op": 0,
+                  "value": {
+                    "type": 0,
+                    "value": "1"
+                  }
+                }
+              ]
+            }
+          ],
+          "conditions": [],
+          "count": 1,
+          "evidence": "Blind X/Y candidates then independent held-out OAM alignment",
+          "fallbackAnimation": "idle",
+          "fields": {
+            "action": {
+              "constant": null,
+              "encoding": {
+                "bias": 0.0,
+                "fractionalBits": 0,
+                "kind": 0,
+                "mask": 18446744073709551615,
+                "order": "little",
+                "scale": 1.0,
+                "shift": 0,
+                "signed": false,
+                "width": 1
+              },
+              "evidence": "Independent homebrew oracle and held-out hardware alignment after candidate search; 9 frame-stamped numeric samples; total change magnitude 56.000000; Directional agreement 4, opposite orientation 0, stable still samples 2/2; Both movement directions observed; reversibility supported; Repeated action consistency in 4 labels; Graphics delta correlation 1.000000 with sprite/0 (64-reference budget); Screen alignment and causal identity require separate verification",
+              "indexed": true,
+              "location": {
+                "bank": 0,
+                "offset": 782,
+                "region": "cpu-ram"
+              },
+              "pointers": [],
+              "review": 3
+            },
+            "x": {
+              "constant": null,
+              "encoding": {
+                "bias": 0.0,
+                "fractionalBits": 0,
+                "kind": 0,
+                "mask": 18446744073709551615,
+                "order": "little",
+                "scale": 0.0625,
+                "shift": 0,
+                "signed": false,
+                "width": 1
+              },
+              "evidence": "After blind scan: held-out OAM x + scroll + 4 equals candidate; 9 frame-stamped numeric samples; total change magnitude 56.000000; Directional agreement 4, opposite orientation 0, stable still samples 2/2; Both movement directions observed; reversibility supported; Repeated action consistency in 4 labels; Graphics delta correlation 1.000000 with sprite/0 (64-reference budget); Screen alignment and causal identity require separate verification; Numeric alignment validated across 36 independent reference frames; semantic identity remains authored; max error 0.000000; reference Held-out NES OAM + scroll + authored anchor",
+              "indexed": true,
+              "location": {
+                "bank": 0,
+                "offset": 777,
+                "region": "cpu-ram"
+              },
+              "pointers": [],
+              "review": 4
+            },
+            "y": {
+              "constant": null,
+              "encoding": {
+                "bias": 12.5,
+                "fractionalBits": 0,
+                "kind": 0,
+                "mask": 18446744073709551615,
+                "order": "little",
+                "scale": -0.0625,
+                "shift": 0,
+                "signed": false,
+                "width": 1
+              },
+              "evidence": "After blind jumping trials: OAM y + 8 equals candidate; 5 frame-stamped numeric samples; total change magnitude 168.000000; Directional agreement 0, opposite orientation 2, stable still samples 0/0; Repeated action consistency in 2 labels; Graphics delta correlation 1.000000 with sprite/0 (64-reference budget); Screen alignment and causal identity require separate verification",
+              "indexed": true,
+              "location": {
+                "bank": 0,
+                "offset": 778,
+                "region": "cpu-ram"
+              },
+              "pointers": [],
+              "review": 3
+            }
+          },
+          "graphicsSource": null,
+          "id": 1,
+          "name": "pilot",
+          "review": 3,
+          "spriteAtlas": "",
+          "stride": 0,
+          "type": 0
+        },
+        {
+          "actor": 1,
+          "animations": [
+            {
+              "action": 1,
+              "clip": "walk",
+              "directions": 8,
+              "loop": true,
+              "oneShot": false,
+              "rate": 1.0,
+              "when": [
+                {
+                  "field": "action",
+                  "op": 0,
+                  "value": {
+                    "type": 0,
+                    "value": "1"
+                  }
+                }
+              ]
+            }
+          ],
+          "conditions": [],
+          "count": 1,
+          "evidence": "Rendered sprite exact-value scan then 36 held-out position checks",
+          "fallbackAnimation": "idle",
+          "fields": {
+            "action": {
+              "constant": null,
+              "encoding": {
+                "bias": 0.0,
+                "fractionalBits": 0,
+                "kind": 0,
+                "mask": 18446744073709551615,
+                "order": "little",
+                "scale": 1.0,
+                "shift": 0,
+                "signed": false,
+                "width": 1
+              },
+              "evidence": "Independent homebrew oracle and held-out hardware alignment after candidate search; 9 frame-stamped numeric samples; total change magnitude 56.000000; Directional agreement 4, opposite orientation 0, stable still samples 2/2; Both movement directions observed; reversibility supported; Repeated action consistency in 4 labels; Graphics delta correlation 1.000000 with sprite/0 (64-reference budget); Screen alignment and causal identity require separate verification",
+              "indexed": true,
+              "location": {
+                "bank": 0,
+                "offset": 791,
+                "region": "cpu-ram"
+              },
+              "pointers": [],
+              "review": 3
+            },
+            "x": {
+              "constant": null,
+              "encoding": {
+                "bias": 0.0,
+                "fractionalBits": 0,
+                "kind": 0,
+                "mask": 18446744073709551615,
+                "order": "little",
+                "scale": 0.0625,
+                "shift": 0,
+                "signed": false,
+                "width": 1
+              },
+              "evidence": "Independent homebrew oracle and held-out hardware alignment after candidate search; 9 frame-stamped numeric samples; total change magnitude 56.000000; Directional agreement 4, opposite orientation 0, stable still samples 2/2; Both movement directions observed; reversibility supported; Repeated action consistency in 4 labels; Graphics delta correlation 1.000000 with sprite/0 (64-reference budget); Screen alignment and causal identity require separate verification",
+              "indexed": true,
+              "location": {
+                "bank": 0,
+                "offset": 787,
+                "region": "cpu-ram"
+              },
+              "pointers": [],
+              "review": 3
+            },
+            "y": {
+              "constant": null,
+              "encoding": {
+                "bias": 12.5,
+                "fractionalBits": 0,
+                "kind": 0,
+                "mask": 18446744073709551615,
+                "order": "little",
+                "scale": -0.0625,
+                "shift": 0,
+                "signed": false,
+                "width": 1
+              },
+              "evidence": "Independent homebrew oracle and held-out hardware alignment after candidate search; 5 frame-stamped numeric samples; total change magnitude 168.000000; Directional agreement 0, opposite orientation 2, stable still samples 0/0; Repeated action consistency in 2 labels; Graphics delta correlation 1.000000 with sprite/0 (64-reference budget); Screen alignment and causal identity require separate verification",
+              "indexed": true,
+              "location": {
+                "bank": 0,
+                "offset": 788,
+                "region": "cpu-ram"
+              },
+              "pointers": [],
+              "review": 3
+            }
+          },
+          "graphicsSource": null,
+          "id": 2,
+          "name": "patrol",
+          "review": 3,
+          "spriteAtlas": "",
+          "stride": 0,
+          "type": 1
+        }
+      ],
+      "readBudget": 4096,
+      "scene": "analysis-signal-yard",
+      "version": 1
+    },
+    "size": 1,
+    "version": 1
+  },
+  "defaultVisual": "m11-authored-signal-yard-visual",
+  "dimension": "plane",
+  "id": "m11-authored-signal-yard",
+  "name": "Blind discovery authoring acceptance",
+  "objects": [
+    {
+      "key": "player",
+      "type": "player"
+    },
+    {
+      "key": "enemy",
+      "type": "enemy"
+    }
+  ],
+  "romHashes": [
+    "9f0eae1d16e1ddb6f08f2c4925e7989d7a6ba7d93987bdb6e04af6b5a67d2421"
+  ],
+  "scene": "analysis-signal-yard",
+  "system": "nes-ntsc",
+  "type": "game",
+  "version": 1
+}

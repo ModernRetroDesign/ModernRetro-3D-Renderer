@@ -1,0 +1,7 @@
+#pragma once
+namespace mrr::profile_schemas {
+inline constexpr const char* system[] = {@system_profile_schema@};
+inline constexpr const char* game[] = {@game_profile_schema@};
+inline constexpr const char* visual[] = {@visual_profile_schema@};
+inline constexpr const char* demoAtlas[] = {@demo_atlas_json@};
+}

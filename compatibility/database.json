@@ -1,0 +1,5012 @@
+{
+  "format": "mrr-compatibility-database",
+  "games": [
+    {
+      "backend": {
+        "binaryDigest": "192314c0d9ffe851ecc74b997fe594d63b48dc325d6c8980f6c577fd5277642d",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "gba",
+      "firmware": "Original/free boot path; no redistributed proprietary firmware",
+      "gameProfile": "signal-relay-gba",
+      "id": "signal-relay-gba",
+      "license": "MIT",
+      "rationale": [
+        "Public redistributable acceptance fixture; execute manifests before assigning M13 status"
+      ],
+      "redistributable": true,
+      "region": "original controlled fixture",
+      "revision": "exact SHA-256",
+      "sha256": "8f192294bfd6243ee09bcda00bc9ee26b4b33af5c0a966a332d4904f4cd4cd18",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-gba-vulkan-1795105050103-1",
+            "compatibility/examples/gba-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-gba-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-gba-vulkan-1795105050103-1",
+            "compatibility/examples/gba-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-gba-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-gba-vulkan-1795105050103-1",
+            "compatibility/examples/gba-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-gba-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-gba-vulkan-1795105050103-1",
+            "compatibility/examples/gba-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-gba-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-gba-vulkan-1795105050103-1",
+            "compatibility/examples/gba-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-gba-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-gba-vulkan-1795105050103-1",
+            "compatibility/examples/gba-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-gba-vulkan"
+          ],
+          "status": 4
+        }
+      ],
+      "system": "gba",
+      "techniques": [
+        "original fixture",
+        "movement",
+        "camera",
+        "replacement"
+      ],
+      "title": "Signal Relay \u00c3\u201a\u00c2\u00b7 Game Boy Advance",
+      "visualProfiles": [
+        "signal-relay-gba-hybrid"
+      ]
+    },
+    {
+      "backend": {
+        "binaryDigest": "192314c0d9ffe851ecc74b997fe594d63b48dc325d6c8980f6c577fd5277642d",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "md",
+      "firmware": "Original/free boot path; no redistributed proprietary firmware",
+      "gameProfile": "signal-relay-md",
+      "id": "signal-relay-md",
+      "license": "MIT",
+      "rationale": [
+        "Public redistributable acceptance fixture; execute manifests before assigning M13 status"
+      ],
+      "redistributable": true,
+      "region": "original controlled fixture",
+      "revision": "exact SHA-256",
+      "sha256": "78aab756f71b4e0b6c3dfb4985a193bf5e236d5b7342ca065ee0ffc25212d67a",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-md-vulkan-1795105052311-2",
+            "compatibility/examples/genesis-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-md-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-md-vulkan-1795105052311-2",
+            "compatibility/examples/genesis-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-md-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-md-vulkan-1795105052311-2",
+            "compatibility/examples/genesis-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-md-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-md-vulkan-1795105052311-2",
+            "compatibility/examples/genesis-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-md-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-md-vulkan-1795105052311-2",
+            "compatibility/examples/genesis-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-md-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-md-vulkan-1795105052311-2",
+            "compatibility/examples/genesis-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-md-vulkan"
+          ],
+          "status": 4
+        }
+      ],
+      "system": "genesis",
+      "techniques": [
+        "original fixture",
+        "movement",
+        "camera",
+        "replacement"
+      ],
+      "title": "Signal Relay \u00c3\u201a\u00c2\u00b7 Sega Genesis (NTSC-U)",
+      "visualProfiles": [
+        "signal-relay-md-hybrid"
+      ]
+    },
+    {
+      "backend": {
+        "binaryDigest": "192314c0d9ffe851ecc74b997fe594d63b48dc325d6c8980f6c577fd5277642d",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "sms",
+      "firmware": "Original/free boot path; no redistributed proprietary firmware",
+      "gameProfile": "signal-relay-sms",
+      "id": "signal-relay-sms",
+      "license": "MIT",
+      "rationale": [
+        "Public redistributable acceptance fixture; execute manifests before assigning M13 status"
+      ],
+      "redistributable": true,
+      "region": "original controlled fixture",
+      "revision": "exact SHA-256",
+      "sha256": "72b1e85b6844a7eae310ea1c8ae176e991692b9ef4ce019bfb072238f0785ecc",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-sms-vulkan-1795105054493-3",
+            "compatibility/examples/master-system-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-sms-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-sms-vulkan-1795105054493-3",
+            "compatibility/examples/master-system-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-sms-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-sms-vulkan-1795105054493-3",
+            "compatibility/examples/master-system-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-sms-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-sms-vulkan-1795105054493-3",
+            "compatibility/examples/master-system-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-sms-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-sms-vulkan-1795105054493-3",
+            "compatibility/examples/master-system-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-sms-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-sms-vulkan-1795105054493-3",
+            "compatibility/examples/master-system-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-sms-vulkan"
+          ],
+          "status": 4
+        }
+      ],
+      "system": "master-system",
+      "techniques": [
+        "original fixture",
+        "movement",
+        "camera",
+        "replacement"
+      ],
+      "title": "Signal Relay \u00c3\u201a\u00c2\u00b7 Master System",
+      "visualProfiles": [
+        "signal-relay-sms-hybrid"
+      ]
+    },
+    {
+      "backend": {
+        "binaryDigest": "192314c0d9ffe851ecc74b997fe594d63b48dc325d6c8980f6c577fd5277642d",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "sfc",
+      "firmware": "Original/free boot path; no redistributed proprietary firmware",
+      "gameProfile": "signal-relay-snes",
+      "id": "signal-relay-snes",
+      "license": "MIT",
+      "rationale": [
+        "Public redistributable acceptance fixture; execute manifests before assigning M13 status"
+      ],
+      "redistributable": true,
+      "region": "original controlled fixture",
+      "revision": "exact SHA-256",
+      "sha256": "7a82ec929fcb698cd4f6ac9fdc3c6ec9c5ecbab6351a95e9d30c729e25c65f95",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-snes-vulkan-1795105056362-4",
+            "compatibility/examples/snes-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-snes-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-snes-vulkan-1795105056362-4",
+            "compatibility/examples/snes-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-snes-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-snes-vulkan-1795105056362-4",
+            "compatibility/examples/snes-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-snes-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-snes-vulkan-1795105056362-4",
+            "compatibility/examples/snes-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-snes-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-snes-vulkan-1795105056362-4",
+            "compatibility/examples/snes-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-snes-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-relay-snes-vulkan-1795105056362-4",
+            "compatibility/examples/snes-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-relay-snes-vulkan"
+          ],
+          "status": 4
+        }
+      ],
+      "system": "snes",
+      "techniques": [
+        "original fixture",
+        "movement",
+        "camera",
+        "replacement"
+      ],
+      "title": "Signal Relay \u00c3\u201a\u00c2\u00b7 Super Nintendo (NTSC)",
+      "visualProfiles": [
+        "signal-relay-snes-hybrid"
+      ]
+    },
+    {
+      "backend": {
+        "binaryDigest": "192314c0d9ffe851ecc74b997fe594d63b48dc325d6c8980f6c577fd5277642d",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "nes",
+      "firmware": "Original/free boot path; no redistributed proprietary firmware",
+      "gameProfile": "signal-yard",
+      "id": "signal-yard",
+      "license": "MIT",
+      "rationale": [
+        "Public redistributable acceptance fixture; execute manifests before assigning M13 status"
+      ],
+      "redistributable": true,
+      "region": "original controlled fixture",
+      "revision": "exact SHA-256",
+      "sha256": "9f0eae1d16e1ddb6f08f2c4925e7989d7a6ba7d93987bdb6e04af6b5a67d2421",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-yard-vulkan-1795105059392-5",
+            "compatibility/examples/nes-ntsc-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-yard-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-yard-vulkan-1795105059392-5",
+            "compatibility/examples/nes-ntsc-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-yard-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-yard-vulkan-1795105059392-5",
+            "compatibility/examples/nes-ntsc-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-yard-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-yard-vulkan-1795105059392-5",
+            "compatibility/examples/nes-ntsc-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-yard-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-yard-vulkan-1795105059392-5",
+            "compatibility/examples/nes-ntsc-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-yard-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "signal-yard-vulkan-1795105059392-5",
+            "compatibility/examples/nes-ntsc-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "signal-yard-vulkan"
+          ],
+          "status": 4
+        }
+      ],
+      "system": "nes-ntsc",
+      "techniques": [
+        "original fixture",
+        "movement",
+        "camera",
+        "replacement"
+      ],
+      "title": "Signal Yard \u00c3\u201a\u00c2\u00b7 ModernRetro3dRendererNESDemo",
+      "visualProfiles": [
+        "signal-yard-hybrid"
+      ]
+    },
+    {
+      "backend": {
+        "binaryDigest": "1accc1351650ac38772974098b43e38cacd2cca6ffbae9b10bfa1cf5011f807b",
+        "commit": "ea667ad79aa28409f034b1fd6da7304e1844750d",
+        "id": "sameboy",
+        "version": "1.0.5"
+      },
+      "contentFormat": "gb",
+      "firmware": "Original/free boot path; no redistributed proprietary firmware",
+      "gameProfile": "sky-dock",
+      "id": "sky-dock",
+      "license": "MIT",
+      "rationale": [
+        "Public redistributable acceptance fixture; execute manifests before assigning M13 status"
+      ],
+      "redistributable": true,
+      "region": "original controlled fixture",
+      "revision": "exact SHA-256",
+      "sha256": "f6fc0e55aca0c710e3c9164aae56682be885495c13d8c0b954de678223a64ca9",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 561 / source frame 561",
+            "checkpoint 576 / source frame 576",
+            "checkpoint 592 / source frame 592",
+            "checkpoint 624 / source frame 624",
+            "sky-dock-vulkan-1795105061485-6",
+            "compatibility/examples/gameboy-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "sky-dock-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 561 / source frame 561",
+            "checkpoint 576 / source frame 576",
+            "checkpoint 592 / source frame 592",
+            "checkpoint 624 / source frame 624",
+            "sky-dock-vulkan-1795105061485-6",
+            "compatibility/examples/gameboy-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "sky-dock-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 561 / source frame 561",
+            "checkpoint 576 / source frame 576",
+            "checkpoint 592 / source frame 592",
+            "checkpoint 624 / source frame 624",
+            "sky-dock-vulkan-1795105061485-6",
+            "compatibility/examples/gameboy-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "sky-dock-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 561 / source frame 561",
+            "checkpoint 576 / source frame 576",
+            "checkpoint 592 / source frame 592",
+            "checkpoint 624 / source frame 624",
+            "sky-dock-vulkan-1795105061485-6",
+            "compatibility/examples/gameboy-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "sky-dock-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 561 / source frame 561",
+            "checkpoint 576 / source frame 576",
+            "checkpoint 592 / source frame 592",
+            "checkpoint 624 / source frame 624",
+            "sky-dock-vulkan-1795105061485-6",
+            "compatibility/examples/gameboy-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "sky-dock-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 561 / source frame 561",
+            "checkpoint 576 / source frame 576",
+            "checkpoint 592 / source frame 592",
+            "checkpoint 624 / source frame 624",
+            "sky-dock-vulkan-1795105061485-6",
+            "compatibility/examples/gameboy-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "sky-dock-vulkan"
+          ],
+          "status": 4
+        }
+      ],
+      "system": "gameboy",
+      "techniques": [
+        "original fixture",
+        "movement",
+        "camera",
+        "replacement"
+      ],
+      "title": "Sky Dock \u00c3\u201a\u00c2\u00b7 Original Game Boy Homebrew",
+      "visualProfiles": [
+        "sky-dock-hybrid"
+      ]
+    },
+    {
+      "backend": {
+        "binaryDigest": "192314c0d9ffe851ecc74b997fe594d63b48dc325d6c8980f6c577fd5277642d",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "z64",
+      "firmware": "Original/free boot path; no redistributed proprietary firmware",
+      "gameProfile": "n64-demo",
+      "id": "n64-demo",
+      "license": "MIT",
+      "rationale": [
+        "Public redistributable acceptance fixture; execute manifests before assigning M13 status"
+      ],
+      "redistributable": true,
+      "region": "original controlled fixture",
+      "revision": "exact SHA-256",
+      "sha256": "88e9918ce849728b877b6a509b8ef60f23346d69a14304d15e42868a00e188d2",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "n64-demo-vulkan-1795105067494-7",
+            "compatibility/examples/n64-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "n64-demo-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "n64-demo-vulkan-1795105067494-7",
+            "compatibility/examples/n64-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "n64-demo-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "n64-demo-vulkan-1795105067494-7",
+            "compatibility/examples/n64-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "n64-demo-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "n64-demo-vulkan-1795105067494-7",
+            "compatibility/examples/n64-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "n64-demo-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "n64-demo-vulkan-1795105067494-7",
+            "compatibility/examples/n64-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "n64-demo-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 96 / source frame 96",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "n64-demo-vulkan-1795105067494-7",
+            "compatibility/examples/n64-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "n64-demo-vulkan"
+          ],
+          "status": 4
+        }
+      ],
+      "system": "n64",
+      "techniques": [
+        "original fixture",
+        "movement",
+        "camera",
+        "replacement"
+      ],
+      "title": "ModernRetro3dRenderer N64 Demo",
+      "visualProfiles": [
+        "n64-sprites"
+      ]
+    },
+    {
+      "backend": {
+        "binaryDigest": "192314c0d9ffe851ecc74b997fe594d63b48dc325d6c8980f6c577fd5277642d",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "exe",
+      "firmware": "Original/free boot path; no redistributed proprietary firmware",
+      "gameProfile": "ps1-demo",
+      "id": "ps1-demo",
+      "license": "MIT",
+      "rationale": [
+        "Public redistributable acceptance fixture; execute manifests before assigning M13 status"
+      ],
+      "redistributable": true,
+      "region": "original controlled fixture",
+      "revision": "exact SHA-256",
+      "sha256": "60f61148ffd9a13fb40611509e50035348af0d4e06a02617a97a03ca7cc459dd",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "ps1-demo-vulkan-1795105070440-8",
+            "compatibility/examples/ps1-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "ps1-demo-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "ps1-demo-vulkan-1795105070440-8",
+            "compatibility/examples/ps1-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "ps1-demo-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "ps1-demo-vulkan-1795105070440-8",
+            "compatibility/examples/ps1-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "ps1-demo-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "ps1-demo-vulkan-1795105070440-8",
+            "compatibility/examples/ps1-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "ps1-demo-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "ps1-demo-vulkan-1795105070440-8",
+            "compatibility/examples/ps1-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "ps1-demo-vulkan"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 81 / source frame 81",
+            "checkpoint 112 / source frame 112",
+            "checkpoint 144 / source frame 144",
+            "ps1-demo-vulkan-1795105070440-8",
+            "compatibility/examples/ps1-report.json"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "ps1-demo-vulkan"
+          ],
+          "status": 4
+        }
+      ],
+      "system": "ps1",
+      "techniques": [
+        "original fixture",
+        "movement",
+        "camera",
+        "replacement"
+      ],
+      "title": "ModernRetro3dRenderer PS1 Demo",
+      "visualProfiles": [
+        "ps1-sprites"
+      ]
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "sameboy",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "gameboy-tetris",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 1: proposed test for board updates and rapid piece visibility. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "gameboy",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Tetris",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "sameboy",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "gameboy-super-mario-land",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 2: proposed test for small scrolling platform scenes. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "gameboy",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Super Mario Land",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "sameboy",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "gameboy-the-legend-of-zelda-link-s-awakening",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 3: proposed test for room transitions and object lifetimes. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "gameboy",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "The Legend of Zelda: Link's Awakening",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "sameboy",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "gameboy-kirby-s-dream-land",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 4: proposed test for composite characters and effects. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "gameboy",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Kirby's Dream Land",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "sameboy",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "gameboy-wario-land-3",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 5: proposed test for Game Boy Color palettes and character-state changes. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "gameboy",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Wario Land 3",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "nes-ntsc-super-mario-bros",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 1: proposed test for platform alignment and scrolling. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "nes-ntsc",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Super Mario Bros.",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "nes-ntsc-super-mario-bros-3",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 2: proposed test for scroll transitions and composite sprites. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "nes-ntsc",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Super Mario Bros. 3",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "nes-ntsc-the-legend-of-zelda",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 3: proposed test for room transitions and identity reuse. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "nes-ntsc",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "The Legend of Zelda",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "nes-ntsc-metroid",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 4: proposed test for camera boundaries and directional movement. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "nes-ntsc",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Metroid",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "nes-ntsc-kirby-s-adventure",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 5: proposed test for large animated composites. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "nes-ntsc",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Kirby's Adventure",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "nes-ntsc-mega-man-2",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 6: proposed test for screen transitions and projectile counts. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "nes-ntsc",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Mega Man 2",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "nes-ntsc-castlevania",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 7: proposed test for weapon/object separation. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "nes-ntsc",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Castlevania",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "nes-ntsc-contra",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 8: proposed test for repeated enemies and effects. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "nes-ntsc",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Contra",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "nes-ntsc-ninja-gaiden",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 9: proposed test for fast motion and camera cuts. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "nes-ntsc",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Ninja Gaiden",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "nes-ntsc-battletoads",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 10: proposed test for large actors and visual effects. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "nes-ntsc",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Battletoads",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "master-system-alex-kidd-in-miracle-world",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 1: proposed test for platforming and scene changes. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "master-system",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Alex Kidd in Miracle World",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "master-system-phantasy-star",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 2: proposed test for mixed exploration/battle presentations. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "master-system",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Phantasy Star",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "master-system-fantasy-zone",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 3: proposed test for bidirectional scrolling and effects. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "master-system",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Fantasy Zone",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "master-system-shinobi",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 4: proposed test for character/projectile separation. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "master-system",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Shinobi",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "master-system-wonder-boy-iii-the-dragon-s-trap",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 5: proposed test for transformation and identity continuity. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "master-system",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Wonder Boy III: The Dragon's Trap",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "genesis-sonic-the-hedgehog-2",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 1: proposed test for fast scrolling and sprite counts. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "genesis",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Sonic the Hedgehog 2",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "genesis-streets-of-rage-2",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 2: proposed test for repeated actors and depth ordering. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "genesis",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Streets of Rage 2",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "genesis-gunstar-heroes",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 3: proposed test for animated actors and effects. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "genesis",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Gunstar Heroes",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "genesis-ecco-the-dolphin",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 4: proposed test for camera movement and layered scenes. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "genesis",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Ecco the Dolphin",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "genesis-golden-axe",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 5: proposed test for characters and effects. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "genesis",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Golden Axe",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "genesis-shinobi-iii",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 6: proposed test for projectiles and animation states. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "genesis",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Shinobi III",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "genesis-ristar",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 7: proposed test for large actors and scrolling. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "genesis",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Ristar",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "genesis-comix-zone",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 8: proposed test for scene boundaries and transitions. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "genesis",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Comix Zone",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "genesis-phantasy-star-iv",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 9: proposed test for exploration/battle transitions. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "genesis",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Phantasy Star IV",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "genesis-castlevania-bloodlines",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 10: proposed test for composites and animated environments. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "genesis",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Castlevania: Bloodlines",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "snes-super-mario-world",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 1: proposed test for platforming and layer changes. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "snes",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Super Mario World",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "snes-super-mario-kart",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 2: proposed test for affine/Mode 7 diagnostics. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "snes",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Super Mario Kart",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "snes-f-zero",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 3: proposed test for affine backgrounds and camera alignment. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "snes",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "F-Zero",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "snes-the-legend-of-zelda-a-link-to-the-past",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 4: proposed test for room changes and palettes. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "snes",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "The Legend of Zelda: A Link to the Past",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "snes-super-metroid",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 5: proposed test for camera boundaries and transformations. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "snes",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Super Metroid",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "snes-donkey-kong-country",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 6: proposed test for large animated characters. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "snes",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Donkey Kong Country",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "snes-yoshi-s-island",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 7: proposed test for unusual graphics paths and transparency. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "snes",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Yoshi's Island",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "snes-kirby-super-star",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 8: proposed test for multiple actors and effects. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "snes",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Kirby Super Star",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "snes-final-fantasy-vi",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 9: proposed test for scene transitions and layered effects. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "snes",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Final Fantasy VI",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "snes-super-castlevania-iv",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 10: proposed test for rotation/scaling validation targets. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "snes",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Super Castlevania IV",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "gba-metroid-fusion",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 1: proposed test for camera locks and scripted states. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "gba",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Metroid Fusion",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "gba-metroid-zero-mission",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 2: proposed test for room changes and animation. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "gba",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Metroid: Zero Mission",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "gba-mario-kart-super-circuit",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 3: proposed test for affine/bitmap validation targets. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "gba",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Mario Kart: Super Circuit",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "gba-the-legend-of-zelda-the-minish-cap",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 4: proposed test for object-size transitions. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "gba",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "The Legend of Zelda: The Minish Cap",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "gba-castlevania-aria-of-sorrow",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 5: proposed test for many actors/projectiles. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "gba",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Castlevania: Aria of Sorrow",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "gba-wario-land-4",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 6: proposed test for large sprites and visual effects. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "gba",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Wario Land 4",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "gba-golden-sun",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 7: proposed test for battle effects and scene transitions. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "gba",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Golden Sun",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "gba-advance-wars",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 8: proposed test for object counts and tile updates. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "gba",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Advance Wars",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "gba-fire-emblem",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 9: proposed test for battle transitions and one-shots. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "gba",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Fire Emblem",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "gba-mario-luigi-superstar-saga",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 10: proposed test for composites and layered scenes. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "gba",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Mario & Luigi: Superstar Saga",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "n64-super-mario-64",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 1: proposed test for roaming camera and three-axis movement. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "n64",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Super Mario 64",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "n64-the-legend-of-zelda-ocarina-of-time",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 2: proposed test for animation/camera transitions. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "n64",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "The Legend of Zelda: Ocarina of Time",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "n64-mario-kart-64",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 3: proposed test for sprite/geometry separation. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "n64",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Mario Kart 64",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "n64-f-zero-x",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 4: proposed test for fast geometry/camera changes. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "n64",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "F-Zero X",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied cartridge",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "n64-star-fox-64",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 5: proposed test for moving geometry and effects. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "n64",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Star Fox 64",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied disc; current bridge only loads PS-X EXE",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "ps1-ridge-racer-type-4",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 1: proposed test for geometry and dynamic camera. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "ps1",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Ridge Racer Type 4",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied disc; current bridge only loads PS-X EXE",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "ps1-tekken-3",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 2: proposed test for animation and repeated character geometry. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "ps1",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Tekken 3",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied disc; current bridge only loads PS-X EXE",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "ps1-final-fantasy-vii",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 3: proposed test for fixed-camera scene transitions. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "ps1",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Final Fantasy VII",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied disc; current bridge only loads PS-X EXE",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "ps1-metal-gear-solid",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 4: proposed test for camera changes and transparency. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "ps1",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Metal Gear Solid",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "",
+        "commit": "",
+        "id": "ares",
+        "version": ""
+      },
+      "contentFormat": "user-supplied disc; current bridge only loads PS-X EXE",
+      "firmware": "User supplies any required firmware; current adapter capabilities must be checked",
+      "gameProfile": "",
+      "id": "ps1-jumping-flash",
+      "license": "commercial; local content only",
+      "rationale": [
+        "Priority 5: proposed test for free movement and depth. This is a planning rationale, not a verified implementation claim.",
+        "Not executed; content/revision hashes and scenario references must be supplied locally."
+      ],
+      "redistributable": false,
+      "region": "user revision required",
+      "revision": "not identified",
+      "sha256": "",
+      "stages": [
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "ps1",
+      "techniques": [
+        "planned validation target"
+      ],
+      "title": "Jumping Flash!",
+      "visualProfiles": []
+    }
+  ],
+  "systems": [
+    {
+      "backend": "sameboy",
+      "capabilities": {
+        "arbitrary-world-recovery": 1,
+        "game-specific-scene": 3,
+        "graphics-observations": 3,
+        "native-emulation": 3,
+        "save-state-loading": 1
+      },
+      "evidence": [
+        "Existing adapter capability, scoped original-homebrew regression suite; not universal game support"
+      ],
+      "id": "gameboy"
+    },
+    {
+      "backend": "sameboy",
+      "capabilities": {
+        "arbitrary-world-recovery": 1,
+        "game-specific-scene": 3,
+        "graphics-observations": 3,
+        "native-emulation": 3,
+        "save-state-loading": 1
+      },
+      "evidence": [
+        "Existing adapter capability, scoped original-homebrew regression suite; not universal game support"
+      ],
+      "id": "gameboy-color"
+    },
+    {
+      "backend": "ares",
+      "capabilities": {
+        "arbitrary-world-recovery": 1,
+        "game-specific-scene": 3,
+        "graphics-observations": 3,
+        "native-emulation": 3,
+        "save-state-loading": 1
+      },
+      "evidence": [
+        "Existing adapter capability, scoped original-homebrew regression suite; not universal game support"
+      ],
+      "id": "nes-ntsc"
+    },
+    {
+      "backend": "ares",
+      "capabilities": {
+        "arbitrary-world-recovery": 1,
+        "game-specific-scene": 3,
+        "graphics-observations": 3,
+        "native-emulation": 3,
+        "save-state-loading": 1
+      },
+      "evidence": [
+        "Existing adapter capability, scoped original-homebrew regression suite; not universal game support"
+      ],
+      "id": "master-system"
+    },
+    {
+      "backend": "ares",
+      "capabilities": {
+        "arbitrary-world-recovery": 1,
+        "game-specific-scene": 3,
+        "graphics-observations": 3,
+        "native-emulation": 3,
+        "save-state-loading": 1
+      },
+      "evidence": [
+        "Existing adapter capability, scoped original-homebrew regression suite; not universal game support"
+      ],
+      "id": "genesis"
+    },
+    {
+      "backend": "ares",
+      "capabilities": {
+        "arbitrary-world-recovery": 1,
+        "game-specific-scene": 3,
+        "graphics-observations": 3,
+        "native-emulation": 3,
+        "save-state-loading": 1
+      },
+      "evidence": [
+        "Existing adapter capability, scoped original-homebrew regression suite; not universal game support"
+      ],
+      "id": "snes"
+    },
+    {
+      "backend": "ares",
+      "capabilities": {
+        "arbitrary-world-recovery": 1,
+        "game-specific-scene": 3,
+        "graphics-observations": 3,
+        "native-emulation": 3,
+        "save-state-loading": 1
+      },
+      "evidence": [
+        "Existing adapter capability, scoped original-homebrew regression suite; not universal game support"
+      ],
+      "id": "gba"
+    },
+    {
+      "backend": "ares",
+      "capabilities": {
+        "arbitrary-world-recovery": 1,
+        "game-specific-scene": 3,
+        "graphics-observations": 3,
+        "native-emulation": 3,
+        "save-state-loading": 1
+      },
+      "evidence": [
+        "Existing adapter capability, scoped original-homebrew regression suite; not universal game support"
+      ],
+      "id": "n64"
+    },
+    {
+      "backend": "ares",
+      "capabilities": {
+        "arbitrary-world-recovery": 1,
+        "game-specific-scene": 3,
+        "graphics-observations": 3,
+        "native-emulation": 3,
+        "save-state-loading": 1
+      },
+      "evidence": [
+        "Existing adapter capability, scoped original-homebrew regression suite; not universal game support"
+      ],
+      "id": "ps1"
+    }
+  ],
+  "version": 1
+}

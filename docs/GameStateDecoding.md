@@ -1,0 +1,9 @@
+# Game state decoding
+
+`IGameStateDecoder` extends the common snapshot reader. A decoder identifies a verified game revision and reads only the memory regions and lengths it needs. It publishes `FrameState` with a frame number, render-independent objects, camera, graphics, and event records. Diagnostics distinguish firmware startup, verified data, malformed data, and incompatible content.
+
+**Sky Dock** binds `mrr-skydock` to the exact SHA-256 in `profiles/games/sky-dock.json`. The system and backend must match, and the JSON decoder region, offset, version and length must agree with the compiled contract. The renderer has no Game Boy addresses. The homebrew advertises stable IDs and events in a deliberate telemetry block at `$C100`. Player, enemy, and pickup positions and actions come from this block. OAM tile references and BG tile IDs come from the same hardware snapshot. [Byte layout](HomebrewTestROM.md)
+
+World X is cartridge X divided by 16. World Y is `(128 - cartridge Y) / 16`. Object anchors are bottom-center and Z is zero. Velocity converts signed cartridge pixels per tick to world units per second. Camera X uses `(SCX + 80) / 16`. The decoded tilemap uses cell side `8 / 16` with row order reversed to align with positive world Y. Profile rules give the ground and elevated deck depth while keeping their top faces at the source collision heights.
+
+For a future decoder, establish supported revisions through exact hashes and independent evidence for the relevant addresses, banks and conventions. Publish a capability only when the decoder can support it. Explicit game selection accepts **only** compatible hashes. Layout guesses, synthetic positions and heuristics with unverifiable identities remain outside the Game Boy compatibility view. Unknown ROMs still run with SameBoy video, controls and audio. [Profile authoring](ProfileFormat.md)

@@ -1,0 +1,118 @@
+{
+  "type": "system",
+  "version": 1,
+  "id": "nes-ntsc",
+  "name": "Nintendo Entertainment System (NTSC-U)",
+  "backend": "ares",
+  "coordinates": {
+    "up": "y",
+    "handedness": "right",
+    "units": 1
+  },
+  "nativeResolution": [
+    256,
+    240
+  ],
+  "nativeHz": 60.0984776,
+  "capabilities": [
+    {
+      "key": "scene",
+      "status": "verified",
+      "evidence": "Signal Yard publishes a level identifier."
+    },
+    {
+      "key": "objectType",
+      "status": "verified",
+      "evidence": "Signal Yard publishes gameplay roles under a matching ROM digest."
+    },
+    {
+      "key": "actorKind",
+      "status": "inferred",
+      "evidence": "Actor roles follow the matched ROM contract."
+    },
+    {
+      "key": "instance",
+      "status": "verified",
+      "evidence": "Signal Yard publishes stable object IDs."
+    },
+    {
+      "key": "sprite",
+      "status": "verified",
+      "evidence": "The decoder associates known hardware OAM slots with ROM-published identities."
+    },
+    {
+      "key": "texture",
+      "status": "inferred",
+      "evidence": "Pattern table references are inspected via OAM and CHR."
+    },
+    {
+      "key": "tile",
+      "status": "verified",
+      "evidence": "Tile IDs come from the physical CIRAM snapshot through verified mirroring."
+    },
+    {
+      "key": "group",
+      "status": "inferred",
+      "evidence": "The game profile maps known tile IDs to authored groups."
+    },
+    {
+      "key": "layer",
+      "status": "inferred",
+      "evidence": "The game profile assigns known tiles to replacement layers."
+    },
+    {
+      "key": "animation",
+      "status": "verified",
+      "evidence": "The ROM publishes explicit action states."
+    },
+    {
+      "key": "geometry",
+      "status": "unsupported",
+      "evidence": "NES hardware exposes no mesh signatures."
+    }
+  ],
+  "memoryRegions": [
+    {
+      "id": "cpu-ram",
+      "start": 0,
+      "size": 2048,
+      "access": "read"
+    },
+    {
+      "id": "ciram",
+      "start": 8192,
+      "size": 2048,
+      "access": "read"
+    },
+    {
+      "id": "chr-rom",
+      "start": 0,
+      "size": 8192,
+      "access": "read"
+    },
+    {
+      "id": "palette",
+      "start": 16128,
+      "size": 32,
+      "access": "read"
+    },
+    {
+      "id": "oam",
+      "start": 0,
+      "size": 256,
+      "access": "read"
+    },
+    {
+      "id": "ppu-state",
+      "start": 0,
+      "size": 8,
+      "access": "read"
+    },
+    {
+      "id": "cartridge-wiring",
+      "start": 0,
+      "size": 1,
+      "access": "read"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "format": "mrr-local-game-library",
+  "version": 1,
+  "files": 1,
+  "hashed": 1,
+  "duplicates": 0,
+  "cancelled": false,
+  "truncated": false,
+  "issues": [],
+  "entries": [
+    {
+      "id": "fixture-example",
+      "system": "nes-ntsc",
+      "title": "Original MIT fixture metadata example; not execution evidence",
+      "headerTitle": "",
+      "region": "",
+      "revision": "",
+      "contentFormat": "ines",
+      "backend": "ares",
+      "profile": "",
+      "status": "not-tested",
+      "duplicateOf": "",
+      "revisionGroup": "",
+      "sha256": "9f0eae1d16e1ddb6f08f2c4925e7989d7a6ba7d93987bdb6e04af6b5a67d2421",
+      "bytes": 40976,
+      "available": true,
+      "executable": true,
+      "member": false,
+      "issues": []
+    }
+  ]
+}

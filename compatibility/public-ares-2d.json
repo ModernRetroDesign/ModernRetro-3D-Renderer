@@ -1,0 +1,12 @@
+{
+  "format": "mrr-compatibility-suite",
+  "version": 1,
+  "id": "public-ares-2d",
+  "tests": [
+    "scenarios/gba-movement.json",
+    "scenarios/genesis-movement.json",
+    "scenarios/master-system-movement.json",
+    "scenarios/snes-movement.json",
+    "scenarios/nes-ntsc-movement.json"
+  ]
+}

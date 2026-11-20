@@ -1,0 +1,78 @@
+{
+  "type": "game",
+  "version": 1,
+  "id": "signal-yard",
+  "name": "Signal Yard · ModernRetro3dRendererNESDemo",
+  "system": "nes-ntsc",
+  "backends": [
+    "ares"
+  ],
+  "content": [
+    "homebrew:signal-yard"
+  ],
+  "romHashes": [
+    "9f0eae1d16e1ddb6f08f2c4925e7989d7a6ba7d93987bdb6e04af6b5a67d2421"
+  ],
+  "scene": "signal-yard",
+  "coordinates": {
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1
+  },
+  "dimension": "plane",
+  "camera": "decoded",
+  "compatibility": {
+    "systemVersion": 1
+  },
+  "decoder": {
+    "id": "mrr-signal-yard",
+    "region": "cpu-ram",
+    "offset": 768,
+    "size": 36,
+    "version": 1
+  },
+  "defaultVisual": "signal-yard-2d",
+  "objects": [
+    {
+      "type": "player",
+      "key": "pilot"
+    },
+    {
+      "type": "enemy",
+      "key": "drone"
+    },
+    {
+      "type": "collectible",
+      "key": "crystal"
+    }
+  ],
+  "tiles": [
+    {
+      "source": 1,
+      "id": "floor",
+      "group": "solid",
+      "layer": "foreground"
+    },
+    {
+      "source": 2,
+      "id": "deck",
+      "group": "platform",
+      "layer": "foreground"
+    },
+    {
+      "source": 3,
+      "id": "star",
+      "group": "scenery",
+      "layer": "background"
+    },
+    {
+      "source": 4,
+      "id": "beacon",
+      "group": "scenery",
+      "layer": "background"
+    }
+  ]
+}

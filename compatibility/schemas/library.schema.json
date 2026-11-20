@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Local game library version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "mrr-local-game-library"
+    },
+    "version": {
+      "const": 1
+    },
+    "files": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 12000
+    },
+    "hashed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 12000
+    },
+    "duplicates": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 12000
+    },
+    "cancelled": {
+      "type": "boolean"
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "issues": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "string",
+        "maxLength": 2048
+      }
+    },
+    "entries": {
+      "type": "array",
+      "maxItems": 24000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "system": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "headerTitle": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "region": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "revision": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "contentFormat": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "backend": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "profile": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "status": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "duplicateOf": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "revisionGroup": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^(|[a-f0-9]{64})$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 18446744073709551615
+          },
+          "available": {
+            "type": "boolean"
+          },
+          "executable": {
+            "type": "boolean"
+          },
+          "member": {
+            "type": "boolean"
+          },
+          "issues": {
+            "type": "array",
+            "maxItems": 128,
+            "items": {
+              "type": "string",
+              "maxLength": 2048
+            }
+          },
+          "path": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "members": {
+            "type": "array",
+            "maxItems": 99,
+            "items": {
+              "type": "string",
+              "maxLength": 32768
+            }
+          }
+        },
+        "required": [
+          "id",
+          "system",
+          "title",
+          "headerTitle",
+          "region",
+          "revision",
+          "contentFormat",
+          "backend",
+          "profile",
+          "status",
+          "duplicateOf",
+          "revisionGroup",
+          "sha256",
+          "bytes",
+          "available",
+          "executable",
+          "member",
+          "issues"
+        ]
+      }
+    },
+    "root": {
+      "type": "string",
+      "maxLength": 32768
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "files",
+    "hashed",
+    "duplicates",
+    "cancelled",
+    "truncated",
+    "issues",
+    "entries"
+  ]
+}
