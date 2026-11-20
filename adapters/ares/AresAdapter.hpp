@@ -33,7 +33,7 @@ public:
     bool configureFirmware(const std::filesystem::path &root) override;
     std::string configurationIdentity() const override;
     std::optional<EmulatorFrameCosts> frameCosts() const noexcept override;
-    bool graphicsCapture(bool enabled) noexcept;
+    bool graphicsCapture(bool enabled) noexcept override;
     static constexpr std::string_view version() { return "v148"; }
     static std::span<const std::string_view> availableSystems() noexcept;
 private:

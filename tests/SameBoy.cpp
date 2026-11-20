@@ -11,10 +11,75 @@
 #include <cmath>
 #include <fstream>
 #include <iterator>
+#include <iostream>
 
 namespace mrr {
 namespace {
 const DecoderMemory demoMemory{std::string(skyDockDecoderId), "wram", 0x100, 36, 1};
+TEST_CASE("SameBoy observation on/off preserves initialized fixture state video audio and input frames") {
+    const auto digest = [](std::span<const std::byte> bytes) {
+        std::uint64_t h=14695981039346656037ULL;
+        for(auto b:bytes) h=(h^std::to_integer<unsigned>(b))*1099511628211ULL;
+        return h;
+    };
+    struct Replay {
+        std::vector<std::array<std::uint64_t,4>> initialized;
+        std::vector<std::uint64_t> fullWram;
+        std::uint64_t readyFrame{};
+    };
+    const auto run = [&](bool capture) {
+        SameBoyAdapter core;
+        REQUIRE(core.initialize() == EmulatorResult<>{});
+        REQUIRE(core.loadRom(MRR_GB_ROM) == EmulatorResult<>{});
+        REQUIRE(core.graphicsCapture(capture));
+        const auto regions=std::get<std::span<const MemoryRegion>>(core.memoryRegions());
+        const auto ram=std::ranges::find(regions,std::string_view("wram"),&MemoryRegion::id);
+        REQUIRE(ram!=regions.end());
+        std::vector<std::byte> bytes(ram->size);
+        Replay replay;
+        // The original fixture initializes its telemetry, but not unused WRAM.
+        // Preserve native randomized power-on data; never seed or overwrite it.
+        for(unsigned i=0;i<120;++i) {
+            REQUIRE(core.stepFrame() == EmulatorResult<>{});
+            std::array<std::byte,36> state{};
+            REQUIRE(core.readMemory("wram",demoMemory.offset,state)==EmulatorResult<>{});
+            if(state[0]==std::byte{'M'} && state[1]==std::byte{'R'} && state[2]==std::byte{'R'} &&
+               state[3]==std::byte{'5'} && state[4]==std::byte{1} && state[5]==std::byte{36} &&
+               state[6]==state[30] && state[7]==state[31]) {
+                replay.readyFrame=std::get<std::uint64_t>(core.frameNumber()); break;
+            }
+        }
+        REQUIRE(replay.readyFrame>0);
+        std::array<std::byte,36> telemetry{};
+        for(unsigned i=0;i<96;++i) {
+            REQUIRE(core.setInput({.left=i>=64,.right=i<56,.primary=i==24,.secondary=i==48}) == EmulatorResult<>{});
+            REQUIRE(core.stepFrame() == EmulatorResult<>{});
+            REQUIRE(core.readMemory("wram",0,bytes) == EmulatorResult<>{});
+            REQUIRE(core.readMemory("wram",demoMemory.offset,telemetry) == EmulatorResult<>{});
+            const auto video=std::get<VideoFrame>(core.videoFrame());
+            const auto audio=std::get<AudioSamples>(core.audioSamples());
+            const auto number=std::get<std::uint64_t>(core.frameNumber());
+            CHECK(number==replay.readyFrame+i+1);
+            replay.fullWram.push_back(digest(bytes));
+            replay.initialized.push_back({number,digest(telemetry),digest(video.rgba8),digest(std::as_bytes(audio.interleaved))});
+        }
+        std::array<std::byte,1> pixel{};
+        CHECK((core.readMemory("vram",0,pixel)==EmulatorResult<>{})==capture);
+        const auto frame=core.frameNumber();
+        REQUIRE(core.graphicsCapture(!capture));
+        CHECK(core.frameNumber()==frame);
+        return replay;
+    };
+    const auto on=run(true),off=run(false);
+    CHECK(on.readyFrame==off.readyFrame);
+    CHECK(on.initialized==off.initialized);
+    REQUIRE(on.fullWram.size()==off.fullWram.size());
+    unsigned different{};
+    for(unsigned i=0;i<on.fullWram.size();++i) different+=on.fullWram[i]!=off.fullWram[i];
+    std::cout << "SameBoy observation: ready at " << on.readyFrame
+              << ", 96 initialized 36-byte fixture-state/video/audio/input frames compared; full WRAM differs in "
+              << different << "/96 cold-run frames (native power-on data; full-state equivalence unavailable)\n";
+}
 
 struct CartridgeFixture {
     std::filesystem::path file;

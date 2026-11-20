@@ -59,7 +59,7 @@ constexpr std::array rawRegions{
 struct SameBoyAdapter::State {
     MrrGb* gb{};
     CartridgeInfo info;
-    bool color{}, paused{};
+    bool color{}, paused{}, graphicsEnabled = true;
     std::uint64_t frame{};
     VideoBoundary boundary{};
     InputState input;
@@ -86,6 +86,8 @@ struct SameBoyAdapter::State {
             const auto& spec = rawRegions[i];
             auto& output = bytes[i];
             output.clear();
+            if (!graphicsEnabled && (spec.native == MRR_GB_VRAM || spec.native == MRR_GB_OAM ||
+                spec.native == MRR_GB_IO || spec.native == MRR_GB_BG_PALETTE || spec.native == MRR_GB_OBJ_PALETTE)) continue;
             if (!color && (spec.native == MRR_GB_BG_PALETTE || spec.native == MRR_GB_OBJ_PALETTE)) { continue; }
             std::size_t count{};
             std::uint16_t bank{};
@@ -183,6 +185,12 @@ EmulatorResult<> SameBoyAdapter::readMemory(std::string_view id, std::uint64_t o
     if (offset > bytes.size() || output.size() > bytes.size() - offset) { return EmulatorError::invalidAddress; }
     std::ranges::copy(std::span(bytes).subspan(static_cast<std::size_t>(offset), output.size()), output.begin());
     return {};
+}
+bool SameBoyAdapter::graphicsCapture(bool enabled) {
+    if (!state_) return false;
+    state_->graphicsEnabled = enabled;
+    state_->captureMemory();
+    return true;
 }
 EmulatorResult<std::span<const MemoryRegion>> SameBoyAdapter::memoryRegions() const {
     if (!state_) { return EmulatorError::wrongState; }

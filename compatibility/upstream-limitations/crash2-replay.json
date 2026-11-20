@@ -1,0 +1,56 @@
+{
+  "category": "UPSTREAM_EMULATOR_LIMITATION",
+  "status": "suspected-native-runtime-repeatability-limit",
+  "emulator": {
+    "name": "ares",
+    "version": "v148",
+    "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+    "investigatedIntegrationBinarySha256": "d07d3686fbdda94f5acf87cc85fcb1618adc6dcfbc4eafc7bba3619118f1e52c"
+  },
+  "system": "ps1",
+  "game": {
+    "title": "Crash Bandicoot 2 - Cortex Strikes Back (USA)",
+    "region": "NTSC-U",
+    "revision": "Exact local CUE/track identity; not independently matched to an upstream dump identifier",
+    "discSetSha256": "7b79fc2605f41031b9abdeebf29ed9008582c9f43ed37702301e6d325e8ac753"
+  },
+  "reproduction": [
+    "Use legally supplied exact local CUE/BIN content and the user's local NTSC-U BIOS; neither is included.",
+    "Run the preserved cold-load manifest: warmup 1800; Start 2, neutral 120, right 120, right plus primary 2, right 118; repeat 2; compare from frame 1801.",
+    "Retain the complete executed prefix and strict framebuffer/memory/graphics comparisons."
+  ],
+  "observed": {
+    "comparedDivergenceFrame": 1802,
+    "executedFrames": 3964,
+    "plannedFrames": 4324,
+    "nativePixelPair": "24 differing pixels, all in x=511 of a 512x240 native frame; no evidence of different attract screens in this pair",
+    "directProbeFirstVideoDifference": 1546,
+    "directProbeFirstExecutionDifference": 486,
+    "directProbeFirstRawRamDifference": 1
+  },
+  "expected": "A repeatability claim requires equivalent native initialization and equal observed outputs; correctness or determinism of arbitrary retail power-on state is not presumed.",
+  "evidence": [
+    "Local original-binary baseline and direct native capture-on/off traces reproduced differences.",
+    "No renderer, semantic decoder or replacement was needed for the direct native probe.",
+    "The reviewed failing image pair differs at the right edge; later behavior is outside that image comparison."
+  ],
+  "instrumentation": {
+    "reproducesWithGraphicsCaptureDisabled": true,
+    "reproducesWithoutRenderer": true,
+    "testedInUnmodifiedStockAresFrontend": false,
+    "remainingObservation": "Read-only owner-thread CPU snapshots and native video delivery remain in the integration probe."
+  },
+  "impact": {
+    "localReplayQualification": "blocked",
+    "originalGamePlayability": "not established or disproved by this short repeatability experiment",
+    "rendererVerification": "unavailable after native divergence",
+    "furtherPs1Work": "deferred pending a separately authorized alternate emulator integration"
+  },
+  "upstreamReferences": [
+    "https://ares-emu.net/compatibility/sony-playstation?search=Crash",
+    "https://github.com/ares-emulator/ares/issues/576"
+  ],
+  "upstreamConfirmation": "Not confirmed as the same issue: official listing is Completable/Unverified on v134; linked graphics issue 576 is closed.",
+  "disposition": "Preserve evidence and original output; no local core/game patch, forced initial state, comparison relaxation or upstream submission.",
+  "checkedLocalDate": "2026-11-19"
+}

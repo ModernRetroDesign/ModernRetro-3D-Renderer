@@ -26,6 +26,8 @@ public:
     virtual bool selectSystem(std::string_view system) noexcept = 0;
     virtual bool configureFirmware(const std::filesystem::path &root) { return root.empty(); }
     virtual std::string configurationIdentity() const { return {}; }
+    // Controls private graphics observations only; native execution/video/audio continue.
+    virtual bool graphicsCapture(bool enabled) { return enabled; }
     virtual std::optional<EmulatorFrameCosts> frameCosts() const noexcept { return {}; }
 };
 

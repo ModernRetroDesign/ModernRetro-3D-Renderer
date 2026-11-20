@@ -7,10 +7,87 @@
 #include <algorithm>
 #include <cmath>
 #include <iostream>
+#include <tuple>
 
 namespace mrr {
 namespace {
 const DecoderMemory relayContract{std::string(relayDecoderId), "cpu-ram", relayOffset, relaySize, 1};
+TEST_CASE("ares 2D graphics observation on/off preserves native execution memory video audio and inputs") {
+    const auto digest = [](std::span<const std::byte> bytes) {
+        std::uint64_t h = 14695981039346656037ULL;
+        for (auto b : bytes) h = (h ^ std::to_integer<unsigned>(b)) * 1099511628211ULL;
+        return h;
+    };
+    const auto check = [&](const std::filesystem::path& path, std::string_view system) {
+        using Frame = std::tuple<std::uint64_t,std::uint64_t,std::uint64_t,std::uint64_t>;
+        const auto run = [&](bool capture) {
+            AresAdapter core;
+            REQUIRE(core.initialize() == EmulatorResult<>{});
+            REQUIRE(core.selectSystem(system));
+            REQUIRE(core.loadRom(path) == EmulatorResult<>{});
+            REQUIRE(core.graphicsCapture(capture));
+            // SNES initializes unused WRAM randomly. Let the original fixture
+            // initialize itself, then compare its declared state and outputs.
+            if(system=="snes") for(unsigned i=0;i<64;++i)
+                REQUIRE(core.stepFrame()==EmulatorResult<>{});
+            const auto regions = std::get<std::span<const MemoryRegion>>(core.memoryRegions());
+            const auto ram = std::ranges::find(regions, std::string_view("cpu-ram"), &MemoryRegion::id);
+            REQUIRE(ram != regions.end());
+            std::vector<std::byte> bytes(ram->size);
+            std::vector<Frame> frames;
+            std::vector<std::uint64_t> fullRam;
+            for (unsigned i = 0; i < 96; ++i) {
+                REQUIRE(core.setInput({.left=i>=64,.right=i<56,.primary=i==24,.secondary=i==48}) == EmulatorResult<>{});
+                REQUIRE(core.stepFrame() == EmulatorResult<>{});
+                const auto memory = core.readMemory("cpu-ram",0,bytes);
+                // Some cores publish video before the first snapshot boundary.
+                REQUIRE((memory == EmulatorResult<>{} || memory == EmulatorResult<>(EmulatorError::wrongState)));
+                const auto video = std::get<VideoFrame>(core.videoFrame());
+                const auto audio = std::get<AudioSamples>(core.audioSamples());
+                const auto number = std::get<std::uint64_t>(core.frameNumber());
+                CHECK(number == i + 1 + (system=="snes" ? 64 : 0));
+                fullRam.push_back(memory == EmulatorResult<>{} ? digest(bytes) : 0);
+                std::array<std::byte,relaySize> state{};
+                if(system=="snes") {
+                    REQUIRE(core.readMemory("cpu-ram",relayOffset,state)==EmulatorResult<>{});
+                    REQUIRE(state[0]==std::byte{'M'});
+                }
+                frames.emplace_back(number,system=="snes" ? digest(state) : fullRam.back(),
+                                    digest(video.rgba8),digest(std::as_bytes(audio.interleaved)));
+            }
+            std::array<std::byte,1> graphics{};
+            const auto graphicsId = system == "nes-ntsc" ? "chr-rom" : "vram";
+            CHECK((core.readMemory(graphicsId,0,graphics) == EmulatorResult<>{}) == capture);
+            const auto frame = core.frameNumber();
+            REQUIRE(core.graphicsCapture(!capture));
+            CHECK(core.frameNumber() == frame); // Observation changes never step the emulator.
+            if (capture) CHECK(core.readMemory(graphicsId,0,graphics) == EmulatorResult<>(EmulatorError::unsupported));
+            return std::pair{frames,fullRam};
+        };
+        const auto [on,onRam] = run(true);
+        const auto [off,offRam] = run(false);
+        REQUIRE(on.size() == 96);
+        for(unsigned i=0;i<on.size();++i) if(on[i]!=off[i]) {
+            INFO("first difference frame " << i+1 << ": RAM " << (std::get<1>(on[i])!=std::get<1>(off[i]))
+                 << ", video " << (std::get<2>(on[i])!=std::get<2>(off[i]))
+                 << ", audio " << (std::get<3>(on[i])!=std::get<3>(off[i])));
+            CHECK(on[i]==off[i]); break;
+        }
+        CHECK(on == off);
+        REQUIRE(std::get<1>(on.back()) != 0);
+        CHECK(std::get<1>(on.front()) != std::get<1>(on.back()));
+        unsigned ramDifferences{};
+        for(unsigned i=0;i<onRam.size();++i) ramDifferences+=onRam[i]!=offRam[i];
+        std::cout << "Observation authority " << system << ": 96 input/frame, snapshot availability, "
+                  << (system=="snes" ? "initialized fixture state after 64 native warmup frames" : "available full CPU RAM")
+                  << ", video and audio compared; full RAM differs in " << ramDifferences << "/96 frames\n";
+    };
+    check(MRR_NES_ROM,"nes-ntsc");
+    for (const auto& game : relayGames) {
+        CAPTURE(game.system);
+        check(std::filesystem::path(MRR_RELAY_DIR)/game.rom,game.system);
+    }
+}
 
 FrameState boot(AresAdapter& adapter, RelayDecoder& decoder) {
     for (int i = 0; i < 120; ++i) {

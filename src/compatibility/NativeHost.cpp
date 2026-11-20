@@ -330,6 +330,7 @@ HostInfo NativeScenarioHost::open(const Manifest &manifest, const std::filesyste
     check(s.consoles.load(content, manifest.backend, manifest.system,
                           manifest.backend == "ares" ? s.options.firmwareRoot : std::filesystem::path{}), "Loading scenario content");
     auto &core = *s.consoles.active();
+    demand(core.graphicsCapture(manifest.extraction), "Requested graphics-observation policy is unavailable");
     demand(core.cartridge() && core.cartridge()->sha256 == manifest.sha256,
            "Loaded content hash differs from required revision");
     if (manifest.initial == "reset")
@@ -338,8 +339,6 @@ HostInfo NativeScenarioHost::open(const Manifest &manifest, const std::filesyste
         demand(manifest.initial == "cold-load", "Save-state/unanchored initialization is unavailable for this adapter; "
                                                 "no substitute initialization was used");
 #ifdef MRR_HAS_ARES
-    if (auto *ares = dynamic_cast<AresAdapter *>(&core); ares && (manifest.system == "n64" || manifest.system == "ps1"))
-        demand(ares->graphicsCapture(manifest.extraction), "Native graphics-capture configuration unavailable");
     if (manifest.extraction && manifest.system == "n64")
         s.graphics3D = std::make_unique<N64GraphicsExtractor>();
     if (manifest.extraction && manifest.system == "ps1")

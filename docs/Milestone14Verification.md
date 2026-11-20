@@ -116,6 +116,8 @@ No new distributed runtime dependency/pin, proprietary SDK, BIOS or game asset w
 
 Milestone 15 priorities:
 
+Historical priorities below predate the user's subsequent scope decision. The [M15 investigation](Milestone15Investigation.md) and [recovery rules](Milestone15ScopeAudit.md) supersede emulator-repair, mapper/retail-boot and PS1-expansion items. They remain here as provenance, not authorization to resume that work.
+
 1. Isolate Crash 2's repeatability failure with finer native state evidence, preserving the failing scenario.
 2. Establish NES submapper/bus-conflict and SNES/N64 retail boot support with independent tests before expanding claims.
 3. Move large-catalog startup/reload parsing off the UI thread, complete deep staging-directory path support, and measure cancellation latency separately from core timeout.

@@ -16,6 +16,16 @@ std::vector<FixSuggestion> suggestCorrections(const Report &report)
         out.push_back({std::move(code), std::move(problem), std::move(cause), std::move(correction), scope,
                        std::move(risk), std::move(verification), std::move(evidence), rank});
     };
+    const auto nativeLimit = std::ranges::find(report.issues, upstreamEmulatorLimitation, &Issue::code);
+    if (nativeLimit != report.issues.end()) {
+        add("upstream-emulator-limitation", nativeLimit->summary,
+            "A native-emulation limitation is recorded; confirmation status is retained in the issue hypothesis field",
+            "Preserve native evidence and block unestablished reconstruction. Check pinned upstream compatibility; "
+            "document a public-safe reproduction. Do not patch the emulator, game or native memory.",
+            .95, nativeLimit->evidence, "Profile edits cannot establish correctness of a failing native source",
+            "Verify the exact backend/game/configuration with graphics observation disabled and keep confirmed and suspected causes distinct");
+        return out;
+    }
     for (const auto &limit : report.limitations)
         if (limit.starts_with("No exact-ROM game profile"))
             add("profile-missing", "Semantic interpretation is unavailable for this exact revision",

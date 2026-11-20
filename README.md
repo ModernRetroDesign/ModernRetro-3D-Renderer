@@ -1,5 +1,7 @@
 # ModernRetro3dRenderer
 
+Milestone 15 is in progress. The [scope recovery](docs/Milestone15ScopeAudit.md) preserves emulator authority, records native limitations and establishes observation regressions. The saved [complete-sprite descriptor correction](docs/Milestone15SpriteVerification.md) now has measured NES and held-out evidence. Emulator-core repairs and further PS1 retail expansion remain outside the current scope.
+
 ## Local commercial library and diagnostics
 
 Version **0.14.0** adds local library discovery, exact cartridge/disc-set identities, isolated bounded batches, F11 library controls, F9/F10 authoring handoff and evidence-based correction candidates. Local GBA BIOS and NTSC-U PS1 CUE/BIN paths extend the existing backends. Commercial scenarios now exercise real user-supplied content; unsupported systems, uncertain semantic mappings and divergent replays remain explicit.

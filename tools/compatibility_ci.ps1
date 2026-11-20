@@ -13,7 +13,7 @@ if(-not $SkipBuild){
     cmake --build $buildRoot --config $Configuration --parallel 1
     if($LASTEXITCODE){throw "Compatibility build failed ($LASTEXITCODE)"}
 }
-$testArguments=@('--test-dir',$buildRoot,'-C',$Configuration,'--output-on-failure','-R','compatibility')
+$testArguments=@('--test-dir',$buildRoot,'-C',$Configuration,'--output-on-failure','-R','compatibility|emulator_scope')
 if(-not $Gpu){$testArguments+=@('-LE','gpu')}
 ctest @testArguments
 if($LASTEXITCODE){throw "Compatibility CTest failed ($LASTEXITCODE)"}

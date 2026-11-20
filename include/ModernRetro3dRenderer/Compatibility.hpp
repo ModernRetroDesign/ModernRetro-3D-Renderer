@@ -10,6 +10,7 @@ namespace mrr::compatibility {
 enum class Status { notTested, unsupported, partial, experimental, verified, regression, blocked };
 enum class Outcome { running, passed, failed, skipped, blocked, cancelled, diverged };
 enum class Severity { information, suspicious, invalid, blocking };
+inline constexpr std::string_view upstreamEmulatorLimitation = "UPSTREAM_EMULATOR_LIMITATION";
 std::string_view name(Status);
 std::string_view name(Outcome);
 std::string_view name(Severity);

@@ -1,5 +1,11 @@
 # Emulator integration
 
+The emulator owns original CPU/hardware execution, memory mapping, timing, video/audio and gameplay. This project owns integration, read-only observation, interpretation and presentation. Hardware-emulation repairs, forced native initial state and commercial-game patches are outside scope. See the permanent [AGENTS.md rules](../AGENTS.md) and [Milestone 15 scope audit](Milestone15ScopeAudit.md).
+
+`graphicsCapture(false)` disables private graphics observation while native stepping, input, CPU snapshots, original video and audio continue. Disabled graphics data is unavailable. It does not remove all integration callbacks or promise stock-frontend/full-state equivalence. Tests preserve native randomized unused memory and state their measured scope. Suspected native limitations use `UPSTREAM_EMULATOR_LIMITATION`, with reproduction and uncertainty recorded; [Crash 2's record](../compatibility/upstream-limitations/crash2-replay.json) is suspected, not a confirmed upstream bug. Further PS1 retail work remains deferred.
+
+The reviewed integration/overlay inventory is `compatibility/emulator-observation-policy.json`. Run `python tools/verify_emulator_scope.py --self-test`, adding `--ares-sdk SDK` and paired source/archive options to check generated overlays and exact pinned upstream files. Hash agreement is a review gate; the documented native on/off regressions remain necessary.
+
 The mock backends implement deterministic fixed-rate stepping and remain available as separate demos. The SameBoy adapter implements the same `IEmulatorBackend` lifecycle and uses the shared fixed-step scheduler. Hardware adapters publish frame-numbered copies of accessible data after each authoritative step and expose memory through bounds-checked reads.
 
 ## SameBoy

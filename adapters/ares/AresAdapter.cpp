@@ -232,6 +232,7 @@ EmulatorResult<> AresAdapter::readMemory(std::string_view id, std::uint64_t offs
     if (offset > item->size || out.size() > item->size - offset) { return EmulatorError::invalidAddress; }
     if (!state_->observed && id != "cartridge-wiring" && id != "chr-rom") { return EmulatorError::wrongState; }
     const auto* ptr = mrrAresMemory(state_->core.get(), static_cast<unsigned>(item - state_->regions.begin()));
+    if (!ptr) { return EmulatorError::unsupported; }
     std::ranges::copy(std::as_bytes(std::span(ptr + offset, out.size())), out.begin());
     return {};
 }
@@ -303,7 +304,7 @@ std::span<const std::string_view> AresAdapter::availableSystems() noexcept {
     return std::span(supported).first(static_cast<size_t>(std::ranges::find(supported, std::string_view{}) - supported.begin()));
 }
 bool AresAdapter::graphicsCapture(bool enabled) noexcept {
-    if (!state_ || (state_->model != MRR_N64 && state_->model != MRR_PS1)) { return false; }
+    if (!state_) { return false; }
     mrrAresCapture(state_->core.get(), enabled);
     return true;
 }

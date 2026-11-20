@@ -73,7 +73,7 @@ void MrrAres::reset() {
     if (resetCapture) { resetCapture(); }
     analogX = analogY = 0;
     width = height = sampleCount = buttons_ = 0;
-    for (auto& region : regions) { if (region.read) { std::ranges::fill(region.data, 0); } }
+    for (auto& region : regions) { if (region.read) { std::ranges::fill(region.data, 0); region.published = false; } }
     costs = {};
     root->power(true);
 }
@@ -140,7 +140,11 @@ void MrrAres::audio(ares::Node::Audio::Stream stream) {
 void MrrAres::event(ares::Event event) {
     if (event != ares::Event::Step) { return; }
     const auto start = Clock::now();
-    for (auto& region : regions) { if (region.read) { region.read(region.data); } }
+    for (auto& region : regions) {
+        if (region.read && (captureEnabled || !region.graphics())) {
+            region.read(region.data); region.published = true;
+        }
+    }
     costs.snapshot += elapsed(start);
     captured_ = true;
 }
@@ -179,7 +183,13 @@ void mrrAresAnalog(MrrAres* core, int x, int y) {
     core->analogX = std::clamp(x, -32767, 32767);
     core->analogY = std::clamp(y, -32767, 32767);
 }
-void mrrAresCapture(MrrAres* core, int enabled) { if (core->captureControl) { core->captureControl(enabled != 0); } }
+void mrrAresCapture(MrrAres* core, int enabled) {
+    if (core->captureControl) { core->captureControl(enabled != 0); }
+    core->captureEnabled = enabled != 0;
+    for (auto& region : core->regions) if (region.graphics() && region.read) {
+        std::ranges::fill(region.data, 0); region.published = false;
+    }
+}
 const uint8_t* mrrAresVideo(const MrrAres* core, unsigned* width, unsigned* height) {
     *width = core->width;
     *height = core->height;
@@ -193,6 +203,9 @@ int mrrAresRegion(const MrrAres* core, unsigned index, MrrAresRegion* out) {
     return 1;
 }
 const uint8_t* mrrAresMemory(const MrrAres* core, unsigned index) {
-    return index < core->regions.size() ? core->regions[index].data.data() : nullptr;
+    if (index >= core->regions.size()) return nullptr;
+    const auto& region = core->regions[index];
+    if (region.graphics() && (!core->captureEnabled || (region.read && !region.published))) return nullptr;
+    return region.data.data();
 }
 void mrrAresFrameCosts(const MrrAres* core, MrrAresCosts* out) { *out = core->costs; }

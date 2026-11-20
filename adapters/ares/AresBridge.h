@@ -44,6 +44,7 @@ MRR_ARES_API int mrrAresStep(MrrAres*, unsigned buttons);
 /* Signed host axis range -32767..32767; sampled by the emulated controller. */
 MRR_ARES_API void mrrAresAnalog(MrrAres*, int x, int y);
 MRR_ARES_API void mrrAresCapture(MrrAres*, int enabled);
+/* Disabled graphics regions are unavailable, not zero-valued hardware snapshots. */
 MRR_ARES_API const uint8_t* mrrAresVideo(const MrrAres*, unsigned* width, unsigned* height);
 MRR_ARES_API const float* mrrAresAudio(const MrrAres*, unsigned* count);
 MRR_ARES_API unsigned mrrAresRegionCount(const MrrAres*);

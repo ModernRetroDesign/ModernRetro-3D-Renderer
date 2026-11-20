@@ -37,6 +37,7 @@ public:
     const CartridgeInfo* cartridge() const noexcept override;
     bool paused() const noexcept override;
     bool selectSystem(std::string_view system) noexcept override;
+    bool graphicsCapture(bool enabled) override;
     static std::string_view version() noexcept;
 private:
     struct State;

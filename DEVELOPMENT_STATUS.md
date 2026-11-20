@@ -4,7 +4,13 @@
 
 Initial Crash 2 investigation reproduced M14's replay failure and cross-checked official ares compatibility: PS1 is experimental; Crash 2 USA is listed Completable/Unverified on v134, with a closed graphics issue. That is not a guarantee of exact replay behavior in our v148 integration. The checked failing native frame differed in 24 right-edge pixels rather than showing a different attract screen.
 
-Per the user's scope decision, emulator-core fixes are excluded and further PS1 compatibility work is deferred until an alternate backend is integrated. Experimental changes were removed; the exact M14 SDK binary is restored and three focused Debug checks pass. M15 continues with renderer diagnostics and established-backend reconstruction; no M15 completion is claimed. [Investigation, upstream sources and boundaries](docs/Milestone15Investigation.md).
+Scope recovery is complete: checkpoint `aca2a23` preserves prior work, root `AGENTS.md` permanently excludes emulator hardware repairs, and the reviewed source/overlay inventory guards observation boundaries. The forced PS1 initial-state and CD timing experiments were already withdrawn before checkpoint; unchanged upstream revisions were rebuilt into a separately identified observation-only SDK. Historical binaries/evidence remain local and unqualified for reuse. [Audit, classifications and completion report](docs/Milestone15ScopeAudit.md) / [Initial investigation and upstream sources](docs/Milestone15Investigation.md).
+
+Fresh combined Debug and Release suites each pass **39/39**, app-free native **21/21**, mock-only **6/6**. SameBoy/all ares 2D families and existing N64/PS1 fixtures have qualified graphics-on/off coverage; randomized unused RAM is preserved and explicitly excluded from full-state equality claims. Debug Vulkan validation, extraction, reconstruction, assets and prior-milestone regressions pass. Schema and scope negative checks pass.
+
+The preserved complete-sprite descriptor correction now measures **7,521 → 0** mismatches on the original SMB3 scenario, **8,091 → 0** on held-out inputs and **433 → 0** on the second NES game. Recorded native-control versus capture observations match over **864 / 894 / 444** frames. These are source-index descriptor measurements, not verified semantic identities or commercial replacements. [Measurements, provenance and limits](docs/Milestone15SpriteVerification.md).
+
+Further PS1 retail qualification remains deferred, and `UPSTREAM_EMULATOR_LIMITATION` records the suspected Crash 2 native-repeatability limit without asserting a confirmed stock-frontend bug or submitting anything upstream. Remaining M15 work includes F10 descriptor coverage, isolated analysis latency and independently annotated longer gameplay before accepting semantic/camera/animation mappings. **Milestone 15 is not complete.**
 
 ## Milestone 14 verified on November 19, 2026
 

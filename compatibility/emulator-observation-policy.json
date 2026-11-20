@@ -1,0 +1,412 @@
+{
+  "format": "mrr-emulator-observation-policy",
+  "version": 1,
+  "scope": "Review gate: inventory/hash agreement does not establish behavior equivalence; execute the documented native on/off tests.",
+  "pins": {
+    "ares": {
+      "version": "v148",
+      "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+      "archiveSha256": "6d4370c39a2e43f20a934ea86b99aec3315170634f12240a1255c0ac61447d99"
+    },
+    "sameboy": {
+      "version": "1.0.5",
+      "commit": "ea667ad79aa28409f034b1fd6da7304e1844750d",
+      "archiveSha256": "fb61a80c829a340069c05435c05fdc861a3ef42f2d51c6f1316af55928189f60"
+    }
+  },
+  "prohibitedExperimentSymbols": [
+    "mrrAresOpenConfiguredReplay",
+    "mrrPs1PowerOn",
+    "powerOnSeed",
+    "mrr_replace",
+    "v148-mrr-disc-phase-1"
+  ],
+  "files": [
+    {
+      "path": "adapters/ares/AresAdapter.cpp",
+      "classification": "B",
+      "sha256Lf": "beb3ebf6e28e69a1978a19a6b58b75fc20157cd2b51a341a277d328eb9d0ed34",
+      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
+      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "validation": [
+        "ares_headless",
+        "n64_native",
+        "ps1_native"
+      ]
+    },
+    {
+      "path": "adapters/ares/AresAdapter.hpp",
+      "classification": "B",
+      "sha256Lf": "25ec878db84403826ed61e99d0a58de5cb9ab385506a741483609c2dcf8a685d",
+      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
+      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "validation": [
+        "ares_headless",
+        "n64_native",
+        "ps1_native"
+      ]
+    },
+    {
+      "path": "adapters/ares/AresBridge.cpp",
+      "classification": "B",
+      "sha256Lf": "59935e7186b0140ace3871ac94964a35024779e3b57dc61895d638d2bba29335",
+      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
+      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "validation": [
+        "ares_headless",
+        "n64_native",
+        "ps1_native"
+      ]
+    },
+    {
+      "path": "adapters/ares/AresBridge.h",
+      "classification": "B",
+      "sha256Lf": "4b6e981c1d85e26d7ee85caa9057d5d8c541de4323af5eb61d79c29a55aef7f0",
+      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
+      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "validation": [
+        "ares_headless",
+        "n64_native",
+        "ps1_native"
+      ]
+    },
+    {
+      "path": "adapters/ares/MrrN64Hooks.hpp",
+      "classification": "B",
+      "sha256Lf": "5fefcdbd41638eca108c36c55e7096069cbc37129c15e92e46bb5f29a2ef4f47",
+      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
+      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "validation": [
+        "ares_headless",
+        "n64_native",
+        "ps1_native"
+      ]
+    },
+    {
+      "path": "adapters/ares/MrrPs1Hooks.hpp",
+      "classification": "B",
+      "sha256Lf": "512f6678db2dc97477609f0f714d147205ce87218861bfbb2d9752edd8b6a8fc",
+      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
+      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "validation": [
+        "ares_headless",
+        "n64_native",
+        "ps1_native"
+      ]
+    },
+    {
+      "path": "adapters/ares/NativeGba.cpp",
+      "classification": "B",
+      "sha256Lf": "46796e96b1df8a4cb8696a0aa016022915f38b6e1a54a0cba7749592acbc14b0",
+      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
+      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "validation": [
+        "ares_headless",
+        "n64_native",
+        "ps1_native"
+      ]
+    },
+    {
+      "path": "adapters/ares/NativeGenesis.cpp",
+      "classification": "B",
+      "sha256Lf": "8b1f977c8d98c9f0e9626fc8dd74e95d3a1f8911177a6ef0114f2bdaf19e5c21",
+      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
+      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "validation": [
+        "ares_headless",
+        "n64_native",
+        "ps1_native"
+      ]
+    },
+    {
+      "path": "adapters/ares/NativeHost.hpp",
+      "classification": "B",
+      "sha256Lf": "f7a989871891770fd0f389ced29f76f2eacba4aa805f1ff157cf53ae1b95a84f",
+      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
+      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "validation": [
+        "ares_headless",
+        "n64_native",
+        "ps1_native"
+      ]
+    },
+    {
+      "path": "adapters/ares/NativeMasterSystem.cpp",
+      "classification": "B",
+      "sha256Lf": "3f1cfe055977abd5bbd321f8c5226fcbc48b093ed208c9363c645272aa2fdcf8",
+      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
+      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "validation": [
+        "ares_headless",
+        "n64_native",
+        "ps1_native"
+      ]
+    },
+    {
+      "path": "adapters/ares/NativeN64.cpp",
+      "classification": "B",
+      "sha256Lf": "8250e193c19d61b6508db4998d2eee06c6454d0ee9ee463b073f55eafb8307fb",
+      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
+      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "validation": [
+        "ares_headless",
+        "n64_native",
+        "ps1_native"
+      ]
+    },
+    {
+      "path": "adapters/ares/NativeNes.cpp",
+      "classification": "B",
+      "sha256Lf": "a95dacc119359bcfeb1f1e43726fa2dda36e58904ec4be0989b29cc308037d09",
+      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
+      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "validation": [
+        "ares_headless",
+        "n64_native",
+        "ps1_native"
+      ]
+    },
+    {
+      "path": "adapters/ares/NativePs1.cpp",
+      "classification": "B",
+      "sha256Lf": "c40037a73966094a89126709fe27f7250cc62ccf59053bb558887b7684e89b80",
+      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
+      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "validation": [
+        "ares_headless",
+        "n64_native",
+        "ps1_native"
+      ]
+    },
+    {
+      "path": "adapters/ares/NativeSnes.cpp",
+      "classification": "B",
+      "sha256Lf": "f0ece9dc9a0bef800b12d963ea8b1c63d130905aeae7dcd00f8f1318012550bf",
+      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
+      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "validation": [
+        "ares_headless",
+        "n64_native",
+        "ps1_native"
+      ]
+    },
+    {
+      "path": "adapters/sameboy/HomebrewDecoder.hpp",
+      "classification": "B",
+      "sha256Lf": "a038d4458d88fd1c65a933324cb969ef1598a89413cf27a9bd1415d424077982",
+      "reason": "Native public API adapter, controller/audio/video callbacks and copied memory; no upstream source patches.",
+      "publicInterface": "GB_get_direct_access and existing lifecycle/callback APIs; graphics toggle only skips private diagnostic copies.",
+      "validation": [
+        "sameboy_headless"
+      ]
+    },
+    {
+      "path": "adapters/sameboy/SameBoyAdapter.cpp",
+      "classification": "B",
+      "sha256Lf": "9404de2273789b320bed6298b3cd859554bba9ea33de3eab41add2a3c231ac53",
+      "reason": "Native public API adapter, controller/audio/video callbacks and copied memory; no upstream source patches.",
+      "publicInterface": "GB_get_direct_access and existing lifecycle/callback APIs; graphics toggle only skips private diagnostic copies.",
+      "validation": [
+        "sameboy_headless"
+      ]
+    },
+    {
+      "path": "adapters/sameboy/SameBoyAdapter.hpp",
+      "classification": "B",
+      "sha256Lf": "1129ed5f6701965d94b259ebe86fb2d1793fc7f59b229e52706c8d8dd9bbeeb6",
+      "reason": "Native public API adapter, controller/audio/video callbacks and copied memory; no upstream source patches.",
+      "publicInterface": "GB_get_direct_access and existing lifecycle/callback APIs; graphics toggle only skips private diagnostic copies.",
+      "validation": [
+        "sameboy_headless"
+      ]
+    },
+    {
+      "path": "adapters/sameboy/SameBoyBridge.c",
+      "classification": "B",
+      "sha256Lf": "e6a2e5040b1ebf8f03e03b3558047601e13f863d22098cc85058a2f486dd8b79",
+      "reason": "Native public API adapter, controller/audio/video callbacks and copied memory; no upstream source patches.",
+      "publicInterface": "GB_get_direct_access and existing lifecycle/callback APIs; graphics toggle only skips private diagnostic copies.",
+      "validation": [
+        "sameboy_headless"
+      ]
+    },
+    {
+      "path": "adapters/sameboy/SameBoyBridge.h",
+      "classification": "B",
+      "sha256Lf": "862c1f86eac7422a523f4303f8ad15cb24d6f4f638ab908d3ca3d12ad07fcd1a",
+      "reason": "Native public API adapter, controller/audio/video callbacks and copied memory; no upstream source patches.",
+      "publicInterface": "GB_get_direct_access and existing lifecycle/callback APIs; graphics toggle only skips private diagnostic copies.",
+      "validation": [
+        "sameboy_headless"
+      ]
+    },
+    {
+      "path": "cmake/AresNative/CMakeLists.txt",
+      "classification": "B",
+      "sha256Lf": "047985859162fe33bb49880697a1afd3122e06535988be69bb5c74df60dc4a69",
+      "reason": "Pinned dependency build, independently reviewed observation overlays, original fixture build and runtime packaging.",
+      "publicInterface": "No CPU/mapper/timing/audio/GPU algorithms replaced. Source hooks are limited to the audited callback/getter inventory.",
+      "validation": [
+        "emulator_scope",
+        "ares_headless",
+        "sameboy_headless",
+        "n64_native",
+        "ps1_native"
+      ]
+    },
+    {
+      "path": "cmake/Ares.cmake",
+      "classification": "B",
+      "sha256Lf": "c8df11fac791a9160390c90d98a3faf61c3868a86552aa453349e7f3ab390f4c",
+      "reason": "Pinned dependency build, independently reviewed observation overlays, original fixture build and runtime packaging.",
+      "publicInterface": "No CPU/mapper/timing/audio/GPU algorithms replaced. Source hooks are limited to the audited callback/getter inventory.",
+      "validation": [
+        "emulator_scope",
+        "ares_headless",
+        "sameboy_headless",
+        "n64_native",
+        "ps1_native"
+      ]
+    },
+    {
+      "path": "cmake/SameBoy.cmake",
+      "classification": "B",
+      "sha256Lf": "a5b0fb587669148978b0eab434da05825b0edcba0c09f1a5fcbb918880284647",
+      "reason": "Pinned dependency build, independently reviewed observation overlays, original fixture build and runtime packaging.",
+      "publicInterface": "No CPU/mapper/timing/audio/GPU algorithms replaced. Source hooks are limited to the audited callback/getter inventory.",
+      "validation": [
+        "emulator_scope",
+        "ares_headless",
+        "sameboy_headless",
+        "n64_native",
+        "ps1_native"
+      ]
+    },
+    {
+      "path": "tools/build_ares.ps1",
+      "classification": "B",
+      "sha256Lf": "f93183ebf4d10aac12cc0c87b9e9757172ed9b8209be08a32101f5304e9aca1d",
+      "reason": "Pinned dependency build, independently reviewed observation overlays, original fixture build and runtime packaging.",
+      "publicInterface": "No CPU/mapper/timing/audio/GPU algorithms replaced. Source hooks are limited to the audited callback/getter inventory.",
+      "validation": [
+        "emulator_scope",
+        "ares_headless",
+        "sameboy_headless",
+        "n64_native",
+        "ps1_native"
+      ]
+    },
+    {
+      "path": "tools/build_sameboy.ps1",
+      "classification": "B",
+      "sha256Lf": "248092091549852c5ab1dea23ebb2a589a72af41aef9b710069294998a196ad4",
+      "reason": "Pinned dependency build, independently reviewed observation overlays, original fixture build and runtime packaging.",
+      "publicInterface": "No CPU/mapper/timing/audio/GPU algorithms replaced. Source hooks are limited to the audited callback/getter inventory.",
+      "validation": [
+        "emulator_scope",
+        "ares_headless",
+        "sameboy_headless",
+        "n64_native",
+        "ps1_native"
+      ]
+    }
+  ],
+  "aresOverlays": [
+    {
+      "path": "ares/ares.hpp",
+      "sha256Lf": "de30d7cdfd8d7b7c51c53084c68108bd2c1afa018361a4ddb67a43f23d0762c9"
+    },
+    {
+      "path": "ares/resource/resource.cpp",
+      "sha256Lf": "95c6205e0c91ae31a608491b5f0f6a80476ef85eb7083f269e47d9cfc97d149e"
+    },
+    {
+      "path": "ares/resource/resource.hpp",
+      "sha256Lf": "45d50e843632f4a6c18d331e9ef7b9a95a5d6268060f6e9fa253ce613756ad5e"
+    },
+    {
+      "path": "fc/ppu/ppu.cpp",
+      "sha256Lf": "cbe35a6d6ad147b6967730007115487371f97ff0e3ba12640c05aa172a47d301"
+    },
+    {
+      "path": "gba/display/display.cpp",
+      "sha256Lf": "0b56e8c818c60d0d16ede721bdaff1ecb037d8e5313597cf71d6d18fe6458976"
+    },
+    {
+      "path": "gba/ppu/ppu.hpp",
+      "sha256Lf": "ae7adb6ce76717370678b7b22bb8ce83984263cbf7d70611416842c1614cc3cd"
+    },
+    {
+      "path": "md/vdp/main.cpp",
+      "sha256Lf": "0557cb9ba122a7b49e11b65de841883734c4b8307206db9f7a59489263fe13dd"
+    },
+    {
+      "path": "md/vdp/vdp.cpp",
+      "sha256Lf": "eae7793220cf3cabc1ca56e4731243ea99bb59cf9f8b78c303d4fd9eb41a5260"
+    },
+    {
+      "path": "md/vdp/vdp.hpp",
+      "sha256Lf": "a956faf9568633d81d0b37660acb9472ab5eadc658d08da076890119fb03bb2b"
+    },
+    {
+      "path": "ms/vdp/vdp.cpp",
+      "sha256Lf": "c373d98ffb850dee2315031850bd73997a7f80026830d809a8306be6f29d374a"
+    },
+    {
+      "path": "n64/rsp/dma.cpp",
+      "sha256Lf": "c1ffd999d6999ec0b584564be56cb45d8b521223d869be62630ccf6a97048ee5"
+    },
+    {
+      "path": "n64/rsp/rsp.cpp",
+      "sha256Lf": "c7655571389f12faae5a3376bf1bdb03d2f93422e41bcf0069bf88e00effb900"
+    },
+    {
+      "path": "n64/vi/vi.cpp",
+      "sha256Lf": "d2900b6ded529d581f8b6769eecee68287b3285075a03d055ad07ed35077ecb6"
+    },
+    {
+      "path": "n64/vulkan/vulkan.cpp",
+      "sha256Lf": "78864eb4501fa25f49f08f70ace37c38a6b50c4739fbdb0156e99e66503d9e08"
+    },
+    {
+      "path": "ps1/cpu/cpu.cpp",
+      "sha256Lf": "3d868ae8a4a39f671695dd08ad7d7bc7a994fc8dc8e502128031680625b096f3"
+    },
+    {
+      "path": "ps1/cpu/interpreter-gte.cpp",
+      "sha256Lf": "f8de5ba8774dc07dfc1d9dcef8ad782cbd86bcf97dd35b811ee54fcb26497ff4"
+    },
+    {
+      "path": "ps1/dma/channel.cpp",
+      "sha256Lf": "78402f90d5bc45ff483fc2eaded417eee890da2d2cecabd250ffdb66240f41b6"
+    },
+    {
+      "path": "ps1/dma/dma.cpp",
+      "sha256Lf": "c41e6f183e93e75d24f09e29c6a636f72b0f6d3b58de266155da58a80dcc42c2"
+    },
+    {
+      "path": "ps1/gpu/blitter.cpp",
+      "sha256Lf": "5c2d5f191f72e7433e4cc426cb4bb65da293e877bcd0a76ca26e6d604e030c55"
+    },
+    {
+      "path": "ps1/gpu/gp0.cpp",
+      "sha256Lf": "e1e236f630c3a03884f4f8bfd1a99f4ca73086a3b246a48125f44f477e9f799f"
+    },
+    {
+      "path": "ps1/gpu/gpu.cpp",
+      "sha256Lf": "c987669de2054116e75e915d5a8f6b33726eab66ea69c25a3cac74802725ad4a"
+    },
+    {
+      "path": "ps1/gpu/renderer.cpp",
+      "sha256Lf": "ebb6fd0315c2016bce6a71ec52941479505335b3e737d2f5c02a1ebd031faeae"
+    },
+    {
+      "path": "sfc/ppu/main.cpp",
+      "sha256Lf": "c94f10f3edc5ee4d86077615c997ad7bf9c610cc80812ce98e0780e3aae16eda"
+    },
+    {
+      "path": "sfc/ppu/ppu.cpp",
+      "sha256Lf": "64b75b6ab1dd5169bc89f0b3358b2fe84bc2a72be7ff2573cfa0ffebe00cf95f"
+    }
+  ]
+}

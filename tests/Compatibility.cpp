@@ -107,6 +107,27 @@ TEST_CASE("Compatibility manifests round trip and enforce bounded identity/timel
     j["checkpoints"] = {2, 2};
     CHECK_THROWS(Manifest::parse(j.dump()));
 }
+TEST_CASE("Upstream emulator limitations produce diagnostic guidance instead of renderer correction candidates") {
+    Host host;
+    auto report = run(scenario(), host);
+    Issue issue;
+    issue.code = std::string(upstreamEmulatorLimitation);
+    issue.subsystem = "emulation";
+    issue.summary = "Native repeatability is unestablished";
+    issue.hypothesis = true;
+    issue.evidence = {"Difference reproduces with graphics observation disabled"};
+    report.issues.push_back(issue);
+    Issue misleading;
+    misleading.code = "replacement.mapping";
+    misleading.summary = "Later presentation differs after native divergence";
+    report.issues.push_back(misleading);
+    const auto suggestions = suggestCorrections(report);
+    REQUIRE(suggestions.size() == 1);
+    CHECK(suggestions[0].id == "upstream-emulator-limitation");
+    const auto round = Report::parse(report.serialize());
+    CHECK(round.issues[0].code == upstreamEmulatorLimitation);
+    CHECK(round.issues[0].hypothesis);
+}
 TEST_CASE("Compatibility stages and revisions require evidence independently of filenames") {
     Database db;
     Game planned;

@@ -49,6 +49,10 @@ struct MrrAres final : ares::Platform {
         MrrAresRegion spec{};
         std::vector<uint8_t> data;
         std::function<void(std::span<uint8_t>)> read;
+        bool published{};
+        bool graphics() const {
+            return spec.addressSpace != MRR_CPU_BUS && std::string_view(spec.id) != "cpu-execution";
+        }
     };
     std::vector<Region> regions;
     MrrAresCosts costs{};
