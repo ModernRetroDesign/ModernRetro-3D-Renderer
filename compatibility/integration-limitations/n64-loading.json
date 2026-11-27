@@ -1,0 +1,256 @@
+{
+  "format": "mrr-integration-limitation-record",
+  "version": 1,
+  "checkedLocalDate": "2026-11-21",
+  "classification": "B: cartridge/firmware loading and diagnostic integration; no hardware-emulation changes",
+  "backend": {
+    "id": "ares",
+    "version": "v148",
+    "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+    "binarySha256": "f46272d2ab69767e2af15a6cd576b4ec9b98892ccce60b8a34165fb1f7e8c849"
+  },
+  "previousRestriction": {
+    "category": "INTEGRATION_LIMITATION",
+    "reason": "The bridge accepted only the marked 128 KiB MRRN64 demo. Retail rejections occurred before execution and did not establish an upstream emulator failure.",
+    "beforeExecutedFrames": 0,
+    "disposition": "Retail marker restriction removed; historical M16-M20 reports retained unchanged."
+  },
+  "firmware": {
+    "region": "NTSC",
+    "bytes": 1984,
+    "sha256": "fa7b09795ef1e54461e59f6f2d902368133e3f1cd980e34383e6a780d74beffd",
+    "provision": "Explicit local PIF from pinned checkout; never embedded or packaged"
+  },
+  "normalConfiguration": "GPU SD; normal VI processing; Expansion Pak 8 MiB; upstream recompiler; homebrew mode off; cold volatile empty cartridge saves; no seed forcing or save-state restore",
+  "missingFirmwareTest": {
+    "category": "INTEGRATION_LIMITATION",
+    "code": "integration.load-limitation",
+    "subsystem": "integration",
+    "executedFrames": 0,
+    "plannedFrames": 300,
+    "outcome": "blocked as expected"
+  },
+  "restrictions": [
+    "Local regional 1984-byte PIF required; correct firmware contents are caller responsibility.",
+    "Only supported header byte orders, 4 KiB-64 MiB and four-byte alignment.",
+    "PAL, accessories and other retail revisions require separate qualification.",
+    "Disk images, RTC and controller-pak accessories are not integrated. DD-capable cartridges may boot without disk.",
+    "Save media is cold and volatile; persistent saves and save states unavailable.",
+    "Pinned paraLLEl-RDP requires a compatible Vulkan driver.",
+    "Native loading does not qualify retail microcode, semantics or reconstruction."
+  ],
+  "tests": [
+    {
+      "title": "Super Mario 64 (USA)",
+      "sha256": "17ce077343c6133f8c9f2d6d6d9a4ab62c8cd2aa57c40aea1f490b4c8bb21d91",
+      "region": "NTSC-U",
+      "revision": "USA",
+      "bytes": 8388608,
+      "cic": "CIC-NUS-6102",
+      "saveDevice": "512-byte EEPROM",
+      "bootProbe": {
+        "steps": 300,
+        "outcome": "passed",
+        "note": "Native output first available at step 50 in direct probe."
+      },
+      "originalReplay": {
+        "recipe": "warmup 1800; Start 2, neutral 120, right 120, right+primary 2, right 118; normal cold load twice",
+        "comparison": "Native video/available graphics from frame 1801; no RAM selections or semantic reference. Complete prefix executed.",
+        "executed": 4324,
+        "planned": 4324,
+        "outcome": "passed",
+        "firstComparedDivergence": null,
+        "evidence": "No comparison relaxation; Ocarina framebuffer differs, later semantic comparison stopped."
+      },
+      "nativeInputCapture": {
+        "steps": 2162,
+        "outcome": "passed",
+        "observedAtLastCheckpoint": "Native Mario title/face screen; no gameplay qualification"
+      },
+      "captureOnOff": {
+        "title": "Super Mario 64 (USA)",
+        "sha256": "17ce077343c6133f8c9f2d6d6d9a4ab62c8cd2aa57c40aea1f490b4c8bb21d91",
+        "stepsPerRun": 2162,
+        "rdramBytes": 8388608,
+        "configuration": "; n64-retail-normal-boot; firmware-sha256=fa7b09795ef1e54461e59f6f2d902368133e3f1cd980e34383e6a780d74beffd; cartridge-save=cold-volatile; expansion-pak=8MiB; vi-processing=upstream",
+        "available": {
+          "0": {
+            "rdramAvailable": 2113,
+            "videoAvailable": 2113
+          },
+          "1": {
+            "rdramAvailable": 2113,
+            "videoAvailable": 2113
+          }
+        },
+        "differences": {
+          "backendFrame": {
+            "count": 0,
+            "first": null
+          },
+          "rdram": {
+            "count": 252,
+            "first": 207
+          },
+          "video": {
+            "count": 0,
+            "first": null
+          },
+          "audio": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "strictMatch": false
+      },
+      "qualification": "Bounded original output/loading only; no full-game, save-state, byte-identical internal state, semantic or replacement claim.",
+      "additionalCaptureOffOff": {
+        "stepsPerRun": 2162,
+        "differences": {
+          "backendFrame": {
+            "count": 0,
+            "first": null
+          },
+          "rdram": {
+            "count": 183,
+            "first": 207
+          },
+          "video": {
+            "count": 0,
+            "first": null
+          },
+          "audio": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "interpretation": "183 exposed-RDRAM snapshot digests differ (first step 207) even with graphics capture disabled in both processes; video/audio/step timeline match. This prevents a broad RAM-equivalence claim and does not establish an upstream defect or causation by capture."
+      }
+    },
+    {
+      "title": "Legend of Zelda, The - Ocarina of Time (USA) (Rev 2)",
+      "sha256": "49acd3885f13b0730119b78fb970911cc8aba614fe383368015c21565983368d",
+      "region": "NTSC-U",
+      "revision": "USA Rev 2",
+      "bytes": 33554432,
+      "cic": "CIC-NUS-6105",
+      "saveDevice": "32-KiB SRAM",
+      "bootProbe": {
+        "steps": 300,
+        "outcome": "blocked at early capability checkpoint; all 300 steps executed",
+        "note": "Ocarina native output first available at step 110 in direct probe; frame 60 remains unavailable."
+      },
+      "originalReplay": {
+        "recipe": "warmup 1800; Start 2, neutral 120, right 120, right+primary 2, right 118; normal cold load twice",
+        "comparison": "Native video/available graphics from frame 1801; no RAM selections or semantic reference. Complete prefix executed.",
+        "executed": 3963,
+        "planned": 4324,
+        "outcome": "diverged",
+        "firstComparedDivergence": 1801,
+        "evidence": "No comparison relaxation; Ocarina framebuffer differs, later semantic comparison stopped."
+      },
+      "nativeInputCapture": {
+        "steps": 2162,
+        "outcome": "passed",
+        "observedAtLastCheckpoint": "Native name-entry screen; no gameplay qualification"
+      },
+      "captureOnOff": {
+        "title": "Legend of Zelda, The - Ocarina of Time (USA) (Rev 2)",
+        "sha256": "49acd3885f13b0730119b78fb970911cc8aba614fe383368015c21565983368d",
+        "stepsPerRun": 2162,
+        "rdramBytes": 8388608,
+        "configuration": "; n64-retail-normal-boot; firmware-sha256=fa7b09795ef1e54461e59f6f2d902368133e3f1cd980e34383e6a780d74beffd; cartridge-save=cold-volatile; expansion-pak=8MiB; vi-processing=upstream",
+        "available": {
+          "0": {
+            "rdramAvailable": 2053,
+            "videoAvailable": 2053
+          },
+          "1": {
+            "rdramAvailable": 2053,
+            "videoAvailable": 2053
+          }
+        },
+        "differences": {
+          "backendFrame": {
+            "count": 0,
+            "first": null
+          },
+          "rdram": {
+            "count": 0,
+            "first": null
+          },
+          "video": {
+            "count": 0,
+            "first": null
+          },
+          "audio": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "strictMatch": true
+      },
+      "qualification": "Bounded original output/loading only; no full-game, save-state, byte-identical internal state, semantic or replacement claim."
+    }
+  ],
+  "regressionValidation": {
+    "release": {
+      "passed": 63,
+      "total": 63,
+      "seconds": 214.12,
+      "gpuTests": 30
+    },
+    "debugAffected": {
+      "passed": 22,
+      "total": 22,
+      "seconds": 153.82,
+      "gpuTests": 14,
+      "validation": "VK_LAYER_KHRONOS_validation and synchronization validation enabled; no VUID/validation-error messages in captured test log"
+    },
+    "headlessDebug": {
+      "passed": 18,
+      "total": 18,
+      "seconds": 95.58
+    },
+    "scope": {
+      "reviewedIntegrationFiles": 32,
+      "reviewGateOnly": true,
+      "rejectedNegativeCases": 4,
+      "reviewedAresOverlays": 24,
+      "unchangedN64MediaFunctions": 3,
+      "aresUnchangedUpstreamFiles": 3633,
+      "sameboyUnchangedUpstreamFiles": 637
+    },
+    "dependencyNotices": "Exact pinned source texts unchanged; notices check passed",
+    "package": "Fresh allowlisted local package verified; only public metadata added, no commercial or private payloads"
+  },
+  "privacy": "Metadata and digests only. No ROM, firmware, private path, commercial image or binary is included.",
+  "byteOrderQualification": {
+    "content": "Same local Mario 64 image converted by reversing two-byte/four-byte words; no cartridge patch; transformed copies remain private",
+    "results": [
+      {
+        "format": "v64",
+        "steps": 300,
+        "loaded": true,
+        "differenceCountsAgainstSeparateZ64ColdBootPrefix": {
+          "backendFrame": 0,
+          "rdram": 0,
+          "video": 0,
+          "audio": 0
+        }
+      },
+      {
+        "format": "n64",
+        "steps": 300,
+        "loaded": true,
+        "differenceCountsAgainstSeparateZ64ColdBootPrefix": {
+          "backendFrame": 0,
+          "rdram": 0,
+          "video": 0,
+          "audio": 0
+        }
+      }
+    ],
+    "scope": "300 normal cold-boot steps per format compared with separate z64 cold-boot prefix; no arbitrary ROM compatibility or whole-state claim"
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "type": "game",
+  "version": 1,
+  "id": "m16-ridge-title-model",
+  "name": "Experimental Ridge Racer USA title model - selected flag only",
+  "system": "ps1",
+  "backends": [
+    "ares"
+  ],
+  "content": [
+    "analysis:m16-ridge-title-model"
+  ],
+  "romHashes": [
+    "5329eafe1d9456b95609cc134678e16173fb85538bab89a35ca58d1f7cdfe537"
+  ],
+  "scene": "m16-ridge-title-model",
+  "coordinates": {
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1
+  },
+  "dimension": "volume",
+  "camera": "decoded",
+  "compatibility": {
+    "systemVersion": 1
+  },
+  "decoder": {
+    "id": "mrr-declarative",
+    "region": "cpu-ram",
+    "offset": 0,
+    "size": 1,
+    "version": 1,
+    "rules": {
+      "camera": {
+        "existing": true,
+        "projection": 0,
+        "fields": {}
+      },
+      "complete": true,
+      "dimension": "volume",
+      "existingGeometry": true,
+      "objects": [
+        {
+          "actor": 0,
+          "animations": [],
+          "conditions": [],
+          "count": 1,
+          "evidence": "Bounded exact-USA title flag: complete 29x21 GTE-input grid, prior interval PC, common rigid transform, complete texture page and independent GP0 projection check. Model-frame units authored at 1/32; source1 is an authored group alias. See Milestone16Ps1SourceReview.md; gameplay/world semantics unavailable.",
+          "fallbackAnimation": "idle",
+          "fields": {
+            "x": {
+              "constant": {
+                "type": 2,
+                "value": "0"
+              },
+              "encoding": {
+                "bias": 0,
+                "fractionalBits": 0,
+                "kind": 0,
+                "mask": 18446744073709551615,
+                "order": "little",
+                "scale": 1,
+                "shift": 0,
+                "signed": false,
+                "width": 1
+              },
+              "evidence": "Authored model-frame origin for selected source-group alias; no native gameplay position claim.",
+              "indexed": false,
+              "location": {
+                "region": "",
+                "offset": 0,
+                "bank": null
+              },
+              "pointers": [],
+              "review": 4
+            },
+            "y": {
+              "constant": {
+                "type": 2,
+                "value": "0"
+              },
+              "encoding": {
+                "bias": 0,
+                "fractionalBits": 0,
+                "kind": 0,
+                "mask": 18446744073709551615,
+                "order": "little",
+                "scale": 1,
+                "shift": 0,
+                "signed": false,
+                "width": 1
+              },
+              "evidence": "Authored model-frame origin for selected source-group alias; no native gameplay position claim.",
+              "indexed": false,
+              "location": {
+                "region": "",
+                "offset": 0,
+                "bank": null
+              },
+              "pointers": [],
+              "review": 4
+            },
+            "z": {
+              "constant": {
+                "type": 2,
+                "value": "0"
+              },
+              "encoding": {
+                "bias": 0,
+                "fractionalBits": 0,
+                "kind": 0,
+                "mask": 18446744073709551615,
+                "order": "little",
+                "scale": 1,
+                "shift": 0,
+                "signed": false,
+                "width": 1
+              },
+              "evidence": "Authored model-frame origin for selected source-group alias; no native gameplay position claim.",
+              "indexed": false,
+              "location": {
+                "region": "",
+                "offset": 0,
+                "bank": null
+              },
+              "pointers": [],
+              "review": 4
+            }
+          },
+          "graphicsSource": 1,
+          "id": 1,
+          "name": "flag-source-group",
+          "review": 4,
+          "spriteAtlas": "",
+          "stride": 0,
+          "type": 4
+        }
+      ],
+      "readBudget": 1,
+      "scene": "m16-ridge-title-model",
+      "version": 1,
+      "projectionModel": {
+        "version": 1,
+        "age": 1,
+        "programCounter": 2147776448,
+        "source": 1,
+        "axes": [
+          0,
+          2
+        ],
+        "grid": [
+          29,
+          21
+        ],
+        "viewport": [
+          320,
+          240
+        ],
+        "minimum": [
+          -560,
+          -400
+        ],
+        "step": 40,
+        "scale": 0.03125,
+        "review": 4,
+        "evidence": "Bounded exact-USA title flag: complete 29x21 GTE-input grid, prior interval PC, common rigid transform, complete texture page and independent GP0 projection check. Model-frame units authored at 1/32; source1 is an authored group alias. See Milestone16Ps1SourceReview.md; gameplay/world semantics unavailable."
+      }
+    }
+  },
+  "defaultVisual": "m16-ridge-title-model-source",
+  "objects": [
+    {
+      "type": "other",
+      "key": "flag-source-group"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "format": "mrr-local-native-diagnostic-records",
+  "version": 1,
+  "checkedLocalDate": "2026-11-20",
+  "backend": {
+    "id": "ares",
+    "version": "v148",
+    "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+    "binarySha256": "c09495c5da7dcc9edad31f845c72a9c083c809b3a34ede4d47de50ae26ecb63e"
+  },
+  "issues": [
+    {
+      "id": "M16-L01",
+      "category": "UNKNOWN",
+      "scopeClassification": "D: uncertain cause; preserve and isolate",
+      "system": "snes",
+      "game": "Donkey Kong Country (USA) (Rev 2)",
+      "sha256": "628147468c3539283197f58f03b94df49758a332831857481ea9cc31645f0527",
+      "scenario": "compatibility/local/scenarios/m16-snes-628147468c35.json",
+      "firstObservedFrame": 1801,
+      "expected": "Identical declared cold-load observations during the selected repeated comparison range",
+      "observed": "Initial captured run differs in native framebuffer and graphics-reference fingerprint; sprite/0 is the first changed graphics identity. It executes 3963/4324 frames before stopping semantic comparison.",
+      "captureDisabledCheck": "One capture-disabled two-repeat run passes 4324/4324 frames; it does not reproduce the initial failure.",
+      "capturedRerun": "One captured two-repeat rerun also passes 4324/4324 frames.",
+      "stockFrontendTested": false,
+      "upstreamConfirmation": "None. Official USA Rev2 playability row is Completable on v124; that is not a local v148 replay guarantee.",
+      "uncertainty": "Neither an upstream emulator defect nor an instrumentation defect is established. Timing/load or initialization explanations remain hypotheses.",
+      "reconstructionImpact": "Do not qualify later semantic/reconstruction results from the divergent initial repetition; preserve the failure even when reruns pass.",
+      "evidence": [
+        "out/m16-baseline-campaign.log",
+        "out/m16-dkc-native-off.log",
+        "out/m16-dkc-capture-rerun.log"
+      ],
+      "upstreamReference": "https://ares-emu.net/compatibility/nintendo-snes-super-famicom?search=Donkey%20Kong%20Country"
+    },
+    {
+      "id": "M16-L02",
+      "category": "UNKNOWN",
+      "scopeClassification": "D: uncertain native-boundary mismatch",
+      "system": "ps1",
+      "game": "ModernRetro3dRenderer PS1 Demo",
+      "sha256": "60f61148ffd9a13fb40611509e50035348af0d4e06a02617a97a03ca7cc459dd",
+      "scenario": "tests/Ps1.cpp: PS1 capture on/off preserves native memory, framebuffer, audio and input timeline",
+      "snapshotIndex": 77,
+      "expected": "Exact 2 MiB RAM, committed framebuffer and delivered audio digests under the same 84-step input sequence, capture on versus off",
+      "observed": "One broad Debug suite reports a Snapshot inequality at zero-based index77. The old failure formatter does not identify which of the three component digests differs.",
+      "isolatedChecks": "Three subsequent unchanged isolated comparisons each pass 1177/1177 assertions; 84 capture-on plus84 capture-off steps per run.",
+      "captureDisabledReproduction": "Not established by a mixed on/off inequality; no off/off mismatch claimed.",
+      "stockFrontendTested": false,
+      "upstreamConfirmation": "None. This record does not assert a broken game or confirmed upstream defect.",
+      "uncertainty": "Native execution, frame publication or another integration/runtime boundary has not been isolated. Parallel workload is not proven causal.",
+      "diagnosticChange": "Print all RAM/video/audio digests on future assertion failures; retain the exact equality assertion and original emulator behavior.",
+      "reconstructionImpact": "The failed comparison cannot support a universal on/off equivalence claim; successful isolated and other fixture results remain scoped to their own executions.",
+      "evidence": [
+        "out/m16-final-debug-tests.log",
+        "out/m16-ps1-isolated-1.log",
+        "out/m16-ps1-isolated-2.log",
+        "out/m16-ps1-isolated-3.log"
+      ]
+    },
+    {
+      "id": "M16-L05",
+      "category": "UPSTREAM_EMULATOR_LIMITATION",
+      "scopeClassification": "D: suspected native replay limitation, not confirmed upstream defect",
+      "system": "ps1",
+      "game": "Ridge Racer (USA)",
+      "sha256": "5329eafe1d9456b95609cc134678e16173fb85538bab89a35ca58d1f7cdfe537",
+      "firstObservedFrame": 2704,
+      "scenario": "Initial M16 input prefix plus840neutralframes; cold load3002frames repeated twice; comparison1801onward",
+      "expected": "Identical selected native repeat observations",
+      "observed": "Native framebuffer differs at2704;5706of6004frames execute before later comparison stops.",
+      "captureDisabledCheck": "The same2704native framebuffer divergence occurs with graphics observation disabled on the preservedc09495c5SDK.",
+      "stockFrontendTested": false,
+      "upstreamConfirmation": "None. Official Ridge Racer USA row remains Unknown/v125. Replay difference is not proof that normal gameplay is broken.",
+      "uncertainty": "Native initialization, legitimate attract variation and emulator/integration causes remain unproved. No core repair, forced state, seed or relaxed equality is used.",
+      "reconstructionImpact": "Do not qualify extended race reconstruction. The separate2164frame title scenario passes both repeats.",
+      "evidence": [
+        "out/m16-ridge-source-projection-qualified.log",
+        "out/m16-ridge-extended-native-off.log",
+        "test-results/milestone16/ridge-projection-followup.private.json"
+      ],
+      "upstreamReference": "https://ares-emu.net/compatibility/sony-playstation?search=Ridge"
+    },
+    {
+      "id": "M16-L06",
+      "category": "INITIALIZATION_LIMITATION",
+      "scopeClassification": "D: cold-load RAM equality unavailable; intentional upstream random initialization preserved",
+      "system": "ps1",
+      "game": "Ridge Racer (USA)",
+      "sha256": "5329eafe1d9456b95609cc134678e16173fb85538bab89a35ca58d1f7cdfe537",
+      "expected": "Do not claim equality of arbitrary retail RAM across separately initialized cold loads",
+      "observed": "cpu-ram0..2047differs in1935published frames230..2164, including all364frames1801..2164. Native video and publication/input timelines match.",
+      "captureDisabledCheck": "Capture-off/off, off/on and second-off/on pairs show this RAM difference in both preservedc09495c5and expandedacea0571SDKs. No native-video or publication mismatch occurs in those pairs.",
+      "sourceEvidence": "Pinned ares PS1 CPU::power randomizes RAM/scratchpad. No seed or memory initialization change is permitted or made. These measurements do not prove which differing bytes are unused.",
+      "stockFrontendTested": false,
+      "upstreamConfirmation": "Not reported as an emulator error. The broad RAM equality check remains failed, not normalized or relabelled passed.",
+      "reconstructionImpact": "Limit retail authority claims to the actual observed input/publication/video scope; complete-state and this broad RAM-window equivalence remain unavailable. Original homebrew native on/off tests retain their RAM/video/audio assertions.",
+      "evidence": [
+        "out/m16-ridge-authority-preserved.log",
+        "out/m16-ridge-authority-expanded.log",
+        "test-results/milestone16/ridge-title-expanded-authority/input-diagnostics.json"
+      ]
+    }
+  ],
+  "disposition": "No emulator repair, forced state, comparison relaxation or upstream submission. Continue independent renderer work; classify UPSTREAM_EMULATOR_LIMITATION only when evidence supports that hypothesis and retain its uncertainty."
+}

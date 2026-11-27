@@ -26,6 +26,13 @@ std::filesystem::path demoAtlasPath() {
 }
 
 RgbaImage loadAtlasImage(const SpriteAtlas& atlas) {
+    if(atlas.texture.extension()==".rgba"){
+        if(!atlas.width||!atlas.height||std::uint64_t(atlas.width)*atlas.height>16*1024*1024)throw std::runtime_error("Atlas RGBA extent exceeds limit");
+        std::ifstream raw(atlas.texture,std::ios::binary|std::ios::ate);const auto bytes=std::size_t(atlas.width)*atlas.height*4;
+        if(raw.tellg()!=std::streampos(bytes))throw std::runtime_error("Atlas RGBA byte count differs from dimensions");
+        RgbaImage result{atlas.width,atlas.height,std::vector<std::uint8_t>(bytes)};raw.seekg(0);
+        if(!raw.read(reinterpret_cast<char*>(result.rgba.data()),std::streamsize(bytes)))throw std::runtime_error("Atlas RGBA read failed");return result;
+    }
     std::ifstream input(atlas.texture, std::ios::binary | std::ios::ate);
     const auto size = input.tellg();
     if (size < 24 || size > 64 * 1024 * 1024) { throw std::runtime_error("Sprite PNG missing or outside the file size limit"); }

@@ -1,0 +1,1961 @@
+{
+  "format": "mrr-game-progress-acceptance",
+  "version": 1,
+  "milestone": "26",
+  "date": "2026-11-23",
+  "status": "PARTIAL",
+  "mandatoryCriteria": 66,
+  "milestoneComplete": false,
+  "classifications": {
+    "A": "renderer/presentation/original fixture",
+    "B": "integration/read-only observation",
+    "C": "prohibited; none authorized",
+    "D": "disc presentation cause and prior intermittent PS1 video mismatch unconfirmed"
+  },
+  "pins": {
+    "ares": "v148 / 0aafd85789215e84e1e43415c07d4c88461b7899",
+    "sameboy": "1.0.5 / ea667ad79aa28409f034b1fd6da7304e1844750d"
+  },
+  "productionSaveLoadEnabled": {
+    "n64": false,
+    "retailOrDiscPs1": false
+  },
+  "physicalControllersTested": 0,
+  "criticalWorkflows": {
+    "A": "IMPLEMENTED_AND_VERIFIED",
+    "B": "IMPLEMENTED_AND_VERIFIED",
+    "C": "IMPLEMENTED_AND_VERIFIED",
+    "D": "PARTIAL",
+    "E": "IMPLEMENTED_AND_VERIFIED"
+  },
+  "regressionStability": "PARTIAL; retained intermittent PS1 presentation/process findings, no emulation fix or comparison relaxation",
+  "artifacts": {
+    "final-release-02.xml": {
+      "artifact": "final-release-02.xml",
+      "sha256": "bca7863b15e567267046540d015b6bed4f3ad9a11e278570dece55c867d0ab2b",
+      "private": true,
+      "tests": 134,
+      "failed": 3,
+      "skipped": 0,
+      "seconds": 877.6335384999998
+    },
+    "final-debug-01.xml": {
+      "artifact": "final-debug-01.xml",
+      "sha256": "33374b4dcd60aacd405f441037ffa0f83510dbdfa25eadf6c8df4ba3352a0857",
+      "private": true,
+      "tests": 134,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 1531.3905136000005
+    },
+    "final-release-affected-03.xml": {
+      "artifact": "final-release-affected-03.xml",
+      "sha256": "61b7e4b87be4e76a4edb8e1da6f0c765969844ddd66dd9092c2965f2c9ca0823",
+      "private": true,
+      "tests": 8,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 107.44275900000002
+    },
+    "final-ps1-isolated-02.xml": {
+      "artifact": "final-ps1-isolated-02.xml",
+      "sha256": "0a99fa209ec59ebafba3c2def0946a98c7669efc4fd896c4acbda256d3384520",
+      "private": true,
+      "tests": 2,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 14.12295
+    },
+    "ps1-progress-diagnostic-repeat-01.xml": {
+      "artifact": "ps1-progress-diagnostic-repeat-01.xml",
+      "sha256": "8058c78ed419897ca1c85791f9dbd7658ed42cb744d48556ccdd418153cb477f",
+      "private": true,
+      "tests": 1,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 1.62686
+    },
+    "final-headless-off-02.xml": {
+      "artifact": "final-headless-off-02.xml",
+      "sha256": "ec07917bd7a15908293f065abe4180ee0404690c9d629fcb350b76c1f7bf9459",
+      "private": true,
+      "tests": 32,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 159.45069949999996
+    },
+    "final-headless-on-01.xml": {
+      "artifact": "final-headless-on-01.xml",
+      "sha256": "55c5679b60f12dec3a5e18232db05781c3a8cc8c4a654d1f2e9f25fea7870641",
+      "private": true,
+      "tests": 33,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 167.77564499999997
+    },
+    "final-scope-03.private.json": {
+      "artifact": "final-scope-03.private.json",
+      "sha256": "62ca338e314f71b273a7d44d276d4b9df93d79ec6d80e560bdfc5ce1c3bb7b10",
+      "private": true
+    },
+    "application-progress-02.private.json": {
+      "artifact": "application-progress-02.private.json",
+      "sha256": "ed538859a53c08b40f0d821bf37e676649d093a4ee27ca86d6dcb596f1112f68",
+      "private": true
+    },
+    "application-controllers-02.private.json": {
+      "artifact": "application-controllers-02.private.json",
+      "sha256": "6f7d76c09b122695a4139e5c0527046e109c5e69a039620940303443de1a0da0",
+      "private": true
+    },
+    "application-launch-02.private.json": {
+      "artifact": "application-launch-02.private.json",
+      "sha256": "bf9d627b42b54a0e8e710855208b874d0321f29485c04f1167084d1e58ac6f72",
+      "private": true
+    },
+    "cartridge-progress-04.private.json": {
+      "artifact": "cartridge-progress-04.private.json",
+      "sha256": "ae1937fad77f62c0731b94bb508585c8db3d2ea16cc6d9e77061beee2dcd465d",
+      "private": true
+    },
+    "snes-display-tests-02.xml": {
+      "artifact": "snes-display-tests-02.xml",
+      "sha256": "9729b19e3829798f2806b64ff01dda42ca408fc8e74e7d667e8ce3ba08774258",
+      "private": true,
+      "tests": 1,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 2.33554
+    },
+    "retail-progress-01.private.json": {
+      "artifact": "retail-progress-01.private.json",
+      "sha256": "b38536d5cd4f6d07d487f0782fdad52829ad1e58f91f6a8795b81c8a2809b16b",
+      "private": true
+    },
+    "disc-saved-card-01.private.json": {
+      "artifact": "disc-saved-card-01.private.json",
+      "sha256": "26cf49c6ad07542e3a441926fce5d28126d8a4f5b6326c1f7a0f35cb24c31077",
+      "private": true
+    },
+    "cartridge-baseline-comparison-01.private.json": {
+      "artifact": "cartridge-baseline-comparison-01.private.json",
+      "sha256": "616b7eb3bfc4e0158c00e0049b1f7735ed01f1dcd0d3b84db2bf5896be0c2181",
+      "private": true
+    },
+    "cards-recovery-release-01.xml": {
+      "artifact": "cards-recovery-release-01.xml",
+      "sha256": "3c24cce85727495eb487896f0d9a1b68b01277c0de5d732675fce1cadbdfdd24",
+      "private": true,
+      "tests": 8,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 10.840478200000002
+    },
+    "hot-media-release-01.xml": {
+      "artifact": "hot-media-release-01.xml",
+      "sha256": "258d8ba35dd56fc65e0cfa56752f529a634c9d7d32aa0b12b6b8af3a6f8e188b",
+      "private": true,
+      "tests": 11,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 14.4125658
+    },
+    "input-final-tests-01.xml": {
+      "artifact": "input-final-tests-01.xml",
+      "sha256": "334b47509dace7857007d33be56c79d48c0fed66d6b09d56cfb2964f69e99cbc",
+      "private": true,
+      "tests": 10,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 10.299050399999999
+    },
+    "progress-management-tests-01.xml": {
+      "artifact": "progress-management-tests-01.xml",
+      "sha256": "e172a8465546279b98600e4a99f7d87bb6824c9a357856f0a0f14f2bdeb9a58b",
+      "private": true,
+      "tests": 17,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 33.3194003
+    },
+    "n64-controller-tests-02.xml": {
+      "artifact": "n64-controller-tests-02.xml",
+      "sha256": "5149880540ac07709ccb2b952c0c52632fbbc77942563640dc1f8765760988fc",
+      "private": true,
+      "tests": 1,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 2.48513
+    },
+    "final-release-archive.private.json": {
+      "artifact": "final-release-archive.private.json",
+      "sha256": "9d0c45426d48c5d8d7e1d6aa0113507259af36ebde67bc10ea917ae1b76b7379",
+      "private": true
+    },
+    "final-archive-smoke.private.json": {
+      "artifact": "final-archive-smoke.private.json",
+      "sha256": "e8ccd0d0a69474c6769727bf9d3d4fc47501bf9e33bc8177d5d3f2de1f4519f1",
+      "private": true
+    },
+    "final-performance.private.json": {
+      "artifact": "final-performance.private.json",
+      "sha256": "b19dc65007e5db4e736dc3354d78a34e36946869a5414ddc2b6d5fbae24f2486",
+      "private": true
+    },
+    "final-preservation.private.json": {
+      "artifact": "final-preservation.private.json",
+      "sha256": "365235506285a176600767b89b707927980a7969bfc0c1f2b0b8e354920a3518",
+      "private": true
+    }
+  },
+  "criteria": [
+    {
+      "id": 1,
+      "requirement": "Common persistent-media capability reporting works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/PersistentMedia.hpp",
+        "adapters/ares/PrivateSaveStore.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "adapters/sameboy/SameBoyAdapter.cpp",
+        "src/application/GameProgressWorkspace.cpp"
+      ],
+      "executedTests": [
+        "private_save_storage",
+        "progress_storage_crash",
+        "game_progress_files",
+        "game_progress_workflow"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-progress-02.private.json",
+        "progress-management-tests-01.xml",
+        "cards-recovery-release-01.xml"
+      ],
+      "limitations": "Only explicitly qualified native devices; structural/transaction integrity is separate from game checksums. Per-device atomic publication; two cards are not one global transaction. Arbitrary raw imports require explicit identity acknowledgement."
+    },
+    {
+      "id": 2,
+      "requirement": "Private save directories are isolated.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/PersistentMedia.hpp",
+        "adapters/ares/PrivateSaveStore.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "adapters/sameboy/SameBoyAdapter.cpp",
+        "src/application/GameProgressWorkspace.cpp"
+      ],
+      "executedTests": [
+        "private_save_storage",
+        "progress_storage_crash",
+        "game_progress_files",
+        "game_progress_workflow"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-progress-02.private.json",
+        "progress-management-tests-01.xml",
+        "cards-recovery-release-01.xml"
+      ],
+      "limitations": "Only explicitly qualified native devices; structural/transaction integrity is separate from game checksums. Per-device atomic publication; two cards are not one global transaction. Arbitrary raw imports require explicit identity acknowledgement."
+    },
+    {
+      "id": 3,
+      "requirement": "Save files are identity-qualified.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/PersistentMedia.hpp",
+        "adapters/ares/PrivateSaveStore.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "adapters/sameboy/SameBoyAdapter.cpp",
+        "src/application/GameProgressWorkspace.cpp"
+      ],
+      "executedTests": [
+        "private_save_storage",
+        "progress_storage_crash",
+        "game_progress_files",
+        "game_progress_workflow"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-progress-02.private.json",
+        "progress-management-tests-01.xml",
+        "cards-recovery-release-01.xml"
+      ],
+      "limitations": "Only explicitly qualified native devices; structural/transaction integrity is separate from game checksums. Per-device atomic publication; two cards are not one global transaction. Arbitrary raw imports require explicit identity acknowledgement."
+    },
+    {
+      "id": 4,
+      "requirement": "Supported normal game-save data is persisted safely.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/PersistentMedia.hpp",
+        "adapters/ares/PrivateSaveStore.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "adapters/sameboy/SameBoyAdapter.cpp",
+        "src/application/GameProgressWorkspace.cpp"
+      ],
+      "executedTests": [
+        "private_save_storage",
+        "progress_storage_crash",
+        "game_progress_files",
+        "game_progress_workflow"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-progress-02.private.json",
+        "progress-management-tests-01.xml",
+        "cards-recovery-release-01.xml"
+      ],
+      "limitations": "Only explicitly qualified native devices; structural/transaction integrity is separate from game checksums. Per-device atomic publication; two cards are not one global transaction. Arbitrary raw imports require explicit identity acknowledgement."
+    },
+    {
+      "id": 5,
+      "requirement": "Existing SNES persistence remains functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/PersistentMedia.hpp",
+        "adapters/ares/PrivateSaveStore.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "adapters/sameboy/SameBoyAdapter.cpp",
+        "src/application/GameProgressWorkspace.cpp"
+      ],
+      "executedTests": [
+        "snes_progress_process",
+        "ares_headless",
+        "private_save_storage"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-progress-02.private.json",
+        "progress-management-tests-01.xml",
+        "cards-recovery-release-01.xml",
+        "snes-display-tests-02.xml",
+        "retail-progress-01.private.json"
+      ],
+      "limitations": "Original LoROM/8-KiB SRAM progress accepted across four native processes. Existing Super Metroid file path passes, but the tested recipe never reaches a meaningful save point; NO DATA menu retained."
+    },
+    {
+      "id": 6,
+      "requirement": "Existing N64 cartridge persistence remains functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/PersistentMedia.hpp",
+        "adapters/ares/PrivateSaveStore.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "adapters/sameboy/SameBoyAdapter.cpp",
+        "src/application/GameProgressWorkspace.cpp"
+      ],
+      "executedTests": [
+        "private_save_storage",
+        "ares_headless",
+        "savestate_n64_limitation"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-progress-02.private.json",
+        "progress-management-tests-01.xml",
+        "cards-recovery-release-01.xml",
+        "retail-progress-01.private.json"
+      ],
+      "limitations": "Existing Ocarina 32-KiB SRAM file AAA accepted after restart. Mario 512-byte EEPROM initialization/import passes, but NEW menu does not qualify star progress. Flash remains host IO without genuine game-save acceptance."
+    },
+    {
+      "id": 7,
+      "requirement": "SameBoy battery persistence works through a real application restart.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/PersistentMedia.hpp",
+        "adapters/ares/PrivateSaveStore.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "adapters/sameboy/SameBoyAdapter.cpp",
+        "src/application/GameProgressWorkspace.cpp"
+      ],
+      "executedTests": [
+        "application_progress_process",
+        "gameboy_progress_process",
+        "sameboy_headless"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-progress-02.private.json",
+        "progress-management-tests-01.xml",
+        "cards-recovery-release-01.xml"
+      ],
+      "limitations": "Original MBC1/8-KiB program in DMG and CGB compatibility modes, actual desktop write/read processes, capture on/off. No all-mapper, CGB-only or RTC qualification."
+    },
+    {
+      "id": 8,
+      "requirement": "Supported ares cartridge persistence works for the claimed configurations.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/PersistentMedia.hpp",
+        "adapters/ares/PrivateSaveStore.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "adapters/sameboy/SameBoyAdapter.cpp",
+        "src/application/GameProgressWorkspace.cpp"
+      ],
+      "executedTests": [
+        "cartridge_progress_process",
+        "cartridge_progress_metadata",
+        "snes_progress_process"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-progress-02.private.json",
+        "progress-management-tests-01.xml",
+        "cards-recovery-release-01.xml",
+        "cartridge-progress-04.private.json",
+        "snes-display-tests-02.xml"
+      ],
+      "limitations": "Original NES NROM battery, ordinary SMS SRAM, MD lower-lane SRAM, GBA SRAM and fixed 64/128-KiB Flash. Dynamic GBA EEPROM/RTC and mixed NES nonvolatile layouts are integration gaps; MD upper/word SRAM and EEPROM are not game-progress qualified."
+    },
+    {
+      "id": 9,
+      "requirement": "Corrupt files fail safely.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/PersistentMedia.hpp",
+        "adapters/ares/PrivateSaveStore.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "adapters/sameboy/SameBoyAdapter.cpp",
+        "src/application/GameProgressWorkspace.cpp"
+      ],
+      "executedTests": [
+        "private_save_storage",
+        "progress_storage_crash",
+        "game_progress_files",
+        "game_progress_workflow"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-progress-02.private.json",
+        "progress-management-tests-01.xml",
+        "cards-recovery-release-01.xml"
+      ],
+      "limitations": "Only explicitly qualified native devices; structural/transaction integrity is separate from game checksums. Per-device atomic publication; two cards are not one global transaction. Arbitrary raw imports require explicit identity acknowledgement."
+    },
+    {
+      "id": 10,
+      "requirement": "Wrong-game files are rejected.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/PersistentMedia.hpp",
+        "adapters/ares/PrivateSaveStore.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "adapters/sameboy/SameBoyAdapter.cpp",
+        "src/application/GameProgressWorkspace.cpp"
+      ],
+      "executedTests": [
+        "private_save_storage",
+        "progress_storage_crash",
+        "game_progress_files",
+        "game_progress_workflow"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-progress-02.private.json",
+        "progress-management-tests-01.xml",
+        "cards-recovery-release-01.xml"
+      ],
+      "limitations": "Only explicitly qualified native devices; structural/transaction integrity is separate from game checksums. Per-device atomic publication; two cards are not one global transaction. Arbitrary raw imports require explicit identity acknowledgement."
+    },
+    {
+      "id": 11,
+      "requirement": "Backups and recovery work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/PersistentMedia.hpp",
+        "adapters/ares/PrivateSaveStore.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "adapters/sameboy/SameBoyAdapter.cpp",
+        "src/application/GameProgressWorkspace.cpp"
+      ],
+      "executedTests": [
+        "private_save_storage",
+        "progress_storage_crash",
+        "game_progress_files",
+        "game_progress_workflow"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-progress-02.private.json",
+        "progress-management-tests-01.xml",
+        "cards-recovery-release-01.xml"
+      ],
+      "limitations": "Only explicitly qualified native devices; structural/transaction integrity is separate from game checksums. Per-device atomic publication; two cards are not one global transaction. Arbitrary raw imports require explicit identity acknowledgement."
+    },
+    {
+      "id": 12,
+      "requirement": "Project autosaves remain separate from game saves.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/PersistentMedia.hpp",
+        "adapters/ares/PrivateSaveStore.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "adapters/sameboy/SameBoyAdapter.cpp",
+        "src/application/GameProgressWorkspace.cpp"
+      ],
+      "executedTests": [
+        "remaster_project",
+        "remaster_project_crash",
+        "application_progress_process"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-progress-02.private.json",
+        "progress-management-tests-01.xml",
+        "cards-recovery-release-01.xml"
+      ],
+      "limitations": "Only explicitly qualified native devices; structural/transaction integrity is separate from game checksums. Per-device atomic publication; two cards are not one global transaction. Arbitrary raw imports require explicit identity acknowledgement."
+    },
+    {
+      "id": 13,
+      "requirement": "Supported PS1 memory-card files can be created.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/Ps1MemoryCard.hpp",
+        "adapters/ares/NativePs1.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "src/application/GameProgressWorkspace.cpp",
+        "src/compatibility/LaunchSelections.cpp",
+        "tools/release_package.py",
+        "src/project/ProjectValidation.cpp"
+      ],
+      "executedTests": [
+        "application_progress_process",
+        "ps1_progress_process",
+        "ps1_progress_port2_process",
+        "ps1_hot_media",
+        "game_progress_workflow"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-progress-02.private.json",
+        "hot-media-release-01.xml",
+        "cards-recovery-release-01.xml",
+        "final-release-archive.private.json"
+      ],
+      "limitations": "Raw native 128-KiB card format only. Original owned game progress qualified; retail card workflows and game-specific save semantics unverified. Native busy-transfer refusal does not certify completion of an entire high-level save. New peripheral configurations remain state-gated."
+    },
+    {
+      "id": 14,
+      "requirement": "Cards can be attached through native supported interfaces.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/Ps1MemoryCard.hpp",
+        "adapters/ares/NativePs1.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "src/application/GameProgressWorkspace.cpp",
+        "src/compatibility/LaunchSelections.cpp",
+        "tools/release_package.py",
+        "src/project/ProjectValidation.cpp"
+      ],
+      "executedTests": [
+        "application_progress_process",
+        "ps1_progress_process",
+        "ps1_progress_port2_process",
+        "ps1_hot_media",
+        "game_progress_workflow"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-progress-02.private.json",
+        "hot-media-release-01.xml",
+        "cards-recovery-release-01.xml",
+        "final-release-archive.private.json"
+      ],
+      "limitations": "Raw native 128-KiB card format only. Original owned game progress qualified; retail card workflows and game-specific save semantics unverified. Native busy-transfer refusal does not certify completion of an entire high-level save. New peripheral configurations remain state-gated."
+    },
+    {
+      "id": 15,
+      "requirement": "Original games can write to the card.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/Ps1MemoryCard.hpp",
+        "adapters/ares/NativePs1.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "src/application/GameProgressWorkspace.cpp",
+        "src/compatibility/LaunchSelections.cpp",
+        "tools/release_package.py",
+        "src/project/ProjectValidation.cpp"
+      ],
+      "executedTests": [
+        "application_progress_process",
+        "ps1_progress_process",
+        "ps1_progress_port2_process",
+        "ps1_hot_media",
+        "game_progress_workflow"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-progress-02.private.json",
+        "hot-media-release-01.xml",
+        "cards-recovery-release-01.xml",
+        "final-release-archive.private.json"
+      ],
+      "limitations": "Raw native 128-KiB card format only. Original owned game progress qualified; retail card workflows and game-specific save semantics unverified. Native busy-transfer refusal does not certify completion of an entire high-level save. New peripheral configurations remain state-gated."
+    },
+    {
+      "id": 16,
+      "requirement": "Game-generated progress survives application restart.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/Ps1MemoryCard.hpp",
+        "adapters/ares/NativePs1.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "src/application/GameProgressWorkspace.cpp",
+        "src/compatibility/LaunchSelections.cpp",
+        "tools/release_package.py",
+        "src/project/ProjectValidation.cpp"
+      ],
+      "executedTests": [
+        "application_progress_process",
+        "ps1_progress_process",
+        "ps1_progress_port2_process",
+        "ps1_hot_media",
+        "game_progress_workflow"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-progress-02.private.json",
+        "hot-media-release-01.xml",
+        "cards-recovery-release-01.xml",
+        "final-release-archive.private.json"
+      ],
+      "limitations": "Raw native 128-KiB card format only. Original owned game progress qualified; retail card workflows and game-specific save semantics unverified. Native busy-transfer refusal does not certify completion of an entire high-level save. New peripheral configurations remain state-gated."
+    },
+    {
+      "id": 17,
+      "requirement": "Card data is preserved during normal shutdown.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/Ps1MemoryCard.hpp",
+        "adapters/ares/NativePs1.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "src/application/GameProgressWorkspace.cpp",
+        "src/compatibility/LaunchSelections.cpp",
+        "tools/release_package.py",
+        "src/project/ProjectValidation.cpp"
+      ],
+      "executedTests": [
+        "application_progress_process",
+        "ps1_progress_process",
+        "ps1_progress_port2_process",
+        "ps1_hot_media",
+        "game_progress_workflow"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-progress-02.private.json",
+        "hot-media-release-01.xml",
+        "cards-recovery-release-01.xml",
+        "final-release-archive.private.json"
+      ],
+      "limitations": "Raw native 128-KiB card format only. Original owned game progress qualified; retail card workflows and game-specific save semantics unverified. Native busy-transfer refusal does not certify completion of an entire high-level save. New peripheral configurations remain state-gated."
+    },
+    {
+      "id": 18,
+      "requirement": "Invalid card files are handled safely.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/Ps1MemoryCard.hpp",
+        "adapters/ares/NativePs1.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "src/application/GameProgressWorkspace.cpp",
+        "src/compatibility/LaunchSelections.cpp",
+        "tools/release_package.py",
+        "src/project/ProjectValidation.cpp"
+      ],
+      "executedTests": [
+        "application_progress_process",
+        "ps1_progress_process",
+        "ps1_progress_port2_process",
+        "ps1_hot_media",
+        "game_progress_workflow"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-progress-02.private.json",
+        "hot-media-release-01.xml",
+        "cards-recovery-release-01.xml",
+        "final-release-archive.private.json"
+      ],
+      "limitations": "Raw native 128-KiB card format only. Original owned game progress qualified; retail card workflows and game-specific save semantics unverified. Native busy-transfer refusal does not certify completion of an entire high-level save. New peripheral configurations remain state-gated."
+    },
+    {
+      "id": 19,
+      "requirement": "Private cards are excluded from remaster packages.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/Ps1MemoryCard.hpp",
+        "adapters/ares/NativePs1.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "src/application/GameProgressWorkspace.cpp",
+        "src/compatibility/LaunchSelections.cpp",
+        "tools/release_package.py",
+        "src/project/ProjectValidation.cpp"
+      ],
+      "executedTests": [
+        "release_packaging",
+        "remaster_project"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-progress-02.private.json",
+        "hot-media-release-01.xml",
+        "cards-recovery-release-01.xml",
+        "final-release-archive.private.json"
+      ],
+      "limitations": "Raw native 128-KiB card format only. Original owned game progress qualified; retail card workflows and game-specific save semantics unverified. Native busy-transfer refusal does not certify completion of an entire high-level save. New peripheral configurations remain state-gated."
+    },
+    {
+      "id": 20,
+      "requirement": "Multi-disc game sets are represented separately from CUE track members.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/DiscGameSet.hpp",
+        "src/compatibility/DiscGameSet.cpp",
+        "adapters/ares/NativePs1.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "src/application/DiscWorkspace.cpp",
+        "src/application/CompatibilityWorkspace.cpp"
+      ],
+      "executedTests": [
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation",
+        "application_launch_process"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "disc-saved-card-01.private.json",
+        "application-launch-02.private.json"
+      ],
+      "limitations": "Original NTSC-U two-disc CUE fixture: actual data reads, both tray directions, no reset, group cards unchanged and fresh card restart. Pre-swap/continued native visuals inconsistent; complete visual continuation and retail multi-disc gameplay remain unverified. No emulator workaround."
+    },
+    {
+      "id": 21,
+      "requirement": "Disc identities are validated.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/DiscGameSet.hpp",
+        "src/compatibility/DiscGameSet.cpp",
+        "adapters/ares/NativePs1.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "src/application/DiscWorkspace.cpp",
+        "src/application/CompatibilityWorkspace.cpp"
+      ],
+      "executedTests": [
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation",
+        "application_launch_process"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "disc-saved-card-01.private.json",
+        "application-launch-02.private.json"
+      ],
+      "limitations": "Original NTSC-U two-disc CUE fixture: actual data reads, both tray directions, no reset, group cards unchanged and fresh card restart. Pre-swap/continued native visuals inconsistent; complete visual continuation and retail multi-disc gameplay remain unverified. No emulator workaround."
+    },
+    {
+      "id": 22,
+      "requirement": "Supported native tray operations are used.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/DiscGameSet.hpp",
+        "src/compatibility/DiscGameSet.cpp",
+        "adapters/ares/NativePs1.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "src/application/DiscWorkspace.cpp",
+        "src/application/CompatibilityWorkspace.cpp"
+      ],
+      "executedTests": [
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation",
+        "application_launch_process"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "disc-saved-card-01.private.json",
+        "application-launch-02.private.json"
+      ],
+      "limitations": "Original NTSC-U two-disc CUE fixture: actual data reads, both tray directions, no reset, group cards unchanged and fresh card restart. Pre-swap/continued native visuals inconsistent; complete visual continuation and retail multi-disc gameplay remain unverified. No emulator workaround."
+    },
+    {
+      "id": 23,
+      "requirement": "Safe disc switching works where supported.",
+      "status": "PARTIAL",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/DiscGameSet.hpp",
+        "src/compatibility/DiscGameSet.cpp",
+        "adapters/ares/NativePs1.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "src/application/DiscWorkspace.cpp",
+        "src/application/CompatibilityWorkspace.cpp"
+      ],
+      "executedTests": [
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation",
+        "application_launch_process"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "disc-saved-card-01.private.json",
+        "application-launch-02.private.json"
+      ],
+      "limitations": "Original NTSC-U two-disc CUE fixture: actual data reads, both tray directions, no reset, group cards unchanged and fresh card restart. Pre-swap/continued native visuals inconsistent; complete visual continuation and retail multi-disc gameplay remain unverified. No emulator workaround."
+    },
+    {
+      "id": 24,
+      "requirement": "Wrong-disc selection fails safely.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/DiscGameSet.hpp",
+        "src/compatibility/DiscGameSet.cpp",
+        "adapters/ares/NativePs1.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "src/application/DiscWorkspace.cpp",
+        "src/application/CompatibilityWorkspace.cpp"
+      ],
+      "executedTests": [
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation",
+        "application_launch_process"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "disc-saved-card-01.private.json",
+        "application-launch-02.private.json"
+      ],
+      "limitations": "Original NTSC-U two-disc CUE fixture: actual data reads, both tray directions, no reset, group cards unchanged and fresh card restart. Pre-swap/continued native visuals inconsistent; complete visual continuation and retail multi-disc gameplay remain unverified. No emulator workaround."
+    },
+    {
+      "id": 25,
+      "requirement": "Disc changes do not reset gameplay unless that is the native supported behavior.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/DiscGameSet.hpp",
+        "src/compatibility/DiscGameSet.cpp",
+        "adapters/ares/NativePs1.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "src/application/DiscWorkspace.cpp",
+        "src/application/CompatibilityWorkspace.cpp"
+      ],
+      "executedTests": [
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation",
+        "application_launch_process"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "disc-saved-card-01.private.json",
+        "application-launch-02.private.json"
+      ],
+      "limitations": "Original NTSC-U two-disc CUE fixture: actual data reads, both tray directions, no reset, group cards unchanged and fresh card restart. Pre-swap/continued native visuals inconsistent; complete visual continuation and retail multi-disc gameplay remain unverified. No emulator workaround."
+    },
+    {
+      "id": 26,
+      "requirement": "Unsupported live disc changing is reported accurately.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/DiscGameSet.hpp",
+        "src/compatibility/DiscGameSet.cpp",
+        "adapters/ares/NativePs1.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "src/application/DiscWorkspace.cpp",
+        "src/application/CompatibilityWorkspace.cpp"
+      ],
+      "executedTests": [
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation",
+        "application_launch_process"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "disc-saved-card-01.private.json",
+        "application-launch-02.private.json"
+      ],
+      "limitations": "Original NTSC-U two-disc CUE fixture: actual data reads, both tray directions, no reset, group cards unchanged and fresh card restart. Pre-swap/continued native visuals inconsistent; complete visual continuation and retail multi-disc gameplay remain unverified. No emulator workaround."
+    },
+    {
+      "id": 27,
+      "requirement": "Controller profiles can be saved.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/ControllerProfiles.hpp",
+        "src/input/ControllerProfiles.cpp",
+        "src/application/ControllerRouter.cpp",
+        "src/application/ConsoleControllers.cpp",
+        "src/application/ConsoleSession.cpp",
+        "adapters/ares/AresBridge.cpp"
+      ],
+      "executedTests": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "application_controller_process",
+        "n64_native_controllers"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-controllers-02.private.json",
+        "input-final-tests-01.xml",
+        "n64-controller-tests-02.xml"
+      ],
+      "limitations": "Virtual SDL devices only: two independent native PS1 digital ports and four N64 ports/analog/trigger inputs. Physical controllers and complete manual editor widget sequences remain unverified. GUID-only arrival needs explicit confirmation; ambiguous devices are not guessed. Multitaps, DualShock, rumble, controller paks and multiplayer tapes are outside qualified scope."
+    },
+    {
+      "id": 28,
+      "requirement": "Saved profiles can be loaded.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/ControllerProfiles.hpp",
+        "src/input/ControllerProfiles.cpp",
+        "src/application/ControllerRouter.cpp",
+        "src/application/ConsoleControllers.cpp",
+        "src/application/ConsoleSession.cpp",
+        "adapters/ares/AresBridge.cpp"
+      ],
+      "executedTests": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "application_controller_process",
+        "n64_native_controllers"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-controllers-02.private.json",
+        "input-final-tests-01.xml",
+        "n64-controller-tests-02.xml"
+      ],
+      "limitations": "Virtual SDL devices only: two independent native PS1 digital ports and four N64 ports/analog/trigger inputs. Physical controllers and complete manual editor widget sequences remain unverified. GUID-only arrival needs explicit confirmation; ambiguous devices are not guessed. Multitaps, DualShock, rumble, controller paks and multiplayer tapes are outside qualified scope."
+    },
+    {
+      "id": 29,
+      "requirement": "Keyboard mappings persist.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/ControllerProfiles.hpp",
+        "src/input/ControllerProfiles.cpp",
+        "src/application/ControllerRouter.cpp",
+        "src/application/ConsoleControllers.cpp",
+        "src/application/ConsoleSession.cpp",
+        "adapters/ares/AresBridge.cpp"
+      ],
+      "executedTests": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "application_controller_process",
+        "n64_native_controllers"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-controllers-02.private.json",
+        "input-final-tests-01.xml",
+        "n64-controller-tests-02.xml"
+      ],
+      "limitations": "Virtual SDL devices only: two independent native PS1 digital ports and four N64 ports/analog/trigger inputs. Physical controllers and complete manual editor widget sequences remain unverified. GUID-only arrival needs explicit confirmation; ambiguous devices are not guessed. Multitaps, DualShock, rumble, controller paks and multiplayer tapes are outside qualified scope."
+    },
+    {
+      "id": 30,
+      "requirement": "Gamepad mappings persist.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/ControllerProfiles.hpp",
+        "src/input/ControllerProfiles.cpp",
+        "src/application/ControllerRouter.cpp",
+        "src/application/ConsoleControllers.cpp",
+        "src/application/ConsoleSession.cpp",
+        "adapters/ares/AresBridge.cpp"
+      ],
+      "executedTests": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "application_controller_process",
+        "n64_native_controllers"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-controllers-02.private.json",
+        "input-final-tests-01.xml",
+        "n64-controller-tests-02.xml"
+      ],
+      "limitations": "Virtual SDL devices only: two independent native PS1 digital ports and four N64 ports/analog/trigger inputs. Physical controllers and complete manual editor widget sequences remain unverified. GUID-only arrival needs explicit confirmation; ambiguous devices are not guessed. Multitaps, DualShock, rumble, controller paks and multiplayer tapes are outside qualified scope."
+    },
+    {
+      "id": 31,
+      "requirement": "Dead-zone configuration works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/ControllerProfiles.hpp",
+        "src/input/ControllerProfiles.cpp",
+        "src/application/ControllerRouter.cpp",
+        "src/application/ConsoleControllers.cpp",
+        "src/application/ConsoleSession.cpp",
+        "adapters/ares/AresBridge.cpp"
+      ],
+      "executedTests": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "application_controller_process",
+        "n64_native_controllers"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-controllers-02.private.json",
+        "input-final-tests-01.xml",
+        "n64-controller-tests-02.xml"
+      ],
+      "limitations": "Virtual SDL devices only: two independent native PS1 digital ports and four N64 ports/analog/trigger inputs. Physical controllers and complete manual editor widget sequences remain unverified. GUID-only arrival needs explicit confirmation; ambiguous devices are not guessed. Multitaps, DualShock, rumble, controller paks and multiplayer tapes are outside qualified scope."
+    },
+    {
+      "id": 32,
+      "requirement": "Sensitivity settings work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/ControllerProfiles.hpp",
+        "src/input/ControllerProfiles.cpp",
+        "src/application/ControllerRouter.cpp",
+        "src/application/ConsoleControllers.cpp",
+        "src/application/ConsoleSession.cpp",
+        "adapters/ares/AresBridge.cpp"
+      ],
+      "executedTests": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "application_controller_process",
+        "n64_native_controllers"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-controllers-02.private.json",
+        "input-final-tests-01.xml",
+        "n64-controller-tests-02.xml"
+      ],
+      "limitations": "Virtual SDL devices only: two independent native PS1 digital ports and four N64 ports/analog/trigger inputs. Physical controllers and complete manual editor widget sequences remain unverified. GUID-only arrival needs explicit confirmation; ambiguous devices are not guessed. Multitaps, DualShock, rumble, controller paks and multiplayer tapes are outside qualified scope."
+    },
+    {
+      "id": 33,
+      "requirement": "Axis inversion works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/ControllerProfiles.hpp",
+        "src/input/ControllerProfiles.cpp",
+        "src/application/ControllerRouter.cpp",
+        "src/application/ConsoleControllers.cpp",
+        "src/application/ConsoleSession.cpp",
+        "adapters/ares/AresBridge.cpp"
+      ],
+      "executedTests": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "application_controller_process",
+        "n64_native_controllers"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-controllers-02.private.json",
+        "input-final-tests-01.xml",
+        "n64-controller-tests-02.xml"
+      ],
+      "limitations": "Virtual SDL devices only: two independent native PS1 digital ports and four N64 ports/analog/trigger inputs. Physical controllers and complete manual editor widget sequences remain unverified. GUID-only arrival needs explicit confirmation; ambiguous devices are not guessed. Multitaps, DualShock, rumble, controller paks and multiplayer tapes are outside qualified scope."
+    },
+    {
+      "id": 34,
+      "requirement": "Supported triggers can be configured.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/ControllerProfiles.hpp",
+        "src/input/ControllerProfiles.cpp",
+        "src/application/ControllerRouter.cpp",
+        "src/application/ConsoleControllers.cpp",
+        "src/application/ConsoleSession.cpp",
+        "adapters/ares/AresBridge.cpp"
+      ],
+      "executedTests": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "application_controller_process",
+        "n64_native_controllers"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-controllers-02.private.json",
+        "input-final-tests-01.xml",
+        "n64-controller-tests-02.xml"
+      ],
+      "limitations": "Virtual SDL devices only: two independent native PS1 digital ports and four N64 ports/analog/trigger inputs. Physical controllers and complete manual editor widget sequences remain unverified. GUID-only arrival needs explicit confirmation; ambiguous devices are not guessed. Multitaps, DualShock, rumble, controller paks and multiplayer tapes are outside qualified scope."
+    },
+    {
+      "id": 35,
+      "requirement": "Multiple host controllers can be detected.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/ControllerProfiles.hpp",
+        "src/input/ControllerProfiles.cpp",
+        "src/application/ControllerRouter.cpp",
+        "src/application/ConsoleControllers.cpp",
+        "src/application/ConsoleSession.cpp",
+        "adapters/ares/AresBridge.cpp"
+      ],
+      "executedTests": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "application_controller_process",
+        "n64_native_controllers"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-controllers-02.private.json",
+        "input-final-tests-01.xml",
+        "n64-controller-tests-02.xml"
+      ],
+      "limitations": "Virtual SDL devices only: two independent native PS1 digital ports and four N64 ports/analog/trigger inputs. Physical controllers and complete manual editor widget sequences remain unverified. GUID-only arrival needs explicit confirmation; ambiguous devices are not guessed. Multitaps, DualShock, rumble, controller paks and multiplayer tapes are outside qualified scope."
+    },
+    {
+      "id": 36,
+      "requirement": "Independent controllers can be routed to supported native ports.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/ControllerProfiles.hpp",
+        "src/input/ControllerProfiles.cpp",
+        "src/application/ControllerRouter.cpp",
+        "src/application/ConsoleControllers.cpp",
+        "src/application/ConsoleSession.cpp",
+        "adapters/ares/AresBridge.cpp"
+      ],
+      "executedTests": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "application_controller_process",
+        "n64_native_controllers"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-controllers-02.private.json",
+        "input-final-tests-01.xml",
+        "n64-controller-tests-02.xml"
+      ],
+      "limitations": "Virtual SDL devices only: two independent native PS1 digital ports and four N64 ports/analog/trigger inputs. Physical controllers and complete manual editor widget sequences remain unverified. GUID-only arrival needs explicit confirmation; ambiguous devices are not guessed. Multitaps, DualShock, rumble, controller paks and multiplayer tapes are outside qualified scope."
+    },
+    {
+      "id": 37,
+      "requirement": "Disconnection clears stale input.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/ControllerProfiles.hpp",
+        "src/input/ControllerProfiles.cpp",
+        "src/application/ControllerRouter.cpp",
+        "src/application/ConsoleControllers.cpp",
+        "src/application/ConsoleSession.cpp",
+        "adapters/ares/AresBridge.cpp"
+      ],
+      "executedTests": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "application_controller_process",
+        "n64_native_controllers"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-controllers-02.private.json",
+        "input-final-tests-01.xml",
+        "n64-controller-tests-02.xml"
+      ],
+      "limitations": "Virtual SDL devices only: two independent native PS1 digital ports and four N64 ports/analog/trigger inputs. Physical controllers and complete manual editor widget sequences remain unverified. GUID-only arrival needs explicit confirmation; ambiguous devices are not guessed. Multitaps, DualShock, rumble, controller paks and multiplayer tapes are outside qualified scope."
+    },
+    {
+      "id": 38,
+      "requirement": "Reconnection follows a documented policy.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/ControllerProfiles.hpp",
+        "src/input/ControllerProfiles.cpp",
+        "src/application/ControllerRouter.cpp",
+        "src/application/ConsoleControllers.cpp",
+        "src/application/ConsoleSession.cpp",
+        "adapters/ares/AresBridge.cpp"
+      ],
+      "executedTests": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "application_controller_process",
+        "n64_native_controllers"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-controllers-02.private.json",
+        "input-final-tests-01.xml",
+        "n64-controller-tests-02.xml"
+      ],
+      "limitations": "Virtual SDL devices only: two independent native PS1 digital ports and four N64 ports/analog/trigger inputs. Physical controllers and complete manual editor widget sequences remain unverified. GUID-only arrival needs explicit confirmation; ambiguous devices are not guessed. Multitaps, DualShock, rumble, controller paks and multiplayer tapes are outside qualified scope."
+    },
+    {
+      "id": 39,
+      "requirement": "Input capture does not leak gameplay actions.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/ControllerProfiles.hpp",
+        "src/input/ControllerProfiles.cpp",
+        "src/application/ControllerRouter.cpp",
+        "src/application/ConsoleControllers.cpp",
+        "src/application/ConsoleSession.cpp",
+        "adapters/ares/AresBridge.cpp"
+      ],
+      "executedTests": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "application_controller_process",
+        "n64_native_controllers"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-controllers-02.private.json",
+        "input-final-tests-01.xml",
+        "n64-controller-tests-02.xml"
+      ],
+      "limitations": "Virtual SDL devices only: two independent native PS1 digital ports and four N64 ports/analog/trigger inputs. Physical controllers and complete manual editor widget sequences remain unverified. GUID-only arrival needs explicit confirmation; ambiguous devices are not guessed. Multitaps, DualShock, rumble, controller paks and multiplayer tapes are outside qualified scope."
+    },
+    {
+      "id": 40,
+      "requirement": "Unified launch preflight works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/LaunchPreflight.hpp",
+        "src/compatibility/LaunchPreflight.cpp",
+        "src/compatibility/LaunchSelections.cpp",
+        "src/application/ConsoleSession.cpp",
+        "src/application/CompatibilityWorkspace.cpp",
+        "src/application/ProjectWorkspace.cpp"
+      ],
+      "executedTests": [
+        "launch_preflight",
+        "application_launch_process",
+        "game_progress_files"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-launch-02.private.json",
+        "application-progress-02.private.json",
+        "final-release-affected-03.xml"
+      ],
+      "limitations": "Configuration/media/firmware/save/input/package identity and integrity inspection only; READY_WITH_RESTRICTIONS never certifies complete gameplay. Installed presentation still uses the existing M25 registry/activation flow. Old invalid project target metadata is retained for explicit retargeting."
+    },
+    {
+      "id": 41,
+      "requirement": "Game identity is verified.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/LaunchPreflight.hpp",
+        "src/compatibility/LaunchPreflight.cpp",
+        "src/compatibility/LaunchSelections.cpp",
+        "src/application/ConsoleSession.cpp",
+        "src/application/CompatibilityWorkspace.cpp",
+        "src/application/ProjectWorkspace.cpp"
+      ],
+      "executedTests": [
+        "launch_preflight",
+        "application_launch_process",
+        "game_progress_files"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-launch-02.private.json",
+        "application-progress-02.private.json",
+        "final-release-affected-03.xml"
+      ],
+      "limitations": "Configuration/media/firmware/save/input/package identity and integrity inspection only; READY_WITH_RESTRICTIONS never certifies complete gameplay. Installed presentation still uses the existing M25 registry/activation flow. Old invalid project target metadata is retained for explicit retargeting."
+    },
+    {
+      "id": 42,
+      "requirement": "Emulator identity is verified.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/LaunchPreflight.hpp",
+        "src/compatibility/LaunchPreflight.cpp",
+        "src/compatibility/LaunchSelections.cpp",
+        "src/application/ConsoleSession.cpp",
+        "src/application/CompatibilityWorkspace.cpp",
+        "src/application/ProjectWorkspace.cpp"
+      ],
+      "executedTests": [
+        "launch_preflight",
+        "application_launch_process",
+        "game_progress_files"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-launch-02.private.json",
+        "application-progress-02.private.json",
+        "final-release-affected-03.xml"
+      ],
+      "limitations": "Configuration/media/firmware/save/input/package identity and integrity inspection only; READY_WITH_RESTRICTIONS never certifies complete gameplay. Installed presentation still uses the existing M25 registry/activation flow. Old invalid project target metadata is retained for explicit retargeting."
+    },
+    {
+      "id": 43,
+      "requirement": "Required firmware is checked.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/LaunchPreflight.hpp",
+        "src/compatibility/LaunchPreflight.cpp",
+        "src/compatibility/LaunchSelections.cpp",
+        "src/application/ConsoleSession.cpp",
+        "src/application/CompatibilityWorkspace.cpp",
+        "src/application/ProjectWorkspace.cpp"
+      ],
+      "executedTests": [
+        "launch_preflight",
+        "application_launch_process",
+        "game_progress_files"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-launch-02.private.json",
+        "application-progress-02.private.json",
+        "final-release-affected-03.xml"
+      ],
+      "limitations": "Configuration/media/firmware/save/input/package identity and integrity inspection only; READY_WITH_RESTRICTIONS never certifies complete gameplay. Installed presentation still uses the existing M25 registry/activation flow. Old invalid project target metadata is retained for explicit retargeting."
+    },
+    {
+      "id": 44,
+      "requirement": "Persistent-save capabilities are reported.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/LaunchPreflight.hpp",
+        "src/compatibility/LaunchPreflight.cpp",
+        "src/compatibility/LaunchSelections.cpp",
+        "src/application/ConsoleSession.cpp",
+        "src/application/CompatibilityWorkspace.cpp",
+        "src/application/ProjectWorkspace.cpp"
+      ],
+      "executedTests": [
+        "launch_preflight",
+        "application_launch_process",
+        "game_progress_files"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-launch-02.private.json",
+        "application-progress-02.private.json",
+        "final-release-affected-03.xml"
+      ],
+      "limitations": "Configuration/media/firmware/save/input/package identity and integrity inspection only; READY_WITH_RESTRICTIONS never certifies complete gameplay. Installed presentation still uses the existing M25 registry/activation flow. Old invalid project target metadata is retained for explicit retargeting."
+    },
+    {
+      "id": 45,
+      "requirement": "Memory-card requirements are reported.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/LaunchPreflight.hpp",
+        "src/compatibility/LaunchPreflight.cpp",
+        "src/compatibility/LaunchSelections.cpp",
+        "src/application/ConsoleSession.cpp",
+        "src/application/CompatibilityWorkspace.cpp",
+        "src/application/ProjectWorkspace.cpp"
+      ],
+      "executedTests": [
+        "launch_preflight",
+        "application_launch_process",
+        "game_progress_files"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-launch-02.private.json",
+        "application-progress-02.private.json",
+        "final-release-affected-03.xml"
+      ],
+      "limitations": "Configuration/media/firmware/save/input/package identity and integrity inspection only; READY_WITH_RESTRICTIONS never certifies complete gameplay. Installed presentation still uses the existing M25 registry/activation flow. Old invalid project target metadata is retained for explicit retargeting."
+    },
+    {
+      "id": 46,
+      "requirement": "Disc-set requirements are reported.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/LaunchPreflight.hpp",
+        "src/compatibility/LaunchPreflight.cpp",
+        "src/compatibility/LaunchSelections.cpp",
+        "src/application/ConsoleSession.cpp",
+        "src/application/CompatibilityWorkspace.cpp",
+        "src/application/ProjectWorkspace.cpp"
+      ],
+      "executedTests": [
+        "launch_preflight",
+        "application_launch_process",
+        "game_progress_files"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-launch-02.private.json",
+        "application-progress-02.private.json",
+        "final-release-affected-03.xml"
+      ],
+      "limitations": "Configuration/media/firmware/save/input/package identity and integrity inspection only; READY_WITH_RESTRICTIONS never certifies complete gameplay. Installed presentation still uses the existing M25 registry/activation flow. Old invalid project target metadata is retained for explicit retargeting."
+    },
+    {
+      "id": 47,
+      "requirement": "Controller requirements are reported.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/LaunchPreflight.hpp",
+        "src/compatibility/LaunchPreflight.cpp",
+        "src/compatibility/LaunchSelections.cpp",
+        "src/application/ConsoleSession.cpp",
+        "src/application/CompatibilityWorkspace.cpp",
+        "src/application/ProjectWorkspace.cpp"
+      ],
+      "executedTests": [
+        "launch_preflight",
+        "application_launch_process",
+        "game_progress_files"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-launch-02.private.json",
+        "application-progress-02.private.json",
+        "final-release-affected-03.xml"
+      ],
+      "limitations": "Configuration/media/firmware/save/input/package identity and integrity inspection only; READY_WITH_RESTRICTIONS never certifies complete gameplay. Installed presentation still uses the existing M25 registry/activation flow. Old invalid project target metadata is retained for explicit retargeting."
+    },
+    {
+      "id": 48,
+      "requirement": "Installed remaster-package compatibility is checked.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/LaunchPreflight.hpp",
+        "src/compatibility/LaunchPreflight.cpp",
+        "src/compatibility/LaunchSelections.cpp",
+        "src/application/ConsoleSession.cpp",
+        "src/application/CompatibilityWorkspace.cpp",
+        "src/application/ProjectWorkspace.cpp"
+      ],
+      "executedTests": [
+        "launch_preflight",
+        "application_launch_process",
+        "game_progress_files"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-launch-02.private.json",
+        "application-progress-02.private.json",
+        "final-release-affected-03.xml"
+      ],
+      "limitations": "Configuration/media/firmware/save/input/package identity and integrity inspection only; READY_WITH_RESTRICTIONS never certifies complete gameplay. Installed presentation still uses the existing M25 registry/activation flow. Old invalid project target metadata is retained for explicit retargeting."
+    },
+    {
+      "id": 49,
+      "requirement": "Missing assets are reported.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/LaunchPreflight.hpp",
+        "src/compatibility/LaunchPreflight.cpp",
+        "src/compatibility/LaunchSelections.cpp",
+        "src/application/ConsoleSession.cpp",
+        "src/application/CompatibilityWorkspace.cpp",
+        "src/application/ProjectWorkspace.cpp"
+      ],
+      "executedTests": [
+        "launch_preflight",
+        "application_launch_process",
+        "game_progress_files"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-launch-02.private.json",
+        "application-progress-02.private.json",
+        "final-release-affected-03.xml"
+      ],
+      "limitations": "Configuration/media/firmware/save/input/package identity and integrity inspection only; READY_WITH_RESTRICTIONS never certifies complete gameplay. Installed presentation still uses the existing M25 registry/activation flow. Old invalid project target metadata is retained for explicit retargeting."
+    },
+    {
+      "id": 50,
+      "requirement": "Unsupported capabilities are classified correctly.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/LaunchPreflight.hpp",
+        "src/compatibility/LaunchPreflight.cpp",
+        "src/compatibility/LaunchSelections.cpp",
+        "src/application/ConsoleSession.cpp",
+        "src/application/CompatibilityWorkspace.cpp",
+        "src/application/ProjectWorkspace.cpp"
+      ],
+      "executedTests": [
+        "launch_preflight",
+        "application_launch_process",
+        "game_progress_files"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-launch-02.private.json",
+        "application-progress-02.private.json",
+        "final-release-affected-03.xml"
+      ],
+      "limitations": "Configuration/media/firmware/save/input/package identity and integrity inspection only; READY_WITH_RESTRICTIONS never certifies complete gameplay. Installed presentation still uses the existing M25 registry/activation flow. Old invalid project target metadata is retained for explicit retargeting."
+    },
+    {
+      "id": 51,
+      "requirement": "Preflight does not claim complete gameplay compatibility solely from configuration checks.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/LaunchPreflight.hpp",
+        "src/compatibility/LaunchPreflight.cpp",
+        "src/compatibility/LaunchSelections.cpp",
+        "src/application/ConsoleSession.cpp",
+        "src/application/CompatibilityWorkspace.cpp",
+        "src/application/ProjectWorkspace.cpp"
+      ],
+      "executedTests": [
+        "launch_preflight",
+        "application_launch_process",
+        "game_progress_files"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "application-launch-02.private.json",
+        "application-progress-02.private.json",
+        "final-release-affected-03.xml"
+      ],
+      "limitations": "Configuration/media/firmware/save/input/package identity and integrity inspection only; READY_WITH_RESTRICTIONS never certifies complete gameplay. Installed presentation still uses the existing M25 registry/activation flow. Old invalid project target metadata is retained for explicit retargeting."
+    },
+    {
+      "id": 52,
+      "requirement": "All previous emulator backends remain functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "adapters/ares/AresAdapter.cpp",
+        "adapters/sameboy/SameBoyAdapter.cpp",
+        "src/application/ConsoleSession.cpp"
+      ],
+      "executedTests": [
+        "sameboy_headless",
+        "ares_headless",
+        "n64_native",
+        "ps1_native",
+        "reconstruction_native",
+        "reconstruction_n64",
+        "reconstruction_ps1"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "cartridge-baseline-comparison-01.private.json",
+        "final-headless-off-02.xml",
+        "final-headless-on-01.xml"
+      ],
+      "limitations": "Existing owned backends and registered native/GPU regressions only. Prior intermittent PS1 cold-run video comparison remains documented; no blanket retail/full-game compatibility claim."
+    },
+    {
+      "id": 53,
+      "requirement": "Existing remaster package workflows remain functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/application/ProjectWorkspace.cpp",
+        "src/project/ProjectValidation.cpp",
+        "src/project/ProjectIo.cpp",
+        "adapters/ares/PrivateSaveStore.cpp"
+      ],
+      "executedTests": [
+        "remaster_project",
+        "remaster_project_crash",
+        "vulkan_project_native",
+        "release_packaging"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "cards-recovery-release-01.xml",
+        "final-release-archive.private.json",
+        "final-headless-off-02.xml",
+        "final-headless-on-01.xml"
+      ],
+      "limitations": "M25 project/package paths remain distinct from game progress. Existing documents are not silently migrated or repaired. Private transaction and process-death tests are bounded to the tested publication boundaries."
+    },
+    {
+      "id": 54,
+      "requirement": "Project data remains safe.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/application/ProjectWorkspace.cpp",
+        "src/project/ProjectValidation.cpp",
+        "src/project/ProjectIo.cpp",
+        "adapters/ares/PrivateSaveStore.cpp"
+      ],
+      "executedTests": [
+        "remaster_project",
+        "remaster_project_crash",
+        "vulkan_project_native",
+        "release_packaging"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "cards-recovery-release-01.xml",
+        "final-release-archive.private.json",
+        "final-headless-off-02.xml",
+        "final-headless-on-01.xml"
+      ],
+      "limitations": "M25 project/package paths remain distinct from game progress. Existing documents are not silently migrated or repaired. Private transaction and process-death tests are bounded to the tested publication boundaries."
+    },
+    {
+      "id": 55,
+      "requirement": "Original games remain unmodified.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "AGENTS.md",
+        "compatibility/emulator-observation-policy.json",
+        "tools/verify_emulator_scope.py"
+      ],
+      "executedTests": [
+        "emulator_scope",
+        "ares_headless",
+        "sameboy_headless"
+      ],
+      "executedEvidence": [
+        "final-scope-03.private.json",
+        "cartridge-baseline-comparison-01.private.json",
+        "final-preservation.private.json"
+      ],
+      "limitations": "All 3,633 pinned ares/637 SameBoy upstream files, 24 observation overlays and reviewed integration inventory verified separately. Published observation comparisons cover 80 input calls in 14 owned configurations; not hidden-state or universal behavior equivalence."
+    },
+    {
+      "id": 56,
+      "requirement": "Existing N64 production save-state gates remain active.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "adapters/ares/AresAdapter.cpp",
+        "src/emulation/SaveStates.cpp",
+        "docs/SaveStateCapabilityMatrix.md"
+      ],
+      "executedTests": [
+        "savestate_n64_limitation",
+        "n64_native_controllers",
+        "application_launch_process"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "final-scope-03.private.json"
+      ],
+      "limitations": "N64 and retail/disc PS1 production states disabled; new owned card/controller configurations also gated. Only the pre-existing exact cardless single-controller owned PS1 exception remains. Binary identity rejects old-build states; old payloads/builds retained."
+    },
+    {
+      "id": 57,
+      "requirement": "Existing retail PS1 save-state gates remain active.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "adapters/ares/AresAdapter.cpp",
+        "src/emulation/SaveStates.cpp",
+        "docs/SaveStateCapabilityMatrix.md"
+      ],
+      "executedTests": [
+        "ps1_hot_media",
+        "application_progress_process",
+        "disc_native_observation"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "final-scope-03.private.json"
+      ],
+      "limitations": "N64 and retail/disc PS1 production states disabled; new owned card/controller configurations also gated. Only the pre-existing exact cardless single-controller owned PS1 exception remains. Binary identity rejects old-build states; old payloads/builds retained."
+    },
+    {
+      "id": 58,
+      "requirement": "No emulator hardware-emulation code is modified.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "AGENTS.md",
+        "compatibility/emulator-observation-policy.json",
+        "tools/verify_emulator_scope.py"
+      ],
+      "executedTests": [
+        "emulator_scope",
+        "ares_headless",
+        "sameboy_headless"
+      ],
+      "executedEvidence": [
+        "final-scope-03.private.json",
+        "cartridge-baseline-comparison-01.private.json",
+        "final-preservation.private.json"
+      ],
+      "limitations": "All 3,633 pinned ares/637 SameBoy upstream files, 24 observation overlays and reviewed integration inventory verified separately. Published observation comparisons cover 80 input calls in 14 owned configurations; not hidden-state or universal behavior equivalence."
+    },
+    {
+      "id": 59,
+      "requirement": "Previous automated tests pass.",
+      "status": "PARTIAL",
+      "sourceFiles": [
+        "CMakeLists.txt",
+        "tests/ApplicationProgress.py",
+        "tests/ApplicationControllers.py",
+        "tests/ApplicationLaunch.py",
+        "tests/DiscNativeChild.cpp"
+      ],
+      "executedTests": [
+        "vulkan_smoke",
+        "vulkan_ares",
+        "vulkan_n64",
+        "vulkan_ps1",
+        "vulkan_sameboy",
+        "application_progress_process",
+        "application_controller_process",
+        "application_launch_process"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "disc-saved-card-01.private.json",
+        "final-headless-off-02.xml",
+        "final-headless-on-01.xml",
+        "final-release-affected-03.xml",
+        "final-ps1-isolated-02.xml",
+        "ps1-progress-diagnostic-repeat-01.xml"
+      ],
+      "limitations": "Full Release run 1: 132/134; diagnostic identity and owned SNES display setup corrected without relaxing comparisons. Full Release run 2: 131/134, with project-performance timeout, direct PS1 counter-image failure and unclassified disc child failure. Later isolated 8/8, 2/2 and five strict card repeats pass; reruns do not erase intermittent failures. Final Debug outcome is separately recorded. Clean repeatable regression qualification is PARTIAL."
+    },
+    {
+      "id": 60,
+      "requirement": "New automated tests pass.",
+      "status": "PARTIAL",
+      "sourceFiles": [
+        "CMakeLists.txt",
+        "tests/ApplicationProgress.py",
+        "tests/ApplicationControllers.py",
+        "tests/ApplicationLaunch.py",
+        "tests/DiscNativeChild.cpp"
+      ],
+      "executedTests": [
+        "vulkan_smoke",
+        "vulkan_ares",
+        "vulkan_n64",
+        "vulkan_ps1",
+        "vulkan_sameboy",
+        "application_progress_process",
+        "application_controller_process",
+        "application_launch_process"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "disc-saved-card-01.private.json",
+        "final-headless-off-02.xml",
+        "final-headless-on-01.xml",
+        "final-release-affected-03.xml",
+        "final-ps1-isolated-02.xml",
+        "ps1-progress-diagnostic-repeat-01.xml"
+      ],
+      "limitations": "Registered regressions and available Vulkan validation are distinct from strict disc qualification. Diagnostic disc tests retain PARTIAL failed pixel evidence; passing diagnostic execution does not turn the failed visual acceptance into a pass."
+    },
+    {
+      "id": 61,
+      "requirement": "Available Vulkan validation is executed.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "CMakeLists.txt",
+        "tests/ApplicationProgress.py",
+        "tests/ApplicationControllers.py",
+        "tests/ApplicationLaunch.py",
+        "tests/DiscNativeChild.cpp"
+      ],
+      "executedTests": [
+        "vulkan_smoke",
+        "vulkan_ares",
+        "vulkan_n64",
+        "vulkan_ps1",
+        "vulkan_sameboy",
+        "application_progress_process",
+        "application_controller_process",
+        "application_launch_process"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "disc-saved-card-01.private.json",
+        "final-headless-off-02.xml",
+        "final-headless-on-01.xml"
+      ],
+      "limitations": "Registered regressions and available Vulkan validation are distinct from strict disc qualification. Diagnostic disc tests retain PARTIAL failed pixel evidence; passing diagnostic execution does not turn the failed visual acceptance into a pass."
+    },
+    {
+      "id": 62,
+      "requirement": "New dependencies are license-compliant.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "cmake/Dependencies.cmake",
+        "cmake/Ares.cmake",
+        "cmake/SameBoy.cmake",
+        "THIRD_PARTY_LICENSES.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "tools/release_package.py"
+      ],
+      "executedTests": [
+        "release_notices",
+        "release_packaging",
+        "remaster_project"
+      ],
+      "executedEvidence": [
+        "final-scope-03.private.json",
+        "final-release-archive.private.json",
+        "final-preservation.private.json",
+        "final-archive-smoke.private.json"
+      ],
+      "limitations": "No new runtime dependency, core version or existing license change. Optional shared LGPL FFmpeg remains 8.0.3 with corresponding source/notices gate."
+    },
+    {
+      "id": 63,
+      "requirement": "Commercial content remains private.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "tools/release_package.py",
+        "cmake/CopyPublicRuntime.cmake",
+        "src/project/ProjectValidation.cpp"
+      ],
+      "executedTests": [
+        "release_notices",
+        "release_packaging",
+        "remaster_project"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-debug-01.xml",
+        "final-release-archive.private.json",
+        "final-preservation.private.json",
+        "final-archive-smoke.private.json"
+      ],
+      "limitations": "Private saves/cards, profiles/device identities, ordered local disc records, commercial media, firmware, captures and native experimental binaries excluded. Local validation archive only; no automatic upload/publication."
+    },
+    {
+      "id": 64,
+      "requirement": "README.md is updated.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "README.md",
+        "DEVELOPMENT_STATUS.md",
+        "docs/Milestone26CompletionReport.md",
+        "compatibility/game-progress-m26-acceptance.json"
+      ],
+      "executedTests": [
+        "release_packaging",
+        "emulator_scope"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-scope-03.private.json",
+        "final-release-archive.private.json",
+        "final-archive-smoke.private.json"
+      ],
+      "limitations": "All 66 mandatory criteria retained. Overall PARTIAL because safe disc changing lacks complete visual qualification; strict failed evidence remains visible. Three mandatory README attribution paragraphs preserved."
+    },
+    {
+      "id": 65,
+      "requirement": "DEVELOPMENT_STATUS.md is accurate.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "README.md",
+        "DEVELOPMENT_STATUS.md",
+        "docs/Milestone26CompletionReport.md",
+        "compatibility/game-progress-m26-acceptance.json"
+      ],
+      "executedTests": [
+        "release_packaging",
+        "emulator_scope"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-scope-03.private.json",
+        "final-release-archive.private.json"
+      ],
+      "limitations": "All 66 mandatory criteria retained. Overall PARTIAL because safe disc changing lacks complete visual qualification; strict failed evidence remains visible. Three mandatory README attribution paragraphs preserved."
+    },
+    {
+      "id": 66,
+      "requirement": "Machine-readable acceptance evidence is produced.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "README.md",
+        "DEVELOPMENT_STATUS.md",
+        "docs/Milestone26CompletionReport.md",
+        "compatibility/game-progress-m26-acceptance.json"
+      ],
+      "executedTests": [
+        "release_packaging",
+        "emulator_scope"
+      ],
+      "executedEvidence": [
+        "final-release-02.xml",
+        "final-scope-03.private.json",
+        "final-release-archive.private.json"
+      ],
+      "limitations": "All 66 mandatory criteria retained. Overall PARTIAL because safe disc changing lacks complete visual qualification; strict failed evidence remains visible. Three mandatory README attribution paragraphs preserved."
+    }
+  ]
+}

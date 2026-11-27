@@ -4,6 +4,8 @@
 #include <ModernRetro3dRenderer/ProfileRuntime.hpp>
 #include <ModernRetro3dRenderer/GameLibrary.hpp>
 #include <ModernRetro3dRenderer/CompatibilitySuggestions.hpp>
+#include <ModernRetro3dRenderer/ProfileWorkbench.hpp>
+#include <ModernRetro3dRenderer/CartridgeBackend.hpp>
 #include <future>
 #include <atomic>
 
@@ -15,6 +17,8 @@ class CompatibilityWorkspace {
     struct AuthoringLaunch {
         std::filesystem::path content, firmware;
         std::string backend, system;
+        PeripheralConfiguration peripherals;
+        std::string sha256;
     };
     CompatibilityWorkspace(IRenderer &, std::filesystem::path, const SpriteAtlas *, TextureId);
     ~CompatibilityWorkspace();
@@ -26,6 +30,9 @@ class CompatibilityWorkspace {
         return presented_;
     }
     bool visible{};
+    void showLibrary(){visible=true;selectLibrary_=true;}
+    void startingLibrary(std::string path){if(!path.empty())libraryPath_=std::move(path);} // No scan or native execution.
+    void mediaRoot(std::filesystem::path path){mediaRoot_=std::move(path);}
 
   private:
     IRenderer &renderer_;
@@ -57,8 +64,16 @@ class CompatibilityWorkspace {
     bool scanLibrary_{}, runLibrary_{};
     int libraryMaximum_ = 5, libraryTimeout_ = 90;
     bool resumeLibrary_ = true;
+    bool analyzeLibraryProfiles_{};
+    int analysisFrames_=32,analysisBytes_=512,processMemoryMiB_=2048;
+    std::string generatedProfiles_="profiles/generated";
     std::vector<compatibility::FixSuggestion> suggestions_;
     std::optional<AuthoringLaunch> authoringLaunch_;
+    std::filesystem::path mediaRoot_;
+    std::optional<media::GameSet> gameSet_;
+    std::string gameSetFile_,gameSetId_="my-disc-game",gameSetLabel_="My disc game";
+    bool createGameSet_{},saveGameSet_{},readGameSet_{},launchGameSet_{},groupConfirmed_{};
+    void gameSets();
     void clearImages();
     void refreshImages();
     const compatibility::Report *report() const;
@@ -69,6 +84,17 @@ class CompatibilityWorkspace {
     void failures();
     void history();
     void library();
+    bool coverageLibrary_{};
+    bool selectLibrary_{};
+    int coveragePage_{};
+    unsigned coverageCatalogRecords_{};
     void suggestions();
+    std::vector<authoring::CoverageRow> coverage_;
+    std::future<std::vector<authoring::CoverageRow>> coverageJob_;
+    std::atomic_bool coverageStop_{};
+    std::atomic_uint coverageDone_{},coveragePlanned_{};
+    bool refreshCoverage_{},coverageModelScope_{};
+    int coverageRow_{},coverageMode_{};
+    void profileCoverage();
 };
 } // namespace mrr

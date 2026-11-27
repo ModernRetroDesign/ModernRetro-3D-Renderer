@@ -107,6 +107,94 @@ class FixtureCore final : public ICartridgeBackend {
     mutable MemoryRegion region_;
 };
 } // namespace
+namespace {
+std::pair<Graphics3DFrame,ProjectionModelRule> modelFixture() {
+    ProjectionModelRule rule;rule.programCounter=0x80001000;rule.review=Review::automaticallyValidated;
+    rule.evidence="Original synthetic two-cell depth-varying model with independently specified screen coordinates";
+    rule.axes={0,1};rule.grid={3,2};rule.minimum={0,0};rule.step=100;rule.scale=.01F;
+    Graphics3DFrame raw;raw.protocol="PS1 GP0 / GTE";raw.sourceFrame=10;raw.commandStreamComplete=true;
+    auto evidence=std::make_shared<SourceProjectionEvidence>();evidence->sourceFrame=10;
+    for(unsigned cell=0;cell<2;++cell) {
+        SourceProjectionCandidate c;c.observationFrame=9;c.age=1;c.primitive=cell;c.vertexCount=4;
+        c.programCounter.fill(rule.programCounter);
+        c.transform={4096,0,4096,0,4096,0,0,1000,160U<<16,120U<<16,100};
+        SourcePrimitive p;p.kind=SourcePrimitiveKind::quad;p.order=cell;p.vertexCount=4;p.textured=true;
+        p.pageTexture="original-page";p.rawTexture=true;
+        // z=0 at the first row and z=1000 at the second: camera check must use actual depth.
+        for(unsigned v=0;v<4;++v) {
+            c.input[v]={float((cell+(v&1))*100),float((v>>1)*100),float((v>>1)*1000)};
+            p.positions[v]={160+c.input[v].x*100/(1000+c.input[v].z),120+c.input[v].y*100/(1000+c.input[v].z)};
+            p.uv[v]={float((cell+(v&1))*50),float((v>>1)*100)};
+        }
+        raw.primitives.push_back(p);evidence->candidates.push_back(c);
+    }
+    raw.sourceProjection=evidence;raw.sourcePages.push_back({"original-page",{256,256,std::vector<std::uint8_t>(256*256*4,255)}});
+    return {raw,rule};
+}
+}
+TEST_CASE("M16 reviewed source model derives depth and camera without promoting game-world or entity evidence") {
+    auto [raw,rule]=modelFixture();const auto result=reconstructProjectionModel(raw,rule);
+    REQUIRE(result->modelQualification);CHECK(result->confidence==GraphicsConfidence::partial);CHECK(usableGeometry(*result));
+    CHECK(result->modelQualification->primitives==2);CHECK(result->modelQualification->gridVertices==6);
+    CHECK(result->modelQualification->maximumProjectionError<.001F);
+    REQUIRE(result->draws.size()==1);const auto& draw=result->draws.front();
+    CHECK(draw.space==CoordinateSpace::model);CHECK(draw.provenance==GraphicsProvenance::profile);
+    CHECK(draw.mesh.vertices.size()==8);CHECK(draw.mesh.indices.size()==12);CHECK(draw.bounds.max.z==10);
+    FixtureCore core;core.memory->frame=10;core.info.sha256=core.memory->context.romHash;
+    DecoderProgram program;program.complete=true;program.existingGeometry=true;program.camera.existing=true;
+    program.projectionModel=rule;ObjectRule object;object.graphicsSource=1;object.review=Review::automaticallyValidated;
+    object.evidence=rule.evidence;object.fields={{"x",constant(0)},{"y",constant(0)},{"z",constant(0)}};program.objects={object};
+    DecoderMemory memory{std::string(declarativeDecoderId),"ram",0,64,1};memory.rules=serializeProgram(program);
+    CHECK(parseProgram(memory.rules).projectionModel->programCounter==rule.programCounter);
+    DeclarativeDecoder decoder(core,core.memory->context,memory);decoder.graphics(std::make_shared<Graphics3DFrame>(raw));
+    const auto frame=decoder.decode();INFO(decoder.diagnostic());REQUIRE(frame);CHECK(frame->geometry->modelQualification.has_value());
+    CHECK_FALSE(decoder.observedIdentity(1));CHECK(frame->objects.front().mesh.has_value());
+    CHECK_FALSE(frame->objects.front().actor);CHECK_FALSE(frame->objects.front().animation);
+    for(auto& p:raw.primitives) {
+        p.nativeState[10]=240;
+        for(auto& point:p.positions)point.y+=240;
+    }
+    const auto backBuffer=reconstructProjectionModel(raw,rule);
+    CHECK(backBuffer->modelQualification->maximumProjectionError<.001F);
+    CHECK(backBuffer->draws.front().mesh.vertices.front().position==draw.mesh.vertices.front().position);
+    raw.dropped=1;decoder.graphics(std::make_shared<Graphics3DFrame>(raw));CHECK_FALSE(decoder.decode());
+    CHECK(decoder.status()==DecodeStatus::waiting);
+    raw.dropped=0;decoder.graphics(std::make_shared<Graphics3DFrame>(raw));
+    CHECK(decoder.decode().has_value());CHECK(decoder.status()==DecodeStatus::ready);
+}
+TEST_CASE("M16 source model rejects missing or contradictory geometry and unsupported projection contracts") {
+    for(unsigned fault=0;fault<16;++fault) {
+        auto [raw,rule]=modelFixture();auto evidence=std::make_shared<SourceProjectionEvidence>(*raw.sourceProjection);raw.sourceProjection=evidence;
+        if(fault==0)evidence->candidates.pop_back();
+        if(fault==1)evidence->candidates.push_back(evidence->candidates.front());
+        if(fault==2)evidence->candidates.back().transform[5]=1;
+        if(fault==3)evidence->candidates.back().input[0].z=1;
+        if(fault==4)raw.primitives.back().pageTexture="missing";
+        if(fault==5)evidence->candidates.back().programCounter[0]++;
+        if(fault==6)evidence->candidates.back().age=0;
+        if(fault==7)evidence->incompleteCaptures=1;
+        if(fault==8)raw.sourcePages.front().image.width=8;
+        if(fault==9)for(auto& c:evidence->candidates)c.transform[8]+=65536;
+        if(fault==10)for(auto& c:evidence->candidates)c.transform[0]=2048;
+        if(fault==11)raw.primitives.front().positions[0].x+=3;
+        if(fault==12)raw.commandStreamComplete=false;
+        if(fault==13)raw.primitives.front().semiTransparent=true;
+        if(fault==14)evidence->candidates.front().observationFrame=8;
+        if(fault==15) {
+            raw.primitives.back().nativeState[10]=240;
+            for(auto& p:raw.primitives.back().positions)p.y+=240;
+        }
+        INFO(fault);CHECK_THROWS(reconstructProjectionModel(raw,rule));
+    }
+    auto [raw,rule]=modelFixture();
+    for(unsigned fault=0;fault<7;++fault) {
+        auto invalid=rule;
+        if(fault==0)invalid.version=2;if(fault==1)invalid.axes={0,0};if(fault==2)invalid.grid={64,64};
+        if(fault==3)invalid.age=5;if(fault==4)invalid.review=Review::inferred;
+        if(fault==5)invalid.evidence.clear();if(fault==6)invalid.scale=0;
+        CHECK_THROWS(validateProjectionModel(invalid,true));
+    }
+}
 TEST_CASE("Typed values preserve exact 64-bit integers, signs, endian and finite float/fixed encodings") {
     std::array<std::byte, 8> bytes;
     bytes.fill(std::byte{0xff});
@@ -389,6 +477,70 @@ TEST_CASE("Tracking handles disappear, reappear, ambiguity and verified identity
     CHECK(tracker.tracks().back().ambiguous);
     CHECK_THROWS(tracker.update(2, {}));
 }
+TEST_CASE("M16 association protects verified identity from an unlabelled nearby observation") {
+    ObjectTracker tracker;
+    ObjectObservation known;
+    known.verifiedId = 7;
+    known.source = "verified-player";
+    known.position = {0, 0, 0};
+    tracker.update(1, std::span(&known, 1));
+    const auto id = tracker.tracks()[0].id;
+    auto unknown = known;
+    unknown.verifiedId.reset();
+    unknown.source = "nearby-effect";
+    known.position.x = 10;
+    std::array observations{unknown, known};
+    tracker.update(2, observations, 20);
+    const auto current = std::ranges::find(tracker.tracks(), id, &Track::id);
+    REQUIRE(current != tracker.tracks().end());
+    CHECK(current->object.verifiedId == 7);
+    CHECK(current->object.source == "verified-player");
+    CHECK(current->object.position.x == 10);
+}
+TEST_CASE("M16 association is independent of observation iteration order") {
+    ObjectObservation a, b;
+    a.source = "left";
+    b.source = "right";
+    b.position.x = 10;
+    std::array initial{a, b};
+    ObjectTracker forward, reverse;
+    forward.update(1, initial, 12);
+    reverse.update(1, initial, 12);
+    a.position.x = 6;
+    b.position.x = 9;
+    std::array current{a, b}, reordered{b, a};
+    forward.update(2, current, 12);
+    reverse.update(2, reordered, 12);
+    for (const auto& t : forward.tracks()) {
+        const auto peer = std::ranges::find(reverse.tracks(), t.id, &Track::id);
+        REQUIRE(peer != reverse.tracks().end());
+        CHECK(t.object.source == peer->object.source);
+        CHECK(t.object.position.x == peer->object.position.x);
+    }
+    CHECK(forward.tracks()[0].object.source == "left");
+    CHECK(forward.tracks()[1].object.source == "right");
+}
+TEST_CASE("M16 a contested stronger edge cannot be claimed through a weaker competing edge") {
+    ObjectObservation left,right;
+    left.source="old-left";right.source="old-right";right.position.x=4;
+    std::array initial{left,right};
+    ObjectObservation a,b,c;
+    a.source="a";a.position.x=-1;
+    b.source="b";b.position.x=1;
+    c.source="c";c.position.x=2;
+    for (const bool reversed : {false,true}) {
+        ObjectTracker tracker;tracker.update(1,initial,8);
+        const auto leftId=tracker.tracks()[0].id,rightId=tracker.tracks()[1].id;
+        std::array current{a,b,c};if(reversed)std::ranges::reverse(current);
+        tracker.update(2,current,8);
+        const auto l=std::ranges::find(tracker.tracks(),leftId,&Track::id);
+        const auto r=std::ranges::find(tracker.tracks(),rightId,&Track::id);
+        REQUIRE(l!=tracker.tracks().end());REQUIRE(r!=tracker.tracks().end());
+        CHECK(l->last==1); // The two stronger equal matches retain their uncertainty.
+        CHECK(r->last==2);CHECK(r->object.source=="c");
+        CHECK(std::ranges::count_if(tracker.tracks(),[](const auto& t){return t.ambiguous;})==2);
+    }
+}
 TEST_CASE("Graphics associations preserve coordinate spaces and report multiple matches") {
     ObjectTracker tracker;
     ObjectObservation object;
@@ -411,6 +563,66 @@ TEST_CASE("Graphics associations preserve coordinate spaces and report multiple 
     const std::array sprites{g, g2};
     const std::array<std::string, 2> ids{"g1", "g2"};
     CHECK(groupSprites(sprites, ids, 4, "authored").size() == 1);
+}
+TEST_CASE("M16 declared memory ages use exact copied frames and preserve fallback across gaps and reset") {
+    FixtureCore core;
+    put(*core.memory,3,5);
+    Candidate candidate;
+    candidate.context=core.memory->context;
+    candidate.region=core.memory->regions[0].identity;
+    candidate.offset=3;
+    candidate.review=Review::automaticallyValidated;
+    candidate.notes="Original fixture's independently asserted one-frame presentation association";
+    DecoderProgram program;
+    program.complete=true;
+    ObjectRule object;
+    object.name="observed-player";
+    object.type=ObjectType::player;
+    object.review=Review::automaticallyValidated;
+    object.evidence="Original controlled fixture, not recovered commercial semantics";
+    object.fields["x"]=mapping(candidate);
+    object.fields["x"].frameDelay=1;
+    object.fields["y"]=constant(0);
+    program.objects={object};
+    DecoderMemory memory{std::string(declarativeDecoderId),"ram",0,64,1};
+    memory.rules=serializeProgram(program);
+    DeclarativeDecoder decoder(core,core.memory->context,memory);
+    CHECK_FALSE(decoder.decode());
+    CHECK(decoder.status()==DecodeStatus::waiting);
+    CHECK(core.memory->frame==1);
+    core.memory->frame=2;
+    put(*core.memory,3,9);
+    const auto native=core.memory->regions[0].bytes;
+    const auto frame=decoder.decode();
+    REQUIRE(frame);
+    CHECK(frame->number==2);
+    CHECK(frame->sourceFrame==2);
+    CHECK(frame->objects[0].transform.position.x==5);
+    CHECK_FALSE(decoder.observedIdentity(1)); // An authored alias is not an observed hardware/game identity.
+    REQUIRE(decoder.memorySourceFrames().size()==1);
+    CHECK(decoder.memorySourceFrames()[0]==1);
+    CHECK(core.memory->regions[0].bytes==native);
+    CHECK(decoder.decode()->objects[0].transform.position.x==5);
+    core.memory->frame=4;
+    put(*core.memory,3,11);
+    CHECK_FALSE(decoder.decode()); // No manufactured frame 3 after a skipped observation.
+    core.memory->frame=5;
+    put(*core.memory,3,13);
+    REQUIRE(decoder.decode());
+    CHECK(decoder.decode()->objects[0].transform.position.x==11);
+    core.memory->frame=1;
+    CHECK_FALSE(decoder.decode()); // Rewind discards previous execution's history.
+    decoder.reset();
+    CHECK_FALSE(decoder.decode());
+    auto invalid=program;
+    invalid.objects[0].fields["x"].frameDelay=9;
+    CHECK_THROWS(parseProgram(serializeProgram(invalid)));
+    invalid=program;
+    invalid.objects[0].fields["y"].frameDelay=1;
+    CHECK_THROWS(parseProgram(serializeProgram(invalid)));
+    // Default-zero v1 mappings continue to serialize without a new optional key.
+    program.objects[0].fields["x"].frameDelay=0;
+    CHECK(serializeProgram(program).find("frameDelay")==std::string::npos);
 }
 TEST_CASE("Animation timelines detect repeated patterns and one-shot returns with inferred confidence") {
     const std::array<AnimationTransition, 4> sequence{
@@ -546,6 +758,8 @@ TEST_CASE("Declarative mapped arrays and composite animation rules emit state wi
     REQUIRE(frame->objects.size() == 2);
     CHECK(frame->objects[0].id == 11);
     CHECK(frame->objects[1].id == 12);
+    CHECK(decoder.observedIdentity(11));
+    CHECK(decoder.observedIdentity(12));
     CHECK(frame->objects[0].transform.position.x == 5);
     CHECK(frame->objects[1].actor->health == 2);
     CHECK(frame->objects[0].animation->clip == "walk");
@@ -571,6 +785,39 @@ TEST_CASE("Declarative mapped arrays and composite animation rules emit state wi
     program.objects[0].review = Review::userVerified;
     program.objects[0].count = 257;
     CHECK_THROWS(parseProgram(serializeProgram(program)));
+}
+TEST_CASE("M17 dynamic object counts and explicit type conversions stay bounded and read-only") {
+    FixtureCore core;put(*core.memory,20,2);put(*core.memory,0,1);put(*core.memory,8,2);
+    Candidate candidate;candidate.context=core.memory->context;candidate.region=core.memory->regions[0].identity;
+    candidate.review=Review::userVerified;candidate.notes="Independent original fixture type/count observations";
+    candidate.offset=20;auto count=mapping(candidate);count.indexed=false;
+    candidate.offset=0;DecoderProgram program;program.complete=true;ObjectRule objects;
+    objects.count=2;objects.stride=8;objects.review=Review::userVerified;objects.evidence=candidate.notes;
+    objects.fields={{"x",constant(1)},{"y",constant(2)},{"count",count},{"type",mapping(candidate)}};program.objects={objects};
+    DecoderMemory memory{std::string(declarativeDecoderId),"ram",0,1,1};memory.rules=serializeProgram(program);
+    const auto before=core.memory->regions[0].bytes;DeclarativeDecoder decoder(core,core.memory->context,memory);
+    const auto decoded=decoder.decode();REQUIRE(decoded);REQUIRE(decoded->objects.size()==2);
+    CHECK(decoded->objects[0].type==ObjectType::enemy);CHECK(decoded->objects[1].type==ObjectType::collectible);
+    CHECK(before==core.memory->regions[0].bytes);
+    ++core.memory->frame;put(*core.memory,20,0);REQUIRE(decoder.decode());CHECK(decoder.decode()->objects.empty());
+    ++core.memory->frame;put(*core.memory,20,3);CHECK_FALSE(decoder.decode());CHECK(decoder.status()==DecodeStatus::invalid);
+    program.objects[0].fields["count"].indexed=true;CHECK_THROWS(parseProgram(serializeProgram(program)));
+}
+TEST_CASE("M17 reviewed scene/event selectors observe transitions without changing game state") {
+    FixtureCore core;Candidate candidate;candidate.context=core.memory->context;candidate.region=core.memory->regions[0].identity;
+    candidate.review=Review::userVerified;candidate.notes="Explicit original fixture scene/event conversion";
+    DecoderProgram program;program.complete=true;ObjectRule object;object.review=Review::userVerified;object.evidence=candidate.notes;
+    object.fields={{"x",constant(3)},{"y",constant(4)}};program.objects={object};
+    candidate.offset=20;auto scene=mapping(candidate);scene.indexed=false;candidate.offset=21;auto event=mapping(candidate);event.indexed=false;
+    program.globals={{"scene",scene},{"event",event},{"eventObject",constant(1)}};
+    DecoderMemory memory{std::string(declarativeDecoderId),"ram",0,1,1};memory.rules=serializeProgram(program);
+    DeclarativeDecoder decoder(core,core.memory->context,memory);auto frame=decoder.decode();REQUIRE(frame);CHECK(frame->sceneId=="analyzed-game-0");CHECK(frame->events.empty());
+    ++core.memory->frame;put(*core.memory,20,2);put(*core.memory,21,unsigned(GameplayEventType::damage)+1);
+    const auto before=core.memory->regions[0].bytes;frame=decoder.decode();REQUIRE(frame);REQUIRE(frame->events.size()==1);
+    CHECK(frame->events[0].type==GameplayEventType::damage);CHECK(frame->events[0].object==1);CHECK(frame->events[0].position.x==3);CHECK(frame->sceneId=="analyzed-game-2");
+    CHECK(before==core.memory->regions[0].bytes);++core.memory->frame;frame=decoder.decode();REQUIRE(frame);CHECK(frame->events.empty());
+    ++core.memory->frame;put(*core.memory,21,255);CHECK_FALSE(decoder.decode());
+    program.globals["scene"].review=Review::inferred;CHECK_THROWS(parseProgram(serializeProgram(program)));
 }
 TEST_CASE("Studio scalar imports require explicit domain mapping and preserve external review origins") {
     const std::string document =

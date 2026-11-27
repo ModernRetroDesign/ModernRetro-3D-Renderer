@@ -1,0 +1,5 @@
+file(SIZE "${ROM}" size)
+file(SHA256 "${ROM}" digest)
+if(NOT size EQUAL 40976 OR NOT digest STREQUAL "eb9fde6702c30e0f213d62343cd44e977e3e21df6f68478e5b7d88bc82c9f39b")
+    message(FATAL_ERROR "Original AU21 program changed; requalify source, telemetry and exact content identity")
+endif()

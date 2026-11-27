@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include <ModernRetro3dRenderer/SpriteBaker.hpp>
+#include <ModernRetro3dRenderer/ImageIO.hpp>
 #include <ModernRetro3dRenderer/AnalysisStorage.hpp>
 #include "ReconstructionJson.hpp"
 #include <algorithm>
@@ -22,6 +23,8 @@
 namespace mrr::reconstruction {
 using namespace detail;
 namespace {
+std::vector<std::byte> png(const RgbaImage &image) { return encodePng(image); }
+
 Bounds meshBounds(const MeshData &mesh) {
     demand(!mesh.vertices.empty(), "Model has no vertices");
     Bounds b{mesh.vertices.front().position, mesh.vertices.front().position};
@@ -33,7 +36,7 @@ Bounds meshBounds(const MeshData &mesh) {
 }
 MeshData samplePose(const ModelClip &clip, double seconds) {
     const auto &poses = clip.poses;
-    const double period = poses.size() > 1 ? poses.back().time + (poses.back().time - poses[poses.size() - 2].time) : 1;
+    const double period = clip.duration>0?clip.duration:poses.size() > 1 ? poses.back().time + (poses.back().time - poses[poses.size() - 2].time) : 1;
     double time = clip.loop ? std::fmod(std::max(0.0, seconds), period) : std::min(seconds, poses.back().time);
     unsigned index{};
     while (index + 1 < poses.size() && poses[index + 1].time <= time)
@@ -109,7 +112,8 @@ RgbaImage raster(const MeshData &mesh, const Material &material, const RgbaImage
                 const auto &vb = mesh.vertices[j];
                 const auto &vc = mesh.vertices[k];
                 const auto normal = normalized(va.normal * w0 + vb.normal * w1 + vc.normal * w2, {0, 1, 0});
-                const float shade = settings.ambient + (1 - settings.ambient) * std::max(0.F, dot(normal, light));
+                float shade = settings.ambient + (1 - settings.ambient) * std::max(0.F, dot(normal, light));
+                if(settings.shadingBands>1)shade=std::round(shade*(settings.shadingBands-1))/(settings.shadingBands-1);
                 Vec3 color = va.color * w0 + vb.color * w1 + vc.color * w2;
                 color = {color.x * material.color.x, color.y * material.color.y, color.z * material.color.z};
                 float alpha = material.opacity;
@@ -138,6 +142,16 @@ RgbaImage raster(const MeshData &mesh, const Material &material, const RgbaImage
     return image;
 }
 RgbaImage process(RgbaImage image, const PixelProcessing &options) {
+    if(options.outline) {
+        const auto old=image.rgba;
+        for(unsigned y=1;y+1<image.height;++y)for(unsigned x=1;x+1<image.width;++x) {
+            const auto at=(std::size_t(y)*image.width+x)*4;
+            if(old[at+3])continue;
+            if(old[at-4+3]||old[at+4+3]||old[at-image.width*4+3]||old[at+image.width*4+3]) {
+                for(unsigned c=0;c<3;++c)image.rgba[at+c]=options.outlineColor[c];image.rgba[at+3]=255;
+            }
+        }
+    }
     constexpr int bayer[4][4]{{0, 8, 2, 10}, {12, 4, 14, 6}, {3, 11, 1, 9}, {15, 7, 13, 5}};
     for (unsigned y = 0; y < image.height; ++y)
         for (unsigned x = 0; x < image.width; ++x) {
@@ -314,6 +328,16 @@ void addBox(MeshData &mesh, Vec3 center, Vec3 size, Vec3 color, float rotation =
 BakedSprites bakeSprites(const BakingModel &model, const BakeSettings &settings, std::stop_token stop,
                          std::atomic<float> *progress) {
     const auto start = std::chrono::steady_clock::now();
+    if(stop.stop_requested()){BakedSprites result;result.cancelled=true;return result;}
+    if(model.rig) {
+        auto exact=sampleSkeletalFrames(model,settings);
+        auto result=bakeSprites(exact,settings,stop,progress);
+        if(!result.cancelled) {
+            auto metadata=parseJson(result.metadataJson);metadata["cacheKey"]=bakeFingerprint(model,settings);
+            metadata["sampling"]="exact CPU skeletal evaluation at each requested source time";result.metadataJson=metadata.dump(2);
+        }
+        result.milliseconds=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();return result;
+    }
     demand(identifier(model.id) && !model.author.empty() && !model.license.empty() && !model.clips.empty() &&
                model.clips.size() <= 16,
            "Source model identity/license/clip bounds");
@@ -328,6 +352,9 @@ BakedSprites bakeSprites(const BakingModel &model, const BakeSettings &settings,
                settings.margin >= .02F && settings.margin <= 2 && std::isfinite(settings.ambient) &&
                settings.ambient >= 0 && settings.ambient <= 1,
            "Invalid baking camera/lighting");
+    demand(std::isfinite(settings.startAngle)&&std::abs(settings.startAngle)<=100&&settings.shadingBands<=32,"Invalid angle/shading bands");
+    demand(settings.padding<=8&&settings.resolution>2*settings.padding+2,"Sprite padding leaves no usable frame");
+    demand(model.sampledFrames||(!settings.sampleFps&&!settings.startSeconds&&!settings.endSeconds&&!settings.keyframeAligned),"FPS/range/keyframe controls require a skeletal source");
     static_cast<void>(vectorJson(settings.light));
     demand(settings.pixels.levels >= 2 && settings.pixels.levels <= 256 && settings.pixels.upscale >= 1 &&
                settings.pixels.upscale <= 8 && settings.pixels.alphaThreshold <= 255 &&
@@ -346,6 +373,8 @@ BakedSprites bakeSprites(const BakingModel &model, const BakeSettings &settings,
                    clip.poses.size() <= 64,
                "Invalid/repeated model clip");
         demand(clip.poses.front().time == 0, "Source clip must start at time zero");
+        demand(std::isfinite(clip.duration)&&clip.duration>=0&&clip.duration<=60&&
+            (!clip.duration||clip.duration>=clip.poses.back().time),"Invalid source clip duration");
         double previous = -1;
         for (const auto &pose : clip.poses) {
             demand(std::isfinite(pose.time) && pose.time >= 0 && pose.time <= 60 && pose.time > previous,
@@ -372,21 +401,24 @@ BakedSprites bakeSprites(const BakingModel &model, const BakeSettings &settings,
     for (const auto &name : settings.clips)
         demand(names.contains(name), "Requested source animation unavailable; skeletal animation is not inferred");
     demand(!clips.empty(), "No source animation selected");
-    const unsigned count = unsigned(clips.size()) * settings.frames * settings.directions,
-                   cell = settings.resolution * settings.pixels.upscale;
+    unsigned samples{};for(auto c:clips)samples+=model.sampledFrames?unsigned(c->poses.size()):settings.frames;
+    const unsigned count = samples * settings.directions, cell = settings.resolution * settings.pixels.upscale;
     demand(count <= 1024 && cell <= settings.maximumAtlas &&
                std::uint64_t(maxTriangles) * settings.resolution * settings.resolution * count <= 400000000ULL,
            "Baking work/atlas budget exceeded");
     const unsigned columns = std::min(settings.maximumAtlas / cell, unsigned(std::ceil(std::sqrt(float(count))))),
                    rows = (count + columns - 1) / columns;
     demand(rows <= settings.maximumAtlas / cell, "Atlas exceeds native profile texture limit");
-    const auto target = (bounds.min + bounds.max) * .5F;
+    auto target = (bounds.min + bounds.max) * .5F;
+    // Skeletal bodies share the asset origin with their runtime mesh. Centering
+    // an asymmetric rig's X/Z bounds would shift its root when camera bins change.
+    if(model.skeletal){target.x=0;target.z=0;}
     const float extent = std::max(
                     {bounds.max.x - bounds.min.x, bounds.max.y - bounds.min.y, bounds.max.z - bounds.min.z, .01F}),
                 distance = extent * 4 + 1;
     float half{};
     for (unsigned direction = 0; direction < settings.directions; ++direction) {
-        const auto camera = bakeCamera(target, 2 * std::numbers::pi_v<float> * direction / settings.directions,
+        const auto camera = bakeCamera(target, settings.startAngle+2 * std::numbers::pi_v<float> * direction / settings.directions,
                                        settings.elevation, 1, distance);
         const auto basis = cameraBasis(camera);
         for (const auto *clip : clips)
@@ -396,9 +428,9 @@ BakedSprites bakeSprites(const BakingModel &model, const BakeSettings &settings,
                     half = std::max({half, std::abs(dot(delta, basis.right)), std::abs(dot(delta, basis.up))});
                 }
     }
-    const float height = std::max(.01F, 2 * half * (1 + settings.margin));
-    const auto anchorCamera = bakeCamera(target, 0, settings.elevation, height, distance);
-    const Vec3 feet{target.x, bounds.min.y, target.z};
+    const float height = std::max(.01F, 2 * half * (1 + settings.margin)/(1-2.F*settings.padding/settings.resolution));
+    const auto anchorCamera = bakeCamera(target, settings.startAngle, settings.elevation, height, distance);
+    const Vec3 feet=model.skeletal?Vec3{}:Vec3{target.x,bounds.min.y,target.z};
     const auto anchor = projectToNdc(clipFromWorld(anchorCamera, 1), feet);
     demand(anchor.has_value(), "Stable feet anchor unavailable");
     const Vec2 pivot{(anchor->x + 1) * .5F, (1 + anchor->y) * .5F};
@@ -406,25 +438,26 @@ BakedSprites bakeSprites(const BakingModel &model, const BakeSettings &settings,
     BakedSprites output;
     output.image = {columns * cell, rows * cell,
                     std::vector<std::uint8_t>(std::size_t(columns) * rows * cell * cell * 4)};
-    Json frames = Json::array(), clipJson = Json::object();
+    Json frames = Json::array(), clipJson = Json::object(),frameMetadata=Json::array();
     unsigned index{};
     for (const auto *clip : clips) {
+        const unsigned frameCount=model.sampledFrames?unsigned(clip->poses.size()):settings.frames;
         Json directions = Json::array();
         const double sourceDuration =
-            clip->poses.size() > 1
+            clip->duration>0?clip->duration:clip->poses.size() > 1
                 ? clip->poses.back().time + (clip->poses.back().time - clip->poses[clip->poses.size() - 2].time)
                 : 1;
         for (unsigned direction = 0; direction < settings.directions; ++direction) {
             Json track = Json::array();
-            const auto camera = bakeCamera(target, 2 * std::numbers::pi_v<float> * direction / settings.directions,
+            const auto camera = bakeCamera(target, settings.startAngle+2 * std::numbers::pi_v<float> * direction / settings.directions,
                                            settings.elevation, height, distance);
-            for (unsigned frame = 0; frame < settings.frames; ++frame) {
+            for (unsigned frame = 0; frame < frameCount; ++frame) {
                 if (stop.stop_requested()) {
                     output = {};
                     output.cancelled = true;
                     return output;
                 }
-                const auto pose = samplePose(*clip, sourceDuration * frame / settings.frames);
+                const auto pose = model.sampledFrames?clip->poses[frame].mesh:samplePose(*clip, sourceDuration * frame / frameCount);
                 auto image =
                     raster(pose, model.material, model.texture ? &*model.texture : nullptr, camera, settings, stop);
                 if (stop.stop_requested()) {
@@ -433,13 +466,26 @@ BakedSprites bakeSprites(const BakingModel &model, const BakeSettings &settings,
                     return output;
                 }
                 image = process(std::move(image), settings.pixels);
+                unsigned minX=cell,minY=cell,maxX{},maxY{};bool opaque{};
+                for(unsigned iy=0;iy<cell;++iy)for(unsigned ix=0;ix<cell;++ix)if(image.rgba[(std::size_t(iy)*cell+ix)*4+3]) {
+                    opaque=true;minX=std::min(minX,ix);minY=std::min(minY,iy);maxX=std::max(maxX,ix);maxY=std::max(maxY,iy);
+                }
                 const unsigned x = (index % columns) * cell, y = (index / columns) * cell;
                 for (unsigned row = 0; row < cell; ++row)
                     std::copy_n(image.rgba.begin() + std::size_t(row) * cell * 4, std::size_t(cell) * 4,
                                 output.image.rgba.begin() + (std::size_t(y + row) * output.image.width + x) * 4);
                 frames.push_back(Json{{"x", x}, {"y", y}, {"width", cell}, {"height", cell}});
-                const unsigned ms =
-                    settings.durationMs / settings.frames + (frame < settings.durationMs % settings.frames ? 1 : 0);
+                const unsigned duration=clip->duration>0?std::max(frameCount,unsigned(std::lround(clip->duration*1000))):settings.durationMs;
+                unsigned ms=duration/frameCount+(frame<duration%frameCount?1:0);
+                if(model.sampledFrames) {
+                    const auto boundary=[&](unsigned at){if(!at)return 0U;if(at==frameCount)return duration;
+                        return std::clamp(unsigned(std::lround(clip->poses[at].time*1000)),at,duration-(frameCount-at));};
+                    ms=boundary(frame+1)-boundary(frame);
+                }
+                frameMetadata.push_back(Json{{"frame",index},{"clip",clip->name},{"direction",direction},
+                    {"sourceSeconds",settings.startSeconds+(model.sampledFrames?clip->poses[frame].time:sourceDuration*frame/frameCount)},
+                    {"rect",Json::array({x,y,cell,cell})},{"durationMs",ms},{"padding",settings.padding*settings.pixels.upscale},
+                    {"visibleBounds",opaque?Json::array({minX,minY,maxX-minX+1,maxY-minY+1}):Json()}});
                 track.push_back(Json{{"index", index}, {"ms", ms}});
                 ++index;
                 if (progress)
@@ -453,6 +499,7 @@ BakedSprites bakeSprites(const BakingModel &model, const BakeSettings &settings,
                {"pivot", Json::array({pivot.x, pivot.y})},
                {"billboard", "upright"},
                {"hysteresisDegrees", 3},
+               {"directionOffsetDegrees",std::remainder(settings.startAngle,2*std::numbers::pi_v<float>)*180/std::numbers::pi_v<float>},
                {"defaultClip", clips.front()->name},
                {"clips", clipJson}};
     output.atlasJson = Json{{"version", 1},
@@ -469,17 +516,34 @@ BakedSprites bakeSprites(const BakingModel &model, const BakeSettings &settings,
     std::istringstream input(output.atlasJson);
     output.atlas = readSpriteAtlas(input);
     output.digest = analysis::contentDigest(std::as_bytes(std::span(output.image.rgba)));
+    Json durations=Json::object();for(auto c:clips)durations[c->name]=c->duration;
     output.metadataJson =
         Json{{"format", "mrr-baked-sprites"},
              {"version", 1},
              {"model", model.id},
+             {"cacheKey",bakeFingerprint(model,settings)},
+             {"clipDurations",durations},
+             {"frameMetadata",frameMetadata},
+             {"sampleFps",settings.sampleFps},{"startSeconds",settings.startSeconds},{"endSeconds",settings.endSeconds},{"keyframeAligned",settings.keyframeAligned},
              {"author", model.author},
              {"license", model.license},
              {"source", model.source},
-             {"sourceCapability", "static mesh / supplied mesh-pose sequences; no skeletal evaluator"},
+             {"sourceCapability", model.skeletal?"validated skeletal clips evaluated by CPU reference":"static mesh / supplied mesh-pose sequences"},
              {"directions", settings.directions},
-             {"convention", "0 camera +Z; increasing angles toward +X, matching selectDirection"},
+             {"convention", "direction 0 starts at startAngle from +Z toward +X; native actor directionOffsetDegrees preserves that mapping"},
              {"elevation", settings.elevation},
+             {"startAngle",settings.startAngle},
+             {"margin",settings.margin},
+             {"light",vectorJson(settings.light)},
+             {"ambient",settings.ambient},
+             {"shadingBands",settings.shadingBands},
+             {"palette",settings.pixels.palette},
+             {"outline",settings.pixels.outline},
+             {"outlineColor",settings.pixels.outlineColor},
+             {"cleanEdges",settings.pixels.cleanEdges},
+             {"alphaThreshold",settings.pixels.alphaThreshold},
+             {"resolution",settings.resolution},
+             {"samplesPerDirection",settings.frames},
              {"worldFrameHeight", height},
              {"pivot", Json::array({pivot.x, pivot.y})},
              {"frames", count},
@@ -541,7 +605,7 @@ std::string serializeModel(const BakingModel &model) {
         Json poses = Json::array();
         for (const auto &pose : clip.poses)
             poses.push_back(Json{{"time", pose.time}, {"mesh", meshJson(pose.mesh)}});
-        clips.push_back(Json{{"name", clip.name}, {"loop", clip.loop}, {"poses", poses}});
+        clips.push_back(Json{{"name", clip.name}, {"loop", clip.loop}, {"poses", poses},{"duration",clip.duration}});
     }
     return Json{{"format", "mrr-baking-model"},
                 {"version", 1},
@@ -549,6 +613,9 @@ std::string serializeModel(const BakingModel &model) {
                 {"author", model.author},
                 {"license", model.license},
                 {"source", model.source},
+                {"skeletal",model.skeletal},
+                {"rigIdentity",model.rigIdentity},{"sampledFrames",model.sampledFrames},
+                {"rootLimit",model.root.maximumTranslation},{"rootRotation",model.root.rotation},
                 {"color", vectorJson(model.material.color)},
                 {"opacity", model.material.opacity},
                 {"texture", model.texture ? Json{{"width", model.texture->width},
@@ -560,7 +627,7 @@ std::string serializeModel(const BakingModel &model) {
 }
 BakingModel parseModel(std::string_view source) {
     const auto j = parseJson(source, 4 * 1024 * 1024);
-    fields(j, {"format", "version", "id", "author", "license", "source", "color", "opacity", "texture", "clips"});
+    fields(j, {"format", "version", "id", "author", "license", "source", "color", "opacity", "texture", "clips","skeletal","rigIdentity","sampledFrames","rootLimit","rootRotation"});
     demand(j.at("format") == "mrr-baking-model" && j.at("version") == 1 && j.at("clips").is_array() &&
                j.at("clips").size() <= 16,
            "Unsupported baking model/version/count");
@@ -569,6 +636,9 @@ BakingModel parseModel(std::string_view source) {
     model.author = text(j, "author", 128);
     model.license = text(j, "license", 128);
     model.source = text(j, "source", 512);
+    model.skeletal=j.value("skeletal",false);
+    model.rigIdentity=j.value("rigIdentity",std::uint64_t{});model.sampledFrames=j.value("sampledFrames",false);
+    model.root={j.value("rootLimit",0.F),j.value("rootRotation",true)};
     model.material.color = vector(j.at("color"));
     model.material.opacity = j.value("opacity", 1.F);
     validateMaterial(model.material);
@@ -588,10 +658,11 @@ BakingModel parseModel(std::string_view source) {
         model.texture = std::move(image);
     }
     for (const auto &row : j.at("clips")) {
-        fields(row, {"name", "loop", "poses"});
+        fields(row, {"name", "loop", "poses","duration"});
         ModelClip clip;
         clip.name = text(row, "name", 64);
         clip.loop = row.at("loop").get<bool>();
+        clip.duration=row.value("duration",0.);
         demand(row.at("poses").is_array() && row.at("poses").size() <= 64, "Source pose count limit");
         for (const auto &p : row.at("poses")) {
             fields(p, {"time", "mesh"});
@@ -600,6 +671,22 @@ BakingModel parseModel(std::string_view source) {
         model.clips.push_back(std::move(clip));
     }
     return model;
+}
+std::uint64_t bakeFingerprint(const BakingModel &model,const BakeSettings &s) {
+    const auto settings=Json{{"version",2},{"directions",s.directions},{"resolution",s.resolution},{"frames",s.frames},{"duration",s.durationMs},
+        {"elevation",s.elevation},{"angle",s.startAngle},{"margin",s.margin},{"ambient",s.ambient},{"light",vectorJson(s.light)},
+        {"bands",s.shadingBands},{"clips",s.clips},{"maxAtlas",s.maximumAtlas},{"levels",s.pixels.levels},{"upscale",s.pixels.upscale},
+        {"dither",s.pixels.dither},{"edges",s.pixels.cleanEdges},{"alpha",s.pixels.alphaThreshold},{"palette",s.pixels.palette},
+        {"outline",s.pixels.outline},{"outlineColor",s.pixels.outlineColor},{"fps",s.sampleFps},{"start",s.startSeconds},{"end",s.endSeconds},
+        {"keyframes",s.keyframeAligned},{"padding",s.padding}}.dump();
+    const auto key=serializeModel(model)+settings;return analysis::contentDigest(std::as_bytes(std::span(key)));
+}
+std::shared_ptr<const BakedSprites> SpriteBakeCache::get(const BakingModel &model,const BakeSettings &s,std::stop_token stop,std::atomic<float> *progress) {
+    const auto key=bakeFingerprint(model,s);
+    if(!stop.stop_requested())if(auto it=entries_.find(key);it!=entries_.end()){++hits_;if(progress)progress->store(1);return it->second;}
+    auto baked=std::make_shared<const BakedSprites>(bakeSprites(model,s,stop,progress));
+    if(!baked->cancelled) {while(entries_.size()>=4)entries_.erase(entries_.begin());entries_[key]=baked;}
+    return baked;
 }
 void exportSprites(const std::filesystem::path &root, std::string_view relativeStem, const BakedSprites &sprites) {
     demand(!sprites.cancelled && sprites.image.width <= 1024 && sprites.image.height <= 1024,
@@ -627,9 +714,10 @@ void exportSprites(const std::filesystem::path &root, std::string_view relativeS
     for (std::size_t i = 0; i < sprites.image.rgba.size(); i += 4)
         for (auto c : {2, 1, 0, 3})
             tga.push_back(std::byte(sprites.image.rgba[i + c]));
-    const std::array<std::filesystem::path, 4> paths{stem.string() + ".rgba", stem.string() + ".json",
-                                                     stem.string() + ".metadata.json", stem.string() + ".tga"};
-    std::array<std::optional<std::string>, 4> old;
+    const auto pngBytes=png(sprites.image);
+    const std::array<std::filesystem::path, 5> paths{stem.string() + ".rgba", stem.string() + ".json",
+                                                     stem.string() + ".metadata.json", stem.string() + ".tga",stem.string()+".png"};
+    std::array<std::optional<std::string>, 5> old;
     for (unsigned i = 0; i < paths.size(); ++i) {
         const auto file = destination(root, paths[i]);
         if (std::filesystem::exists(file)) {
@@ -648,6 +736,8 @@ void exportSprites(const std::filesystem::path &root, std::string_view relativeS
         analysis::writeLocalJson(root, paths[2], sprites.metadataJson);
         ++written;
         atomicBytes(root, paths[3], tga);
+        ++written;
+        atomicBytes(root,paths[4],pngBytes);
         ++written;
     } catch (...) {
         for (unsigned i = 0; i < written; ++i) {

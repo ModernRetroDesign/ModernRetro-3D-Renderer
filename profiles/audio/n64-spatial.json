@@ -1,0 +1,95 @@
+{
+  "type": "audio",
+  "version": 1,
+  "id": "n64-spatial-audio",
+  "name": "Original N64 homebrew positional audio demonstration",
+  "binding": {
+    "system": "n64",
+    "backend": "ares",
+    "revision": "0aafd85789215e84e1e43415c07d4c88461b7899",
+    "sha256": "88e9918ce849728b877b6a509b8ef60f23346d69a14304d15e42868a00e188d2"
+  },
+  "mode": "original",
+  "assets": {
+    "attack": {
+      "path": "assets/audio/attack.wav",
+      "license": "MIT",
+      "author": "ModernRetro3dRenderer contributors",
+      "stream": false
+    },
+    "damage": {
+      "path": "assets/audio/damage.wav",
+      "license": "MIT",
+      "author": "ModernRetro3dRenderer contributors",
+      "stream": false
+    },
+    "pickup": {
+      "path": "assets/audio/pickup.wav",
+      "license": "MIT",
+      "author": "ModernRetro3dRenderer contributors",
+      "stream": false
+    },
+    "forest": {
+      "path": "assets/audio/forest.wav",
+      "license": "MIT",
+      "author": "ModernRetro3dRenderer contributors",
+      "stream": false
+    }
+  },
+  "music": {},
+  "effects": [],
+  "listener": "camera",
+  "ambience": "forest",
+  "ambienceSpatial": {
+    "enabled": true,
+    "position": [
+      0,
+      1,
+      10
+    ],
+    "minimumDistance": 1,
+    "maximumDistance": 50,
+    "rolloff": 1
+  },
+  "frameDecoder": "mrr-n64-demo",
+  "frameEvents": [
+    {
+      "type": "melee",
+      "asset": "attack",
+      "verified": true,
+      "evidence": "homebrew/n64-demo/demo.c event and sequence; existing mrr-n64-demo decoder verifies event position against submitted native geometry",
+      "useEventPosition": true,
+      "maxInstances": 4
+    },
+    {
+      "type": "damage",
+      "asset": "damage",
+      "verified": true,
+      "evidence": "homebrew/n64-demo/demo.c event and sequence; existing mrr-n64-demo decoder verifies event position against submitted native geometry",
+      "useEventPosition": true,
+      "maxInstances": 4
+    },
+    {
+      "type": "collectiblePickedUp",
+      "asset": "pickup",
+      "verified": true,
+      "evidence": "homebrew/n64-demo/demo.c event and sequence; existing mrr-n64-demo decoder verifies event position against submitted native geometry",
+      "useEventPosition": true,
+      "maxInstances": 4
+    }
+  ],
+  "guard": {
+    "region": "rdram",
+    "offset": 4096,
+    "bytes": [
+      77,
+      82,
+      82,
+      57,
+      0,
+      0,
+      0,
+      1
+    ]
+  }
+}

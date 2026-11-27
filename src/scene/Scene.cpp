@@ -7,6 +7,7 @@
 
 namespace mrr {
 void validateMaterial(const Material& material) {
+    validateEnvironment(material.environment);
     const auto range=[](float v,float lo,float hi) { return std::isfinite(v) && v>=lo && v<=hi; };
     for(const auto color:{material.color,material.emissiveColor}) {
         if(!range(color.x,0,8) || !range(color.y,0,8) || !range(color.z,0,8)) {
@@ -15,7 +16,7 @@ void validateMaterial(const Material& material) {
     }
     if(!range(material.metallic,0,1) || !range(material.roughness,0,1) || !range(material.occlusion,0,1) ||
         !range(material.normalScale,0,4) || !range(material.opacity,0,1) || !range(material.alphaCutoff,0,1) ||
-        !range(material.emission,0,50) || static_cast<unsigned>(material.alpha)>2 ||
+        !range(material.emission,0,50) || !range(material.emissionPulse,0,20) || static_cast<unsigned>(material.alpha)>2 ||
         !range(material.uvScale.x,.01F,64) || !range(material.uvScale.y,.01F,64) ||
         !range(material.uvOffset.x,-64,64) || !range(material.uvOffset.y,-64,64)) {
         throw std::invalid_argument("Invalid material parameters");

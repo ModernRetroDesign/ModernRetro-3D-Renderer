@@ -14,6 +14,7 @@ Vec3 normalized(Vec3 v, Vec3 fallback);
 struct CameraBasis { Vec3 right, up, forward; };
 CameraBasis cameraBasis(const CameraState& camera);
 Matrix multiply(const Matrix& a, const Matrix& b);
+Matrix modelFromTransform(const Transform&);
 Matrix clipFromWorld(const CameraState& camera, float aspect);
 std::optional<Vec3> projectToNdc(const Matrix& clip, Vec3 point);
 

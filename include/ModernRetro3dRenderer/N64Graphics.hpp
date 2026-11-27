@@ -7,6 +7,8 @@ namespace mrr {
 inline constexpr std::string_view n64DecoderId = "mrr-n64-demo";
 inline constexpr std::string_view n64MicrocodeDigest = "5cb67061e8e1021c671f35f0d085aa61911ee14046f57b83e81728db79de9776";
 inline constexpr std::string_view n64DemoDigest = "88e9918ce849728b877b6a509b8ef60f23346d69a14304d15e42868a00e188d2";
+// Separate owned M22 game, same verified telemetry and unchanged RSP microcode contract.
+inline constexpr std::string_view n64CinematicDigest = "2d8621a350371b7215571856c964791c318b14a33b3024770e89136446ecd088";
 class IN64MicrocodeDecoder {
 public:
     virtual ~IN64MicrocodeDecoder() = default;

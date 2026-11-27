@@ -16,6 +16,7 @@ struct NativeHostOptions {
     std::filesystem::path references;
     IRenderer::Overlay overlay;
     std::filesystem::path firmwareRoot;
+    std::filesystem::path saveRoot;
 };
 // A complete isolated native session on its constructing/owner thread. No UI,
 // worker or renderer may step it concurrently.
@@ -43,7 +44,11 @@ struct CommandOptions {
     std::optional<unsigned> repeat;
     bool captures{}, confirmLocalData{}, previewExport{}, observations{}, allowProfileChange{};
     std::filesystem::path firmwareRoot;
+    std::filesystem::path saveRoot;
     bool inputDiagnostics{}, benchmarkAnalysis{};
+    bool profileAnalysis{};
+    std::filesystem::path draftOutput="profiles/generated";
+    unsigned analysisFrames=32,analysisMemoryBytes=512;
 };
 CommandOptions parseCommand(std::span<const std::string_view>);
 int runInputDiagnostics(const CommandOptions &, const std::function<bool()> &cancelled = {});

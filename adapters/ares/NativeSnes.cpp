@@ -1,27 +1,41 @@
 #include "NativeHost.hpp"
 #include <sfc/sfc.hpp>
+#include "SnesMedia.hpp"
+#include <ModernRetro3dRenderer/CartridgeLayout.hpp>
 
 namespace sfc = ares::SuperFamicom;
 
 bool openSnes(MrrAres& host, unsigned, std::span<const uint8_t> image) {
+    const auto hash=nall::Hash::SHA256(image).digest();
+    const bool lab=mrr::snesLabBoot(std::string_view(hash.data(),hash.size()));
+    std::optional<SnesMediaInfo> media;
+    if(!lab){media=analyzeSnesMedia(image);if(!media){host.loadFailure="INTEGRATION_LIMITATION: unsupported SNES cartridge board/media";return false;}
+        if(host.firmware.size()!=64){host.loadFailure="INTEGRATION_LIMITATION: SNES requires local 64-byte SPC700 IPL";return false;}}
     // ROM-only LoROM board descriptor. The ares bus interprets the map.
-    host.systemPak->append("boards.bml", nall::string{
+    if(lab)host.systemPak->append("boards.bml", nall::string{
         "board: LOROM\n  memory type=ROM content=Program\n    map address=00-7d,80-ff:8000-ffff mask=0x8000\n"});
+    else {const auto boards=snesBoards();host.systemPak->append("boards.bml",{reinterpret_cast<const uint8_t*>(boards.data()),boards.size()});}
     // Original SPC700 idle bootstrap. The ROM-only demo does not upload an SPC sound program.
     std::array<uint8_t, 64> ipl{};
     ipl[0] = 0x2f;  // BRA $ffc0
     ipl[1] = 0xfe;
     ipl[62] = 0xc0;
     ipl[63] = 0xff;
-    host.systemPak->append("ipl.rom", {ipl.data(), ipl.size()});
+    if(lab)host.systemPak->append("ipl.rom", {ipl.data(), ipl.size()});
+    else host.systemPak->append("ipl.rom",{host.firmware.data(),host.firmware.size()});
     auto& pak = host.cartridgePak;
     pak->setAttribute("title", "SNES cartridge");
-    pak->setAttribute("board", "LOROM");
-    pak->setAttribute("region", "NTSC");
-    pak->append("program.rom", {image.data(), image.size()});
+    pak->setAttribute("board", lab?"LOROM":media->board.c_str());
+    pak->setAttribute("region", lab?"NTSC":media->region.c_str());
+    if(lab)pak->append("program.rom", {image.data(), image.size()});
+    else {pak->append("program.rom",{media->rom.data(),media->rom.size()});pak->append("manifest.bml",{reinterpret_cast<const uint8_t*>(media->manifest.data()),media->manifest.size()});
+        if(!host.provisionSave("save.ram",media->ramBytes))return false;}
     sfc::ppu.setAccurate(true);
-    if (!sfc::load(host.root, "[Nintendo] Super Famicom (NTSC)") || !host.connect(sfc::cartridgeSlot.port) ||
-        !host.connect(sfc::controllerPort1.port, "Gamepad")) { return false; }
+    host.loadFailure="INTEGRATION_LIMITATION: SNES system/cartridge/controller connection failed";
+    if (!sfc::load(host.root, !lab&&media->region=="PAL"?"[Nintendo] Super Famicom (PAL)":"[Nintendo] Super Famicom (NTSC)") || !host.connect(sfc::cartridgeSlot.port) ||
+        !host.connectController(sfc::controllerPort1.port,0,"Gamepad") ||
+        !host.connectController(sfc::controllerPort2.port,1,"Gamepad")) { return false; }
+    if(!lab&&(sfc::cartridge.rom.size()!=media->rom.size()||sfc::cartridge.ram.size()!=media->ramBytes)){host.loadFailure="INTEGRATION_LIMITATION: SNES cartridge resources did not connect at their declared sizes";return false;}
     auto& ppu = *static_cast<sfc::PPU*>(sfc::ppu.implementation);
     ppu.screen->setOverscan(true);
     host.raster = [&ppu](unsigned, unsigned height) {
@@ -36,6 +50,7 @@ bool openSnes(MrrAres& host, unsigned, std::span<const uint8_t> image) {
         {"A", MRR_A}, {"B", MRR_B}, {"Select", MRR_SELECT}, {"Start", MRR_START},
         {"X", MRR_X}, {"Y", MRR_Y}, {"L", MRR_L}, {"R", MRR_R}}};
     host.bytes({"cpu-ram", 0x7e0000, 131072, 131072, MRR_CPU_BUS}, sfc::cpu.debugger.memory.wram);
+    if(!lab&&media->ramBytes)host.bytes({"save-ram",0,media->ramBytes,media->ramBytes,MRR_CPU_BUS},sfc::cartridge.debugger.memory.ram);
     host.bytes({"vram", 0, 65536, 65536, MRR_VIDEO_BUS}, ppu.debugger.memory.vram);
     host.bytes({"palette", 0, 512, 512, MRR_NO_BUS}, ppu.debugger.memory.cgram);
     host.bytes({"oam", 0, 544, 544, MRR_NO_BUS}, ppu.debugger.memory.oam);

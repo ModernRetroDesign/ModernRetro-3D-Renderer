@@ -1,0 +1,74 @@
+{
+  "type": "visual",
+  "version": 1,
+  "id": "m16-ridge-title-model-material",
+  "name": "Ridge title - original checker material on native deformation",
+  "game": "m16-ridge-title-model",
+  "system": "ps1",
+  "fallback": "original",
+  "rendering": {
+    "mode": "retro3d",
+    "characters": "mixed",
+    "world": "original",
+    "background": [
+      0.0094,
+      0.0094,
+      0.0094
+    ],
+    "lighting": 0,
+    "shadows": false
+  },
+  "camera": {
+    "mode": "decoded",
+    "projection": "perspective",
+    "fov": 0.927295218
+  },
+  "pixels": {
+    "lowResolution": false,
+    "resolution": [
+      320,
+      240
+    ],
+    "preserveAspect": true,
+    "integerScale": false
+  },
+  "assets": [
+    {
+      "id": "checker",
+      "kind": "texture",
+      "file": "assets/original-checker.rgba",
+      "dimensions": [
+        16,
+        16
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "original-checker",
+      "value": {
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "texture": "checker",
+        "metallic": 0,
+        "roughness": 1
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "selected-flag-material",
+      "scope": "instance",
+      "match": {
+        "instance": 1
+      },
+      "appearance": {
+        "kind": "material",
+        "material": "original-checker"
+      }
+    }
+  ]
+}

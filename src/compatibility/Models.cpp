@@ -229,7 +229,7 @@ Json checkpointJson(const Checkpoint &c) {
     Json objects = Json::array();
     for (const auto &o : c.objects)
         objects.push_back(referenceJson(o));
-    return Json{{"frame", c.frame},
+    Json encoded{{"frame", c.frame},
                 {"objects", objects},
                 {"camera", c.camera ? cameraJson(*c.camera) : Json()},
                 {"primitives", optional(c.primitives)},
@@ -237,10 +237,17 @@ Json checkpointJson(const Checkpoint &c) {
                 {"videoDigest", optional(c.videoDigest)},
                 {"referenceImage", c.referenceImage},
                 {"comparePresentation", c.comparePresentation}};
+    if (!c.decodedObjects.empty()) {
+        encoded["decodedObjects"] = Json::array();
+        for (const auto &o : c.decodedObjects)
+            encoded["decodedObjects"].push_back(referenceJson(o));
+    }
+    if(!c.scene.empty())encoded["scene"]=c.scene;
+    return encoded;
 }
 Checkpoint checkpoint(const Json &j, const Limits &limits) {
     fields(j, {"frame", "objects", "camera", "primitives", "minimumMeshes", "videoDigest", "referenceImage",
-               "comparePresentation"});
+               "comparePresentation", "decodedObjects", "scene"});
     Checkpoint c;
     c.frame = u32(j.at("frame"));
     std::set<ObjectId> ids;
@@ -261,6 +268,16 @@ Checkpoint checkpoint(const Json &j, const Limits &limits) {
     c.referenceImage = j.value("referenceImage", std::string{});
     demand(c.referenceImage.size() <= 240, "Image reference too long");
     c.comparePresentation = j.value("comparePresentation", true);
+    c.scene=j.value("scene",std::string{});demand(c.scene.empty()||identifier(c.scene),"Invalid reference scene identifier");
+    ids.clear();
+    for (const auto &o : j.value("decodedObjects", Json::array())) {
+        demand(c.decodedObjects.size() < limits.objects, "Decoded reference object budget");
+        auto r = reference(o);
+        demand(ids.insert(r.id).second, "Duplicate decoded reference object ID");
+        // Directional bins and sampled sprite frames belong to presentation.
+        demand(!r.direction && !r.animationFrame, "Decoded reference cannot assert presentation samples");
+        c.decodedObjects.push_back(std::move(r));
+    }
     return c;
 }
 Json tolerancesJson(const Tolerances &t) {

@@ -1,0 +1,48 @@
+{
+  "format": "mrr-profile-template",
+  "version": 1,
+  "id": "original-object-structure",
+  "kind": "object-structure",
+  "author": "ModernRetro3dRenderer contributors",
+  "license": "MIT",
+  "systems": [
+    "nes-ntsc",
+    "nes-pal",
+    "snes",
+    "genesis",
+    "gba",
+    "master-system",
+    "gameboy",
+    "gameboy-color"
+  ],
+  "limitations": "Presentation recipe and unbound hints only. No source addresses, semantic identities, collisions or native camera ownership are transferred.",
+  "rules": [
+    {
+      "id": "reviewed-recipe",
+      "target": "object-slots",
+      "value": {
+        "name": "unbound-actors",
+        "roles": [
+          "x",
+          "y",
+          "id",
+          "active",
+          "type",
+          "health"
+        ],
+        "strideHint": 16,
+        "maximumCount": 8
+      },
+      "capabilities": [
+        "memory"
+      ],
+      "observations": [
+        "gameplay"
+      ],
+      "verification": [
+        "Verify source applicability and original/replacement alignment for this exact game revision.",
+        "Run target-game input, transition and replacement regression scenarios."
+      ]
+    }
+  ]
+}

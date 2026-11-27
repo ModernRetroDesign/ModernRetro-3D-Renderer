@@ -190,6 +190,9 @@ void Runner::open() {
         latest_.reset();
         step_ = 0;
         report_.repetition = repetition_ + 1;
+    } catch (const IntegrationLoadLimitation &error) {
+        report_.issues.push_back(failure("integration.load-limitation", "integration", error.what()));
+        finish(Outcome::blocked);
     } catch (const std::exception &error) {
         report_.issues.push_back(failure("scenario.precondition", "emulation", error.what()));
         finish(Outcome::blocked);
@@ -314,7 +317,11 @@ bool Runner::advance(unsigned frames) {
                            "Invalid/excessive timing sample");
                     timings_[stage].push_back(time);
                 }
-            if (frame.fallback && !atCheckpoint && report_.issues.size() < limits_.issues) {
+            if (frame.fallback && !atCheckpoint && report_.issues.size() < limits_.issues &&
+                std::ranges::none_of(report_.issues,[&](const auto& issue) {
+                    return issue.code=="graphics.source-fallback"&&issue.summary==
+                        (frame.graphicsReason.empty()?"Original-video fallback retained":frame.graphicsReason);
+                })) {
                 auto i =
                     failure("graphics.source-fallback", "extraction",
                             frame.graphicsReason.empty() ? "Original-video fallback retained" : frame.graphicsReason,
@@ -445,6 +452,11 @@ bool Runner::advance(unsigned frames) {
                 } else
                     finish(invalid ? Outcome::failed : blocked ? Outcome::blocked : Outcome::passed);
             }
+        } catch (const IntegrationLoadLimitation &error) {
+            const auto afterFrame=host_->observedFrame();
+            if(beforeFrame&&afterFrame&&*afterFrame>*beforeFrame&&report_.executed==completedBefore&&report_.executed<report_.planned)++report_.executed;
+            report_.issues.push_back(failure("integration.save-limitation","integration",error.what(),Severity::blocking,next));
+            finish(Outcome::blocked);
         } catch (const std::exception &error) {
             const auto afterFrame = host_->observedFrame();
             if (beforeFrame && afterFrame && *afterFrame > *beforeFrame && report_.executed == completedBefore &&
@@ -483,8 +495,13 @@ void Runner::finish(Outcome outcome) {
                 stage.status = Status::blocked;
                 stage.limitations.push_back("Scenario precondition or capability unavailable");
             }
-    if (report_.issues.size() > limits_.issues)
+    if (report_.issues.size() > limits_.issues) {
+        // Repeated low-severity observations must not discard the actual failure.
+        std::stable_sort(report_.issues.begin(),report_.issues.end(),[](const auto& a,const auto& b) {
+            return a.severity>b.severity;
+        });
         report_.issues.resize(limits_.issues);
+    }
 }
 void Runner::cancel() {
     if (!running_)

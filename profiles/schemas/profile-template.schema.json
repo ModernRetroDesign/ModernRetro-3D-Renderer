@@ -1,0 +1,24 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"MRR address-free profile template v1",
+  "type":"object","additionalProperties":false,
+  "required":["format","version","id","kind","author","license","systems","limitations","rules"],
+  "properties":{
+    "format":{"const":"mrr-profile-template"},"version":{"const":1},
+    "id":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},
+    "kind":{"enum":["console-defaults","graphics-architecture","camera-behavior","object-structure","animation","environment","visual-style"]},
+    "author":{"type":"string","minLength":1,"maxLength":256},"license":{"type":"string","minLength":1,"maxLength":256},
+    "systems":{"type":"array","minItems":1,"maxItems":32,"uniqueItems":true,"items":{"type":"string","minLength":1,"maxLength":256}},
+    "limitations":{"type":"string","maxLength":8192},
+    "rules":{"type":"array","minItems":1,"maxItems":128,"items":{
+      "type":"object","required":["id","target","value","capabilities","observations","verification"],"additionalProperties":false,
+      "properties":{
+        "id":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},
+        "target":{"enum":["camera","pixels","rendering","reconstruction","object-slots","animation-slots"]},"value":{"type":"object"},
+        "capabilities":{"$ref":"#/$defs/requirements"},"observations":{"$ref":"#/$defs/requirements"},
+        "verification":{"allOf":[{"$ref":"#/$defs/requirements"},{"minItems":1}]}
+      }
+    }}
+  },
+  "$defs":{"requirements":{"type":"array","maxItems":64,"uniqueItems":true,"items":{"type":"string","minLength":1,"maxLength":256}}}
+}

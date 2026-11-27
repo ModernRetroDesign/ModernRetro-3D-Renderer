@@ -52,7 +52,7 @@ std::wstring quote(std::wstring_view value)
     return out;
 }
 std::string launch(const std::filesystem::path &exe, const std::vector<std::filesystem::path> &args,
-                   const std::filesystem::path &log, unsigned timeout, const std::function<bool()> &cancel)
+                   const std::filesystem::path &log, unsigned timeout,unsigned memoryMiB,const std::function<bool()> &cancel)
 {
     std::wstring command = quote(exe.wstring());
     for (const auto &a : args)
@@ -64,7 +64,8 @@ std::string launch(const std::filesystem::path &exe, const std::vector<std::file
     Handle job{CreateJobObjectW(nullptr, nullptr)};
     demand(bool(job.value), "Cannot create isolated emulator job");
     JOBOBJECT_EXTENDED_LIMIT_INFORMATION limits{};
-    limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+    limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE|JOB_OBJECT_LIMIT_PROCESS_MEMORY;
+    limits.ProcessMemoryLimit=SIZE_T(memoryMiB)*1024*1024;
     demand(SetInformationJobObject(job, JobObjectExtendedLimitInformation, &limits, sizeof(limits)),
            "Cannot bound emulator job lifetime");
     STARTUPINFOW startup{};
@@ -140,9 +141,11 @@ std::filesystem::path currentExecutable()
 int runLibraryCommand(std::span<const std::string_view> args, const std::function<bool()> &cancelled)
 {
     LibraryOptions o;
-    std::filesystem::path output = "test-results/milestone14", catalog, firmware;
+    std::filesystem::path output = "test-results/milestone14", catalog, firmware,draftOutput="profiles/generated";
     bool scanOnly{}, resume{}, run{};
     unsigned timeout = 90, warmup = 600, repeat = 2;
+    bool profileAnalysis{};
+    unsigned maximumGames=90,memoryMiB=2048,analysisFrames=32,analysisMemoryBytes=512;
     std::vector<std::string> systems = {"nes-ntsc", "nes-pal", "snes", "genesis", "gba", "n64", "ps1"}, hashes;
     std::set<std::string_view> seen;
     for (std::size_t i = 0; i < args.size(); ++i)
@@ -175,6 +178,12 @@ int runLibraryCommand(std::span<const std::string_view> args, const std::functio
             warmup = number(value(), 0, 3000);
         else if (a == "--repeat")
             repeat = number(value(), 1, 16);
+        else if(a=="--profile-analysis")profileAnalysis=true;
+        else if(a=="--profile-output")draftOutput=std::filesystem::u8path(value());
+        else if(a=="--max-games")maximumGames=number(value(),1,90);
+        else if(a=="--process-memory-mib")memoryMiB=number(value(),256,8192);
+        else if(a=="--analysis-frames")analysisFrames=number(value(),2,128);
+        else if(a=="--analysis-memory-bytes")analysisMemoryBytes=number(value(),0,4096);
         else if (a == "--scan-only")
             scanOnly = true;
         else if (a == "--run")
@@ -207,7 +216,10 @@ int runLibraryCommand(std::span<const std::string_view> args, const std::functio
             retainMissing(next, LibraryCatalog::parse(analysis::readLocalJson(previous, 16 * 1024 * 1024, 2000000)));
     }
     // Output is a workspace/local artifact location, never the source library.
-    const auto absolute = std::filesystem::weakly_canonical(output),
+    // A wholly nonexistent relative path can remain relative after
+    // weakly_canonical. Resolve its base before comparing it to the library.
+    demand(!output.empty(), "Output path is required");
+    const auto absolute = std::filesystem::weakly_canonical(std::filesystem::absolute(output)),
                source = std::filesystem::weakly_canonical(next.root);
     const auto relative = absolute.lexically_relative(source);
     demand(!relative.empty() && *relative.begin() == "..", "Output must be outside the source game library");
@@ -245,6 +257,7 @@ int runLibraryCommand(std::span<const std::string_view> args, const std::functio
         }
     }
     demand(!selected.empty(), "No safely executable games match this bounded selection");
+    if(selected.size()>maximumGames)selected.resize(maximumGames);
     demand(selected.size() <= 90, "Batch exceeds the cross-system game budget");
     const auto exe = currentExecutable();
     Database database;
@@ -266,11 +279,23 @@ int runLibraryCommand(std::span<const std::string_view> args, const std::functio
         const auto id = e.sha256;
         const auto root = output / "runs" / e.system / id;
         std::filesystem::create_directories(root);
-        const auto m = libraryScenario(e, warmup, repeat);
+        auto m = libraryScenario(e, warmup, repeat);
+        if(profileAnalysis&&analysisMemoryBytes) {
+            ProfileManager manager(o.profiles);
+            for(const auto& entry:manager.discover())if(entry.type=="system"&&entry.id==e.system&&entry.error.empty()) {
+                const auto system=parseJson(analysis::readLocalJson(entry.path));
+                if(!system.at("memoryRegions").empty()) {
+                    const auto& region=system.at("memoryRegions")[0];
+                    m.memory.push_back({region.at("id").get<std::string>(),0,std::min<std::uint64_t>(analysisMemoryBytes,region.at("size").get<std::uint64_t>()),{}});
+                }break;
+            }
+        }
         const auto manifest = root / "scenario.json";
         const auto status = root / "batch-status.json";
         const auto expected = m.serialize();
         std::string conditions = expected;
+        conditions+=std::to_string(profileAnalysis)+"/"+std::to_string(analysisFrames)+"/"+std::to_string(analysisMemoryBytes)+"/"+
+            std::to_string(memoryMiB)+"/"+std::filesystem::absolute(draftOutput).generic_string();
         conditions += fileSha256(exe, 128 * 1024 * 1024, cancelled);
         const auto binary = exe.parent_path() / (e.backend == "ares" ? "mrr_ares_native.dll" : "libsameboy.dll");
         conditions += fileSha256(binary, 128 * 1024 * 1024, cancelled);
@@ -317,6 +342,11 @@ int runLibraryCommand(std::span<const std::string_view> args, const std::functio
                             const auto report = Report::parse(analysis::readLocalJson(root / "reports" / run / "report.json"));
                             reusable = report.id == run && report.sha256 == e.sha256 && report.system == e.system &&
                                 unsigned(report.outcome) == old.value("outcome", 0u);
+                            if(reusable&&profileAnalysis) {
+                                const auto analysisFile=root/"reports"/run/"profile-analysis.json";
+                                reusable=std::filesystem::is_regular_file(analysisFile)&&
+                                    std::filesystem::is_regular_file(draftOutput/run/"draft.json");
+                            }
                             if (reusable)
                                 e.status = std::string(name(report.outcome));
                         }
@@ -346,10 +376,12 @@ int runLibraryCommand(std::span<const std::string_view> args, const std::functio
             arguments.emplace_back("--firmware-root");
             arguments.push_back(std::filesystem::absolute(firmware));
         }
+        if(profileAnalysis)arguments.insert(arguments.end(),{"--profile-analysis","--profile-output",std::filesystem::absolute(draftOutput),
+            "--analysis-frames",std::to_string(analysisFrames),"--analysis-memory-bytes",std::to_string(analysisMemoryBytes)});
         std::string result;
         try
         {
-            result = launch(exe, arguments, root / "process.private.log", timeout, cancelled);
+            result = launch(exe, arguments, root / "process.private.log", timeout,memoryMiB,cancelled);
         }
         catch (const std::exception &)
         {
@@ -376,6 +408,13 @@ int runLibraryCommand(std::span<const std::string_view> args, const std::functio
                         row["executed"] = report.executed;
                         row["planned"] = report.planned;
                         row["run"] = report.id;
+                        if(profileAnalysis) {
+                            const auto file=dir.path()/"profile-analysis.json";
+                            row["profileAnalysis"]=std::filesystem::is_regular_file(file)?"recorded":"unavailable";
+                            if(std::filesystem::is_regular_file(file)) {
+                                const auto analyzed=parseJson(analysis::readLocalJson(file));row["profileAnalysis"]=analyzed.value("status",std::string("draft-generated"));
+                            }
+                        }
                         e.status = std::string(name(report.outcome));
                         updateCompatibility(database, report);
                     }

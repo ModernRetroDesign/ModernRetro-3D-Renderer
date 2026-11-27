@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <optional>
 #include <span>
+#include <string_view>
 
 namespace mrr
 {
@@ -77,6 +78,8 @@ struct SnesCartridgeLayout
 };
 inline std::optional<SnesCartridgeLayout> snesLayout(std::span<const std::uint8_t> h, std::uint64_t bytes)
 {
+    const unsigned prefix=bytes%32768==512?512:0;
+    if(prefix){if(h.size()<prefix)return {};h=h.subspan(prefix);bytes-=prefix;}
     if (bytes < 32768 || bytes > 8 * 1024 * 1024 || bytes % 32768)
         return {};
     std::optional<SnesCartridgeLayout> result;
@@ -94,8 +97,15 @@ inline std::optional<SnesCartridgeLayout> snesLayout(std::span<const std::uint8_
         const auto exponent = h[pos + 24];
         if (exponent > 8)
             continue;
-        result = SnesCartridgeLayout{pos, pos == 0xffc0, exponent ? 1024U << exponent : 0, unsigned(h[pos + 22])};
+        result = SnesCartridgeLayout{pos+prefix, pos == 0xffc0, exponent ? 1024U << exponent : 0, unsigned(h[pos + 22])};
     }
     return result;
+}
+// Exact original lab fixtures, including the existing UI unknown-profile test
+// (Signal Relay with byte 0x7000 XOR 42), retain their original idle-SPC boot.
+inline bool snesLabBoot(std::string_view sha) {
+    return sha=="7a82ec929fcb698cd4f6ac9fdc3c6ec9c5ecbab6351a95e9d30c729e25c65f95"||
+           sha=="b3d141087111ca1d2d613db35fd2e20ad16888022ddfbaf88388dc71772aab6a"||
+           sha=="f5aef7e15fccf5b8bd0478810a02db57b4664130a4bab8edefa38d61c0681a83";
 }
 } // namespace mrr

@@ -1,0 +1,2443 @@
+{
+  "format": "mrr-milestone-acceptance",
+  "version": 1,
+  "milestone": "27",
+  "date": "2026-11-24",
+  "status": "PARTIAL",
+  "qualificationScope": "Offline renderer functionality and critical capture workflows verified in the named configurations. Overall full regression stability is withheld because a retained native disc/card child access violation has no confirmed cause or correction. Inherited native restrictions and per-system partial/unverified limits remain.",
+  "regressions": {
+    "Release": {
+      "tests": "140",
+      "failures": "1",
+      "skipped": "0",
+      "time": "601"
+    },
+    "Debug": {
+      "tests": "140",
+      "failures": "0",
+      "skipped": "0",
+      "time": "1392"
+    },
+    "ReleaseRepeat": {
+      "tests": "140",
+      "failures": "0",
+      "skipped": "0",
+      "time": "579"
+    },
+    "emulatorFree": {
+      "tests": "27",
+      "failures": "0",
+      "skipped": "0",
+      "time": "105"
+    },
+    "preChangeRelease": {
+      "tests": "134",
+      "failures": "0",
+      "skipped": "0",
+      "time": "564"
+    },
+    "preChangeDebug": {
+      "tests": "134",
+      "failures": "0",
+      "skipped": "0",
+      "time": "1296"
+    },
+    "postPackagingRelease": {
+      "tests": "3",
+      "failures": "0",
+      "skipped": "0",
+      "time": "1"
+    },
+    "postPackagingDebug": {
+      "tests": "3",
+      "failures": "0",
+      "skipped": "0",
+      "time": "1"
+    },
+    "isolatedDisc": {
+      "Release": {
+        "tests": 5,
+        "failures": 1
+      },
+      "Debug": {
+        "tests": 3,
+        "failures": 0
+      }
+    }
+  },
+  "requirements": [
+    {
+      "id": "M27-001",
+      "requirement": "Versioned capture format exists.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "capture",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/SceneCapture.hpp",
+        "src/capture/SceneCapture.cpp",
+        "src/capture/SceneCaptureStorage.cpp",
+        "src/capture/SceneCaptureJson.hpp",
+        "src/scene/PrimitiveGeometry.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Static renderer data only; source/world completeness is separate from closed resource integrity."
+    },
+    {
+      "id": "M27-002",
+      "requirement": "Scene geometry can be captured.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "capture",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/SceneCapture.hpp",
+        "src/capture/SceneCapture.cpp",
+        "src/capture/SceneCaptureStorage.cpp",
+        "src/capture/SceneCaptureJson.hpp",
+        "src/scene/PrimitiveGeometry.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Static renderer data only; source/world completeness is separate from closed resource integrity."
+    },
+    {
+      "id": "M27-003",
+      "requirement": "Textures can be captured or referenced through validated closure.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "capture",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/SceneCapture.hpp",
+        "src/capture/SceneCapture.cpp",
+        "src/capture/SceneCaptureStorage.cpp",
+        "src/capture/SceneCaptureJson.hpp",
+        "src/scene/PrimitiveGeometry.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Static renderer data only; source/world completeness is separate from closed resource integrity."
+    },
+    {
+      "id": "M27-004",
+      "requirement": "Materials can be captured.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "capture",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/SceneCapture.hpp",
+        "src/capture/SceneCapture.cpp",
+        "src/capture/SceneCaptureStorage.cpp",
+        "src/capture/SceneCaptureJson.hpp",
+        "src/scene/PrimitiveGeometry.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Static renderer data only; source/world completeness is separate from closed resource integrity."
+    },
+    {
+      "id": "M27-005",
+      "requirement": "Camera information can be captured.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "capture",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/SceneCapture.hpp",
+        "src/capture/SceneCapture.cpp",
+        "src/capture/SceneCaptureStorage.cpp",
+        "src/capture/SceneCaptureJson.hpp",
+        "src/scene/PrimitiveGeometry.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Static renderer data only; source/world completeness is separate from closed resource integrity."
+    },
+    {
+      "id": "M27-006",
+      "requirement": "Sprite presentation can be captured.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "capture",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/SceneCapture.hpp",
+        "src/capture/SceneCapture.cpp",
+        "src/capture/SceneCaptureStorage.cpp",
+        "src/capture/SceneCaptureJson.hpp",
+        "src/scene/PrimitiveGeometry.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Static renderer data only; source/world completeness is separate from closed resource integrity."
+    },
+    {
+      "id": "M27-007",
+      "requirement": "Replacement associations survive.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "capture",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/SceneCapture.hpp",
+        "src/capture/SceneCapture.cpp",
+        "src/capture/SceneCaptureStorage.cpp",
+        "src/capture/SceneCaptureJson.hpp",
+        "src/scene/PrimitiveGeometry.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Static renderer data only; source/world completeness is separate from closed resource integrity."
+    },
+    {
+      "id": "M27-008",
+      "requirement": "Source provenance survives.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "capture",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/SceneCapture.hpp",
+        "src/capture/SceneCapture.cpp",
+        "src/capture/SceneCaptureStorage.cpp",
+        "src/capture/SceneCaptureJson.hpp",
+        "src/scene/PrimitiveGeometry.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Static renderer data only; source/world completeness is separate from closed resource integrity."
+    },
+    {
+      "id": "M27-009",
+      "requirement": "Resource integrity is validated.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "capture",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/SceneCapture.hpp",
+        "src/capture/SceneCapture.cpp",
+        "src/capture/SceneCaptureStorage.cpp",
+        "src/capture/SceneCaptureJson.hpp",
+        "src/scene/PrimitiveGeometry.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Static renderer data only; source/world completeness is separate from closed resource integrity."
+    },
+    {
+      "id": "M27-010",
+      "requirement": "Capture size limits work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "capture",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/SceneCapture.hpp",
+        "src/capture/SceneCapture.cpp",
+        "src/capture/SceneCaptureStorage.cpp",
+        "src/capture/SceneCaptureJson.hpp",
+        "src/scene/PrimitiveGeometry.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Static renderer data only; source/world completeness is separate from closed resource integrity."
+    },
+    {
+      "id": "M27-011",
+      "requirement": "Malformed captures fail safely.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "capture",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/SceneCapture.hpp",
+        "src/capture/SceneCapture.cpp",
+        "src/capture/SceneCaptureStorage.cpp",
+        "src/capture/SceneCaptureJson.hpp",
+        "src/scene/PrimitiveGeometry.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Static renderer data only; source/world completeness is separate from closed resource integrity."
+    },
+    {
+      "id": "M27-012",
+      "requirement": "A capture can be reopened after application restart.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "inspection",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/rendering/VulkanRenderer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Tested original fixtures and captured geometry; no unseen world, gameplay continuation or cross-driver certificate."
+    },
+    {
+      "id": "M27-013",
+      "requirement": "Owned self-contained captures open without original ROM/BIOS.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "inspection",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/rendering/VulkanRenderer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Tested original fixtures and captured geometry; no unseen world, gameplay continuation or cross-driver certificate."
+    },
+    {
+      "id": "M27-014",
+      "requirement": "No emulator execution is required.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "inspection",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/rendering/VulkanRenderer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Tested original fixtures and captured geometry; no unseen world, gameplay continuation or cross-driver certificate."
+    },
+    {
+      "id": "M27-015",
+      "requirement": "Scene hierarchy can be inspected.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "inspection",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/rendering/VulkanRenderer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Tested original fixtures and captured geometry; no unseen world, gameplay continuation or cross-driver certificate."
+    },
+    {
+      "id": "M27-016",
+      "requirement": "Geometry can be inspected.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "inspection",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/rendering/VulkanRenderer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Tested original fixtures and captured geometry; no unseen world, gameplay continuation or cross-driver certificate."
+    },
+    {
+      "id": "M27-017",
+      "requirement": "Materials can be inspected.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "inspection",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/rendering/VulkanRenderer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Tested original fixtures and captured geometry; no unseen world, gameplay continuation or cross-driver certificate."
+    },
+    {
+      "id": "M27-018",
+      "requirement": "Source and replacement associations are visible.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "inspection",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/rendering/VulkanRenderer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Tested original fixtures and captured geometry; no unseen world, gameplay continuation or cross-driver certificate."
+    },
+    {
+      "id": "M27-019",
+      "requirement": "Offline camera navigation works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "inspection",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/rendering/VulkanRenderer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Tested original fixtures and captured geometry; no unseen world, gameplay continuation or cross-driver certificate."
+    },
+    {
+      "id": "M27-020",
+      "requirement": "Scene resources are released safely.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "inspection",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/rendering/VulkanRenderer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Tested original fixtures and captured geometry; no unseen world, gameplay continuation or cross-driver certificate."
+    },
+    {
+      "id": "M27-021",
+      "requirement": "Compatible replacement assets can be applied.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "authoring",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/scene/Gltf.cpp",
+        "src/project/RemasterProject.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Bounded static glTF/PNG and current presentation; invalid or unsupported candidates retain the old active scene."
+    },
+    {
+      "id": "M27-022",
+      "requirement": "Materials can be changed.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "authoring",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/scene/Gltf.cpp",
+        "src/project/RemasterProject.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Bounded static glTF/PNG and current presentation; invalid or unsupported candidates retain the old active scene."
+    },
+    {
+      "id": "M27-023",
+      "requirement": "Art-direction settings can be previewed.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "authoring",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/scene/Gltf.cpp",
+        "src/project/RemasterProject.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Bounded static glTF/PNG and current presentation; invalid or unsupported candidates retain the old active scene."
+    },
+    {
+      "id": "M27-024",
+      "requirement": "Original capture data remains immutable.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "authoring",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/scene/Gltf.cpp",
+        "src/project/RemasterProject.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Bounded static glTF/PNG and current presentation; invalid or unsupported candidates retain the old active scene."
+    },
+    {
+      "id": "M27-025",
+      "requirement": "Project edits can be saved.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "authoring",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/scene/Gltf.cpp",
+        "src/project/RemasterProject.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Bounded static glTF/PNG and current presentation; invalid or unsupported candidates retain the old active scene."
+    },
+    {
+      "id": "M27-026",
+      "requirement": "Existing undo/redo and recovery work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "authoring",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/scene/Gltf.cpp",
+        "src/project/RemasterProject.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Bounded static glTF/PNG and current presentation; invalid or unsupported candidates retain the old active scene."
+    },
+    {
+      "id": "M27-027",
+      "requirement": "Invalid edits fail safely.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "authoring",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/scene/Gltf.cpp",
+        "src/project/RemasterProject.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Bounded static glTF/PNG and current presentation; invalid or unsupported candidates retain the old active scene."
+    },
+    {
+      "id": "M27-028",
+      "requirement": "Original/remastered comparison works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "comparison",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/compatibility/Metrics.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Exact same-capture/camera fixture output and objective pixels only; fixed native surfaces are not free-camera equivalence or aesthetic/gameplay scores."
+    },
+    {
+      "id": "M27-029",
+      "requirement": "Side-by-side view works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "comparison",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/compatibility/Metrics.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Exact same-capture/camera fixture output and objective pixels only; fixed native surfaces are not free-camera equivalence or aesthetic/gameplay scores."
+    },
+    {
+      "id": "M27-030",
+      "requirement": "Split-screen works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "comparison",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/compatibility/Metrics.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Exact same-capture/camera fixture output and objective pixels only; fixed native surfaces are not free-camera equivalence or aesthetic/gameplay scores."
+    },
+    {
+      "id": "M27-031",
+      "requirement": "Overlay works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "comparison",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/compatibility/Metrics.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Exact same-capture/camera fixture output and objective pixels only; fixed native surfaces are not free-camera equivalence or aesthetic/gameplay scores."
+    },
+    {
+      "id": "M27-032",
+      "requirement": "Difference visualization works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "comparison",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/compatibility/Metrics.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Exact same-capture/camera fixture output and objective pixels only; fixed native surfaces are not free-camera equivalence or aesthetic/gameplay scores."
+    },
+    {
+      "id": "M27-033",
+      "requirement": "Camera/source-frame identity is preserved.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "comparison",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/compatibility/Metrics.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Exact same-capture/camera fixture output and objective pixels only; fixed native surfaces are not free-camera equivalence or aesthetic/gameplay scores."
+    },
+    {
+      "id": "M27-034",
+      "requirement": "Comparison metadata can be saved.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "comparison",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/compatibility/Metrics.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Exact same-capture/camera fixture output and objective pixels only; fixed native surfaces are not free-camera equivalence or aesthetic/gameplay scores."
+    },
+    {
+      "id": "M27-035",
+      "requirement": "Historical comparisons remain identifiable.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "comparison",
+      "sourceFiles": [
+        "src/capture/OfflineViewer.cpp",
+        "src/capture/OfflineScene.cpp",
+        "src/compatibility/Metrics.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Exact same-capture/camera fixture output and objective pixels only; fixed native surfaces are not free-camera equivalence or aesthetic/gameplay scores."
+    },
+    {
+      "id": "M27-036",
+      "requirement": "Coverage ledger works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "coverage",
+      "sourceFiles": [
+        "src/capture/OfflineScene.cpp",
+        "src/capture/OfflineViewer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Explicit capture-local instances; repeated observations are not semantic deduplication. Offline verification is not gameplay verification."
+    },
+    {
+      "id": "M27-037",
+      "requirement": "Observed objects are recorded.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "coverage",
+      "sourceFiles": [
+        "src/capture/OfflineScene.cpp",
+        "src/capture/OfflineViewer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Explicit capture-local instances; repeated observations are not semantic deduplication. Offline verification is not gameplay verification."
+    },
+    {
+      "id": "M27-038",
+      "requirement": "Reviewed objects are distinguished from unknown objects.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "coverage",
+      "sourceFiles": [
+        "src/capture/OfflineScene.cpp",
+        "src/capture/OfflineViewer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Explicit capture-local instances; repeated observations are not semantic deduplication. Offline verification is not gameplay verification."
+    },
+    {
+      "id": "M27-039",
+      "requirement": "Replacements can be assigned.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "coverage",
+      "sourceFiles": [
+        "src/capture/OfflineScene.cpp",
+        "src/capture/OfflineViewer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Explicit capture-local instances; repeated observations are not semantic deduplication. Offline verification is not gameplay verification."
+    },
+    {
+      "id": "M27-040",
+      "requirement": "Verification status is recorded.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "coverage",
+      "sourceFiles": [
+        "src/capture/OfflineScene.cpp",
+        "src/capture/OfflineViewer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Explicit capture-local instances; repeated observations are not semantic deduplication. Offline verification is not gameplay verification."
+    },
+    {
+      "id": "M27-041",
+      "requirement": "Intentional original presentation is supported.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "coverage",
+      "sourceFiles": [
+        "src/capture/OfflineScene.cpp",
+        "src/capture/OfflineViewer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Explicit capture-local instances; repeated observations are not semantic deduplication. Offline verification is not gameplay verification."
+    },
+    {
+      "id": "M27-042",
+      "requirement": "Coverage denominators are explicit.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "coverage",
+      "sourceFiles": [
+        "src/capture/OfflineScene.cpp",
+        "src/capture/OfflineViewer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Explicit capture-local instances; repeated observations are not semantic deduplication. Offline verification is not gameplay verification."
+    },
+    {
+      "id": "M27-043",
+      "requirement": "Missing replacements are reported.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "coverage",
+      "sourceFiles": [
+        "src/capture/OfflineScene.cpp",
+        "src/capture/OfflineViewer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned",
+        "private missing active replacement probe"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md",
+        "test-results/milestone27/missing-replacement-result.private.json"
+      ],
+      "knownLimitations": "Explicit capture-local instances; repeated observations are not semantic deduplication. Offline verification is not gameplay verification."
+    },
+    {
+      "id": "M27-044",
+      "requirement": "Review history survives application restart.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "coverage",
+      "sourceFiles": [
+        "src/capture/OfflineScene.cpp",
+        "src/capture/OfflineViewer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Explicit capture-local instances; repeated observations are not semantic deduplication. Offline verification is not gameplay verification."
+    },
+    {
+      "id": "M27-045",
+      "requirement": "No whole-game percentage is invented from incomplete observations.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "coverage",
+      "sourceFiles": [
+        "src/capture/OfflineScene.cpp",
+        "src/capture/OfflineViewer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Explicit capture-local instances; repeated observations are not semantic deduplication. Offline verification is not gameplay verification."
+    },
+    {
+      "id": "M27-046",
+      "requirement": "Asset usage can be inspected.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "assets",
+      "sourceFiles": [
+        "src/capture/OfflineScene.cpp",
+        "src/project/RemasterProject.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Bounded scan reports incomplete evidence; unknown/external/history/shared references remain protected and no deletion operation is exposed."
+    },
+    {
+      "id": "M27-047",
+      "requirement": "Unreferenced candidates can be identified.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "assets",
+      "sourceFiles": [
+        "src/capture/OfflineScene.cpp",
+        "src/project/RemasterProject.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Bounded scan reports incomplete evidence; unknown/external/history/shared references remain protected and no deletion operation is exposed."
+    },
+    {
+      "id": "M27-048",
+      "requirement": "Shared dependencies remain protected.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "assets",
+      "sourceFiles": [
+        "src/capture/OfflineScene.cpp",
+        "src/project/RemasterProject.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Bounded scan reports incomplete evidence; unknown/external/history/shared references remain protected and no deletion operation is exposed."
+    },
+    {
+      "id": "M27-049",
+      "requirement": "Unknown assets are not automatically deleted.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "assets",
+      "sourceFiles": [
+        "src/capture/OfflineScene.cpp",
+        "src/project/RemasterProject.cpp"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Bounded scan reports incomplete evidence; unknown/external/history/shared references remain protected and no deletion operation is exposed."
+    },
+    {
+      "id": "M27-050",
+      "requirement": "User-facing screenshot controls work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "screenshots",
+      "sourceFiles": [
+        "src/capture/PresentationCaptureUi.cpp",
+        "src/capture/OfflineViewer.cpp",
+        "src/scene/ImageIO.cpp",
+        "src/rendering/VulkanRenderer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Actual queued controls/synthetic SDL Print Screen and rendered UI are tested. Physical OS interception is unverified; original game HUD is part of native pixels."
+    },
+    {
+      "id": "M27-051",
+      "requirement": "PNG output works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "screenshots",
+      "sourceFiles": [
+        "src/capture/PresentationCaptureUi.cpp",
+        "src/capture/OfflineViewer.cpp",
+        "src/scene/ImageIO.cpp",
+        "src/rendering/VulkanRenderer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Actual queued controls/synthetic SDL Print Screen and rendered UI are tested. Physical OS interception is unverified; original game HUD is part of native pixels."
+    },
+    {
+      "id": "M27-052",
+      "requirement": "Screenshot dimensions are correct.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "screenshots",
+      "sourceFiles": [
+        "src/capture/PresentationCaptureUi.cpp",
+        "src/capture/OfflineViewer.cpp",
+        "src/scene/ImageIO.cpp",
+        "src/rendering/VulkanRenderer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Actual queued controls/synthetic SDL Print Screen and rendered UI are tested. Physical OS interception is unverified; original game HUD is part of native pixels."
+    },
+    {
+      "id": "M27-053",
+      "requirement": "Screenshot orientation is correct.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "screenshots",
+      "sourceFiles": [
+        "src/capture/PresentationCaptureUi.cpp",
+        "src/capture/OfflineViewer.cpp",
+        "src/scene/ImageIO.cpp",
+        "src/rendering/VulkanRenderer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Actual queued controls/synthetic SDL Print Screen and rendered UI are tested. Physical OS interception is unverified; original game HUD is part of native pixels."
+    },
+    {
+      "id": "M27-054",
+      "requirement": "Original and remastered views can be captured.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "screenshots",
+      "sourceFiles": [
+        "src/capture/PresentationCaptureUi.cpp",
+        "src/capture/OfflineViewer.cpp",
+        "src/scene/ImageIO.cpp",
+        "src/rendering/VulkanRenderer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Actual queued controls/synthetic SDL Print Screen and rendered UI are tested. Physical OS interception is unverified; original game HUD is part of native pixels."
+    },
+    {
+      "id": "M27-055",
+      "requirement": "UI inclusion policy works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "screenshots",
+      "sourceFiles": [
+        "src/capture/PresentationCaptureUi.cpp",
+        "src/capture/OfflineViewer.cpp",
+        "src/scene/ImageIO.cpp",
+        "src/rendering/VulkanRenderer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Actual queued controls/synthetic SDL Print Screen and rendered UI are tested. Physical OS interception is unverified; original game HUD is part of native pixels."
+    },
+    {
+      "id": "M27-056",
+      "requirement": "Offline scenes can be captured.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "screenshots",
+      "sourceFiles": [
+        "src/capture/PresentationCaptureUi.cpp",
+        "src/capture/OfflineViewer.cpp",
+        "src/scene/ImageIO.cpp",
+        "src/rendering/VulkanRenderer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Actual queued controls/synthetic SDL Print Screen and rendered UI are tested. Physical OS interception is unverified; original game HUD is part of native pixels."
+    },
+    {
+      "id": "M27-057",
+      "requirement": "Vulkan resource synchronization is correct.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "screenshots",
+      "sourceFiles": [
+        "src/capture/PresentationCaptureUi.cpp",
+        "src/capture/OfflineViewer.cpp",
+        "src/scene/ImageIO.cpp",
+        "src/rendering/VulkanRenderer.cpp"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Actual queued controls/synthetic SDL Print Screen and rendered UI are tested. Physical OS interception is unverified; original game HUD is part of native pixels."
+    },
+    {
+      "id": "M27-058",
+      "requirement": "Captures can be associated with a remaster project.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "project",
+      "sourceFiles": [
+        "src/capture/OfflineScene.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/project/RemasterProject.cpp",
+        "src/project/RemasterPackage.cpp",
+        "tools/release_package.py",
+        "cmake/CopyPublicRuntime.cmake"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned",
+        "remaster_project",
+        "remaster_project_crash",
+        "release_packaging"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Shared M25 Session/Vault/revision/lease model. Private payloads never become portable merely by being referenced or renamed."
+    },
+    {
+      "id": "M27-059",
+      "requirement": "Comparison history can be saved.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "project",
+      "sourceFiles": [
+        "src/capture/OfflineScene.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/project/RemasterProject.cpp",
+        "src/project/RemasterPackage.cpp",
+        "tools/release_package.py",
+        "cmake/CopyPublicRuntime.cmake"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned",
+        "remaster_project",
+        "remaster_project_crash",
+        "release_packaging"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Shared M25 Session/Vault/revision/lease model. Private payloads never become portable merely by being referenced or renamed."
+    },
+    {
+      "id": "M27-060",
+      "requirement": "Coverage data can be saved.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "project",
+      "sourceFiles": [
+        "src/capture/OfflineScene.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/project/RemasterProject.cpp",
+        "src/project/RemasterPackage.cpp",
+        "tools/release_package.py",
+        "cmake/CopyPublicRuntime.cmake"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned",
+        "remaster_project",
+        "remaster_project_crash",
+        "release_packaging"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Shared M25 Session/Vault/revision/lease model. Private payloads never become portable merely by being referenced or renamed."
+    },
+    {
+      "id": "M27-061",
+      "requirement": "Project autosave works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "project",
+      "sourceFiles": [
+        "src/capture/OfflineScene.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/project/RemasterProject.cpp",
+        "src/project/RemasterPackage.cpp",
+        "tools/release_package.py",
+        "cmake/CopyPublicRuntime.cmake"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned",
+        "remaster_project",
+        "remaster_project_crash",
+        "release_packaging"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Shared M25 Session/Vault/revision/lease model. Private payloads never become portable merely by being referenced or renamed."
+    },
+    {
+      "id": "M27-062",
+      "requirement": "Project recovery remains functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "project",
+      "sourceFiles": [
+        "src/capture/OfflineScene.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/project/RemasterProject.cpp",
+        "src/project/RemasterPackage.cpp",
+        "tools/release_package.py",
+        "cmake/CopyPublicRuntime.cmake"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned",
+        "remaster_project",
+        "remaster_project_crash",
+        "release_packaging"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Shared M25 Session/Vault/revision/lease model. Private payloads never become portable merely by being referenced or renamed."
+    },
+    {
+      "id": "M27-063",
+      "requirement": "Private captures are excluded from public remaster packages by default.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "project",
+      "sourceFiles": [
+        "src/capture/OfflineScene.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/project/RemasterProject.cpp",
+        "src/project/RemasterPackage.cpp",
+        "tools/release_package.py",
+        "cmake/CopyPublicRuntime.cmake"
+      ],
+      "executedTests": [
+        "scene_capture",
+        "scene_capture_fresh_owned",
+        "remaster_project",
+        "remaster_project_crash",
+        "release_packaging"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md",
+        "test-results/milestone27/release-prepublication-red-01.log",
+        "test-results/milestone27/release-boundary-final-release-01.xml",
+        "test-results/milestone27/release-boundary-final-debug-01.xml"
+      ],
+      "knownLimitations": "Shared M25 Session/Vault/revision/lease model. Private payloads never become portable merely by being referenced or renamed."
+    },
+    {
+      "id": "M27-064",
+      "requirement": "SameBoy remains functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "regression",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/Milestone27ScopeReview.md",
+        "CMakeLists.txt"
+      ],
+      "executedTests": [
+        "complete Release suite",
+        "complete Debug suite",
+        "emulator_scope"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Preserved configurations and gates only. M23.7 restrictions and partial PS1 disc visuals remain; no new full-game or native-state qualification."
+    },
+    {
+      "id": "M27-065",
+      "requirement": "Existing ares systems remain functional.",
+      "status": "PARTIAL",
+      "scope": "regression",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/Milestone27ScopeReview.md",
+        "CMakeLists.txt"
+      ],
+      "executedTests": [
+        "complete Release suite",
+        "complete Debug suite",
+        "emulator_scope"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Preserved configurations and gates only. M23.7 restrictions and partial PS1 disc visuals remain; no new full-game or native-state qualification. Complete Release attempt 1 failed an observation-off disc/card read child with native-module access violation 0xC0000005. The cause is unconfirmed; later passes do not establish stable continuation or a correction. Existing narrow save/card and non-disc system passes remain scoped evidence."
+    },
+    {
+      "id": "M27-066",
+      "requirement": "Normal cartridge progress remains functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "regression",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/Milestone27ScopeReview.md",
+        "CMakeLists.txt"
+      ],
+      "executedTests": [
+        "complete Release suite",
+        "complete Debug suite",
+        "emulator_scope"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Preserved configurations and gates only. M23.7 restrictions and partial PS1 disc visuals remain; no new full-game or native-state qualification."
+    },
+    {
+      "id": "M27-067",
+      "requirement": "PS1 memory-card support remains functional.",
+      "status": "PARTIAL",
+      "scope": "regression",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/Milestone27ScopeReview.md",
+        "CMakeLists.txt"
+      ],
+      "executedTests": [
+        "complete Release suite",
+        "complete Debug suite",
+        "emulator_scope"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Preserved configurations and gates only. M23.7 restrictions and partial PS1 disc visuals remain; no new full-game or native-state qualification. Complete Release attempt 1 failed an observation-off disc/card read child with native-module access violation 0xC0000005. The cause is unconfirmed; later passes do not establish stable continuation or a correction. Existing narrow save/card and non-disc system passes remain scoped evidence."
+    },
+    {
+      "id": "M27-068",
+      "requirement": "N64 production emulator save/load remains disabled.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "regression",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/Milestone27ScopeReview.md",
+        "CMakeLists.txt"
+      ],
+      "executedTests": [
+        "complete Release suite",
+        "complete Debug suite",
+        "emulator_scope"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Preserved configurations and gates only. M23.7 restrictions and partial PS1 disc visuals remain; no new full-game or native-state qualification."
+    },
+    {
+      "id": "M27-069",
+      "requirement": "Retail/disc PS1 emulator save/load remains disabled.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "regression",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/Milestone27ScopeReview.md",
+        "CMakeLists.txt"
+      ],
+      "executedTests": [
+        "complete Release suite",
+        "complete Debug suite",
+        "emulator_scope"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Preserved configurations and gates only. M23.7 restrictions and partial PS1 disc visuals remain; no new full-game or native-state qualification."
+    },
+    {
+      "id": "M27-070",
+      "requirement": "PS1 visual disc continuation remains restricted.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "regression",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/Milestone27ScopeReview.md",
+        "CMakeLists.txt"
+      ],
+      "executedTests": [
+        "complete Release suite",
+        "complete Debug suite",
+        "emulator_scope"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Preserved configurations and gates only. M23.7 restrictions and partial PS1 disc visuals remain; no new full-game or native-state qualification."
+    },
+    {
+      "id": "M27-071",
+      "requirement": "No emulator hardware-emulation code is changed.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "regression",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/Milestone27ScopeReview.md",
+        "CMakeLists.txt"
+      ],
+      "executedTests": [
+        "complete Release suite",
+        "complete Debug suite",
+        "emulator_scope"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Preserved configurations and gates only. M23.7 restrictions and partial PS1 disc visuals remain; no new full-game or native-state qualification."
+    },
+    {
+      "id": "M27-072",
+      "requirement": "No emulator dependency upgrade occurs.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "regression",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/Milestone27ScopeReview.md",
+        "CMakeLists.txt"
+      ],
+      "executedTests": [
+        "complete Release suite",
+        "complete Debug suite",
+        "emulator_scope"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Preserved configurations and gates only. M23.7 restrictions and partial PS1 disc visuals remain; no new full-game or native-state qualification."
+    },
+    {
+      "id": "M27-073",
+      "requirement": "No commercial game content is automatically distributed.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "regression",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/Milestone27ScopeReview.md",
+        "CMakeLists.txt"
+      ],
+      "executedTests": [
+        "complete Release suite",
+        "complete Debug suite",
+        "emulator_scope"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md",
+        "test-results/milestone27/release-prepublication-red-01.log",
+        "test-results/milestone27/release-boundary-final-release-01.xml",
+        "test-results/milestone27/release-boundary-final-debug-01.xml"
+      ],
+      "knownLimitations": "Preserved configurations and gates only. M23.7 restrictions and partial PS1 disc visuals remain; no new full-game or native-state qualification."
+    },
+    {
+      "id": "M27-074",
+      "requirement": "Previous tests pass.",
+      "status": "PARTIAL",
+      "scope": "regression",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/Milestone27ScopeReview.md",
+        "CMakeLists.txt"
+      ],
+      "executedTests": [
+        "complete Release suite",
+        "complete Debug suite",
+        "emulator_scope"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Preserved configurations and gates only. M23.7 restrictions and partial PS1 disc visuals remain; no new full-game or native-state qualification. Complete Release attempt 1 failed an observation-off disc/card read child with native-module access violation 0xC0000005. The cause is unconfirmed; later passes do not establish stable continuation or a correction. Existing narrow save/card and non-disc system passes remain scoped evidence."
+    },
+    {
+      "id": "M27-075",
+      "requirement": "New tests pass.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "regression",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/Milestone27ScopeReview.md",
+        "CMakeLists.txt"
+      ],
+      "executedTests": [
+        "complete Release suite",
+        "complete Debug suite",
+        "emulator_scope"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Preserved configurations and gates only. M23.7 restrictions and partial PS1 disc visuals remain; no new full-game or native-state qualification."
+    },
+    {
+      "id": "M27-076",
+      "requirement": "Available GPU tests pass.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "regression",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/Milestone27ScopeReview.md",
+        "CMakeLists.txt"
+      ],
+      "executedTests": [
+        "complete Release suite",
+        "complete Debug suite",
+        "emulator_scope"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Preserved configurations and gates only. M23.7 restrictions and partial PS1 disc visuals remain; no new full-game or native-state qualification."
+    },
+    {
+      "id": "M27-077",
+      "requirement": "Vulkan validation runs where supported.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "regression",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/Milestone27ScopeReview.md",
+        "CMakeLists.txt"
+      ],
+      "executedTests": [
+        "complete Release suite",
+        "complete Debug suite",
+        "emulator_scope"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Preserved configurations and gates only. M23.7 restrictions and partial PS1 disc visuals remain; no new full-game or native-state qualification."
+    },
+    {
+      "id": "M27-078",
+      "requirement": "Resource usage remains bounded.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "regression",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/Milestone27ScopeReview.md",
+        "CMakeLists.txt"
+      ],
+      "executedTests": [
+        "complete Release suite",
+        "complete Debug suite",
+        "emulator_scope"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Preserved configurations and gates only. M23.7 restrictions and partial PS1 disc visuals remain; no new full-game or native-state qualification. Logical budgets and retirement are qualified; dedicated offline allocator/driver peak VRAM remains unmeasured."
+    },
+    {
+      "id": "M27-079",
+      "requirement": "Licensing requirements remain satisfied.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "regression",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/Milestone27ScopeReview.md",
+        "CMakeLists.txt"
+      ],
+      "executedTests": [
+        "complete Release suite",
+        "complete Debug suite",
+        "emulator_scope"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md",
+        "test-results/milestone27/release-prepublication-red-01.log",
+        "test-results/milestone27/release-boundary-final-release-01.xml",
+        "test-results/milestone27/release-boundary-final-debug-01.xml"
+      ],
+      "knownLimitations": "Preserved configurations and gates only. M23.7 restrictions and partial PS1 disc visuals remain; no new full-game or native-state qualification."
+    },
+    {
+      "id": "M27-080",
+      "requirement": "README.md is updated.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "reporting",
+      "sourceFiles": [
+        "README.md",
+        "DEVELOPMENT_STATUS.md",
+        "docs/Milestone27ImplementationReport.md",
+        "docs/Milestone27Verification.md",
+        "compatibility/scene-capture-m27-acceptance.json"
+      ],
+      "executedTests": [
+        "complete Release suite",
+        "complete Debug suite"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Historical failures and partial/unverified retail capabilities remain explicit."
+    },
+    {
+      "id": "M27-081",
+      "requirement": "DEVELOPMENT_STATUS.md reflects verified results.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "reporting",
+      "sourceFiles": [
+        "README.md",
+        "DEVELOPMENT_STATUS.md",
+        "docs/Milestone27ImplementationReport.md",
+        "docs/Milestone27Verification.md",
+        "compatibility/scene-capture-m27-acceptance.json"
+      ],
+      "executedTests": [
+        "complete Release suite",
+        "complete Debug suite"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Historical failures and partial/unverified retail capabilities remain explicit."
+    },
+    {
+      "id": "M27-082",
+      "requirement": "A machine-readable acceptance matrix is produced.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "scope": "reporting",
+      "sourceFiles": [
+        "README.md",
+        "DEVELOPMENT_STATUS.md",
+        "docs/Milestone27ImplementationReport.md",
+        "docs/Milestone27Verification.md",
+        "compatibility/scene-capture-m27-acceptance.json"
+      ],
+      "executedTests": [
+        "complete Release suite",
+        "complete Debug suite"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/final-release-tests-02.xml",
+        "test-results/milestone27/disc-isolated-results.private.json",
+        "test-results/milestone27/release-package-01.log",
+        "test-results/milestone27/scope-final-01.log",
+        "docs/Milestone27Verification.md"
+      ],
+      "knownLimitations": "Historical failures and partial/unverified retail capabilities remain explicit."
+    }
+  ],
+  "criticalAcceptance": [
+    {
+      "id": "M27-A",
+      "requirement": "Native owned capture, process exit, isolated no-media/no-core reopen",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "tests/SceneCaptureFreshProcess.py",
+        "tests/SceneCaptureGpu.cpp",
+        "src/application/ConsoleSession.cpp",
+        "docs/Milestone27ScopeReview.md"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb"
+      ],
+      "evidenceArtifacts": [
+        "docs/Milestone27Verification.md",
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml"
+      ],
+      "knownLimitations": "Captured renderer presentation, not resumed native execution."
+    },
+    {
+      "id": "M27-B",
+      "requirement": "Offline compatible replacement, undo/redo/save/fresh edited-project reopen",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "tests/SceneCaptureFreshProcess.py",
+        "tests/SceneCaptureGpu.cpp",
+        "src/application/ConsoleSession.cpp",
+        "docs/Milestone27ScopeReview.md"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "docs/Milestone27Verification.md",
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml"
+      ],
+      "knownLimitations": "Original renderer fixture; static assets and original capture immutable."
+    },
+    {
+      "id": "M27-C",
+      "requirement": "Aligned original/edited views and historical comparisons",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "tests/SceneCaptureFreshProcess.py",
+        "tests/SceneCaptureGpu.cpp",
+        "src/application/ConsoleSession.cpp",
+        "docs/Milestone27ScopeReview.md"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "docs/Milestone27Verification.md",
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml"
+      ],
+      "knownLimitations": "Pixel differences are objective presentation evidence, not artistic quality or gameplay correctness."
+    },
+    {
+      "id": "M27-D",
+      "requirement": "Two explicit inventories with an additional observed instance and persisted reviews",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "tests/SceneCaptureFreshProcess.py",
+        "tests/SceneCaptureGpu.cpp",
+        "src/application/ConsoleSession.cpp",
+        "docs/Milestone27ScopeReview.md"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "docs/Milestone27Verification.md",
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml"
+      ],
+      "knownLimitations": "Seven captured instances, including repeat observations; one offline verified, one intentionally original, five unknown; no game-wide percentage."
+    },
+    {
+      "id": "M27-E",
+      "requirement": "Native/remaster/split/no-UI/offline PNG and zero forced native steps",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "tests/SceneCaptureFreshProcess.py",
+        "tests/SceneCaptureGpu.cpp",
+        "src/application/ConsoleSession.cpp",
+        "docs/Milestone27ScopeReview.md"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned"
+      ],
+      "evidenceArtifacts": [
+        "docs/Milestone27Verification.md",
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml"
+      ],
+      "knownLimitations": "Queued controls and synthetic SDL key route; native pixels and actual render dimensions/orientation/color/alpha are scoped separately."
+    },
+    {
+      "id": "M27-F",
+      "requirement": "N64/PS1 restrictions, ordinary capture/reopen, progress/scope preservation",
+      "status": "PARTIAL",
+      "sourceFiles": [
+        "tests/SceneCaptureFreshProcess.py",
+        "tests/SceneCaptureGpu.cpp",
+        "src/application/ConsoleSession.cpp",
+        "docs/Milestone27ScopeReview.md"
+      ],
+      "executedTests": [
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "complete Release suite",
+        "complete Debug suite",
+        "emulator_scope"
+      ],
+      "evidenceArtifacts": [
+        "docs/Milestone27Verification.md",
+        "test-results/milestone27/final-release-tests-01.xml",
+        "test-results/milestone27/final-debug-tests-01.xml",
+        "test-results/milestone27/retail-mario-01.log",
+        "test-results/milestone27/retail-ridge-02.log"
+      ],
+      "knownLimitations": "N64 and retail/disc PS1 production states remain disabled; PS1 disc visual continuation remains partial. Native disc/card startup intermittence remains unconfirmed and prevents overall regression-stability acceptance.",
+      "verifiedSteps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12
+      ],
+      "partialSteps": [
+        11
+      ]
+    }
+  ],
+  "capabilityMatrix": "docs/SceneCaptureCapabilities.md",
+  "failedEvidencePreserved": true,
+  "nativeEmulatorStateSupportEnabled": false,
+  "emulatorPinsChanged": false,
+  "commercialCaptureDataPublic": false,
+  "stabilityQualified": false,
+  "lastChangeVerification": "After complete native/GPU suites, the Python release boundary was corrected to reject renamed capture magic before any output is created. The synthetic pre-fix test fails as expected; all packaging/notices/scope tests pass in both configurations afterward, and a real local allowlisted archive verifies. No C++ or emulator code changed after the complete suites began.",
+  "failureHistory": [
+    {
+      "run": "final-release-tests-01",
+      "test": "disc_native_observation",
+      "observation": "off",
+      "phase": "read",
+      "exception": "0xC0000005",
+      "module": "mrr_ares_native.dll",
+      "faultRva": "0x125a2",
+      "rootCause": "UNCONFIRMED"
+    },
+    {
+      "run": "disc-isolated-release-05",
+      "test": "disc_native_observation",
+      "observation": "off",
+      "phase": "read",
+      "exception": "0xC0000005",
+      "module": "mrr_ares_native.dll",
+      "faultRva": "0x40d40",
+      "rootCause": "UNCONFIRMED"
+    }
+  ]
+}

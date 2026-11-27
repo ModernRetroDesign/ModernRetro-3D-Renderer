@@ -1,0 +1,360 @@
+{
+  "format": "mrr-game-progress-stabilization-acceptance",
+  "version": 1,
+  "milestone": "26.5",
+  "date": "2026-11-24",
+  "status": "PARTIAL",
+  "milestoneComplete": false,
+  "investigationComplete": true,
+  "priorAcceptance": "compatibility/game-progress-m26-acceptance.json",
+  "priorAcceptancePreserved": true,
+  "pins": {
+    "ares": "v148 / 0aafd85789215e84e1e43415c07d4c88461b7899",
+    "sameboy": "1.0.5 / ea667ad79aa28409f034b1fd6da7304e1844750d"
+  },
+  "productionSaveLoadEnabled": {
+    "n64": false,
+    "retailOrDiscPs1": false
+  },
+  "confirmedProductionIntegrationFixes": [],
+  "diagnosticCorrections": [
+    "Default native disc allocation and normal CUE path separators",
+    "Dependency header order after diagnostic formatting",
+    "Retained binary/BIOS/input/card/configuration identities"
+  ],
+  "regressionStability": "PARTIAL: complete current suites pass; historical timeout, direct EXE image mismatch and disc child exit remain causally unconfirmed. No unconditional stability claim.",
+  "milestone27Recommendation": "CONDITIONAL_GO: verified renderer/authoring workflows may proceed with all existing state and PS1 visual/disc qualification limits. HOLD broad multi-disc, earned retail-progress or universal save-state claims; no M27 implementation performed.",
+  "runs": {
+    "baseline-release-01": {
+      "tests": 134,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 683.78,
+      "xmlSha256": "7558b3f6a370b87a6159291e0f5de3ca20eb945cb2583f10da73d51dbbd25987",
+      "logSha256": "25c9a26df48b37bb73ec477051470f25a87cebe0f77c9c18492f86c0fe634369"
+    },
+    "final-release-01": {
+      "tests": 134,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 586.98,
+      "xmlSha256": "20c0712cfbfcb31a0a72d0e82fbdf3b2b3fb7eb63dfa3464a49da4734656d848",
+      "logSha256": "38fbe13fb55091b442db420de5048f1d6e54f73c4ee1505020015f881c02938a"
+    },
+    "final-debug-01": {
+      "tests": 134,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 1352.91,
+      "xmlSha256": "079b56c25232da37babfa315a040fcabcec65dbce2ff71d25d54267e74bc7ed9",
+      "logSha256": "e04b728130e0fa8e5d5478cd0310d527fa980e01d7d83e6f504287635ed76689"
+    },
+    "targeted-release-01": {
+      "tests": 6,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 98.16,
+      "xmlSha256": "9a27bc429f725653c96e20511212105b34ada1ce2308bde4f3bed83cb0a3e1f6",
+      "logSha256": "b7d37e38aec5bde3732acfdc1c851d1182f1d7cbe362c50a74a89b6b2353b0d9"
+    },
+    "ps1-strict-repeat-01": {
+      "tests": 2,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 19.74,
+      "xmlSha256": "fd8836ac8b0b60d81064564c81e1a869cc7565a33463a677a161423cc426845d",
+      "logSha256": "00252a019610e1864f1910e0826e58a7c5468c63c669bc92eb1e12795aa326c0"
+    },
+    "ps1-contended-repeat-01": {
+      "tests": 2,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 22.6,
+      "xmlSha256": "64b8fa63a0bb99660b1880df8b399b532e5309d7c398dcb7ecbff74479639b10",
+      "logSha256": "5a6e74ff1d4f59ffc6e17af983de31c244966f5570209140006bf944302a52fe"
+    },
+    "contended-performance-01": {
+      "tests": 1,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 150.95,
+      "xmlSha256": "1e2249561d71188db255a6e012b03ff812e04bb8b5fc6382d6b147b312c0d7a2",
+      "logSha256": "411267524ee20e2a333644455b957af1db24755c39a5df420e46571e559f32b8"
+    }
+  },
+  "artifacts": {
+    "presentation-pair-02.private.json": {
+      "sha256": "e29eb7d44b465284da76297931356bf302206ed0980ee22366b8c38a6541ce1c",
+      "private": true
+    },
+    "independent-pair-03.private.json": {
+      "sha256": "d861425d205674487c59ae403cff13ec74584ff8ea438fd661bc20fbd5b4aa39",
+      "private": true
+    },
+    "independent-classification-01.private.json": {
+      "sha256": "0c576b67dff04eff1593a1ffadd4ad6daca2fafaa78e29fe247564aa2c5199df",
+      "private": true
+    },
+    "quiet-independent-01/result.private.json": {
+      "sha256": "fb1f6a10681fb99b3f476a4eec69c1c2bc6def56cb3fe5cd7dae17667236fbe4",
+      "private": true
+    },
+    "app-presentation-01/result.private.json": {
+      "sha256": "930aff03eabafb40994fa626c88d14574d1982e242ee48597766d2dc492bff33",
+      "private": true
+    },
+    "app-presentation-debug-01/result.private.json": {
+      "sha256": "be38a479fa0b9e3b2f086e1d669a676c1b5fbd2d8ef2018f476d2a2ff8fd917c",
+      "private": true
+    },
+    "retail-progress-01.private.json": {
+      "sha256": "1b62b91e19ebef439dcb2900c327674d5dd91244ed81483591594004082b8b13",
+      "private": true
+    },
+    "retail-image-assessment-01.private.json": {
+      "sha256": "ef2902d1b868845678348e0b951e6d389114e034bbe8c8b877647ca22a7a3408",
+      "private": true
+    },
+    "contention-experiment-01.private.json": {
+      "sha256": "a211e73d06ff6b2b211516d925ac02063432d201a2f212b41f37023ee9fe648c",
+      "private": true
+    },
+    "native-default-control-01.private.json": {
+      "sha256": "b0f1a31f033cc9b0a8a18403668a669648dbeec16c8031a897295b69eb4418d1",
+      "private": true
+    },
+    "native-observer-control-01.private.json": {
+      "sha256": "7e3de386d9771286c82a7cac9bfa412bbdf8086cf9023b82c16297cde7ce88de",
+      "private": true
+    },
+    "snes-controls-01/classification.private.json": {
+      "sha256": "b559ec066d4931d4ea6dde75be06eb9aa3a5cac3ca2d1467cfd70c5e38bab066",
+      "private": true
+    },
+    "native-scope-final.private.json": {
+      "sha256": "33b656438100a992ddba873cda848e29d6db5860e08dd1d1a5a617a32a53a6ce",
+      "private": true
+    },
+    "strict-disc-release-01.log": {
+      "sha256": "06d82378ff049ebe6a32d355305c8e10984931e1cfad5197c45095ed516febab",
+      "private": true
+    },
+    "standalone-original-identity.private.json": {
+      "sha256": "19be1188a524af7c146060a1e6fb676b3997f245edf28af4bdcead8f5f429c3f",
+      "private": true
+    },
+    "after-final-release-01-reports.private.json": {
+      "sha256": "4faa0a438a2b742ec52fa7b170475400ebc3e2041e2f91cdbdba6b8bbed3d577",
+      "private": true
+    },
+    "after-final-debug-01-reports.private.json": {
+      "sha256": "ae4940746b15060364ac09554079516560f7490c4ad29b966ead16237b1c789e",
+      "private": true
+    }
+  },
+  "criteria": [
+    {
+      "id": 1,
+      "requirement": "Preserve pins, upstream code, production state gates and original source fixtures",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "AGENTS.md",
+        "compatibility/emulator-observation-policy.json",
+        "adapters/ares/AresAdapter.cpp"
+      ],
+      "executedEvidence": [
+        "native-scope-final.private.json",
+        "final-release-01.xml",
+        "final-debug-01.xml"
+      ],
+      "limitations": "N64 and retail/disc PS1 production states disabled; no core/serializer/game/timing change. Scope gate is a review/inventory check, not proof of complete hardware equivalence."
+    },
+    {
+      "id": 2,
+      "requirement": "Observe actual native callback, adapter boundaries and original pixels",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "adapters/ares/AresBridge.cpp",
+        "adapters/ares/NativePs1.cpp",
+        "tests/Ps1PresentationTrace.hpp"
+      ],
+      "executedEvidence": [
+        "presentation-pair-02.private.json"
+      ],
+      "limitations": "Six integrated original-disc processes, one digital pad/two cards, capture on/off; exact native-to-adapter parity. Host timestamps are not console clocks."
+    },
+    {
+      "id": 3,
+      "requirement": "Compare original framebuffer through production scene and Vulkan",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/application/PresentationAcceptance.cpp",
+        "src/application/ConsoleSession.cpp",
+        "src/rendering/VulkanRenderer.cpp"
+      ],
+      "executedEvidence": [
+        "app-presentation-01/result.private.json",
+        "app-presentation-debug-01/result.private.json"
+      ],
+      "limitations": "Six stages each in Release/Debug, 691200 viewport pixels/stage, zero differences. Repeated open-tray surfaces retain original publication IDs. Faithful display is not correct native gameplay."
+    },
+    {
+      "id": 4,
+      "requirement": "Independently reproduce and classify original-disc presentation failure",
+      "status": "PARTIAL",
+      "sourceFiles": [
+        "tools/ps1_presentation_probe/Probe.cpp",
+        "tools/ps1_presentation_probe/Replay.py"
+      ],
+      "executedEvidence": [
+        "independent-pair-03.private.json",
+        "quiet-independent-01/result.private.json",
+        "independent-classification-01.private.json"
+      ],
+      "limitations": "Native pre-swap symptom reproduced without project graphics hooks; same BIOS/pads/cards and run/input/tray recipe. GPU mode 1/zero draw bounds correlates; exact hardware cause remains unconfirmed. No universal deterministic cold-boot claim.",
+      "rootCauseClassification": "UPSTREAM_EMULATOR_LIMITATION: bounded independently reproduced presentation symptom; causal mechanism unconfirmed"
+    },
+    {
+      "id": 5,
+      "requirement": "Qualify native tray, disc identity and sector access independently",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "adapters/ares/NativePs1.cpp",
+        "adapters/ares/AresAdapter.cpp",
+        "tests/DiscNativeChild.cpp"
+      ],
+      "executedEvidence": [
+        "presentation-pair-02.private.json",
+        "app-presentation-01/result.private.json"
+      ],
+      "limitations": "Owned NTSC-U two-disc CUE: both marker reads, previous-disc reinsertion, cards/no-reset continuity. Does not certify visuals or retail multi-disc gameplay."
+    },
+    {
+      "id": 6,
+      "requirement": "Qualify complete visual disc continuation",
+      "status": "PARTIAL",
+      "sourceFiles": [
+        "tests/DiscNativeChild.cpp",
+        "tests/Ps1ProgressImage.hpp"
+      ],
+      "executedEvidence": [
+        "strict-disc-release-01.log",
+        "presentation-pair-02.private.json"
+      ],
+      "limitations": "Unchanged strict counter test fails, including before the first swap. No frame fabrication, cached-as-fresh substitution or relaxed pixels."
+    },
+    {
+      "id": 7,
+      "requirement": "Classify historical project-performance timeout",
+      "status": "PARTIAL",
+      "sourceFiles": [
+        "tests/ProjectPerformance.cpp",
+        "CMakeLists.txt"
+      ],
+      "executedEvidence": [
+        "targeted-release-01.xml",
+        "final-release-01.xml",
+        "contended-performance-01.xml",
+        "contention-experiment-01.private.json"
+      ],
+      "limitations": "Current Release benchmark passes at 76.37/87.32 seconds and 150.94 during actual Debug compilation. Resource sensitivity measured; original 180-second timeout not reproduced or conclusively attributed. Workload/timeout unchanged.",
+      "rootCauseClassification": "UNCONFIRMED historical timeout; measured resource sensitivity"
+    },
+    {
+      "id": 8,
+      "requirement": "Classify historical direct PS1 counter-image mismatch",
+      "status": "PARTIAL",
+      "sourceFiles": [
+        "tests/Ps1ProgressChild.cpp",
+        "tests/Ps1Progress.py"
+      ],
+      "executedEvidence": [
+        "targeted-release-01.xml",
+        "ps1-strict-repeat-01.xml",
+        "ps1-contended-repeat-01.xml",
+        "final-release-01.xml",
+        "final-debug-01.xml"
+      ],
+      "limitations": "Original failure preserved after successful card/progress telemetry. Current strict repeats pass. Different EXE/peripheral/BIOS scenario from the disc failure; shared cause not established.",
+      "rootCauseClassification": "UNCONFIRMED"
+    },
+    {
+      "id": 9,
+      "requirement": "Classify historical nonzero disc read-child exit",
+      "status": "PARTIAL",
+      "sourceFiles": [
+        "tests/DiscNative.py",
+        "tests/DiscNativeChild.cpp"
+      ],
+      "executedEvidence": [
+        "presentation-pair-02.private.json",
+        "final-release-01.xml",
+        "final-debug-01.xml"
+      ],
+      "limitations": "Old numeric exit/status and complete artifacts unavailable. Current retained data/card/tray processes complete. Do not label old failure a fixed crash or confirmed core/card defect.",
+      "rootCauseClassification": "UNCONFIRMED"
+    },
+    {
+      "id": 10,
+      "requirement": "Preserve original card progress and test a lawful retail game Save/Load",
+      "status": "PARTIAL",
+      "sourceFiles": [
+        "tests/Ps1RetailCards.cpp",
+        "adapters/ares/NativePs1.cpp",
+        "adapters/ares/PrivateSaveStore.cpp"
+      ],
+      "executedEvidence": [
+        "retail-image-assessment-01.private.json",
+        "final-release-01.xml",
+        "final-debug-01.xml"
+      ],
+      "limitations": "Ridge Racer game-generated initial record file: SAVE OK!, two fresh LOAD OK! processes, observation off/on. Earned racing progress/unlocks and FFVII quest saves unverified. Working owned-fixture progress retained."
+    },
+    {
+      "id": 11,
+      "requirement": "Run existing N64/SNES cartridge persistence checks without states",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "tests/RetailProgress.py",
+        "tests/SavePersistence.cpp"
+      ],
+      "executedEvidence": [
+        "retail-progress-01.private.json",
+        "retail-image-assessment-01.private.json"
+      ],
+      "limitations": "Six configurations/twelve processes; exact file import/checkpoint paths pass. Ocarina AAA name/file accepted; Mario NEW and Super Metroid title checkpoint do not prove meaningful progress."
+    },
+    {
+      "id": 12,
+      "requirement": "Run complete current Release/Debug and required regression categories",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "CMakeLists.txt"
+      ],
+      "executedEvidence": [
+        "final-release-01.xml",
+        "final-debug-01.xml"
+      ],
+      "limitations": "134/134 each, no skips. Includes native/extraction/reconstruction/replacement, controllers, projects/packages, cards, N64 gates and 50 GPU cases/configuration. Passing diagnostic disc execution retains failed visual acceptance."
+    },
+    {
+      "id": 13,
+      "requirement": "Establish strict observation control scope without forcing initialization",
+      "status": "PARTIAL",
+      "sourceFiles": [
+        "tests/NativeIntegrationComparison.py",
+        "adapters/ares/AresBridge.cpp"
+      ],
+      "executedEvidence": [
+        "native-default-control-01.private.json",
+        "native-observer-control-01.private.json",
+        "snes-controls-01/classification.private.json"
+      ],
+      "limitations": "12/14 exact cold configurations in both campaigns; SNES whole WRAM differs from call 1, including old/old. Initialized fixture bytes at retained calls and all 80 video/PCM/boundaries match. Strict failures remain; no memory masks or seeds.",
+      "rootCauseClassification": "STRICT_BYTE_DIFFERENCES_WITHOUT_ESTABLISHED_GAMEPLAY_IMPACT"
+    }
+  ],
+  "scopeReport": "docs/Milestone26-5ScopeReview.md",
+  "investigation": "docs/Milestone26-5Investigation.md",
+  "verification": "docs/Milestone26-5Verification.md"
+}

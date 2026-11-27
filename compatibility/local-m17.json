@@ -1,0 +1,8 @@
+{
+  "format": "mrr-compatibility-suite",
+  "version": 1,
+  "id": "milestone17-local-scene-regression",
+  "tests": [
+    "local/scenarios/m17-smb-scene.json"
+  ]
+}

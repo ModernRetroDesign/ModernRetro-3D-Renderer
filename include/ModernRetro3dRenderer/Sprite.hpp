@@ -1,6 +1,9 @@
 #pragma once
 
 #include <ModernRetro3dRenderer/Camera.hpp>
+#include <ModernRetro3dRenderer/EnhancedSprite.hpp>
+#include <ModernRetro3dRenderer/Text.hpp>
+#include <ModernRetro3dRenderer/EnvironmentData.hpp>
 
 #include <filesystem>
 #include <functional>
@@ -23,19 +26,23 @@ struct FrameRect { unsigned x, y, width, height; };
 struct SpriteUV { float u0{}, v0{}, u1{1}, v1{1}; };
 struct SpriteFrame { unsigned index, durationMs; };
 struct SpriteTrack { std::vector<SpriteFrame> frames; bool flipX{}, flipY{}; };
-struct SpriteClip { bool loop = true; double speed = 1; std::vector<SpriteTrack> directions; };
+struct SpriteClip { bool loop = true; double speed = 1; std::vector<SpriteTrack> directions; Vec2 offset{}; };
 struct SpriteDefinition {
     Vec2 size{1, 1}, pivot{0.5F, 1};
     Billboard billboard = Billboard::upright;
     float hysteresisRadians{};
     std::string defaultClip;
     std::map<std::string, SpriteClip, std::less<>> clips;
+    float directionOffsetRadians{};
+    std::optional<SpriteSizing> sizing;
+    std::map<unsigned, SpriteSizing> frameSizing;
 };
 struct SpriteAtlas {
     std::filesystem::path texture;
     unsigned width{}, height{};
     std::vector<FrameRect> frames;
     std::map<std::string, SpriteDefinition, std::less<>> actors;
+    std::optional<BitmapFont> font;
     SpriteUV uv(unsigned index, bool flipX = false, bool flipY = false) const;
 };
 SpriteAtlas readSpriteAtlas(std::istream& input);
@@ -78,6 +85,11 @@ struct SpriteInstance {
     std::optional<bool> animationLoop;
     unsigned animationTerminalFrame{};
     float directionHysteresis{};
+    Vec2 sourceSize{}, logicalSize{}; // Diagnostic metadata; never collision bounds.
+    std::optional<Rect2D> clipRect;
+    int layer{};
+    EnvironmentMaterial environment;
+    std::string artAsset;
 };
 struct SpritePlane { Vec3 origin, right, down; };
 SpritePlane spritePlane(const SpriteInstance& sprite, const CameraState& camera, bool snap);
@@ -92,6 +104,7 @@ struct SpriteSelection {
     std::string_view clip;
     unsigned directions{};
     float rate = 1;
+    float facingOffset{};
 };
 class SpriteAnimator {
 public:

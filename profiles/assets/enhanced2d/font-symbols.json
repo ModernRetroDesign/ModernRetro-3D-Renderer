@@ -1,0 +1,61 @@
+{
+  "version": 2,
+  "texture": "font-symbols.rgba",
+  "width": 512,
+  "height": 256,
+  "frames": [
+    {
+      "x": 0,
+      "y": 0,
+      "width": 24,
+      "height": 32
+    },
+    {
+      "x": 32,
+      "y": 0,
+      "width": 24,
+      "height": 32
+    },
+    {
+      "x": 64,
+      "y": 0,
+      "width": 24,
+      "height": 32
+    }
+  ],
+  "actors": {},
+  "font": {
+    "lineHeight": 9,
+    "missingGlyph": 65533,
+    "glyphs": [
+      {
+        "codepoint": 960,
+        "frame": 0,
+        "advance": 6,
+        "size": [
+          6,
+          8
+        ]
+      },
+      {
+        "codepoint": 8594,
+        "frame": 1,
+        "advance": 6,
+        "size": [
+          6,
+          8
+        ]
+      },
+      {
+        "codepoint": 65533,
+        "frame": 2,
+        "advance": 6,
+        "size": [
+          6,
+          8
+        ]
+      }
+    ],
+    "kerning": []
+  }
+}

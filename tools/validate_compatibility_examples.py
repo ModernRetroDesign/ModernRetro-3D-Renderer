@@ -21,7 +21,9 @@ def main():
     checked = 0
     documents = [(ROOT / "database.json", "database")]
     documents += [(p, "manifest") for p in sorted((ROOT / "scenarios").glob("*.json"))]
+    documents += [(p, "manifest") for p in sorted((ROOT / "local/scenarios").glob("*.json"))]
     documents += [(p, "suite") for p in sorted(ROOT.glob("public-*.json"))]
+    documents += [(p, "suite") for p in sorted(ROOT.glob("local-*.json"))]
     documents += [(p, "report") for p in sorted((ROOT / "examples").glob("*-report.json"))]
     documents += [(p, "manifest") for p in sorted((ROOT / "examples").glob("*-manifest.json"))]
     documents += [(ROOT / "examples/library-example.json", "library"), (ROOT / "examples/fix-candidates-example.json", "suggestions")]
@@ -37,6 +39,10 @@ def main():
                 assert child.is_relative_to(ROOT.resolve()) and child.is_file(), reference
         checked += 1
     sample = read(ROOT / "scenarios/nes-ntsc-movement.json")
+    decoded = copy.deepcopy(sample)
+    decoded["references"] = [{"frame": decoded["checkpoints"][0], "decodedObjects": [
+        {"id": 1, "type": 0, "position": [1, 2, 0], "visible": True}]}]
+    validators["manifest"].validate(decoded)
     bad = []
     def mutate(change):
         item = copy.deepcopy(sample)
@@ -51,6 +57,10 @@ def main():
     mutate(lambda d: d.update(repeat=17))
     mutate(lambda d: d["memory"][0].update(bank=-1))
     mutate(lambda d: d["inputs"][0]["input"].update(unknownButton=True))
+    for field in ("direction", "animationFrame"):
+        invalid=copy.deepcopy(decoded)
+        invalid["references"][0]["decodedObjects"][0][field]=1
+        bad.append(("manifest",invalid))
     catalog = read(ROOT / "database.json")
     planned = next(g for g in catalog["games"] if not g["sha256"])
     planned["stages"][0].update(status=4, scenarios=["fabricated"], evidence=["not executed"])

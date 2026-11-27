@@ -48,6 +48,9 @@ struct RulePack {
 };
 std::string serializeRulePack(const RulePack &);
 RulePack parseRulePack(std::string_view);
+// Conservative authored-selector overlaps. Existing first accepted rule order
+// remains deterministic; these diagnostics require explicit target-game review.
+std::vector<std::string> ruleConflicts(const RulePack&);
 struct GeneratedModule {
     std::string key, rule, asset;
     Primitive primitive = Primitive::box;
@@ -73,12 +76,15 @@ class SceneReconstructor {
     void clear() {
         cache_.clear();
         result_ = {};
+        diagnosedPack_.clear();conflicts_.clear();
     }
     const ReconstructedScene &result() const {
         return result_;
     }
 
   private:
+    std::string diagnosedPack_;
+    std::vector<std::string> conflicts_;
     struct CachedLayer {
         TilemapState map;
         std::string scene, pack;

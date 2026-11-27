@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: MIT
+#pragma once
+#include <string>
+namespace mrr::ui::embedded {
+inline const std::string english=[] {const char* chunks[]={@ui_english_catalog@};std::string out;for(auto c:chunks)out+=c;return out;}();
+inline const std::string spanish=[] {const char* chunks[]={@ui_spanish_catalog@};std::string out;for(auto c:chunks)out+=c;return out;}();
+}

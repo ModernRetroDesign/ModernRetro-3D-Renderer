@@ -1,5 +1,17 @@
 # Dependency audit
 
+## Milestone 17
+
+Profile workbench, draft analysis, templates, wizard persistence, private revisions and offline packages reuse C++20, nlohmann JSON, doctest, SDL/ImGui, the existing profile/asset/native runner and Python/jsonschema validation. There is no archive, network, executable-plugin, cloud or new rendering library dependency. Packages use a bounded uncompressed JSON file table. Windows atomic no-replace publication and job memory limits use existing operating-system APIs. Runtime/toolchain revisions and required notices are unchanged.
+
+No emulator/adapter/observation-overlay changes were introduced for M17. The scope self-test checks 24 integration files, 24 overlays, 3,633 unchanged upstream ares files, 637 unchanged SameBoy files and four rejected mutations. The M16-qualified ares SDK remains SHA-256 `acea0571e05b6e766a88b4d42f7265b0870c90d953d268896a2b499ea66a4d60`; the older `c09495...` SDK identified below is retained historical evidence. Exact source/archive pins remain in the existing policy. Optional independent Studio tests use its already installed runtime without importing its GPL implementation. [M17 report](Milestone17ImplementationReport.md).
+
+## Milestone 16
+
+The bounded per-mapping history and profile/reference extensions use existing copied observations and JSON validation. The standalone experimental coordinate library contains original declarative rules only, without imported implementation or commercial assets.
+
+Reconstruction corrections and diagnostics reuse existing C++20/JSON, standard-library, renderer and emulator interfaces. The continuity checker uses Python's standard library; existing optional jsonschema remains build-time validation only. No dependency was added or upgraded. The scope gate verifies 24 integration files, 24 generated overlays and byte-identical pinned ares (3,633) / SameBoy (637) upstream files. The active ares DLL remains `c09495c5da7dcc9edad31f845c72a9c083c809b3a34ede4d47de50ae26ecb63e`. [Results](Milestone16Campaign.md).
+
 ## Milestone 13
 
 Compatibility reuses the existing standard library, nlohmann JSON, doctest, SameBoy/ares, SDL/ImGui and Vulkan dependencies. Windows process-memory sampling links the operating system PSAPI library; it is not a redistributed third-party runtime. No new runtime package, cloud service, ROM/firmware or commercial asset is added. The optional GitHub workflow pins checkout v4.2.2 to its [verified source commit](https://github.com/actions/checkout/commit/11bd71901bbe5b1630ceea73d27597364c9af683). Build-only schema checks use existing local Python tooling where installed. SDK pins and bundled notices remain unchanged.
@@ -99,3 +111,5 @@ The original robot/mesh-pose clips and NES composite variant are project MIT con
 ## Milestone 14 delta
 
 No emulator source pin or new distributed runtime library was introduced. PS1 CUE/sector handling reuses nall already present in the pinned ares source; streaming SHA-256 and child-process isolation use Windows system APIs. The bridge entry-point/observer changes produce a different local DLL identity, recorded in reports. Commercial GBA/PS1 firmware is explicitly user supplied, hashed for configuration identity and never packaged. Optional Python/jsonschema remains developer-only QA.
+
+The M16 selected-model continuation preserves all upstream revisions and source/overlay hashes. Host-owned PS1 observation capacity is separately reviewed in `Milestone16Ps1SourceReview.md`; expanded SDK SHA-256 is `acea0571e05b6e766a88b4d42f7265b0870c90d953d268896a2b499ea66a4d60`. The preserved SDK is retained. Full Debug/Release native/Vulkan and actual retail material validation use the separately identified build. No emulator hardware algorithm or dependency license changed.

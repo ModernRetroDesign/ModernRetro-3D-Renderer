@@ -2,6 +2,20 @@ set(MRR_ARES_SDK "" CACHE PATH "Windows x64 ares v148 and cc65 output from tools
 if(NOT MRR_ARES_SDK)
     return()
 endif()
+if(NOT EXISTS "${MRR_ARES_SDK}/mrr-state-interface.txt")
+    message(FATAL_ERROR "The ares integration SDK predates native save-state APIs. Rebuild the integration from the same pinned sources into a new SDK directory; do not upgrade the emulator.")
+endif()
+file(READ "${MRR_ARES_SDK}/mrr-state-interface.txt" ares_state_interface)
+if(NOT ares_state_interface STREQUAL "mrr-ares-native-state-2\nares-v148-0aafd85789215e84e1e43415c07d4c88461b7899\n")
+    message(FATAL_ERROR "Unsupported ares native state interface identity")
+endif()
+if(NOT EXISTS "${MRR_ARES_SDK}/mrr-progress-interface.txt")
+    message(FATAL_ERROR "Rebuild the integration SDK from the same pinned ares source into a new directory for the additive progress/per-port interface. Do not upgrade the emulator.")
+endif()
+file(READ "${MRR_ARES_SDK}/mrr-progress-interface.txt" ares_progress_interface)
+if(NOT ares_progress_interface STREQUAL "mrr-ares-progress-3\nares-v148-0aafd85789215e84e1e43415c07d4c88461b7899\n")
+    message(FATAL_ERROR "Unsupported ares persistent-media interface identity")
+endif()
 if(NOT WIN32 OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
     message(FATAL_ERROR "The ares bridge currently targets Windows x64")
 endif()
@@ -15,8 +29,16 @@ set_target_properties(mrr_ares_native PROPERTIES
     IMPORTED_LOCATION "${MRR_ARES_SDK}/mrr_ares_native.dll"
     IMPORTED_IMPLIB "${MRR_ARES_SDK}/mrr_ares_native.lib")
 add_library(mrr_ares STATIC adapters/ares/AresAdapter.cpp src/emulation/NesGraphics.cpp src/emulation/NesDemoDecoder.cpp
-    src/emulation/AresGraphics.cpp src/emulation/RelayDecoder.cpp src/emulation/N64Graphics.cpp src/emulation/Ps1Graphics.cpp src/emulation/Ps1DemoDecoder.cpp)
+    src/emulation/AresGraphics.cpp src/emulation/RelayDecoder.cpp src/emulation/N64Graphics.cpp src/emulation/Ps1Graphics.cpp src/emulation/Ps1Projection.cpp src/emulation/Ps1DemoDecoder.cpp)
+target_link_libraries(mrr_ares PUBLIC mrr_progress_store)
 target_include_directories(mrr_ares PUBLIC adapters/ares)
+if(EXISTS "${MRR_ARES_SDK}/mrr-presentation-interface.txt")
+    file(READ "${MRR_ARES_SDK}/mrr-presentation-interface.txt" ares_presentation_interface)
+    if(NOT ares_presentation_interface STREQUAL "mrr-ares-presentation-1\nares-v148-0aafd85789215e84e1e43415c07d4c88461b7899\n")
+        message(FATAL_ERROR "Unsupported optional ares host publication observation interface")
+    endif()
+    target_compile_definitions(mrr_ares PRIVATE MRR_ARES_PRESENTATION_DIAGNOSTICS)
+endif()
 target_link_libraries(mrr_ares PUBLIC mrr_cartridge PRIVATE mrr_ares_native)
 mrr_warnings(mrr_ares)
 
@@ -60,6 +82,19 @@ foreach(tool IN ITEMS ld.lld llvm-objcopy llvm-nm)
     endif()
 endforeach()
 set(relay_source "${CMAKE_CURRENT_SOURCE_DIR}/homebrew")
+set(cartridge_progress_dir "${nes_out}/cartridge-progress")
+set(cartridge_progress_roms)
+foreach(file IN ITEMS progress.nes progress.sms progress.md progress.sfc progress-sram.gba progress-flash64.gba progress-flash128.gba)
+    list(APPEND cartridge_progress_roms "${cartridge_progress_dir}/${file}")
+endforeach()
+add_custom_command(OUTPUT ${cartridge_progress_roms}
+    COMMAND "${Python3_EXECUTABLE}" "${relay_source}/build_cartridge_progress.py"
+        --sdk "${MRR_ARES_SDK}" --llvm "${relay_llvm}" --out "${cartridge_progress_dir}"
+    DEPENDS homebrew/build_cartridge_progress.py homebrew/cartridge-progress/nes.s homebrew/cartridge-progress/sms.asm
+        homebrew/cartridge-progress/md.asm homebrew/cartridge-progress/gba.S homebrew/cartridge-progress/gba.c
+        homebrew/cartridge-progress/gba.ld homebrew/nes-demo/nrom.cfg homebrew/cartridge-progress/snes.asm homebrew/snes-demo/lorom.cfg
+    VERBATIM)
+add_custom_target(mrr_cartridge_progress_roms DEPENDS ${cartridge_progress_roms})
 function(mrr_relay_rom core file digest)
     set(artifact "${nes_out}/${file}")
     set(code "${relay_source}/${core}-demo/demo.asm")
@@ -95,6 +130,14 @@ add_custom_target(mrr_relay_homebrew DEPENDS ${relay_roms})
 
 set(MRR_N64_ZIG "" CACHE FILEPATH "Pinned Zig 0.14.1 executable for original N64 MIPS homebrew")
 if(MRR_N64_ZIG)
+    set(n64_controller_dir "${nes_out}/n64-controllers")
+    set(n64_controller_rom "${n64_controller_dir}/ModernRetro3dRendererN64Demo.z64")
+    add_custom_command(OUTPUT "${n64_controller_rom}"
+        COMMAND "${Python3_EXECUTABLE}" "${relay_source}/build_n64_demo.py" --zig "${MRR_N64_ZIG}"
+            --objcopy "${relay_llvm}/llvm-objcopy.exe" --lld "${relay_llvm}/ld.lld.exe" --out "${n64_controller_dir}" --controllers
+        DEPENDS homebrew/build_n64_demo.py homebrew/n64-demo/demo.c homebrew/n64-demo/start.S homebrew/n64-demo/cartridge.ld
+        VERBATIM)
+    add_custom_target(mrr_n64_controller_rom DEPENDS "${n64_controller_rom}")
     set(n64_profile "${CMAKE_CURRENT_SOURCE_DIR}/profiles/games/n64-demo.json")
     set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${n64_profile}")
     file(READ "${n64_profile}" n64_game_json)
@@ -119,6 +162,33 @@ if(MRR_N64_ZIG)
         DEPENDS "${relay_source}/build_ps1_demo.py" "${relay_source}/ps1-demo/demo.c" "${relay_source}/ps1-demo/hardware.h"
             "${relay_source}/ps1-demo/graphics.h" "${relay_source}/ps1-demo/start.S" "${relay_source}/ps1-demo/executable.ld" "${ps1_profile}" VERBATIM)
     add_custom_target(mrr_ps1_homebrew DEPENDS "${ps1_rom}")
+    set(ps1_progress_rom "${nes_out}/ps1-progress/OriginalCardProgress.exe")
+    add_custom_command(OUTPUT "${ps1_progress_rom}"
+        COMMAND "${Python3_EXECUTABLE}" "${relay_source}/build_ps1_progress.py" --zig "${MRR_N64_ZIG}"
+            --objcopy "${relay_llvm}/llvm-objcopy.exe" --lld "${relay_llvm}/ld.lld.exe"
+            --out "${nes_out}/ps1-progress"
+        DEPENDS homebrew/build_ps1_progress.py homebrew/ps1-progress/progress.c
+            homebrew/ps1-demo/start.S homebrew/ps1-demo/executable.ld VERBATIM)
+    add_custom_target(mrr_ps1_progress_rom DEPENDS "${ps1_progress_rom}")
+    set(ps1_progress_port2_rom "${nes_out}/ps1-progress-port2/OriginalCardProgress.exe")
+    add_custom_command(OUTPUT "${ps1_progress_port2_rom}"
+        COMMAND "${Python3_EXECUTABLE}" "${relay_source}/build_ps1_progress.py" --zig "${MRR_N64_ZIG}"
+            --objcopy "${relay_llvm}/llvm-objcopy.exe" --lld "${relay_llvm}/ld.lld.exe"
+            --card-port 1 --out "${nes_out}/ps1-progress-port2"
+        DEPENDS homebrew/build_ps1_progress.py homebrew/ps1-progress/progress.c
+            homebrew/ps1-demo/start.S homebrew/ps1-demo/executable.ld VERBATIM)
+    add_custom_target(mrr_ps1_progress_port2_rom DEPENDS "${ps1_progress_port2_rom}")
+    set(ps1_disc_dir "${nes_out}/ps1-discs")
+    set(ps1_disc_cue1 "${ps1_disc_dir}/original-disc-1.cue")
+    set(ps1_disc_cue2 "${ps1_disc_dir}/original-disc-2.cue")
+    add_custom_command(OUTPUT "${ps1_disc_cue1}" "${ps1_disc_cue2}"
+        "${ps1_disc_dir}/original-disc-1.bin" "${ps1_disc_dir}/original-disc-2.bin"
+        "${ps1_disc_dir}/OriginalDiscProgress.exe"
+        COMMAND "${Python3_EXECUTABLE}" "${relay_source}/build_ps1_discs.py" --zig "${MRR_N64_ZIG}"
+            --objcopy "${relay_llvm}/llvm-objcopy.exe" --lld "${relay_llvm}/ld.lld.exe" --out "${ps1_disc_dir}"
+        DEPENDS homebrew/build_ps1_discs.py homebrew/ps1-disc/disc.c homebrew/ps1-progress/progress.c
+            homebrew/ps1-demo/start.S homebrew/ps1-demo/executable.ld VERBATIM)
+    add_custom_target(mrr_ps1_disc_homebrew DEPENDS "${ps1_disc_cue1}" "${ps1_disc_cue2}")
 endif()
 
 function(mrr_copy_ares target)

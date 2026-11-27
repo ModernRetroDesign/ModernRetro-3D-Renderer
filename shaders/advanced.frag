@@ -6,11 +6,12 @@ layout(location=0) in vec3 world;
 layout(location=1) in vec3 surfaceNormal;
 layout(location=2) in vec2 texcoord;
 layout(location=3) in vec3 vertexColor;
+layout(location=4) flat in uint drawIndex;
 layout(location=0) out vec4 pixel;
 layout(location=1) out vec4 normalRoughness;
 const float pi=3.14159265359;
 void main() {
-    DrawData d=draws[int(push.config.x)];
+    DrawData d=draws[drawIndex];
     vec2 uv=texcoord;
     if(d.options.w==1) {
         vec2 halfPixel=.5/vec2(textureSize(maps[0],0));
@@ -39,6 +40,11 @@ void main() {
     vec3 orm=(flags&2)!=0 ? texture(maps[2],uv).rgb : vec3(1);
     float metallic=clamp(d.surface.x*orm.b,0,1),roughness=clamp(d.surface.y*orm.g,.045,1);
     float ao=orm.r*d.surface.z;
+    if(frame.environment.x>0 && d.optics.w>0) {base*=mix(1,.62,d.optics.w);roughness=mix(roughness,.09,d.optics.w);}
+    if(frame.environment.x>0 && d.animation.w>0) {
+        float snow=frame.weather.w*smoothstep(.3,.9,N.y);
+        base=mix(base,vec3(.8,.85,.9),snow);roughness=mix(roughness,.95,snow);
+    }
     vec3 V=normalize(frame.eye.xyz-world),F0=mix(vec3(.04),base,metallic);
     vec3 color=base*frame.ambient.rgb*ao;
     float influence=0;
@@ -79,12 +85,18 @@ void main() {
             influence+=attenuation*noL*shadow;
         }
         vec3 F=F0+(1-F0)*pow(1-max(dot(N,V),0),5);
-        color+=environment(reflect(-V,N),roughness)*F*(1-roughness*.65)*ao*frame.settings.z;
+        float reflection=frame.environment.x>0 && d.environment.x>0?d.optics.y:1;
+        color+=environment(reflect(-V,N),roughness)*F*(1-roughness*.65)*ao*frame.settings.z*reflection;
     }
     color+=d.emissiveColor.rgb*((flags&4)!=0 ? texture(maps[3],uv).rgb : vec3(1))*d.surface.w;
     float distanceToEye=length(world-frame.eye.xyz);
     float fog=1-exp(-pow(max(0,distanceToEye-frame.fog.y)*frame.fog.x,2));
     if(d.style.y>0) color=mix(color,frame.fogColor.rgb,clamp(fog,0,1));
+    if(frame.environment.x>0) {
+        float heightFog=1-exp(-distanceToEye*frame.effects.z*exp(-max(0,world.y-frame.effects.w)*.5));
+        if(d.style.y>0)color=mix(color,frame.fogColor.rgb,clamp(heightFog,0,1));
+        color+=frame.weather.y*base;
+    }
     int debug=int(frame.settings.w);
     if(debug==1) color=N*.5+.5;
     if(debug==2) color=vec3(roughness);
@@ -96,4 +108,9 @@ void main() {
     if(debug==8) color=vec3(max(max(color.r,color.g),color.b)/4);
     pixel=vec4(color,sampleColor.a);
     normalRoughness=vec4(N*.5+.5,roughness);
+    if(frame.environment.x>0 && d.animation.y>0) {
+        vec3 n=N/(abs(N.x)+abs(N.y)+abs(N.z));
+        vec2 oct=n.z>=0?n.xy:(1-abs(n.yx))*mix(vec2(-1),vec2(1),greaterThanEqual(n.xy,vec2(0)));
+        normalRoughness=vec4(oct,gl_FragCoord.z,-(d.environment.x==1 && d.animation.z>0?1:2)-d.optics.x);
+    }
 }

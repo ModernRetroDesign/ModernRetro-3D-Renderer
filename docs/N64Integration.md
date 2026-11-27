@@ -2,7 +2,7 @@
 
 Milestone 9 runs the original `ModernRetro3dRendererN64Demo.z64` through the pinned ares v148 VR4300, RSP, RDP, VI, SI and controller implementations. The ROM owns movement, gravity, solid collision, jumping, enemy patrols, damage, melee, pickup, death and respawn. The application supplies input and presents copied observations.
 
-The supported boot scope is the project's 128 KiB, big-endian `.z64` direct-boot family with the `MRRN64` marker. This adapter supplies an original 0x7c0-byte PIF reset program. It copies cartridge payload into physical RDRAM at 0x10000 and enters KSEG0 at 0x80010000. It is not Nintendo's IPL/PIF firmware, does not emulate stock IPL3 authentication, and does not establish commercial-ROM or physical-console boot compatibility. Unknown families and byte-swapped formats are rejected before unloading the active cartridge.
+The original demo boot scope is the project's 128 KiB, big-endian `.z64` direct-boot family with the `MRRN64` marker. For this family the adapter supplies its original 0x7c0-byte PIF reset program, which copies the payload into physical RDRAM at 0x10000 and enters KSEG0 at 0x80010000. Retail cartridges instead use [normal regional PIF boot and pinned MIA media analysis](N64RetailLoading.md), including `.v64`/`.n64` normalization. The demo bootstrap is never used to bypass retail boot.
 
 ## Ownership and synchronization
 

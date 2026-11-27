@@ -1,4 +1,10 @@
 #include "VulkanRenderer.hpp"
+#include "UICompositor.hpp"
+#include "../application/ApplicationUi.hpp"
+#include "RendererBuild.hpp"
+#include <ModernRetro3dRenderer/ArtDirection.hpp>
+#include <ModernRetro3dRenderer/SceneCapture.hpp>
+#include <ModernRetro3dRenderer/Startup.hpp>
 
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_vulkan.h>
@@ -7,11 +13,55 @@
 #include <imgui.h>
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <cstring>
 #include <stdexcept>
 
 namespace mrr {
+std::shared_ptr<const scene_capture::Texture> VulkanRenderer::captureTexture(TextureId id) const {
+    const auto it = textures_.find(id);
+    if(it==textures_.end() || !it->second.capture)return {};
+    const auto& texture=it->second;
+    if(texture.pending.empty())return texture.capture;
+    // The existing streaming buffer owns the latest accepted update. Copy only
+    // on capture, not on every native frame; published snapshots stay immutable.
+    auto copy=std::make_shared<scene_capture::Texture>();
+    copy->linearData=texture.capture->linearData;
+    copy->image={texture.size.width,texture.size.height,std::vector<std::uint8_t>(texture.pending.size())};
+    std::memcpy(copy->image.rgba.data(),texture.pending.data(),texture.pending.size());
+    return copy;
+}
+std::shared_ptr<const MeshData> VulkanRenderer::captureMesh(MeshId id) const {
+    const auto it = meshes_.find(id);
+    if (it == meshes_.end()) return {};
+    const auto& gpu = it->second;
+    auto data = std::make_shared<MeshData>();
+    data->vertices.resize(std::size_t(gpu.indexOffset) / sizeof(MeshVertex));
+    data->indices.resize(gpu.indexCount);
+    std::memcpy(data->vertices.data(), gpu.data->mapped, std::size_t(gpu.indexOffset));
+    std::memcpy(data->indices.data(), static_cast<const char*>(gpu.data->mapped) + gpu.indexOffset,
+                data->indices.size() * sizeof(std::uint16_t));
+    return data;
+}
+RenderScene VulkanRenderer::presentationSnapshot(const RenderScene& input) const {
+    auto s = input;
+    art::applyPresentation(s);
+    if (!s.fixedPresentationSettings) {
+        if (graphicsOverride_ == 1) s.graphics = userGraphics_;
+        if (graphicsOverride_ == 2) s.graphics.enabled = false;
+        if (overrideLights_) s.lights = userLights_;
+        if (displayOverride_) s.display = userDisplay_;
+    }
+    if (!s.graphics.enabled && std::ranges::any_of(s.meshes, [](const auto& m){ return m.visible&&(bool(m.skin) || m.local.has_value()); })) {
+        s.graphics = graphicsPreset(Quality::low);
+        s.graphics.enabled = true;
+        s.graphics.toneMap = ToneMap::none;
+        s.graphics.ambient = {.35F,.35F,.35F};
+    }
+    s.fixedPresentationSettings = true;
+    return s;
+}
 namespace {
 
 constexpr const char* validationLayer = "VK_LAYER_KHRONOS_validation";
@@ -25,34 +75,43 @@ void imguiResult(VkResult result) { vkCheck(result, "Dear ImGui Vulkan backend")
 
 }  // namespace
 
+VulkanRenderer::VulkanRenderer(SDL_Window& window,RendererOptions options):window_(window),options_(std::move(options)){
+    if(options_.loadOutputPreferences)loadOutputPreferences();validateOutput(options_.output);pendingOutput_=options_.output;
+}
+
 void vkCheck(VkResult result, const char* operation) {
     if (result != VK_SUCCESS) {
         throw std::runtime_error(std::string(operation) + " failed (VkResult " + std::to_string(result) + ")");
     }
 }
 
-std::unique_ptr<IRenderer> makeVulkanRenderer(SDL_Window& window) {
-    auto renderer = std::make_unique<VulkanRenderer>(window);
+std::unique_ptr<IRenderer> makeVulkanRenderer(SDL_Window& window,RendererOptions options) {
+    auto renderer = std::make_unique<VulkanRenderer>(window,std::move(options));
     renderer->initialize();
     return renderer;
 }
 
 void VulkanRenderer::initialize() {
-    createInstance();
+    startup::Scope initialization("renderer initialization");
+    {startup::Scope phase("Vulkan instance creation");createInstance();}
+    {startup::Scope phase("Vulkan surface creation");
     if (!SDL_Vulkan_CreateSurface(&window_, instance_, nullptr, &surface_)) {
         throw std::runtime_error(std::string("SDL could not create a Vulkan surface: ") + SDL_GetError());
-    }
-    selectDevice();
-    createDevice();
-    VkPipelineCacheCreateInfo cache{VK_STRUCTURE_TYPE_PIPELINE_CACHE_CREATE_INFO};
-    vkCheck(vkCreatePipelineCache(device_,&cache,nullptr,&pipelineCache_),"Creating shared pipeline cache");
+    }}
+    {startup::Scope phase("physical device selection");selectDevice();}
+    {startup::Scope phase("logical device creation");createDevice();}
+    prepareShaderSnapshot();initializePipelineCache();
+    {startup::Scope phase("pipeline and renderer geometry initialization");
     renderPass_ = createRenderPass(VK_IMAGE_LAYOUT_PRESENT_SRC_KHR);
     createSpriteResources();
     createPipeline();
     createSpritePipelines();
     createGeometry();
-    if (!rebuildSwapchain()) { throw std::runtime_error("The initial window has no drawable area"); }
-    createOverlay();
+    }
+    {startup::Scope phase("swapchain initialization");
+    if (!rebuildSwapchain()) { throw std::runtime_error("The initial window has no drawable area"); }}
+    {startup::Scope phase("editor UI initialization");createOverlay();}
+    {startup::Scope phase("built-in renderer assets");
     whiteTexture_ = uploadSpriteTexture({1, 1, {255, 255, 255, 255}});
     RgbaImage contact{32,32,std::vector<std::uint8_t>(32*32*4)};
     for (unsigned y=0;y<32;++y) {
@@ -64,11 +123,21 @@ void VulkanRenderer::initialize() {
         }
     }
     contactTexture_=uploadSpriteTexture(contact);
-    if (capabilities_.hdr && capabilities_.sampledDepth) { createAdvanced(); }
+    }
+    if (capabilities_.hdr && capabilities_.sampledDepth) {
+        startup::Scope phase("advanced pipeline initialization");createAdvanced();
+    }
 }
 
 VulkanRenderer::~VulkanRenderer() {
     if (device_) { vkDeviceWaitIdle(device_); }
+    finishRecordingFrames();
+    if(recordingOwned_){recordingOwned_->stop();recordingOwned_->wait();recordingOwned_.reset();}
+    for(auto &slot:recordingReadbacks_)slot.buffer.reset();
+    savePipelineCache();
+    interface_.reset();
+    applicationUi_.reset();
+    if (device_) { destroyDisplay(); }
     if (device_) { destroyAdvanced(); }
     if (device_) { destroySpriteResources(); }
     if (overlayVulkan_) { ImGui_ImplVulkan_Shutdown(); }
@@ -88,6 +157,7 @@ VulkanRenderer::~VulkanRenderer() {
         vkDestroyPipelineLayout(device_, pipelineLayout_, nullptr);
         vkDestroyPipelineCache(device_,pipelineCache_,nullptr);
         vkDestroyRenderPass(device_, renderPass_, nullptr);
+        vkDestroyRenderPass(device_, overlayLoadPass_, nullptr);
         vkDestroyDevice(device_, nullptr);
     }
     if (surface_) { SDL_Vulkan_DestroySurface(instance_, surface_, nullptr); }
@@ -114,9 +184,20 @@ void VulkanRenderer::createInstance() {
     const auto* required = SDL_Vulkan_GetInstanceExtensions(&count);
     if (!required) { throw std::runtime_error(std::string("Vulkan extensions: ") + SDL_GetError()); }
     std::vector<const char*> extensions(required, required + count);
+    vkCheck(vkEnumerateInstanceExtensionProperties(nullptr,&count,nullptr),"Enumerating display color-space extension");
+    std::vector<VkExtensionProperties> displayExtensions(count);
+    vkCheck(vkEnumerateInstanceExtensionProperties(nullptr,&count,displayExtensions.data()),"Reading display color-space extension");
+    displayExtensions.resize(count);
+    displayOutput_.colorSpaceExtension=supportsExtension(displayExtensions,VK_EXT_SWAPCHAIN_COLOR_SPACE_EXTENSION_NAME);
+    if(displayOutput_.colorSpaceExtension)extensions.push_back(VK_EXT_SWAPCHAIN_COLOR_SPACE_EXTENSION_NAME);
     VkDebugUtilsMessengerCreateInfoEXT debug{};
     debug.sType = VK_STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT;
 #ifdef MRR_DEBUG_BUILD
+    constexpr bool debugValidation=true;
+#else
+    constexpr bool debugValidation=false;
+#endif
+    if(debugValidation||options_.requestValidation) {
     vkCheck(vkEnumerateInstanceLayerProperties(&count, nullptr), "Enumerating Vulkan layers");
     std::vector<VkLayerProperties> layers(count);
     vkCheck(vkEnumerateInstanceLayerProperties(&count, layers.data()), "Reading Vulkan layers");
@@ -139,7 +220,7 @@ void VulkanRenderer::createInstance() {
             debug.pUserData = this;
         }
     }
-#endif
+    }
     VkApplicationInfo application{};
     application.sType = VK_STRUCTURE_TYPE_APPLICATION_INFO;
     application.pApplicationName = "ModernRetro3dRenderer";
@@ -206,6 +287,13 @@ void VulkanRenderer::selectDevice() {
             });
             if (found != formats.end()) { color.format = preferred; break; }
         }
+        if(options_.output.mode==DisplayOutput::scRgb&&displayOutput_.colorSpaceExtension) {
+            const auto display=SDL_GetDisplayForWindow(&window_);const auto props=display?SDL_GetDisplayProperties(display):0;
+            if(props&&SDL_GetBooleanProperty(props,SDL_PROP_DISPLAY_HDR_ENABLED_BOOLEAN,false)) {
+                const auto found=std::ranges::find_if(formats,[](const auto &f){return f.format==VK_FORMAT_R16G16B16A16_SFLOAT&&f.colorSpace==VK_COLOR_SPACE_EXTENDED_SRGB_LINEAR_EXT;});
+                if(found!=formats.end())color=*found;
+            }
+        }
         if (color.format == VK_FORMAT_UNDEFINED) { continue; }
 
         VkFormat depth = VK_FORMAT_UNDEFINED;
@@ -229,6 +317,7 @@ void VulkanRenderer::selectDevice() {
         bestScore = score;
     }
     if (!physical_) { throw std::runtime_error("No Vulkan GPU can render and present to this window"); }
+    observeDisplayOutput();
     vkGetPhysicalDeviceMemoryProperties(physical_, &memoryProperties_);
     VkPhysicalDeviceProperties properties{};
     vkGetPhysicalDeviceProperties(physical_, &properties);
@@ -240,6 +329,9 @@ void VulkanRenderer::selectDevice() {
     capabilities_.maxBoundDescriptorSets = properties.limits.maxBoundDescriptorSets;
     capabilities_.maxPushConstants = properties.limits.maxPushConstantsSize;
     capabilities_.timestamps = timestampBits_ != 0;
+    VkPhysicalDeviceFeatures supportedFeatures{};
+    vkGetPhysicalDeviceFeatures(physical_, &supportedFeatures);
+    capabilities_.independentBlend = supportedFeatures.independentBlend != 0;
     VkFormatProperties format{};
     vkGetPhysicalDeviceFormatProperties(physical_, VK_FORMAT_R16G16B16A16_SFLOAT, &format);
     const auto hdrFlags = VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT | VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT |
@@ -300,6 +392,9 @@ void VulkanRenderer::createDevice() {
     info.pQueueCreateInfos = &queueInfo;
     info.enabledExtensionCount = 1;
     info.ppEnabledExtensionNames = &swapchainExtension;
+    VkPhysicalDeviceFeatures enabledFeatures{};
+    enabledFeatures.independentBlend = capabilities_.independentBlend;
+    info.pEnabledFeatures = &enabledFeatures;
     vkCheck(vkCreateDevice(physical_, &info, nullptr, &device_), "Creating Vulkan device");
     volkLoadDevice(device_);
     vkGetDeviceQueue(device_, queueFamily_, 0, &queue_);
@@ -351,6 +446,20 @@ void VulkanRenderer::createOverlay() {
     ImGui::GetIO().LogFilename = nullptr;
     if (!ImGui_ImplSDL3_InitForVulkan(&window_)) { throw std::runtime_error("ImGui SDL3 initialization failed"); }
     overlaySdl_ = true;
+    applicationUi_=std::make_unique<ui::Shell>(window_,options_.applicationInterface,options_.uiPreferenceDirectory);
+    if(options_.applicationInterface) {
+        VkPhysicalDeviceProperties properties{};vkGetPhysicalDeviceProperties(physical_,&properties);
+        diagnostics::Summary summary;summary.buildSha256=renderer_build::source;
+        summary.applicationVersion=renderer_build::version;
+#ifdef MRR_DEBUG_BUILD
+        summary.configuration=diagnostics::Build::debug;
+#else
+        summary.configuration=diagnostics::Build::release;
+#endif
+        summary.gpuVendor=properties.vendorID;summary.gpuDevice=properties.deviceID;summary.vulkanApi=properties.apiVersion;
+        summary.validation=validation_;summary.stage=diagnostics::Stage::interfaceReady;
+        applicationUi_->diagnosticSummary(std::move(summary));
+    }
     ImGui_ImplVulkan_InitInfo info{};
     info.ApiVersion = VK_API_VERSION_1_0;
     info.Instance = instance_;
@@ -361,19 +470,67 @@ void VulkanRenderer::createOverlay() {
     info.RenderPass = renderPass_;
     info.MinImageCount = 2;
     info.ImageCount = std::max(2U, static_cast<std::uint32_t>(swapImages_.size()));
-    info.DescriptorPoolSize = IMGUI_IMPL_VULKAN_MINIMUM_IMAGE_SAMPLER_POOL_SIZE + 32;
+    info.DescriptorPoolSize = IMGUI_IMPL_VULKAN_MINIMUM_IMAGE_SAMPLER_POOL_SIZE + 68;
     info.CheckVkResultFn = imguiResult;
     // The backend installs its state before allocating any Vulkan resources.
     overlayVulkan_ = true;
     if (!ImGui_ImplVulkan_Init(&info)) { throw std::runtime_error("ImGui Vulkan initialization failed"); }
     if (!ImGui_ImplVulkan_CreateFontsTexture()) { throw std::runtime_error("ImGui font upload failed"); }
+    interface_=std::make_unique<UICompositor>();
 }
 
-bool VulkanRenderer::render(const RenderScene& scene, const Overlay& drawOverlay, RgbaImage* capture) {
+bool VulkanRenderer::render(const RenderScene& originalScene, const Overlay& drawOverlay, RgbaImage* capture) {
+    serviceCacheClear();
+    const auto artStart=std::chrono::steady_clock::now();
+    std::optional<RenderScene> styled;
+    if(originalScene.art){styled=originalScene;art::applyPresentation(*styled);}
+    const auto &inputScene=styled?*styled:originalScene;
+    const auto artMs=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-artStart).count();
+    const auto frameStart=std::chrono::steady_clock::now();
+    const auto elapsed=[](auto start){return std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();};
     if (resizePending_ && !rebuildSwapchain()) { return false; }
+    const auto waitStart=std::chrono::steady_clock::now();
     vkCheck(vkWaitForFences(device_, 1, &frameDone_, VK_TRUE, UINT64_MAX), "Waiting for previous frame");
+    const auto waitMs=elapsed(waitStart);
+    finishRecordingFrames(); // Existing frame fence already proves completion; no extra recording wait.
     readGpuTime();
     readAdvancedTimings();
+    if(!inputScene.pixels.width||!inputScene.pixels.height||inputScene.pixels.width>4096||inputScene.pixels.height>4096)throw std::runtime_error("Invalid logical display dimensions");
+    const auto uiStart=std::chrono::steady_clock::now();
+    UIContext uiContext;uiContext.width=extent_.width;uiContext.height=extent_.height;
+    uiContext.worldViewport=pixelViewport(inputScene.pixels,extent_.width,extent_.height);
+    const auto native=inputScene.originalFrame?inputScene.originalFrame:inputScene.sourceView;
+    if(native){uiContext.originalTexture=native->texture;uiContext.originalWidth=native->width;uiContext.originalHeight=native->height;
+        uiContext.sourceViewport=pixelViewport(PixelSettings{native->width,native->height,false,true,true},extent_.width,extent_.height);}
+    else uiContext.sourceViewport=uiContext.worldViewport;
+    uiContext.originalBehind=inputScene.sourceView&&inputScene.sourceView->mode==SourceViewMode::original;
+    if(inputScene.sourceView&&inputScene.sourceView->mode==SourceViewMode::split){
+        auto panel=pixelViewport(inputScene.pixels,extent_.width-extent_.width/2,extent_.height);panel.x+=float(extent_.width/2);
+        uiContext.worldViewport=panel;uiContext.sourceViewport=panel;uiContext.presentationViewport=panel;
+    }
+    uiContext.cinematic=inputScene.cinematic;
+    uiContext.gradedVideoPass=inputScene.cinematic&&inputScene.cinematic->texture&&textures_.contains(inputScene.cinematic->texture)&&inputScene.cinematic->artGrade&&*inputScene.cinematic->artGrade!=ColorGrade{};
+    if(uiContext.gradedVideoPass)prepareVideoGrade(*inputScene.cinematic->artGrade);
+    if(inputScene.cinematic&&inputScene.cinematic->texture){
+        const auto& cinematic=*inputScene.cinematic;
+        Viewport panel{0,0,float(extent_.width),float(extent_.height)};
+        if(cinematic.compare){panel.x=float(extent_.width/2);panel.width=float(extent_.width-extent_.width/2);}
+        uiContext.worldViewport=panel;uiContext.presentationViewport=panel;
+        // The opaque video plus its opaque bars covers the entire replacement panel.
+        // This confers no selective suppression authority over an uncovered native framebuffer.
+        if(cinematic.opacity>=1)uiContext.originalBehind=false;
+    }
+    interface_->prepare(inputScene.ui,uiContext);
+    double uiMs=elapsed(uiStart);
+    std::optional<RenderScene> nativeFallback;
+    if(interface_->fallback()&&native){nativeFallback=inputScene;nativeFallback->sourceView=*native;nativeFallback->sourceView->mode=SourceViewMode::original;}
+    const auto& scene=nativeFallback?*nativeFallback:inputScene;
+    const auto display=!scene.fixedPresentationSettings&&displayOverride_?userDisplay_:scene.display;
+    validateDisplay(display);
+    const bool crt=activeDisplay(display);
+    const bool hdr=displayOutput_.activeHdr;
+    if(crt||hdr)prepareDisplay();
+    if(crt&&hdr)prepareOutputTarget();
     const auto& pixels = scene.pixels;
     if (!pixels.width || !pixels.height || pixels.width > 4096 || pixels.height > 4096) {
         throw std::runtime_error("Invalid logical display dimensions");
@@ -392,30 +549,40 @@ bool VulkanRenderer::render(const RenderScene& scene, const Overlay& drawOverlay
             replacementPanel.x += static_cast<float>(leftWidth);
         }
     }
-    const bool offscreen = split || (!showSource && pixels.lowResolution);
-    GraphicsSettings requested = graphicsOverride_ == 1 ? userGraphics_ : scene.graphics;
-    if (graphicsOverride_ == 2) { requested.enabled = false; }
+    const bool nativeAspect=!showSource&&scene.preserveWorldAspect&&pixels.preserveAspect;
+    const bool offscreen = split || (!showSource && pixels.lowResolution) || nativeAspect;
+    GraphicsSettings requested = !scene.fixedPresentationSettings && graphicsOverride_ == 1 ? userGraphics_ : scene.graphics;
+    if (!scene.fixedPresentationSettings && graphicsOverride_ == 2) { requested.enabled = false; }
+    const bool skinned=std::ranges::any_of(scene.meshes,[](const auto &m){return m.visible&&(bool(m.skin)||m.local.has_value());});
+    if(skinned&&!requested.enabled) {
+        requested=graphicsPreset(Quality::low);requested.enabled=true;
+        requested.toneMap=ToneMap::none;requested.ambient={.35F,.35F,.35F};
+    }
     const bool modern = advanced_ && requested.enabled && (!showSource || split) &&
         constrainGraphics(requested,capabilities_).enabled;
     advancedActive_=modern;
+    if(skinned&&!modern&&(!showSource||split))throw std::runtime_error("Skeletal presentation requires the advanced Vulkan pipeline");
     if (!modern) {
         const auto frame=timings_.frame;
         timings_={};
         timings_.frame=frame;
     }
     if (offscreen && !modern) {
-        const auto target = split && !pixels.lowResolution ?
+        if(nativeAspect)replacementPanel=pixelViewport(pixels,extent_.width,extent_.height);
+        const auto target = (split||nativeAspect) && !pixels.lowResolution ?
             VkExtent2D{static_cast<unsigned>(replacementPanel.width), static_cast<unsigned>(replacementPanel.height)}
             : VkExtent2D{pixels.width, pixels.height};
         updateLowResolutionTarget(target);
     }
     if (capture) {
         if (!captureSupported_) { throw std::runtime_error("The Vulkan surface does not support GPU readback"); }
-        const auto size = static_cast<VkDeviceSize>(extent_.width) * extent_.height * 4;
+        const auto size = static_cast<VkDeviceSize>(extent_.width) * extent_.height * capturePixelBytes();
         if (!readback_ || readback_->size != size) { readback_ = makeHostBuffer(size, VK_BUFFER_USAGE_TRANSFER_DST_BIT); }
     }
     std::uint32_t imageIndex = 0;
+    const auto acquireStart=std::chrono::steady_clock::now();
     const auto acquire = vkAcquireNextImageKHR(device_, swapchain_, UINT64_MAX, imageAvailable_, {}, &imageIndex);
+    const auto acquireMs=elapsed(acquireStart);
     if (acquire == VK_ERROR_OUT_OF_DATE_KHR) { resize(); return false; }
     if (acquire == VK_SUBOPTIMAL_KHR) { resize(); }
     else { vkCheck(acquire, "Acquiring swapchain image"); }
@@ -423,20 +590,39 @@ bool VulkanRenderer::render(const RenderScene& scene, const Overlay& drawOverlay
 
     ImGui_ImplVulkan_NewFrame();
     ImGui_ImplSDL3_NewFrame();
+    applicationUi_->diagnosticDisplay(displayOutput_.activeHdr);
+    applicationUi_->frame();
     ImGui::NewFrame();
+    const auto uiBuildStart=std::chrono::steady_clock::now();
+    interface_->build(*this);
+    uiMs+=elapsed(uiBuildStart);
     if (drawOverlay) { drawOverlay(); }
+    applicationUi_->draw();
+    performance_.draw(*this);
+    recordingPanel(scene);
     ImGui::Render();
+    auto *recordingFrame=prepareRecordingFrame();
+    const bool recordingEditor=recordingIncludeEditor_;
+    if(recordingFrame&&crt&&display.policy==CrtPolicy::entirePresentation&&!recordingEditor) {
+        if(auto sink=recordingFrame->sink.lock())sink->fail("Entire-presentation CRT cannot exclude baked editor pixels; use game/HUD policy");
+        recordingFrame->pending=false;recordingFrame=nullptr;
+    }
+    if(recordingFrame&&!recordingEditor&&!overlayLoadPass_)overlayLoadPass_=createRenderPass(VK_IMAGE_LAYOUT_PRESENT_SRC_KHR,true);
     std::optional<RenderScene> modernScene;
     if (modern) {
         modernScene = scene;
         modernScene->graphics = requested;
-        if (overrideLights_) { modernScene->lights = userLights_; }
+        if (!scene.fixedPresentationSettings && overrideLights_) { modernScene->lights = userLights_; }
         const auto size = pixels.lowResolution ? VkExtent2D{pixels.width,pixels.height} :
-            split ? VkExtent2D{std::max(1U,static_cast<unsigned>(replacementPanel.width)),
-                               std::max(1U,static_cast<unsigned>(replacementPanel.height))} : extent_;
+            (split||nativeAspect) ? VkExtent2D{std::max(1U,static_cast<unsigned>((nativeAspect?pixelViewport(pixels,extent_.width,extent_.height):replacementPanel).width)),
+                               std::max(1U,static_cast<unsigned>((nativeAspect?pixelViewport(pixels,extent_.width,extent_.height):replacementPanel).height))} : extent_;
         prepareAdvanced(*modernScene,size);
     }
 
+    const auto recordStart=std::chrono::steady_clock::now();
+    timings_.submittedDraws=timings_.instances=0;
+    timings_.submittedTriangles=0;
+    timings_.spriteDraws=timings_.spriteInstances=timings_.spriteCulled=0;
     vkCheck(vkResetCommandBuffer(command_, 0), "Resetting frame command buffer");
     VkCommandBufferBeginInfo begin{};
     begin.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
@@ -449,7 +635,7 @@ bool VulkanRenderer::render(const RenderScene& scene, const Overlay& drawOverlay
     recordTextureUpdates();
     if (modern) { recordAdvanced(*modernScene); }
     else if (offscreen) { recordLowResolution(scene); }
-    beginPass(renderPass_, image.framebuffer, extent_, showSource || offscreen ? Vec3{0.004F, 0.006F, 0.01F} : scene.clearColor);
+    beginPass(crt||hdr?displayPass_:renderPass_, crt||hdr?displayFramebuffer_:image.framebuffer, extent_, showSource || offscreen ? Vec3{0.004F, 0.006F, 0.01F} : scene.clearColor);
     if (showSource) {
         const auto& video = *scene.sourceView;
         const auto texture = textures_.find(video.texture);
@@ -473,11 +659,59 @@ bool VulkanRenderer::render(const RenderScene& scene, const Overlay& drawOverlay
         if (!split) { replacementPanel = pixelViewport(pixels, extent_.width, extent_.height); }
         drawScreenImage(lowResolutionColor_.descriptors[0], pixels.width, pixels.height, replacementPanel, false);
     } else if (!showSource) { drawScene(scene, extent_, pixelViewport(pixels, extent_.width, extent_.height)); }
-    if (!(capture && scene.captureSceneOnly)) { ImGui_ImplVulkan_RenderDrawData(ImGui::GetDrawData(), command_); }
+    if(uiContext.gradedVideoPass&&!interface_->fallback())drawGradedVideo(*scene.cinematic);
+    const bool editorIncluded=!(capture && scene.captureSceneOnly);
+    const bool all=crt&&display.policy==CrtPolicy::entirePresentation;
+    const bool hudAfter=crt&&display.policy==CrtPolicy::game;
+    if(!hudAfter&&interface_->data()->CmdListsCount)ImGui_ImplVulkan_RenderDrawData(interface_->data(),command_);
+    if(all&&editorIncluded)ImGui_ImplVulkan_RenderDrawData(ImGui::GetDrawData(),command_);
+    if(crt) {
+        vkCmdEndRenderPass(command_);
+        sampleTarget(displayColor_.image);
+        beginPass(hdr?displayPass_:renderPass_,hdr?outputFramebuffer_:image.framebuffer,extent_,{});
+        const auto content=showSource?sourcePanel:pixelViewport(pixels,extent_.width,extent_.height);
+        drawDisplay(display,showSource?scene.sourceView->height:pixels.height,content);
+        if(hudAfter&&interface_->data()->CmdListsCount)ImGui_ImplVulkan_RenderDrawData(interface_->data(),command_);
+    }
+    const auto recordBarrier=[&] {
+        const VkMemoryBarrier ready{VK_STRUCTURE_TYPE_MEMORY_BARRIER,nullptr,
+            VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT|VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT|VK_ACCESS_TRANSFER_READ_BIT,
+            VK_ACCESS_COLOR_ATTACHMENT_READ_BIT|VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT|VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT};
+        vkCmdPipelineBarrier(command_,VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT|VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT|VK_PIPELINE_STAGE_TRANSFER_BIT,
+            VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT|VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT,0,1,&ready,0,nullptr,0,nullptr);
+    };
+    if(!hdr&&recordingFrame&&!recordingEditor) {
+        vkCmdEndRenderPass(command_);recordCapture(image.image,*recordingFrame->buffer,true);
+        recordBarrier();
+        beginPass(overlayLoadPass_,image.framebuffer,extent_,{});
+    }
+    auto &composition=crt?outputColor_:displayColor_;
+    const bool preHdrCopy=hdr&&recordingFrame&&!recordingEditor&&editorIncluded&&!all;
+    if(preHdrCopy) {
+        // Convert the game/HUD to the actual output format, capture it, then append
+        // editor text to the linear composition. Both remain visible in one presentation.
+        vkCmdEndRenderPass(command_);sampleTarget(composition.image);
+        beginPass(renderPass_,image.framebuffer,extent_,{});
+        drawDisplay({},pixels.height,{0,0,float(extent_.width),float(extent_.height)},composition.descriptors[1],true);
+        vkCmdEndRenderPass(command_);recordCapture(image.image,*recordingFrame->buffer);recordBarrier();
+        resumeTarget(composition.image);
+        if(!outputLoadPass_)outputLoadPass_=createRenderPass(VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL,true);
+        beginPass(outputLoadPass_,crt?outputFramebuffer_:displayFramebuffer_,extent_,{});
+    }
+    if(!all&&editorIncluded)ImGui_ImplVulkan_RenderDrawData(ImGui::GetDrawData(),command_);
     vkCmdEndRenderPass(command_);
+    if(hdr) {
+        sampleTarget(composition.image);beginPass(renderPass_,image.framebuffer,extent_,{});
+        drawDisplay({},pixels.height,{0,0,float(extent_.width),float(extent_.height)},composition.descriptors[1],true);
+        vkCmdEndRenderPass(command_);
+        if(recordingFrame&&!preHdrCopy)recordCapture(image.image,*recordingFrame->buffer);
+    } else if(recordingFrame&&recordingEditor)recordCapture(image.image,*recordingFrame->buffer);
     if (capture) { recordCapture(image.image); }
     if (timestamps_) { vkCmdWriteTimestamp(command_, VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, timestamps_, 1); }
     vkCheck(vkEndCommandBuffer(command_), "Finishing frame recording");
+    timings_.recording=elapsed(recordStart);
+    timings_.artDirection=artMs;
+    timings_.fenceWait=waitMs;timings_.acquire=acquireMs;
 
     const VkPipelineStageFlags waitStage = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
     VkSubmitInfo submit{};
@@ -490,7 +724,10 @@ bool VulkanRenderer::render(const RenderScene& scene, const Overlay& drawOverlay
     submit.signalSemaphoreCount = 1;
     submit.pSignalSemaphores = &image.rendered;
     vkCheck(vkResetFences(device_, 1, &frameDone_), "Resetting frame fence");
+    const auto submitStart=std::chrono::steady_clock::now();
     vkCheck(vkQueueSubmit(queue_, 1, &submit, frameDone_), "Submitting Vulkan frame");
+    if(!startupSubmitted_) {startup::timeline().mark("first frame submission");startupSubmitted_=true;}
+    timings_.submission=elapsed(submitStart);
     frameSubmitted_ = true;
 
     VkPresentInfoKHR present{};
@@ -500,13 +737,30 @@ bool VulkanRenderer::render(const RenderScene& scene, const Overlay& drawOverlay
     present.swapchainCount = 1;
     present.pSwapchains = &swapchain_;
     present.pImageIndices = &imageIndex;
+    const auto presentStart=std::chrono::steady_clock::now();
     const auto result = vkQueuePresentKHR(queue_, &present);
+    timings_.presentation=elapsed(presentStart);
+    interface_->timings(timings_,inputScene.ui?uiMs:0);
+    if(uiContext.gradedVideoPass&&!interface_->fallback())timings_.uiDraws+=scene.cinematic->fadeBlack>0?3:2;
     if (validationError_.load()) { throw std::runtime_error("Vulkan validation reported an error"); }
-    if (result == VK_ERROR_OUT_OF_DATE_KHR) { resize(); return false; }
+    if (result == VK_ERROR_OUT_OF_DATE_KHR) { if(recordingFrame)recordingFrame->pending=false;resize(); return false; }
     if (result == VK_SUBOPTIMAL_KHR) { resize(); }
     else { vkCheck(result, "Presenting Vulkan frame"); }
+    ++recordingPublication_;
+    if(recordingFrame){recordingFrame->presented=true;recordingFrame->time=recording::Clock::now();recordingFrame->publication=recordingPublication_;}
+    if(!startupPresented_) {
+        startup::timeline().mark("first present API return");startupPresented_=true;notePipelineCache();
+    }
     if (capture) { finishCapture(*capture); }
+    performance_.rendered(timings_,elapsed(frameStart));
     return true;
+}
+
+ResourceStatistics VulkanRenderer::resourceStatistics()const noexcept {
+    auto out=resources_;out.meshes=unsigned(meshes_.size());out.textures=unsigned(textures_.size());
+    for(auto &[id,m]:meshes_){(void)id;out.meshBytes+=m.data->size;}
+    for(auto &[id,t]:textures_){(void)id;out.textureBytes+=t.image.bytes;}
+    return out;
 }
 
 void VulkanRenderer::beginPass(VkRenderPass renderPass, VkFramebuffer framebuffer, VkExtent2D extent, Vec3 color) const {

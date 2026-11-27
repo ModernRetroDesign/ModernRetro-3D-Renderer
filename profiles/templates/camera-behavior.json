@@ -1,0 +1,43 @@
+{
+  "format": "mrr-profile-template",
+  "version": 1,
+  "id": "original-camera-behavior",
+  "kind": "camera-behavior",
+  "author": "ModernRetro3dRenderer contributors",
+  "license": "MIT",
+  "systems": [
+    "nes-ntsc",
+    "nes-pal",
+    "snes",
+    "genesis",
+    "gba",
+    "master-system",
+    "gameboy",
+    "gameboy-color",
+    "n64",
+    "ps1"
+  ],
+  "limitations": "Presentation recipe and unbound hints only. No source addresses, semantic identities, collisions or native camera ownership are transferred.",
+  "rules": [
+    {
+      "id": "reviewed-recipe",
+      "target": "camera",
+      "value": {
+        "mode": "decoded",
+        "projection": "orthographic",
+        "orthoHeight": 15,
+        "fov": 0.8
+      },
+      "capabilities": [
+        "camera"
+      ],
+      "observations": [
+        "scrolling"
+      ],
+      "verification": [
+        "Verify source applicability and original/replacement alignment for this exact game revision.",
+        "Run target-game input, transition and replacement regression scenarios."
+      ]
+    }
+  ]
+}

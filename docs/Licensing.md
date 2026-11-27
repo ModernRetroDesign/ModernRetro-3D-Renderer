@@ -1,5 +1,33 @@
 # Licensing
 
+Milestone 22 optionally links the independent FFmpeg 8.0.3 shared-LGPL decoder
+subset, pinned in `third_party/ffmpeg/identity.json`. GPL, nonfree, version-3-only,
+network, external codec, encoder and program components are disabled and actual
+runtime exports audited. Matching unmodified source/build materials and full
+LGPL-2.1-or-later terms accompany decoder-enabled releases; shared-library
+replacement/debugging is allowed. The project's MIT license and all previous
+dependency/core versions and upstream terms remain unchanged. Separate local
+FFmpeg 8.0 fixture-encoding tools are not linked or shipped. The software-license
+audit does not claim jurisdiction-specific patent clearance. See
+[presentation and distribution details](CinematicPresentation.md) and
+[FFmpeg legal guidance](https://ffmpeg.org/legal.html).
+
+## Milestone 17
+
+New workbench/analysis/template/wizard/exchange code, schemas, tests, seven address-free templates and scoped SMB scene-reference rules are original project MIT material. Existing MIT license, SPDX headers, third-party notices and the free-forever commitment for official releases remain unchanged. No new dependency or restriction on permitted third-party commercial redistribution is introduced.
+
+Community exports require explicit profile and per-asset author, license/conditions, source, attribution, redistribution and original-replacement declarations. Imports preserve these claims without treating them as local verification or an automated rights determination. Private revision snapshots use a separate non-community envelope and require no redistribution declaration. Packages automatically collect only validated profile dependencies in supported formats, never ROMs, firmware, saves or captures. Commercial observations, local drafts and evidence stay ignored and local. No content was uploaded or published. [Exchange guide](ProfileWorkbench.md) / [scope and audit](Milestone17CompletionAudit.md).
+
+## Milestone 16
+
+The optional copied-observation mapping extension, independent decoder-reference checks and experimental exact-ROM SMB coordinate rules are also original MIT project material. The coordinate pack includes no commercial pixels, textures, sprite assets, ROM or firmware bytes. It introduces no emulator or other runtime dependency.
+
+The shared association/grouping/suppression corrections, F10 diagnostics, original regression fixtures and continuity metric tool are project MIT code. The metric's pre-M16 reference policy is this project's earlier MIT analysis code, not imported emulator code. Fourteen local test manifests and twelve exact-revision compatibility records contain metadata and controller scenarios only. Commercial images, game/firmware bytes, copied textures, memory/geometry captures and local source paths remain excluded. Runtime/toolchain pins and required notices are unchanged; no new runtime dependency or license change was introduced. [Campaign and evidence](Milestone16Campaign.md).
+
+## November 20, 2026 PS1 replacement review
+
+The [candidate review](PS1CoreReview.md) retains pinned ares and the current MIT/permissive runtime distribution. MIT candidates exist, but none was qualified as a replacement. GPL alternatives require a deliberate combined-distribution and full dependency review; MIT and GPL are not categorically incompatible. No project relicensing, new runtime dependency or additional third-party source redistribution occurred.
+
 ## Milestone 13 compatibility content
 
 New compatibility source, manifests, original-fixture test harness and documentation are project MIT material. The commercial catalog contains title/platform planning metadata and proposed test rationales, with publisher references; no commercial content is included and no title is claimed tested. Default report exports omit captured game-derived observations. Unknown private content requires explicit confirmation before local capture export. The exact original-fixture allowlist cannot be bypassed by a caller's public flag. Existing emulator, renderer and toolchain notices remain required and unchanged.
@@ -43,3 +71,5 @@ No commercial assets, BIOS, proprietary SDK, mandatory ML model or cloud service
 ## Milestone 14 local content
 
 New library, batch and diagnostic code is MIT. CUE handling reuses the existing pinned ares/nall license obligations. No commercial ROM, disc, firmware, texture, model or audio was added to public fixtures or packaging. `test-results/` and `out/` remain ignored local artifact trees; a sanitized metadata projection is separate from captured observations. No network/cloud service is required.
+
+The standalone M16 Ridge selected-model profile bundles only project-authored rules and an original 16x16 orange/cyan checker RGBA image under the project MIT license. Commercial textures, models, captures, copied native observations and firmware remain private. Complete native texture pages exist only in local runtime observations and are not redistributed.

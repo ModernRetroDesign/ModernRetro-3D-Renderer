@@ -1,5 +1,6 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include <doctest/doctest.h>
+#include "AresBridge.h"
 #include "AresAdapter.hpp"
 #include <ModernRetro3dRenderer/Ps1Graphics.hpp>
 #include <ModernRetro3dRenderer/CartridgeSession.hpp>
@@ -11,6 +12,83 @@
 #include <cstring>
 
 using namespace mrr;
+namespace {
+Ps1GteObservation projectionFixture(unsigned index=0,int depth=1000,int spread=100) {
+    Ps1GteObservation g;g.instruction=(1U<<19)|48;g.sequence=index;
+    g.controlBefore[0]=4096;g.controlBefore[2]=4096;g.controlBefore[4]=4096;
+    g.controlBefore[7]=unsigned(depth);g.controlBefore[24]=160U<<16;
+    g.controlBefore[25]=120U<<16;g.controlBefore[26]=100;
+    g.controlAfter=g.controlBefore;
+    g.dataBefore[2]=unsigned(spread);g.dataBefore[4]=unsigned(spread)<<16;
+    g.dataAfter[12]=160U|(120U<<16);g.dataAfter[13]=170U|(120U<<16);g.dataAfter[14]=160U|(130U<<16);
+    return g;
+}
+SourcePrimitive projectionTriangle() {
+    SourcePrimitive p;p.kind=SourcePrimitiveKind::triangle;p.vertexCount=3;
+    p.positions[0]={160,120};p.positions[1]={170,120};p.positions[2]={160,130};return p;
+}
+}
+TEST_CASE("M16 PS1 projection association preserves causal old intervals without inventing world bindings") {
+    Ps1ProjectionAssociator association;
+    Ps1Capture first;first.serial=1;first.transforms={projectionFixture()};
+    auto evidence=association.observe(10,"original-test-A",first);
+    REQUIRE(evidence);CHECK(evidence->candidates.empty());
+    Ps1Capture second;second.serial=2;second.primitives={projectionTriangle()};
+    second.transforms={projectionFixture()}; // Future relative to this draw (transformCount=0).
+    evidence=association.observe(11,"original-test-A",second);
+    REQUIRE(evidence->ages.size()==2);REQUIRE(evidence->candidates.size()==1);
+    CHECK(evidence->ages.back().matchedVertices==0);
+    const auto& candidate=evidence->candidates.front();
+    CHECK(candidate.observationFrame==10);CHECK(candidate.age==1);
+    CHECK(candidate.transformed[1]==Vec3{100,0,1000});CHECK(candidate.maximumError==0);
+    CHECK(association.observe(11,"original-test-A",second)==evidence);
+    second.serial=3;CHECK_THROWS(association.observe(11,"original-test-A",second));
+    // A blank intervening interval is retained as blank, not a fabricated GTE packet.
+    association.clear();first.serial=1;association.observe(10,"original-test-A",first);
+    Ps1Capture blank;blank.serial=2;association.observe(11,"original-test-A",blank);
+    second.serial=3;second.transforms.clear();evidence=association.observe(12,"original-test-A",second);
+    REQUIRE(evidence->candidates.size()==1);CHECK(evidence->candidates.front().age==2);
+    CHECK(evidence->ages[1].matchedVertices==0);
+    evidence=association.observe(13,"original-test-B",second);CHECK(evidence->candidates.empty());
+    evidence=association.observe(1,"original-test-A",second);CHECK(evidence->candidates.empty());
+    first.serial=4;association.observe(2,"original-test-A",first);
+    second.serial=5;evidence=association.observe(100,"original-test-A",second);
+    CHECK(evidence->candidates.empty());CHECK(evidence->ages.size()==1);
+    first.serial=6;association.observe(101,"original-test-A",first);
+    second.serial=6;evidence=association.observe(102,"original-test-A",second);
+    CHECK(evidence->ages.empty());CHECK(evidence->candidates.empty());
+    evidence=association.observe(103,"original-test-A",second);
+    CHECK(evidence->ages.empty()); // Repeated native seal is never retimestamped.
+}
+TEST_CASE("M16 PS1 projection association rejects ambiguity, saturation and unsupported source projections") {
+    const auto evaluate=[](Ps1Capture capture) {
+        Ps1ProjectionAssociator a;capture.serial=1;return a.observe(1,"original-test",capture);
+    };
+    Ps1Capture capture;capture.primitives={projectionTriangle()};capture.primitives[0].transformCount=1;
+    capture.transforms={projectionFixture()};
+    auto evidence=evaluate(capture);REQUIRE(evidence->candidates.size()==1);
+    capture.transforms[0].controlAfter[31]=1U<<12; // Independent depth cue; projected XY/Z remain usable.
+    CHECK(evaluate(capture)->candidates.size()==1);
+    capture.transforms[0].controlAfter[31]=0;
+    capture.transforms.push_back(projectionFixture(1,2000,200));capture.primitives[0].transformCount=2;
+    evidence=evaluate(capture);CHECK(evidence->candidates.empty());CHECK(evidence->ages[0].ambiguousVertices==3);
+    capture.transforms[1]=projectionFixture(1); // Repeated identical coordinates are not conflicting geometry.
+    evidence=evaluate(capture);CHECK(evidence->candidates.size()==1);CHECK(evidence->ages[0].ambiguousVertices==0);
+    capture.transforms.resize(1);capture.primitives[0].transformCount=1;
+    for(const auto fault:{0,1,2,3}) {
+        auto invalid=capture;
+        if(fault==0)invalid.transforms[0].controlAfter[31]=1;
+        if(fault==1)invalid.transforms[0].instruction&=~(1U<<19);
+        if(fault==2)invalid.transforms[0].controlBefore[26]=0;
+        if(fault==3)invalid.transforms[0].controlBefore[7]=0;
+        CHECK(evaluate(invalid)->candidates.empty());
+    }
+    capture.transforms[0].submittedPrimitives=1;
+    CHECK(evaluate(capture)->candidates.empty()); // Operation occurred after draw0.
+    capture.transforms[0].submittedPrimitives=0;capture.dropped=10;
+    evidence=evaluate(capture);CHECK(evidence->incompleteCaptures==1);
+    capture.transforms.resize(MRR_PS1_GTE_LIMIT+1);CHECK_THROWS(evaluate(capture));
+}
 namespace {
 bool ok(const EmulatorResult<>& result){return std::holds_alternative<std::monostate>(result);}
 std::optional<FrameState> boot(AresAdapter& core,Ps1DemoDecoder& decoder){
@@ -45,8 +123,10 @@ private:AresAdapter& core_;
 };
 TEST_CASE("PS1 capture on/off preserves native memory, framebuffer, audio and input timeline"){
     struct Snapshot {std::uint64_t ram{},video{},audio{};bool operator==(const Snapshot&) const=default;};
+    struct Publication {unsigned width{},height{},boundary{};std::size_t bytes{};};
+    std::array<Publication,84> onPublication{},offPublication{};
     const auto hash=[](std::span<const std::byte> bytes){std::uint64_t value=14695981039346656037ULL;for(auto b:bytes)value=(value^std::to_integer<unsigned>(b))*1099511628211ULL;return value;};
-    const auto run=[&](bool capture){
+    const auto run=[&](bool capture,std::array<Publication,84>& publication){
         AresAdapter core;REQUIRE(ok(core.initialize()));REQUIRE(core.selectSystem("ps1"));REQUIRE(ok(core.loadRom(MRR_PS1_ROM)));
         REQUIRE(core.graphicsCapture(capture));std::vector<Snapshot> snapshots;std::vector<std::byte> ram(2097152);
         double stepMs{};
@@ -56,13 +136,23 @@ TEST_CASE("PS1 capture on/off preserves native memory, framebuffer, audio and in
             REQUIRE(ok(core.readMemory("cpu-ram",0,ram)));const auto video=core.videoFrame();REQUIRE(std::holds_alternative<VideoFrame>(video));
             const auto audio=core.audioSamples();REQUIRE(std::holds_alternative<AudioSamples>(audio));
             snapshots.push_back({hash(ram),hash(std::get<VideoFrame>(video).rgba8),hash(std::as_bytes(std::get<AudioSamples>(audio).interleaved))});
+            const auto& published=std::get<VideoFrame>(video);
+            publication[i]={published.width,published.height,unsigned(published.boundary),published.rgba8.size()};
             if(i>2&&capture){const auto observed=readPs1Capture(core);REQUIRE(observed);CHECK(observed->dropped==0);CHECK(observed->transforms.size()==81);}
         }
         if(!capture)CHECK_FALSE(readPs1Capture(core));
         std::cout<<"PS1 capture "<<(capture?"on":"off")<<" 84 native steps ms "<<stepMs<<'\n';return snapshots;
     };
-    const auto on=run(true),off=run(false);REQUIRE(on.size()==off.size());
-    for(unsigned i=0;i<on.size();++i){INFO("Native frame "<<i);CHECK(on[i]==off[i]);}
+    const auto on=run(true,onPublication),off=run(false,offPublication);REQUIRE(on.size()==off.size());
+    for(unsigned i=0;i<on.size();++i){
+        INFO("Native frame "<<i<<"; RAM on/off "<<on[i].ram<<"/"<<off[i].ram
+             <<"; video on/off "<<on[i].video<<"/"<<off[i].video
+             <<"; audio on/off "<<on[i].audio<<"/"<<off[i].audio
+             <<"; extent on/off "<<onPublication[i].width<<"x"<<onPublication[i].height<<"/"<<offPublication[i].width<<"x"<<offPublication[i].height
+             <<"; boundary on/off "<<onPublication[i].boundary<<"/"<<offPublication[i].boundary
+             <<"; bytes on/off "<<onPublication[i].bytes<<"/"<<offPublication[i].bytes);
+        CHECK(on[i]==off[i]);
+    }
 }
 TEST_CASE("Unknown PS1 executable hash keeps native video and raw screen diagnostics"){
     const auto path=std::filesystem::path(MRR_PS1_ROM).parent_path()/"unrecognized-test.exe";
@@ -148,6 +238,9 @@ TEST_CASE("PS1 texture decoding handles indexed/direct pixels, window masking an
     p.nativeState[11]=1;put(640,0,0x0201);auto eight=decodePs1Texture(vram,p);REQUIRE(eight);CHECK(eight->image.rgba[2]==255);CHECK(eight->image.rgba[5]==255);
     p.nativeState[11]=2;put(640,0,0x8000);put(641,0,0x7fff);auto direct=decodePs1Texture(vram,p);REQUIRE(direct);CHECK(direct->semiTransparent);CHECK(direct->image.rgba[3]==255);CHECK(direct->image.rgba[4]==255);
     p.nativeState[16]=0;p.nativeState[18]=1;auto window=decodePs1Texture(vram,p);REQUIRE(window);CHECK(window->image.rgba[0]==255);
+    auto full=decodePs1Texture(vram,p,true);REQUIRE(full);CHECK(full->image.width==256);CHECK(full->image.height==256);
+    CHECK(full->minimumUV==Vec2{});CHECK(full->image.rgba[0]==window->image.rgba[0]);
+    CHECK(full->image.rgba[255*4]==window->image.rgba[0]); // Same native texture-window mapping across the full page.
     p.nativeState[11]=3;CHECK_FALSE(decodePs1Texture(vram,p));CHECK_FALSE(decodePs1Texture({},p));
 }
 

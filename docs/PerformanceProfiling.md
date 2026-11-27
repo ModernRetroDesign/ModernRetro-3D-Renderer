@@ -1,5 +1,37 @@
 # Performance profiling
 
+Milestone 19 adds bounded F12 diagnostics, matched original-fixture benchmarks,
+descriptor/instance counters, CPU profile preparation and timed native stability
+scenarios. [Architecture and commands](PerformanceArchitecture.md) /
+[measured before/after results](Milestone19ImplementationReport.md). The older
+Milestone 9 numbers below remain historical measurements.
+
+## Milestone 29 measured scope
+
+The current complete Release/Debug gates pass168/168 each. The synthetic
+200-component project workload completes in98.3141/141.133seconds under the
+unchanged180-second limit; this is not a whole-game or GPU throughput benchmark.
+Its Release registry reopen is10.3883ms, peak working set21,565,440bytes and peak
+commit34,467,840bytes. Thirteen autosaves grow the owned fixture by955,747bytes,
+retaining eight recoverable generations. These component bounds do not prove
+indefinite whole-application memory stability.
+
+An actual packaged first/warm project-cache pair reaches first present API return
+at928.8666/568.4103ms. The warm load takes6.3163ms and accepts361,843bytes;
+pipeline creation reports11.8001ms for18 pipelines. OS/driver caches are
+uncontrolled and setup/preferences differ; acceptance is not a driver entry hit
+or a guaranteed speedup. OS loading and physical scanout are outside this clock.
+Separate512-sample render-call means are8.52662/8.52655ms on the observed RTX5080.
+Inactive native stages are not emulator performance results.
+
+Actual two-minute recording/size/fault evidence is in
+[M29 verification](Milestone29Verification.md). Operation-specific library
+indexing, UI edit latency, captured-scene loading/authoring, CRT, photo/readback,
+diagnostic export and shutdown timings are not all isolated yet. Whole-test
+durations include setup and independent validation and are not substituted for
+those missing measurements. The14-domain review and exact source-bound reports
+remain private under `test-results/milestone29/20261126-phase4-01/`.
+
 ## Milestone 9 measured N64 path
 
 Release measurements on the development Windows x64 machine and RTX 5080, November 18, 2026. Three independent runs of the real N64 hybrid smoke each render 80 moving frames after exercising the five presentation/debug profiles. The table contains medians of run means. UI drawing is excluded; the smoke runs unpaced. Native time includes the ares CPU/RSP/RDP and private GPU synchronization, with separately measured copies/observer costs removed. GPU timestamps cover the application renderer, not native paraLLEl-RDP work.

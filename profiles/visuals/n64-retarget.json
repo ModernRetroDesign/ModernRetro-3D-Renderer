@@ -1,0 +1,418 @@
+{
+  "type": "visual",
+  "version": 1,
+  "id": "n64-retarget",
+  "name": "N64 compatible rig retarget",
+  "game": "n64-demo",
+  "system": "n64",
+  "fallback": "original",
+  "rendering": {
+    "mode": "enhanced3d",
+    "characters": "mixed",
+    "world": "original",
+    "background": [
+      0.0094,
+      0.0094,
+      0.0094
+    ],
+    "lighting": 0.8,
+    "shadows": true
+  },
+  "camera": {
+    "mode": "decoded",
+    "projection": "perspective",
+    "fov": 0.927295218
+  },
+  "pixels": {
+    "lowResolution": false,
+    "resolution": [
+      320,
+      240
+    ],
+    "preserveAspect": true,
+    "integerScale": false
+  },
+  "assets": [
+    {
+      "id": "rig",
+      "kind": "skeletal",
+      "file": "assets/characters/robot-tall.glb"
+    },
+    {
+      "id": "weapon",
+      "kind": "mesh",
+      "file": "assets/barricade.mesh.json"
+    },
+    {
+      "id": "baked",
+      "kind": "atlas",
+      "file": "assets/characters/robot-8.json"
+    },
+    {
+      "id": "flash",
+      "kind": "mesh",
+      "file": "assets/characters/flash.mesh.json"
+    },
+    {
+      "id": "source-rig",
+      "kind": "skeletal",
+      "file": "assets/characters/robot.glb"
+    }
+  ],
+  "rules": [
+    {
+      "id": "pilot-character",
+      "scope": "game",
+      "requires": [
+        "instance"
+      ],
+      "match": {
+        "objectType": "pilot"
+      },
+      "appearance": {
+        "kind": "mesh",
+        "asset": "rig",
+        "anchor": "native-feet",
+        "scale": [
+          0.7,
+          0.7,
+          0.7
+        ],
+        "character": {
+          "rig": "rig",
+          "fallback": "idle",
+          "states": {
+            "idle": {
+              "clip": "idle",
+              "loop": true,
+              "priority": 0
+            },
+            "walk": {
+              "clip": "walk",
+              "loop": true,
+              "priority": 0
+            },
+            "run": {
+              "clip": "run",
+              "loop": true,
+              "priority": 0
+            },
+            "jump": {
+              "clip": "jump",
+              "loop": false,
+              "priority": 6
+            },
+            "fall": {
+              "clip": "fall",
+              "loop": true,
+              "priority": 6
+            },
+            "land": {
+              "clip": "land",
+              "loop": false,
+              "priority": 6
+            },
+            "attack": {
+              "clip": "attack",
+              "loop": false,
+              "priority": 4,
+              "fade": 0.04
+            },
+            "hurt": {
+              "clip": "hurt",
+              "loop": false,
+              "priority": 8
+            },
+            "death": {
+              "clip": "death",
+              "loop": false,
+              "priority": 10
+            },
+            "strike": {
+              "clip": "attack",
+              "loop": false,
+              "priority": 4,
+              "fade": 0.04
+            }
+          },
+          "root": {
+            "maximumTranslation": 0,
+            "rotation": true
+          },
+          "attachments": [
+            {
+              "asset": "weapon",
+              "joint": "hand",
+              "scale": [
+                0.12,
+                0.35,
+                0.12
+              ],
+              "translation": [
+                -0.08,
+                0,
+                0
+              ],
+              "states": [
+                "attack",
+                "strike",
+                "walk"
+              ]
+            },
+            {
+              "asset": "flash",
+              "joint": "hand",
+              "translation": [
+                0,
+                0,
+                0.15
+              ],
+              "scale": [
+                0.8,
+                0.8,
+                0.8
+              ],
+              "event": "melee",
+              "duration": 0.2
+            }
+          ],
+          "retargetSource": "source-rig",
+          "retarget": {
+            "joints": [
+              {
+                "source": "root",
+                "target": "root"
+              },
+              {
+                "source": "hips",
+                "target": "hips"
+              },
+              {
+                "source": "arm",
+                "target": "arm"
+              },
+              {
+                "source": "hand",
+                "target": "hand"
+              },
+              {
+                "source": "legL",
+                "target": "legL"
+              },
+              {
+                "source": "legR",
+                "target": "legR"
+              }
+            ],
+            "scaleByBoneLength": true
+          }
+        }
+      }
+    },
+    {
+      "id": "drone-character",
+      "scope": "game",
+      "requires": [
+        "instance"
+      ],
+      "match": {
+        "objectType": "drone"
+      },
+      "appearance": {
+        "kind": "mesh",
+        "asset": "rig",
+        "anchor": "native-feet",
+        "scale": [
+          0.7,
+          0.7,
+          0.7
+        ],
+        "character": {
+          "rig": "rig",
+          "fallback": "idle",
+          "states": {
+            "idle": {
+              "clip": "idle",
+              "loop": true,
+              "priority": 0
+            },
+            "walk": {
+              "clip": "walk",
+              "loop": true,
+              "priority": 0
+            },
+            "run": {
+              "clip": "run",
+              "loop": true,
+              "priority": 0
+            },
+            "jump": {
+              "clip": "jump",
+              "loop": false,
+              "priority": 6
+            },
+            "fall": {
+              "clip": "fall",
+              "loop": true,
+              "priority": 6
+            },
+            "land": {
+              "clip": "land",
+              "loop": false,
+              "priority": 6
+            },
+            "attack": {
+              "clip": "attack",
+              "loop": false,
+              "priority": 4,
+              "fade": 0.04
+            },
+            "hurt": {
+              "clip": "hurt",
+              "loop": false,
+              "priority": 8
+            },
+            "death": {
+              "clip": "death",
+              "loop": false,
+              "priority": 10
+            },
+            "strike": {
+              "clip": "attack",
+              "loop": false,
+              "priority": 4,
+              "fade": 0.04
+            }
+          },
+          "root": {
+            "maximumTranslation": 0,
+            "rotation": true
+          },
+          "attachments": [
+            {
+              "asset": "weapon",
+              "joint": "hand",
+              "scale": [
+                0.12,
+                0.35,
+                0.12
+              ],
+              "translation": [
+                -0.08,
+                0,
+                0
+              ],
+              "states": [
+                "attack",
+                "strike",
+                "walk"
+              ]
+            },
+            {
+              "asset": "flash",
+              "joint": "hand",
+              "translation": [
+                0,
+                0,
+                0.15
+              ],
+              "scale": [
+                0.8,
+                0.8,
+                0.8
+              ],
+              "event": "melee",
+              "duration": 0.2
+            }
+          ],
+          "retargetSource": "source-rig",
+          "retarget": {
+            "joints": [
+              {
+                "source": "root",
+                "target": "root"
+              },
+              {
+                "source": "hips",
+                "target": "hips"
+              },
+              {
+                "source": "arm",
+                "target": "arm"
+              },
+              {
+                "source": "hand",
+                "target": "hand"
+              },
+              {
+                "source": "legL",
+                "target": "legL"
+              },
+              {
+                "source": "legR",
+                "target": "legR"
+              }
+            ],
+            "scaleByBoneLength": true
+          }
+        }
+      }
+    }
+  ],
+  "graphics": {
+    "enabled": true,
+    "quality": 0,
+    "bloom": false,
+    "fog": false,
+    "ssr": false,
+    "reflections": false
+  },
+  "lights": [
+    {
+      "type": "directional",
+      "direction": [
+        -0.4,
+        -0.85,
+        -0.3
+      ],
+      "intensity": 2.5,
+      "shadow": true
+    },
+    {
+      "type": "point",
+      "position": [
+        2,
+        3,
+        2
+      ],
+      "color": [
+        0.1,
+        0.6,
+        1
+      ],
+      "intensity": 65,
+      "range": 14
+    },
+    {
+      "type": "spot",
+      "position": [
+        -3,
+        8,
+        4
+      ],
+      "direction": [
+        0.4,
+        -1,
+        -0.5
+      ],
+      "color": [
+        1,
+        0.45,
+        0.1
+      ],
+      "intensity": 140,
+      "range": 20,
+      "shadow": true
+    }
+  ]
+}

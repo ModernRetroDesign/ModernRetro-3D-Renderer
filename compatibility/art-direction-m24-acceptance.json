@@ -1,0 +1,2252 @@
+{
+  "format": "mrr-milestone-acceptance-matrix",
+  "version": 1,
+  "milestone": "24",
+  "primaryObjectiveCount": 30,
+  "coreRequirementCount": 79,
+  "criticalStepCount": 72,
+  "statuses": [
+    "IMPLEMENTED_AND_VERIFIED",
+    "IMPLEMENTED_UNVERIFIED",
+    "MISSING",
+    "UNSUPPORTED_UPSTREAM",
+    "NOT_APPLICABLE"
+  ],
+  "evidenceRecord": "compatibility\\art-direction-m24.json",
+  "requirements": [
+    {
+      "id": "S34.1",
+      "requirement": "High-resolution texture processing works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Bounded RGBA8 processing measured through 1024x1024; 4096 dimension ceiling remains memory-budget dependent."
+    },
+    {
+      "id": "S34.2",
+      "requirement": "2\u00d7 scaling works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.3",
+      "requirement": "4\u00d7 scaling works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.4",
+      "requirement": "8\u00d7 scaling works within supported limits.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.5",
+      "requirement": "Pixel-art-preserving scaling works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.6",
+      "requirement": "Smooth scaling works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.7",
+      "requirement": "Alpha is preserved.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.8",
+      "requirement": "Output dimensions are correct.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.9",
+      "requirement": "Generated textures are cached appropriately.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.10",
+      "requirement": "Normal-map generation works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.11",
+      "requirement": "Roughness-map authoring works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.12",
+      "requirement": "Metallic masks work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.13",
+      "requirement": "Height-map generation works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.14",
+      "requirement": "AO maps work through an implemented, documented method.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu"
+      ],
+      "qualification": "Authored AO or explicitly labeled local-height concavity estimate. No geometry AO recovery."
+    },
+    {
+      "id": "S34.15",
+      "requirement": "Emissive-map authoring works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.16",
+      "requirement": "Material maps integrate with Vulkan.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.17",
+      "requirement": "Unsupported source data is reported accurately.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.18",
+      "requirement": "Global style presets work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.19",
+      "requirement": "Per-scene overrides work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.20",
+      "requirement": "Per-asset overrides work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.21",
+      "requirement": "Style rules have deterministic precedence.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.22",
+      "requirement": "Style transitions work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.23",
+      "requirement": "Existing environment profiles remain compatible.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.24",
+      "requirement": "Existing visual profiles remain compatible.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.25",
+      "requirement": "Consistent palette rules work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.26",
+      "requirement": "Pixel-art filtering works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.27",
+      "requirement": "Sprite pixel scaling is preserved.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.28",
+      "requirement": "Oversized sprite bounds remain correct.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.29",
+      "requirement": "Directional sprite animations remain correct.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Original directional clips and source-clock timing; styles do not synthesize animation."
+    },
+    {
+      "id": "S34.30",
+      "requirement": "Hybrid 2D/3D retro presentation works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.31",
+      "requirement": "Scene color grading works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art",
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.32",
+      "requirement": "Color-space handling is validated.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art",
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.33",
+      "requirement": "Material color data is not incorrectly treated as linear texture data.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art",
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Base/emissive sRGB, normal/ORM/height linear; unsupported mip/compressed combinations reject explicitly."
+    },
+    {
+      "id": "S34.34",
+      "requirement": "Neutral color grading produces an expected neutral result.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art",
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Byte-identical neutral and rollback in tested Vulkan captures, including decoded movie."
+    },
+    {
+      "id": "S34.35",
+      "requirement": "Contextual grading overrides work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art",
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.36",
+      "requirement": "Texture resolution inconsistencies can be detected.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/gpu/consistencyApproveCorrectCompareRevertVerified"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.37",
+      "requirement": "Palette mismatches can be detected.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/gpu/consistencyApproveCorrectCompareRevertVerified"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.38",
+      "requirement": "Material conflicts can be reported.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/gpu/consistencyApproveCorrectCompareRevertVerified"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.39",
+      "requirement": "Findings include evidence and severity.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/gpu/consistencyApproveCorrectCompareRevertVerified"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.40",
+      "requirement": "Approved exceptions work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/gpu/consistencyApproveCorrectCompareRevertVerified"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.41",
+      "requirement": "Unknown classifications are treated safely.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/gpu/consistencyApproveCorrectCompareRevertVerified"
+      ],
+      "qualification": "Unknown remains unknown; unavailable measurements are not populated from policy."
+    },
+    {
+      "id": "S34.42",
+      "requirement": "Multiple assets can be processed.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.43",
+      "requirement": "Original files remain unchanged by default.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.44",
+      "requirement": "Output manifests are generated.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.45",
+      "requirement": "Processing configurations are recorded.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.46",
+      "requirement": "Generated files can be reused.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.47",
+      "requirement": "Invalid input fails safely.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.48",
+      "requirement": "Asset provenance is retained.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.49",
+      "requirement": "Art Direction workspace works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art",
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.50",
+      "requirement": "Texture previews work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art",
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.51",
+      "requirement": "Material previews work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art",
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.52",
+      "requirement": "Palette editing works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art",
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.53",
+      "requirement": "Style profiles can be edited.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art",
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.54",
+      "requirement": "Consistency reports can be inspected.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art",
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.55",
+      "requirement": "Before/after comparisons work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art",
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.56",
+      "requirement": "Invalid changes can be reverted.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art",
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.57",
+      "requirement": "Enhanced 2D remains functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone24/verified-release-tests.xml",
+        "test-results/milestone24/final-debug-tests.xml",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.58",
+      "requirement": "2.5D remains functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone24/verified-release-tests.xml",
+        "test-results/milestone24/final-debug-tests.xml",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.59",
+      "requirement": "3D reconstruction remains functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone24/verified-release-tests.xml",
+        "test-results/milestone24/final-debug-tests.xml",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.60",
+      "requirement": "Directional sprites remain functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone24/verified-release-tests.xml",
+        "test-results/milestone24/final-debug-tests.xml",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.61",
+      "requirement": "HUD replacement remains functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone24/verified-release-tests.xml",
+        "test-results/milestone24/final-debug-tests.xml",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.62",
+      "requirement": "Audio replacement remains functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone24/verified-release-tests.xml",
+        "test-results/milestone24/final-debug-tests.xml",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.63",
+      "requirement": "Cinematics remain functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone24/verified-release-tests.xml",
+        "test-results/milestone24/final-debug-tests.xml",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Existing owned script/media path and explicit movie-only GPU grade; no retail cinematic semantic qualification."
+    },
+    {
+      "id": "S34.64",
+      "requirement": "Environmental effects remain functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone24/verified-release-tests.xml",
+        "test-results/milestone24/final-debug-tests.xml",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.65",
+      "requirement": "Original gameplay remains emulator-authoritative.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone24/verified-release-tests.xml",
+        "test-results/milestone24/final-debug-tests.xml",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Frozen rendering comparisons on named owned/retail prefixes; no hidden-hardware-state or restored-continuation claim."
+    },
+    {
+      "id": "S34.66",
+      "requirement": "Existing emulator backends remain functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone24/verified-release-tests.xml",
+        "test-results/milestone24/final-debug-tests.xml",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.67",
+      "requirement": "N64 production save/load remains gated.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone24/verified-release-tests.xml",
+        "test-results/milestone24/final-debug-tests.xml",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Production N64 remains unavailable; no unsupported restoration used by new art tests."
+    },
+    {
+      "id": "S34.68",
+      "requirement": "PS1 production save/load remains gated.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone24/verified-release-tests.xml",
+        "test-results/milestone24/final-debug-tests.xml",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Retail/disc PS1 remains unavailable. Existing limited owned executable gate unchanged."
+    },
+    {
+      "id": "S34.69",
+      "requirement": "Previous tests pass.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone24/verified-release-tests.xml",
+        "test-results/milestone24/final-debug-tests.xml",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.70",
+      "requirement": "New tests pass.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone24/verified-release-tests.xml",
+        "test-results/milestone24/final-debug-tests.xml",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.71",
+      "requirement": "Available GPU tests pass.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone24/verified-release-tests.xml",
+        "test-results/milestone24/final-debug-tests.xml",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.72",
+      "requirement": "Vulkan validation is run where supported.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art",
+        "test-results/milestone24/verified-release-tests.xml",
+        "test-results/milestone24/final-debug-tests.xml"
+      ],
+      "qualification": "Debug Khronos validation and synchronization requested; zero reported validation errors in executed tests."
+    },
+    {
+      "id": "S34.73",
+      "requirement": "Performance is measured.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Local processing, upload, style and whole-frame GPU samples; no isolated grading speedup claimed."
+    },
+    {
+      "id": "S34.74",
+      "requirement": "Resource usage remains bounded.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Application-owned texture statistics plus explicit CPU/GPU limits; not whole-process/driver leak proof."
+    },
+    {
+      "id": "S34.75",
+      "requirement": "No emulator hardware-emulation changes are introduced.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/preservation",
+        "test-results/milestone24/verified-release-tests.xml#emulator_scope",
+        "docs/ArtDirectionLicensing.md"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.76",
+      "requirement": "Dependency licenses remain compatible.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/preservation",
+        "test-results/milestone24/verified-release-tests.xml#emulator_scope",
+        "docs/ArtDirectionLicensing.md"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.77",
+      "requirement": "Commercial content remains local.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/preservation",
+        "test-results/milestone24/verified-release-tests.xml#emulator_scope",
+        "docs/ArtDirectionLicensing.md"
+      ],
+      "qualification": "Only original procedural assets public; commercial scalar results contain no captures or private paths."
+    },
+    {
+      "id": "S34.78",
+      "requirement": "README.md is updated.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "README.md",
+        "DEVELOPMENT_STATUS.md",
+        "docs/Milestone24ImplementationReport.md"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S34.79",
+      "requirement": "DEVELOPMENT_STATUS.md reflects verified results.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "README.md",
+        "DEVELOPMENT_STATUS.md",
+        "docs/Milestone24ImplementationReport.md"
+      ],
+      "qualification": "Verified within the documented supported formats, named fixtures and local configuration."
+    },
+    {
+      "id": "S1.1",
+      "requirement": "Texture enhancement and resizing.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.2",
+      "requirement": "Pixel-art-preserving scaling.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.3",
+      "requirement": "Smooth texture resampling.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.4",
+      "requirement": "Palette extraction and management.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.5",
+      "requirement": "Color quantization.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.6",
+      "requirement": "Dithering.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.7",
+      "requirement": "Texture cleanup and sharpening.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.8",
+      "requirement": "Normal-map generation.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.9",
+      "requirement": "Roughness-map authoring and generation.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.10",
+      "requirement": "Metallic-mask authoring.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.11",
+      "requirement": "Height-map generation.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.12",
+      "requirement": "Ambient-occlusion authoring and estimation.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.13",
+      "requirement": "Emissive-map authoring.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.14",
+      "requirement": "Material-map validation.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.15",
+      "requirement": "Visual style presets.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.16",
+      "requirement": "Global and per-scene color grading.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.17",
+      "requirement": "Pixel-art consistency.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.18",
+      "requirement": "HD 2D consistency.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.19",
+      "requirement": "Modern 3D material consistency.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.20",
+      "requirement": "Asset-level style overrides.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.21",
+      "requirement": "Scene-aware style rules.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.22",
+      "requirement": "Visual consistency analysis.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/gpu/consistencyApproveCorrectCompareRevertVerified"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.23",
+      "requirement": "Batch asset processing.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.24",
+      "requirement": "Before/after comparison tools.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.25",
+      "requirement": "Profile authoring.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.26",
+      "requirement": "Non-destructive asset processing.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/preservation",
+        "test-results/milestone24/verified-release-tests.xml#emulator_scope"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.27",
+      "requirement": "Asset provenance.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.28",
+      "requirement": "Performance optimization.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.29",
+      "requirement": "Real-game testing.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S1.30",
+      "requirement": "Automated visual regressions.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone24/verified-release-tests.xml",
+        "test-results/milestone24/final-debug-tests.xml"
+      ],
+      "qualification": "Supported deterministic/local authoring and named presentation scenarios; consult corresponding S34 criteria and documented format/retail limits."
+    },
+    {
+      "id": "S35.A.1",
+      "requirement": "Load an original homebrew 2D game.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Owned native interface fixture plus existing scrolling/sprite regressions; explicit pattern-index palette if native RGB is not published."
+    },
+    {
+      "id": "S35.A.2",
+      "requirement": "Identify a source sprite.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Owned native interface fixture plus existing scrolling/sprite regressions; explicit pattern-index palette if native RGB is not published."
+    },
+    {
+      "id": "S35.A.3",
+      "requirement": "Export or reference its authorized graphics.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Owned native interface fixture plus existing scrolling/sprite regressions; explicit pattern-index palette if native RGB is not published."
+    },
+    {
+      "id": "S35.A.4",
+      "requirement": "Generate a 4\u00d7 enhanced texture.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Owned native interface fixture plus existing scrolling/sprite regressions; explicit pattern-index palette if native RGB is not published."
+    },
+    {
+      "id": "S35.A.5",
+      "requirement": "Preserve logical sprite dimensions.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Owned native interface fixture plus existing scrolling/sprite regressions; explicit pattern-index palette if native RGB is not published."
+    },
+    {
+      "id": "S35.A.6",
+      "requirement": "Verify alpha correctness.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Owned native interface fixture plus existing scrolling/sprite regressions; explicit pattern-index palette if native RGB is not published."
+    },
+    {
+      "id": "S35.A.7",
+      "requirement": "Verify sprite anchoring.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Owned native interface fixture plus existing scrolling/sprite regressions; explicit pattern-index palette if native RGB is not published."
+    },
+    {
+      "id": "S35.A.8",
+      "requirement": "Verify camera scrolling.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Owned native interface fixture plus existing scrolling/sprite regressions; explicit pattern-index palette if native RGB is not published."
+    },
+    {
+      "id": "S35.A.9",
+      "requirement": "Compare original and enhanced rendering.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Owned native interface fixture plus existing scrolling/sprite regressions; explicit pattern-index palette if native RGB is not published."
+    },
+    {
+      "id": "S35.A.10",
+      "requirement": "Confirm gameplay remains unchanged.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Owned native interface fixture plus existing scrolling/sprite regressions; explicit pattern-index palette if native RGB is not published."
+    },
+    {
+      "id": "S35.B.1",
+      "requirement": "Load a homebrew scene with oversized replacement sprites.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Existing owned oversized/directional/UI profiles; metadata and frozen source comparisons."
+    },
+    {
+      "id": "S35.B.2",
+      "requirement": "Apply a global Enhanced Pixel Art profile.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Existing owned oversized/directional/UI profiles; metadata and frozen source comparisons."
+    },
+    {
+      "id": "S35.B.3",
+      "requirement": "Apply a common palette.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Existing owned oversized/directional/UI profiles; metadata and frozen source comparisons."
+    },
+    {
+      "id": "S35.B.4",
+      "requirement": "Inspect animation frames.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Existing owned oversized/directional/UI profiles; metadata and frozen source comparisons."
+    },
+    {
+      "id": "S35.B.5",
+      "requirement": "Verify visual bounds.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Existing owned oversized/directional/UI profiles; metadata and frozen source comparisons."
+    },
+    {
+      "id": "S35.B.6",
+      "requirement": "Verify anchor stability.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Existing owned oversized/directional/UI profiles; metadata and frozen source comparisons."
+    },
+    {
+      "id": "S35.B.7",
+      "requirement": "Verify filtering.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Existing owned oversized/directional/UI profiles; metadata and frozen source comparisons."
+    },
+    {
+      "id": "S35.B.8",
+      "requirement": "Verify effects and background compatibility.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Existing owned oversized/directional/UI profiles; metadata and frozen source comparisons."
+    },
+    {
+      "id": "S35.B.9",
+      "requirement": "Confirm original hitboxes remain unchanged.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml",
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Existing owned oversized/directional/UI profiles; metadata and frozen source comparisons."
+    },
+    {
+      "id": "S35.C.1",
+      "requirement": "Load an original texture set.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Authored masks and documented candidates; actual exported/reloaded Vulkan material produces identical captured bytes."
+    },
+    {
+      "id": "S35.C.2",
+      "requirement": "Generate a normal-map candidate.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Authored masks and documented candidates; actual exported/reloaded Vulkan material produces identical captured bytes."
+    },
+    {
+      "id": "S35.C.3",
+      "requirement": "Generate a roughness-map candidate.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Authored masks and documented candidates; actual exported/reloaded Vulkan material produces identical captured bytes."
+    },
+    {
+      "id": "S35.C.4",
+      "requirement": "Author a metallic mask.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Authored masks and documented candidates; actual exported/reloaded Vulkan material produces identical captured bytes."
+    },
+    {
+      "id": "S35.C.5",
+      "requirement": "Generate or import a height map.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Authored masks and documented candidates; actual exported/reloaded Vulkan material produces identical captured bytes."
+    },
+    {
+      "id": "S35.C.6",
+      "requirement": "Load a supported AO map.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Authored masks and documented candidates; actual exported/reloaded Vulkan material produces identical captured bytes."
+    },
+    {
+      "id": "S35.C.7",
+      "requirement": "Create an emissive mask.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Authored masks and documented candidates; actual exported/reloaded Vulkan material produces identical captured bytes."
+    },
+    {
+      "id": "S35.C.8",
+      "requirement": "Apply the maps to a 3D object.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Authored masks and documented candidates; actual exported/reloaded Vulkan material produces identical captured bytes."
+    },
+    {
+      "id": "S35.C.9",
+      "requirement": "Preview under neutral lighting.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Authored masks and documented candidates; actual exported/reloaded Vulkan material produces identical captured bytes."
+    },
+    {
+      "id": "S35.C.10",
+      "requirement": "Verify channel interpretation.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Authored masks and documented candidates; actual exported/reloaded Vulkan material produces identical captured bytes."
+    },
+    {
+      "id": "S35.C.11",
+      "requirement": "Export the material configuration.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Authored masks and documented candidates; actual exported/reloaded Vulkan material produces identical captured bytes."
+    },
+    {
+      "id": "S35.C.12",
+      "requirement": "Reload it and confirm rendering consistency.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Authored masks and documented candidates; actual exported/reloaded Vulkan material produces identical captured bytes."
+    },
+    {
+      "id": "S35.D.1",
+      "requirement": "Load a verified emulator-driven game.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Seven style policies on copied observations; native Original remains separately available."
+    },
+    {
+      "id": "S35.D.2",
+      "requirement": "Apply original presentation.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Seven style policies on copied observations; native Original remains separately available."
+    },
+    {
+      "id": "S35.D.3",
+      "requirement": "Apply a Classic Pixel Art profile.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Seven style policies on copied observations; native Original remains separately available."
+    },
+    {
+      "id": "S35.D.4",
+      "requirement": "Apply an Enhanced Pixel Art profile.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Seven style policies on copied observations; native Original remains separately available."
+    },
+    {
+      "id": "S35.D.5",
+      "requirement": "Apply a compatible 3D style profile.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Seven style policies on copied observations; native Original remains separately available."
+    },
+    {
+      "id": "S35.D.6",
+      "requirement": "Verify scene materials change appropriately.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Seven style policies on copied observations; native Original remains separately available."
+    },
+    {
+      "id": "S35.D.7",
+      "requirement": "Verify UI styling.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Seven style policies on copied observations; native Original remains separately available."
+    },
+    {
+      "id": "S35.D.8",
+      "requirement": "Verify sprite and model scaling.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Seven style policies on copied observations; native Original remains separately available."
+    },
+    {
+      "id": "S35.D.9",
+      "requirement": "Return to original presentation.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Seven style policies on copied observations; native Original remains separately available."
+    },
+    {
+      "id": "S35.D.10",
+      "requirement": "Confirm gameplay state remains unchanged.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "tests/ArtSchemas.py",
+        "test-results/milestone24/verified-release-tests.xml#art_direction",
+        "compatibility\\art-direction-m24.json#/native",
+        "compatibility\\art-direction-m24.json#/native",
+        "test-results/milestone24/verified-release-tests.xml"
+      ],
+      "qualification": "Seven style policies on copied observations; native Original remains separately available."
+    },
+    {
+      "id": "S35.E.1",
+      "requirement": "Load a collection of original demonstration textures.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Per-asset immutable cache, complete output verification, one-source invalidation and preserved inputs."
+    },
+    {
+      "id": "S35.E.2",
+      "requirement": "Select an enhancement policy.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Per-asset immutable cache, complete output verification, one-source invalidation and preserved inputs."
+    },
+    {
+      "id": "S35.E.3",
+      "requirement": "Generate output assets.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Per-asset immutable cache, complete output verification, one-source invalidation and preserved inputs."
+    },
+    {
+      "id": "S35.E.4",
+      "requirement": "Generate the processing manifest.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Per-asset immutable cache, complete output verification, one-source invalidation and preserved inputs."
+    },
+    {
+      "id": "S35.E.5",
+      "requirement": "Verify hashes.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Per-asset immutable cache, complete output verification, one-source invalidation and preserved inputs."
+    },
+    {
+      "id": "S35.E.6",
+      "requirement": "Run the same job again.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Per-asset immutable cache, complete output verification, one-source invalidation and preserved inputs."
+    },
+    {
+      "id": "S35.E.7",
+      "requirement": "Confirm cached results are reused.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Per-asset immutable cache, complete output verification, one-source invalidation and preserved inputs."
+    },
+    {
+      "id": "S35.E.8",
+      "requirement": "Change one source asset.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Per-asset immutable cache, complete output verification, one-source invalidation and preserved inputs."
+    },
+    {
+      "id": "S35.E.9",
+      "requirement": "Confirm only dependent outputs are invalidated.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Per-asset immutable cache, complete output verification, one-source invalidation and preserved inputs."
+    },
+    {
+      "id": "S35.E.10",
+      "requirement": "Verify original files remain unchanged.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/benchmark"
+      ],
+      "qualification": "Per-asset immutable cache, complete output verification, one-source invalidation and preserved inputs."
+    },
+    {
+      "id": "S35.F.1",
+      "requirement": "Create a scene with intentionally mismatched assets.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/gpu/consistencyApproveCorrectCompareRevertVerified",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Actual finding approval, non-destructive palette derivative, rendered comparison and exact rollback; heuristic findings do not establish artistic truth."
+    },
+    {
+      "id": "S35.F.2",
+      "requirement": "Include inconsistent texture resolutions.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/gpu/consistencyApproveCorrectCompareRevertVerified",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Actual finding approval, non-destructive palette derivative, rendered comparison and exact rollback; heuristic findings do not establish artistic truth."
+    },
+    {
+      "id": "S35.F.3",
+      "requirement": "Include mismatched palettes.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/gpu/consistencyApproveCorrectCompareRevertVerified",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Actual finding approval, non-destructive palette derivative, rendered comparison and exact rollback; heuristic findings do not establish artistic truth."
+    },
+    {
+      "id": "S35.F.4",
+      "requirement": "Include unusual roughness values.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/gpu/consistencyApproveCorrectCompareRevertVerified",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Actual finding approval, non-destructive palette derivative, rendered comparison and exact rollback; heuristic findings do not establish artistic truth."
+    },
+    {
+      "id": "S35.F.5",
+      "requirement": "Include different filtering modes.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/gpu/consistencyApproveCorrectCompareRevertVerified",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Actual finding approval, non-destructive palette derivative, rendered comparison and exact rollback; heuristic findings do not establish artistic truth."
+    },
+    {
+      "id": "S35.F.6",
+      "requirement": "Run consistency analysis.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/gpu/consistencyApproveCorrectCompareRevertVerified",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Actual finding approval, non-destructive palette derivative, rendered comparison and exact rollback; heuristic findings do not establish artistic truth."
+    },
+    {
+      "id": "S35.F.7",
+      "requirement": "Verify findings.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/gpu/consistencyApproveCorrectCompareRevertVerified",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Actual finding approval, non-destructive palette derivative, rendered comparison and exact rollback; heuristic findings do not establish artistic truth."
+    },
+    {
+      "id": "S35.F.8",
+      "requirement": "Mark one mismatch intentional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/gpu/consistencyApproveCorrectCompareRevertVerified",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Actual finding approval, non-destructive palette derivative, rendered comparison and exact rollback; heuristic findings do not establish artistic truth."
+    },
+    {
+      "id": "S35.F.9",
+      "requirement": "Verify the approved exception is respected.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/gpu/consistencyApproveCorrectCompareRevertVerified",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Actual finding approval, non-destructive palette derivative, rendered comparison and exact rollback; heuristic findings do not establish artistic truth."
+    },
+    {
+      "id": "S35.F.10",
+      "requirement": "Apply a non-destructive correction.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/gpu/consistencyApproveCorrectCompareRevertVerified",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Actual finding approval, non-destructive palette derivative, rendered comparison and exact rollback; heuristic findings do not establish artistic truth."
+    },
+    {
+      "id": "S35.F.11",
+      "requirement": "Compare before/after rendering.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/ArtDirection.cpp",
+        "compatibility\\art-direction-m24.json#/gpu/consistencyApproveCorrectCompareRevertVerified",
+        "compatibility\\art-direction-m24.json#/gpu",
+        "test-results/milestone24/final-debug-tests.xml#vulkan_art"
+      ],
+      "qualification": "Actual finding approval, non-destructive palette derivative, rendered comparison and exact rollback; heuristic findings do not establish artistic truth."
+    },
+    {
+      "id": "S35.G.1",
+      "requirement": "Load an existing supported game normally.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/retail",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Ridge Racer existing selected title-model/checker mapping only; other retail mappings stay unavailable. Fresh boot and ordinary recorded inputs, zero state operations."
+    },
+    {
+      "id": "S35.G.2",
+      "requirement": "Verify original execution.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/retail",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Ridge Racer existing selected title-model/checker mapping only; other retail mappings stay unavailable. Fresh boot and ordinary recorded inputs, zero state operations."
+    },
+    {
+      "id": "S35.G.3",
+      "requirement": "Apply a compatible visual profile.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/retail",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Ridge Racer existing selected title-model/checker mapping only; other retail mappings stay unavailable. Fresh boot and ordinary recorded inputs, zero state operations."
+    },
+    {
+      "id": "S35.G.4",
+      "requirement": "Enhance an identified texture.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/retail",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Ridge Racer existing selected title-model/checker mapping only; other retail mappings stay unavailable. Fresh boot and ordinary recorded inputs, zero state operations."
+    },
+    {
+      "id": "S35.G.5",
+      "requirement": "Verify replacement mapping.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/retail",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Ridge Racer existing selected title-model/checker mapping only; other retail mappings stay unavailable. Fresh boot and ordinary recorded inputs, zero state operations."
+    },
+    {
+      "id": "S35.G.6",
+      "requirement": "Verify scene reconstruction.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/retail",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Ridge Racer existing selected title-model/checker mapping only; other retail mappings stay unavailable. Fresh boot and ordinary recorded inputs, zero state operations."
+    },
+    {
+      "id": "S35.G.7",
+      "requirement": "Compare rendered presentation.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/retail",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Ridge Racer existing selected title-model/checker mapping only; other retail mappings stay unavailable. Fresh boot and ordinary recorded inputs, zero state operations."
+    },
+    {
+      "id": "S35.G.8",
+      "requirement": "Measure performance.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/retail",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Ridge Racer existing selected title-model/checker mapping only; other retail mappings stay unavailable. Fresh boot and ordinary recorded inputs, zero state operations."
+    },
+    {
+      "id": "S35.G.9",
+      "requirement": "Confirm production save/load remains disabled.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/retail",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Ridge Racer existing selected title-model/checker mapping only; other retail mappings stay unavailable. Fresh boot and ordinary recorded inputs, zero state operations."
+    },
+    {
+      "id": "S35.G.10",
+      "requirement": "Record results without using unsupported state restoration.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility\\art-direction-m24.json#/retail",
+        "compatibility\\art-direction-m24.json#/native"
+      ],
+      "qualification": "Ridge Racer existing selected title-model/checker mapping only; other retail mappings stay unavailable. Fresh boot and ordinary recorded inputs, zero state operations."
+    },
+    {
+      "id": "OPTIONAL.1",
+      "requirement": "Optional model-based enhancement",
+      "status": "NOT_APPLICABLE",
+      "evidence": [
+        "docs/TextureEnhancement.md",
+        "docs/MaterialCandidates.md",
+        "docs/ArtDirection.md",
+        "docs/SaveStateCapabilityMatrix.md"
+      ],
+      "qualification": "No model is added; deterministic interpolation does not recover missing artwork."
+    },
+    {
+      "id": "OPTIONAL.2",
+      "requirement": "Optional LUT grading",
+      "status": "NOT_APPLICABLE",
+      "evidence": [
+        "docs/TextureEnhancement.md",
+        "docs/MaterialCandidates.md",
+        "docs/ArtDirection.md",
+        "docs/SaveStateCapabilityMatrix.md"
+      ],
+      "qualification": "No LUT format is implemented or advertised; parametric grading is verified."
+    },
+    {
+      "id": "OPTIONAL.3",
+      "requirement": "Optional geometry-derived AO",
+      "status": "NOT_APPLICABLE",
+      "evidence": [
+        "docs/TextureEnhancement.md",
+        "docs/MaterialCandidates.md",
+        "docs/ArtDirection.md",
+        "docs/SaveStateCapabilityMatrix.md"
+      ],
+      "qualification": "Actual-geometry AO authoring is not added; supported authored/local-height AO is verified."
+    },
+    {
+      "id": "OPTIONAL.4",
+      "requirement": "Compressed/floating-point image decoding",
+      "status": "NOT_APPLICABLE",
+      "evidence": [
+        "docs/TextureEnhancement.md",
+        "docs/MaterialCandidates.md",
+        "docs/ArtDirection.md",
+        "docs/SaveStateCapabilityMatrix.md"
+      ],
+      "qualification": "Unsupported sources reject; no decoder is advertised."
+    },
+    {
+      "id": "OPTIONAL.5",
+      "requirement": "Arbitrary atlas repacking / font processing",
+      "status": "NOT_APPLICABLE",
+      "evidence": [
+        "docs/TextureEnhancement.md",
+        "docs/MaterialCandidates.md",
+        "docs/ArtDirection.md",
+        "docs/SaveStateCapabilityMatrix.md"
+      ],
+      "qualification": "Explicitly unsupported; existing frame layout and readable fonts are preserved."
+    },
+    {
+      "id": "OPTIONAL.6",
+      "requirement": "Production N64/retail PS1 native restoration",
+      "status": "UNSUPPORTED_UPSTREAM",
+      "evidence": [
+        "docs/TextureEnhancement.md",
+        "docs/MaterialCandidates.md",
+        "docs/ArtDirection.md",
+        "docs/SaveStateCapabilityMatrix.md"
+      ],
+      "qualification": "Existing M23.7 unqualified-continuation gates preserved; this milestone makes no restoration attempt."
+    },
+    {
+      "id": "OPTIONAL.7",
+      "requirement": "Automatic retail world/character classification",
+      "status": "NOT_APPLICABLE",
+      "evidence": [
+        "docs/TextureEnhancement.md",
+        "docs/MaterialCandidates.md",
+        "docs/ArtDirection.md",
+        "docs/SaveStateCapabilityMatrix.md"
+      ],
+      "qualification": "Existing verified mappings only; seven retail prefixes retain original fallback for unavailable enhanced mapping."
+    },
+    {
+      "id": "OPTIONAL.8",
+      "requirement": "Local freehand map painting",
+      "status": "NOT_APPLICABLE",
+      "evidence": [
+        "docs/TextureEnhancement.md",
+        "docs/MaterialCandidates.md",
+        "docs/ArtDirection.md",
+        "docs/SaveStateCapabilityMatrix.md"
+      ],
+      "qualification": "Parameter/mask authoring is implemented; optional painting is not added."
+    },
+    {
+      "id": "OPTIONAL.9",
+      "requirement": "xBR or affine hardware effects",
+      "status": "NOT_APPLICABLE",
+      "evidence": [
+        "docs/TextureEnhancement.md",
+        "docs/MaterialCandidates.md",
+        "docs/ArtDirection.md",
+        "docs/SaveStateCapabilityMatrix.md"
+      ],
+      "qualification": "Independent Scale2x only; no unimplemented algorithm/effect is claimed."
+    }
+  ],
+  "completionScope": "Mandatory supported art/presentation capabilities and critical local fixtures. Conditional formats/effects are explicitly excluded; general retail enhancement and native restoration are not claimed."
+}

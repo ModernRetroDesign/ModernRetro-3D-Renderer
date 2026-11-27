@@ -1,0 +1,10 @@
+SPDX-License-Identifier: MIT
+Copyright (c) 2026 ModernRetro3dRenderer contributors
+
+These original mathematical tones, effects and ambient textures are authored
+project content under the repository MIT license. They contain no game audio,
+commercial composition, recording, soundfont, sample pack or external media.
+tools/build_audio_assets.py reproduces the PCM sources. Its local FFmpeg encoder
+is a developer tool and is not bundled. Encoded file identities are recorded in
+identity.json. Names such as forest describe an authored presentation context;
+they do not assert realistic acoustics or verified retail environment semantics.

@@ -337,6 +337,8 @@ std::vector<SpriteGroup> groupSprites(std::span<const Observation> history, cons
                 "Invalid sprite bounds/source/space");
     const auto count = unsigned(current.sprites.size());
     Sets sets(count);
+    std::vector<std::optional<ObjectId>> componentObjects;
+    for (const auto& sprite : current.sprites) componentObjects.push_back(sprite.verifiedObject);
     std::vector<bool> ambiguous(count);
     std::vector<unsigned> coherent(count);
     std::map<std::pair<int, int>, std::vector<unsigned>> grid;
@@ -381,7 +383,15 @@ std::vector<SpriteGroup> groupSprites(std::span<const Observation> history, cons
                     const bool affinity =
                         a.priority == b.priority && (!settings.paletteAffinity || a.palette == b.palette);
                     if (same || (affinity && (motion || history.size() < settings.coherentFrames))) {
+                        const auto ar=sets.root(i), br=sets.root(j);
+                        if (componentObjects[ar] && componentObjects[br] &&
+                            componentObjects[ar]!=componentObjects[br]) {
+                            ambiguous[i]=ambiguous[j]=true;
+                            continue;
+                        }
+                        const auto owner=componentObjects[ar] ? componentObjects[ar] : componentObjects[br];
                         sets.join(i, j);
+                        componentObjects[sets.root(i)]=owner;
                         if (motion)
                             ++coherent[i];
                         if (!motion)
@@ -477,6 +487,12 @@ std::vector<SpriteGroup> groupSprites(std::span<const Observation> history, cons
 }
 void VisualTracker::update(const Observation &observation, std::span<const SpriteGroup> groups, float radius,
                            unsigned grace) {
+    if ((context_ && *context_!=observation.context) ||
+        (!scene_.empty() && !observation.scene.empty() && scene_!=observation.scene) ||
+        (last_ && observation.frame<*last_))
+        clear();
+    context_=observation.context;
+    if (!observation.scene.empty()) scene_=observation.scene;
     std::vector<analysis::ObjectObservation> objects;
     objects.reserve(groups.size());
     for (const auto &g : groups)
@@ -499,9 +515,9 @@ void VisualTracker::update(const Observation &observation, std::span<const Sprit
         visual.predicted = track.object.position + velocities_[track.id];
         const auto grouping = std::ranges::find(groups, track.object.source, &SpriteGroup::key);
         const bool ambiguous = track.ambiguous || (grouping != groups.end() && grouping->ambiguous);
-        visual.identity = ambiguous                       ? Identity::ambiguous
+        visual.identity = track.removed                   ? Identity::untracked
+                          : ambiguous                     ? Identity::ambiguous
                           : track.object.verifiedId       ? Identity::verified
-                          : track.removed                 ? Identity::untracked
                           : track.last - track.first >= 3 ? Identity::strong
                                                           : Identity::weak;
         visual.evidence.score = visual.identity == Identity::verified    ? 1
@@ -514,6 +530,11 @@ void VisualTracker::update(const Observation &observation, std::span<const Sprit
             "Motion prediction is presentation evidence; duplicate/overlapping instances remain ambiguous");
         tracks_.push_back(std::move(visual));
     }
+    std::erase_if(velocities_,[&](const auto& entry) {
+        return std::ranges::none_of(tracks_,[&](const auto& visual) {
+            return visual.track.id==entry.first && !visual.track.removed;
+        });
+    });
     last_ = observation.frame;
 }
 std::vector<GeometryCluster> clusterGeometry(std::span<const Observation> history, const Budget &budget,

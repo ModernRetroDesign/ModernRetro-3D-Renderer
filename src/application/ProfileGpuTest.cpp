@@ -37,6 +37,7 @@ unsigned changedPixels(const RgbaImage& a, const RgbaImage& b) {
 }
 
 void testProfileGpu(IRenderer& renderer, const std::filesystem::path& root) {
+    testCharacterGpu(renderer,root);
     const auto atlas = loadSpriteAtlas(demoAtlasPath());
     const auto texture = renderer.uploadSpriteTexture(loadAtlasImage(atlas));
     ProfileRuntime runtime(root, renderer, &atlas, texture);

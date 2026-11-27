@@ -28,24 +28,29 @@ Json mappingJson(const Mapping &mapping) {
                                 {"displacement", p.displacement},
                                 {"region", p.targetRegion},
                                 {"bank", p.bank ? Json(*p.bank) : Json()}});
-    return Json{{"location", locationJson(mapping.location)},
+    Json result{{"location", locationJson(mapping.location)},
                 {"encoding", encodingJson(mapping.encoding)},
                 {"pointers", pointers},
                 {"constant", mapping.constant ? scalarJson(*mapping.constant) : Json()},
                 {"indexed", mapping.indexed},
                 {"review", unsigned(mapping.review)},
                 {"evidence", mapping.evidence}};
+    if (mapping.frameDelay) result["frameDelay"]=mapping.frameDelay;
+    return result;
 }
 Mapping readMapping(const Json &j) {
-    fields(j, {"location", "encoding", "pointers", "constant", "indexed", "review", "evidence"});
+    fields(j, {"location", "encoding", "pointers", "constant", "indexed", "review", "evidence", "frameDelay"});
     Mapping m;
     m.encoding = encoding(j.at("encoding"));
     m.review = reviewValue(j.at("review"));
     m.evidence = text(j, "evidence", 1024);
     m.indexed = j.at("indexed").get<bool>();
+    m.frameDelay=j.contains("frameDelay")?u32(j.at("frameDelay")):0;
+    demand(m.frameDelay<=8,"Memory observation delay exceeds eight frames");
     if (!j.at("constant").is_null()) {
         m.constant = scalar(j.at("constant"));
         demand(number(*m.constant).has_value(), "Decoder constants must be numeric");
+        demand(!m.frameDelay,"Authored constants have no prior memory frame");
     } else
         m.location = location(j.at("location"));
     demand(j.at("pointers").is_array() && j.at("pointers").size() <= 8, "Pointer-chain budget exceeded");
@@ -146,7 +151,7 @@ std::string serializeProgram(const DecoderProgram &program) {
     Json cameraFields = Json::object();
     for (const auto &[role, m] : program.camera.fields)
         cameraFields[role] = mappingJson(m);
-    return Json{{"version", program.version},
+    Json encoded{{"version", program.version},
                 {"scene", program.scene},
                 {"complete", program.complete},
                 {"existingGeometry", program.existingGeometry},
@@ -155,12 +160,22 @@ std::string serializeProgram(const DecoderProgram &program) {
                 {"objects", objects},
                 {"camera", Json{{"existing", program.camera.existing},
                                 {"projection", unsigned(program.camera.projection)},
-                                {"fields", cameraFields}}}}
-        .dump(2);
+                                {"fields", cameraFields}}}};
+    if(program.projectionModel) {
+        const auto& r=*program.projectionModel;
+        encoded["projectionModel"]={{"version",r.version},{"age",r.age},{"programCounter",r.programCounter},
+            {"source",r.source},{"axes",r.axes},{"grid",r.grid},{"viewport",r.viewport},
+            {"minimum",{r.minimum.x,r.minimum.y}},{"step",r.step},{"scale",r.scale},
+            {"review",unsigned(r.review)},{"evidence",r.evidence}};
+    }
+    if(!program.globals.empty()) {
+        encoded["globals"]=Json::object();for(const auto& [role,mapping]:program.globals)encoded["globals"][role]=mappingJson(mapping);
+    }
+    return encoded.dump(2);
 }
 DecoderProgram parseProgram(std::string_view source) {
     const auto j = parseJson(source, 256 * 1024);
-    fields(j, {"version", "scene", "complete", "existingGeometry", "dimension", "readBudget", "objects", "camera"});
+    fields(j, {"version", "scene", "complete", "existingGeometry", "dimension", "readBudget", "objects", "camera", "projectionModel", "globals"});
     DecoderProgram program;
     demand(j.at("version") == 1, "Unsupported declarative decoder version");
     program.scene = text(j, "scene", 64);
@@ -179,7 +194,7 @@ DecoderProgram parseProgram(std::string_view source) {
         "id",        "x",      "y",      "z",        "yaw",       "pitch",        "roll",
         "sx",        "sy",     "sz",     "vx",       "vy",        "vz",           "health",
         "maxHealth", "active", "action", "grounded", "sprite",    "collectibles", "state",
-        "flags",     "timer",  "lives",  "type",     "animation", "appearance",   "frame"};
+        "flags",     "timer",  "lives",  "type",     "animation", "appearance",   "frame", "count", "event"};
     for (const auto &o : j.at("objects")) {
         fields(o, {"name", "type", "actor", "id", "count", "stride", "fields", "conditions", "animations",
                    "fallbackAnimation", "spriteAtlas", "graphicsSource", "review", "evidence"});
@@ -212,6 +227,10 @@ DecoderProgram parseProgram(std::string_view source) {
         for (const auto &[role, value] : o.at("fields").items()) {
             demand(roles.contains(role), "Unknown object field role");
             auto m = readMapping(value);
+            if(role=="count") {
+                demand(!m.indexed,"Array count must be a scalar independent of the object index");
+                if(!m.constant)reads+=unsigned(1+m.pointers.size()); // One bounded count read before the loop.
+            }
             if (!m.constant) {
                 const auto delta = m.indexed ? std::uint64_t(object.count - 1) * object.stride : 0;
                 demand(m.location.offset <= UINT64_MAX - delta - m.encoding.width, "Field array offset overflow");
@@ -266,7 +285,35 @@ DecoderProgram parseProgram(std::string_view source) {
             demand(verified(m.review) && !m.evidence.empty(), "Unverified camera field");
         program.camera.fields.emplace(role, std::move(m));
     }
+    if(j.contains("globals")) {
+        fields(j.at("globals"),{"scene","event","eventObject"});
+        for(const auto& [role,value]:j.at("globals").items()) {
+            auto m=readMapping(value);demand(!m.indexed,"Global selectors must not be indexed");
+            if(!m.constant)reads+=unsigned(1+m.pointers.size());
+            if(program.complete)demand(verified(m.review)&&!m.evidence.empty(),"Complete decoder contains an unverified global selector");
+            program.globals.emplace(role,std::move(m));
+        }
+        demand(!program.globals.contains("eventObject")||program.globals.contains("event"),"Event object selector requires an event selector");
+    }
     demand(reads <= program.readBudget, "Declared reads exceed evaluation budget");
+    if(j.contains("projectionModel")) {
+        const auto& x=j.at("projectionModel");
+        fields(x,{"version","age","programCounter","source","axes","grid","viewport","minimum","step","scale","review","evidence"});
+        ProjectionModelRule r;r.version=u32(x.at("version"));r.age=u32(x.at("age"));r.programCounter=u32(x.at("programCounter"));
+        r.source=unsignedValue(x.at("source"));
+        const auto pair=[&](const char* key) {
+            const auto& a=x.at(key);demand(a.is_array()&&a.size()==2,"Projection-model pair requires two entries");
+            return std::array<unsigned,2>{u32(a[0]),u32(a[1])};
+        };
+        r.axes=pair("axes");r.grid=pair("grid");r.viewport=pair("viewport");
+        const auto& minimum=x.at("minimum");demand(minimum.is_array()&&minimum.size()==2,"Projection-model minimum requires two values");
+        r.minimum={minimum[0].get<float>(),minimum[1].get<float>()};
+        r.step=x.at("step").get<float>();r.scale=x.at("scale").get<float>();r.review=reviewValue(x.at("review"));
+        r.evidence=text(x,"evidence",1024);validateProjectionModel(r,program.complete);
+        demand(program.existingGeometry&&program.camera.existing&&program.camera.fields.empty(),
+            "A projection model needs its captured model-frame camera and geometry without camera overrides");
+        program.projectionModel=std::move(r);
+    }
     if (program.complete)
         demand(!program.objects.empty(), "Complete decoder requires objects");
     return program;

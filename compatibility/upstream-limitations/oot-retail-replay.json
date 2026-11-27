@@ -1,0 +1,34 @@
+{
+  "category": "UPSTREAM_EMULATOR_LIMITATION",
+  "status": "suspected-native-repeatability-limit; upstream defect unconfirmed",
+  "scopeClassification": "D: cause uncertain; retain evidence without emulation repair",
+  "backend": {
+    "id": "ares",
+    "version": "v148",
+    "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+    "binarySha256": "f46272d2ab69767e2af15a6cd576b4ec9b98892ccce60b8a34165fb1f7e8c849"
+  },
+  "game": {
+    "title": "Legend of Zelda, The - Ocarina of Time (USA) (Rev 2)",
+    "sha256": "49acd3885f13b0730119b78fb970911cc8aba614fe383368015c21565983368d",
+    "region": "NTSC-U",
+    "revision": "USA Rev 2"
+  },
+  "firmware": {
+    "region": "NTSC",
+    "bytes": 1984,
+    "sha256": "fa7b09795ef1e54461e59f6f2d902368133e3f1cd980e34383e6a780d74beffd",
+    "provision": "Explicit local PIF from pinned checkout; never embedded or packaged"
+  },
+  "reproduction": "warmup 1800; Start 2, neutral 120, right 120, right+primary 2, right 118; normal cold load twice",
+  "expected": "Strict observed framebuffer equality across the declared repeated range is required for replay qualification. Normal cold initialization is preserved.",
+  "observed": {
+    "captureEnabled": "diverged at comparison frame 1801, 3963/4324 executed",
+    "captureDisabled": "same comparison frame 1801 and 3963/4324 executed",
+    "independentCaptureOffOnPair": "2162 steps in each independent process; 2053 available full RDRAM/video snapshots; all available RDRAM/video/audio digests and step boundaries match in this pair"
+  },
+  "instrumentationOffResult": "Graphics capture disabled still reproduces same-process repeated-load divergence; ordinary adapter snapshots/video/audio delivery remain. Stock unmodified upstream frontend not tested.",
+  "uncertainty": "This does not establish a broken game or an upstream bug. Integration lifecycle, native initialization, timing and compiler effects remain possible. Independent process pair matching does not overturn failed repeated-load evidence.",
+  "reconstructionImpact": "No retail semantic/reconstruction qualification or replay-dependent promotion after divergence. Original output remains available.",
+  "disposition": "No core fix, forced state, comparison relaxation, upgrade or upstream submission."
+}

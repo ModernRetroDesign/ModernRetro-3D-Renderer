@@ -1,0 +1,57 @@
+{
+  "type": "game",
+  "version": 1,
+  "id": "n64-cinematic",
+  "name": "Cinematic Signal 64",
+  "system": "n64",
+  "backends": [
+    "ares"
+  ],
+  "content": [
+    "homebrew:n64-demo"
+  ],
+  "romHashes": [
+    "2d8621a350371b7215571856c964791c318b14a33b3024770e89136446ecd088"
+  ],
+  "scene": "n64-demo",
+  "coordinates": {
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1
+  },
+  "dimension": "volume",
+  "camera": "decoded",
+  "compatibility": {
+    "systemVersion": 1,
+    "graphicsDecoder": {
+      "version": 1,
+      "id": "mrr-rsp-1",
+      "imemSha256": "5cb67061e8e1021c671f35f0d085aa61911ee14046f57b83e81728db79de9776"
+    }
+  },
+  "decoder": {
+    "id": "mrr-n64-demo",
+    "region": "rdram",
+    "offset": 4096,
+    "size": 1024,
+    "version": 1
+  },
+  "defaultVisual": "n64-cinematic-skeletal",
+  "objects": [
+    {
+      "type": "player",
+      "key": "pilot"
+    },
+    {
+      "type": "enemy",
+      "key": "drone"
+    },
+    {
+      "type": "collectible",
+      "key": "crystal"
+    }
+  ]
+}

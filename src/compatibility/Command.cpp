@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include <ModernRetro3dRenderer/NativeCompatibility.hpp>
+#include <ModernRetro3dRenderer/ProfileAnalysis.hpp>
 #include "CompatibilityJson.hpp"
 #include <charconv>
 #include <iostream>
@@ -30,10 +31,20 @@ CommandOptions parseCommand(std::span<const std::string_view> args) {
             options.output = value();
         else if (arg == "--firmware-root")
             options.firmwareRoot = value();
+        else if (arg == "--save-root")
+            options.saveRoot = value();
         else if (arg == "--analyze-input")
             options.inputDiagnostics = true;
         else if (arg == "--benchmark-analysis")
             options.benchmarkAnalysis = true;
+        else if(arg=="--profile-analysis")options.profileAnalysis=true;
+        else if(arg=="--profile-output")options.draftOutput=value();
+        else if(arg=="--analysis-frames"||arg=="--analysis-memory-bytes") {
+            const auto input=value();unsigned count{};const auto [end,error]=std::from_chars(input.data(),input.data()+input.size(),count);
+            demand(error==std::errc{}&&end==input.data()+input.size()&&
+                (arg=="--analysis-frames"?(count>=2&&count<=128):count<=4096),"Invalid profile analysis budget");
+            if(arg=="--analysis-frames")options.analysisFrames=count;else options.analysisMemoryBytes=count;
+        }
         else if (arg == "--baseline")
             options.baseline = value();
         else if (arg == "--allow-profile-change")
@@ -114,7 +125,7 @@ int runCommand(const CommandOptions &options, IRenderer *renderer, const SpriteA
     for (const auto &file : files) {
         const auto manifest = Manifest::parse(analysis::readLocalJson(file));
         NativeScenarioHost host({options.profiles, options.contentRoot, renderer, atlas, texture,
-                                 std::filesystem::absolute(file).parent_path(), {}, options.firmwareRoot});
+                                 std::filesystem::absolute(file).parent_path(), {}, options.firmwareRoot,options.saveRoot});
         Runner runner;
         runner.start(manifest, host, {options.content, options.repeat});
         while (runner.running()) {
@@ -151,6 +162,25 @@ int runCommand(const CommandOptions &options, IRenderer *renderer, const SpriteA
         } else
             exportRun(options.output, report, runner.recording(),
                       runner.checkpointFrame() ? &*runner.checkpointFrame() : nullptr, policy);
+        if(options.profileAnalysis&&!options.previewExport) {
+            const auto runRoot=options.output/report.id;
+            try {
+                ProfileManager manager(options.profiles);authoring::AnalysisBudget budget;
+                budget.frames=options.analysisFrames;budget.memoryBytes=options.analysisMemoryBytes;
+                auto analyzed=authoring::analyzeRecording(manager,runner.recording(),"m17-"+report.system+"-"+report.sha256.substr(0,16),
+                    manifest.title.empty()?"Observed local game":manifest.title,
+                    report.system=="n64"||report.system=="ps1"?"enhanced3d":"enhanced2d",budget,nullptr,cancelled);
+                auto evidence=parseJson(analyzed.reportJson);evidence["nativeReport"]=report.id;evidence["nativeOutcome"]=name(report.outcome);
+                evidence["nativeCommit"]=report.backend.commit;evidence["nativeBinaryDigest"]=report.backend.binaryDigest;
+                const auto destination=std::filesystem::absolute(options.draftOutput);std::filesystem::create_directories(destination);
+                authoring::saveDraft(destination/report.id,analyzed.draft);
+                analysis::writeLocalJson(runRoot,"profile-analysis.json",evidence.dump(2));
+                std::cout<<"Profile analysis: "<<analyzed.analyzedFrames<<" sampled frames, "<<analyzed.suggestions<<" unverified suggestions; inactive draft only\n";
+            }catch(const std::exception& error) {
+                analysis::writeLocalJson(runRoot,"profile-analysis.json",Json{{"format","mrr-profile-analysis"},{"version",1},
+                    {"status",cancelled&&cancelled()?"cancelled":"failed"},{"error",error.what()},{"nativeReport",report.id},{"verifiedMappings",0}}.dump(2));
+            }
+        }
         updateCompatibility(database, report);
         switch (report.outcome) {
         case Outcome::passed:

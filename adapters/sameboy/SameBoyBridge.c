@@ -10,6 +10,7 @@ struct MrrGb {
     void *user;
     MrrGbBoundary boundary;
     uint8_t graphicsMode;
+    bool running;
 };
 
 static MrrGb *context(GB_gameboy_t *gb)
@@ -99,7 +100,9 @@ MrrGbBoundary mrrGbStep(MrrGb *core, uint8_t keys)
         ((keys & 64) ? GB_KEY_SELECT_MASK : 0) | ((keys & 128) ? GB_KEY_START_MASK : 0);
     GB_set_key_mask(core->gb, (GB_key_mask_t)mask);
     core->boundary = MRR_GB_UNAVAILABLE;
+    core->running = true;
     GB_run_frame(core->gb);
+    core->running = false;
     return core->boundary;
 }
 
@@ -134,4 +137,22 @@ bool mrrGbExportBattery(MrrGb *core, uint8_t *buffer, size_t size)
 void mrrGbImportBattery(MrrGb *core, const uint8_t *buffer, size_t size)
 {
     GB_load_battery_from_buffer(core->gb, buffer, size);
+}
+
+size_t mrrGbStateSize(MrrGb *core)
+{
+    return core && !core->running ? GB_get_save_state_size(core->gb) : 0;
+}
+bool mrrGbSaveState(MrrGb *core, uint8_t *buffer, size_t size)
+{
+    if (!core || core->running || !buffer || size != GB_get_save_state_size(core->gb)) return false;
+    GB_save_state_to_buffer(core->gb, buffer);
+    return true;
+}
+bool mrrGbLoadState(MrrGb *core, const uint8_t *buffer, size_t size)
+{
+    if (!core || core->running || !buffer || size < 32 || size > 128 * 1024 * 1024) return false;
+    GB_model_t model;
+    if (GB_get_state_model_from_buffer(buffer, size, &model) != 0 || model != GB_get_model(core->gb)) return false;
+    return GB_load_state_from_buffer(core->gb, buffer, size) == 0;
 }

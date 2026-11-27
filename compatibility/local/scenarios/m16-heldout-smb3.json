@@ -1,0 +1,126 @@
+{
+  "format": "mrr-compatibility-test",
+  "version": 1,
+  "id": "m16-heldout-smb3",
+  "title": "Super Mario Bros. 3 (USA) (Rev 1)",
+  "system": "nes-ntsc",
+  "sha256": "1ddc4b429490e298c05fa70389034107c0cb50f671c7c1baaa3f228224afc2e9",
+  "backend": "ares",
+  "backendVersion": "v148",
+  "backendCommit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+  "gameProfile": "",
+  "visualProfile": "",
+  "content": "",
+  "initial": "cold-load",
+  "configuration": "cold-load-no-persistent-save",
+  "mode": "extraction",
+  "warmup": 600,
+  "repeat": 1,
+  "width": 256,
+  "height": 240,
+  "inputs": [
+    {
+      "frames": 2,
+      "input": {
+        "start": true
+      },
+      "label": "start"
+    },
+    {
+      "frames": 180,
+      "input": {},
+      "label": "settle"
+    },
+    {
+      "frames": 24,
+      "input": {
+        "right": true
+      },
+      "label": "heldout-right"
+    },
+    {
+      "frames": 8,
+      "input": {
+        "right": true,
+        "primary": true
+      },
+      "label": "heldout-running-jump"
+    },
+    {
+      "frames": 20,
+      "input": {},
+      "label": "heldout-release"
+    },
+    {
+      "frames": 24,
+      "input": {
+        "left": true
+      },
+      "label": "heldout-left"
+    },
+    {
+      "frames": 12,
+      "input": {},
+      "label": "heldout-still"
+    },
+    {
+      "frames": 6,
+      "input": {
+        "primary": true
+      },
+      "label": "heldout-primary"
+    },
+    {
+      "frames": 18,
+      "input": {
+        "right": true
+      },
+      "label": "heldout-right-again"
+    }
+  ],
+  "checkpoints": [
+    806,
+    814,
+    834,
+    858,
+    870,
+    876,
+    894
+  ],
+  "memory": [
+    {
+      "region": "cpu-ram",
+      "offset": 0,
+      "size": 2048,
+      "bank": null
+    }
+  ],
+  "bindings": [],
+  "required": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "cameraOffset": [
+    0,
+    1.6,
+    1.2
+  ],
+  "cameraProjection": 0,
+  "cameraFov": 0.71,
+  "cameraHeight": 15,
+  "allowSourceFallback": true,
+  "captureImages": false,
+  "notes": "M16 held-out walking/jumping scenario from M15. Native/extraction and candidate geometry evidence only; independent pixel references remain private, semantic identity is unverified.",
+  "memoryRules": [],
+  "performance": [],
+  "backendBinaryDigest": "c09495c5da7dcc9edad31f845c72a9c083c809b3a34ede4d47de50ae26ecb63e",
+  "gameRevision": "",
+  "visualRevision": "",
+  "comparisonStart": 601,
+  "comparisonReason": "Compare post-boot observations; startup remains recorded",
+  "references": []
+}

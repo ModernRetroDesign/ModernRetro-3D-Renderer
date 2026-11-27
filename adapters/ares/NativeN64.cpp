@@ -6,6 +6,7 @@
 #include <chrono>
 #include <string_view>
 #include "MrrN64Hooks.hpp"
+#include "N64Media.hpp"
 
 namespace nintendo64 = ares::Nintendo64;
 
@@ -38,8 +39,10 @@ void mrrN64Rdp(const uint32_t* words, uint32_t count) {
 
 bool openN64(MrrAres& host, unsigned, std::span<const uint8_t> image) {
     // Original direct-boot cartridge family. No Nintendo PIF/IPL firmware is distributed.
-    if (image.size() != 0x20000 || image[0] != 0x80 || image[1] != 0x37 ||
-        image[2] != 0x12 || image[3] != 0x40 || std::memcmp(image.data() + 0x40, "MRRN64", 6)) { return false; }
+    const bool demo=image.size()==0x20000&&image[0]==0x80&&image[1]==0x37&&image[2]==0x12&&image[3]==0x40&&!std::memcmp(image.data()+0x40,"MRRN64",6);
+    std::optional<N64MediaInfo> media;
+    if(!demo){media=analyzeN64Media(image);if(!media){host.loadFailure="INTEGRATION_LIMITATION: unsupported N64 cartridge media/region or disk/RTC accessory";return false;}
+        if(host.firmware.size()!=0x7c0){host.loadFailure="INTEGRATION_LIMITATION: N64 requires local regional 1984-byte PIF firmware";return false;}}
     std::array<uint8_t, 0x7c0> boot{};
     const std::array<uint32_t, 16> words{
         0x3c08b000, 0x35081000, // t0 = uncached cartridge payload
@@ -53,22 +56,32 @@ bool openN64(MrrAres& host, unsigned, std::span<const uint8_t> image) {
     for (size_t i = 0; i < words.size(); ++i) {
         for (unsigned j = 0; j < 4; ++j) { boot[i * 4 + j] = uint8_t(words[i] >> (24 - 8 * j)); }
     }
-    host.systemPak->append("pif.ntsc.rom", {boot.data(), boot.size()});
+    if(demo)host.systemPak->append("pif.ntsc.rom", {boot.data(), boot.size()});
+    else host.systemPak->append(media->region=="PAL"?"pif.pal.rom":"pif.ntsc.rom",{host.firmware.data(),host.firmware.size()});
     auto& pak = host.cartridgePak;
-    pak->setAttribute("title", "ModernRetro3dRenderer N64 Demo");
-    pak->setAttribute("region", "NTSC");
-    pak->setAttribute("cic", "CIC-NUS-6102");
-    pak->append("program.rom", {image.data(), image.size()});
-    nintendo64::option("Enable GPU acceleration", "true");
+    pak->setAttribute("title", demo?"ModernRetro3dRenderer N64 Demo":"Nintendo 64 cartridge");
+    pak->setAttribute("region", demo?"NTSC":media->region.c_str());
+    pak->setAttribute("cic", demo?"CIC-NUS-6102":media->cic.c_str());
+    if(demo)pak->append("program.rom", {image.data(), image.size()});
+    else {pak->append("program.rom",{media->rom.data(),media->rom.size()});pak->append("manifest.bml",{reinterpret_cast<const uint8_t*>(media->manifest.data()),media->manifest.size()});
+        // MIA Pak::load initializes ordinary empty save media to 0xff. These
+        // are cartridge save devices, never injected CPU/RDRAM initial state.
+        if(!host.provisionSave("save.eeprom",media->eeprom)||!host.provisionSave("save.ram",media->sram)||!host.provisionSave("save.flash",media->flash))return false;}
+    nintendo64::option("Enable GPU acceleration", host.n64GpuAcceleration?"true":"false");
     nintendo64::option("Quality", "SD");
-    nintendo64::option("Disable Video Interface Processing", "true");
-    nintendo64::option("Expansion Pak", "false");
-    if (!nintendo64::load(host.root, "[Nintendo] Nintendo 64 (NTSC)") ||
-        !host.connect(nintendo64::cartridgeSlot.port) || !host.connect(nintendo64::controllerPort1.port, "Gamepad")) { return false; }
+    nintendo64::option("Disable Video Interface Processing", demo?"true":"false");
+    nintendo64::option("Expansion Pak", demo?"false":"true");
+    if(!demo){nintendo64::option("Homebrew Mode","false");nintendo64::option("Recompiler","true");nintendo64::option("Weave Deinterlacing","false");}
+    host.loadFailure="INTEGRATION_LIMITATION: N64 system/cartridge/controller connection failed";
+    if (!nintendo64::load(host.root, !demo&&media->region=="PAL"?"[Nintendo] Nintendo 64 (PAL)":"[Nintendo] Nintendo 64 (NTSC)") ||
+        !host.connect(nintendo64::cartridgeSlot.port) || !host.connectController(nintendo64::controllerPort1.port,0,"Gamepad") ||
+        !host.connectController(nintendo64::controllerPort2.port,1,"Gamepad") ||
+        !host.connectController(nintendo64::controllerPort3.port,2,"Gamepad") ||
+        !host.connectController(nintendo64::controllerPort4.port,3,"Gamepad")) { return false; }
     host.controller = {{{"Right", MRR_RIGHT}, {"Left", MRR_LEFT}, {"Up", MRR_UP}, {"Down", MRR_DOWN},
         {"A", MRR_A}, {"B", MRR_B}, {"Z", MRR_Z}, {"Start", MRR_START}, {"L", MRR_L}, {"R", MRR_R},
         {"C-Up", MRR_C_UP}, {"C-Down", MRR_C_DOWN}, {"C-Left", MRR_C_LEFT}, {"C-Right", MRR_C_RIGHT}}};
-    host.raster = [](unsigned w, unsigned h) { return MrrRaster{0, 0, w / 2, h, 2, 1}; };
+    if(demo)host.raster = [](unsigned w, unsigned h) { return MrrRaster{0, 0, w / 2, h, 2, 1}; };
     const auto capture = std::make_shared<Capture>();
     host.captureControl = [capture,&host](bool enabled) {
         *capture = {}; capture->enabled = enabled; host.captureEnabled=enabled;
@@ -96,7 +109,8 @@ bool openN64(MrrAres& host, unsigned, std::span<const uint8_t> image) {
             capture->completedTriangles = capture->triangles;
         }
     };
-    host.region({"rdram", 0, 4 * 1024 * 1024, 4 * 1024 * 1024, MRR_CPU_BUS}, [](auto out) {
+    const unsigned ramBytes=demo?4*1024*1024:unsigned(nintendo64::rdram.ram.size);
+    host.region({"rdram", 0, ramBytes, ramBytes, MRR_CPU_BUS}, [](auto out) {
         // Native storage is word-swizzled; publish logical big-endian physical bytes.
         for (size_t i = 0; i < out.size(); ++i) { out[i] = nintendo64::rdram.ram.data[i ^ 3]; }
     });
@@ -120,7 +134,7 @@ bool openN64(MrrAres& host, unsigned, std::span<const uint8_t> image) {
     });
     // v148's VI hint is rounded. The controlled ROM programs 263 lines of 3094
     // quarter-clocks, with a one-clock-short leap line, at the NTSC video clock.
-    host.rate = 48'681'818.0 / 813'721.0;
+    if(demo)host.rate = 48'681'818.0 / 813'721.0;
     return true;
 }
 

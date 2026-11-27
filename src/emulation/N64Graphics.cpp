@@ -219,7 +219,7 @@ std::shared_ptr<const Graphics3DFrame> MrrMicrocode::decode(const IEmulatorBacke
     return frame;
 }
 N64DemoDecoder::N64DemoDecoder(const ICartridgeBackend& backend, const DecoderMemory& memory) : backend_(backend) {
-    compatible_ = backend.cartridge() && backend.cartridge()->sha256 == n64DemoDigest &&
+    compatible_ = backend.cartridge() && (backend.cartridge()->sha256 == n64DemoDigest || backend.cartridge()->sha256 == n64CinematicDigest) &&
         (memory.graphicsDecoder.empty()||memory.graphicsDecoder=="mrr-rsp-1")&&
         (memory.microcodeHash.empty()||memory.microcodeHash==n64MicrocodeDigest)&&
         backend.systemInformation().systemId == "n64" && memory.id == n64DecoderId && memory.region == "rdram" &&
@@ -232,7 +232,7 @@ void N64DemoDecoder::reset() noexcept {
     reason_ = compatible_ ? "Waiting for a committed N64 frame" : "N64 ROM hash or telemetry contract differs";
 }
 std::optional<FrameState> N64DemoDecoder::decode() const {
-    if (!compatible_ || !backend_.cartridge() || backend_.cartridge()->sha256 != n64DemoDigest) { return {}; }
+    if (!compatible_ || !backend_.cartridge() || (backend_.cartridge()->sha256 != n64DemoDigest && backend_.cartridge()->sha256 != n64CinematicDigest)) { return {}; }
     std::array<std::byte, 1024> state{};
     if (!read(backend_, "rdram", state, 0x1000) || word(state, 0) != 0x4d525239 || word(state, 1) != 1 ||
         !word(state, 2) || word(state, 2) != word(state, 10)) { return {}; }

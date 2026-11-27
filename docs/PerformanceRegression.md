@@ -1,5 +1,12 @@
 # Performance regression measurements
 
+Milestone 19 adds `tools/benchmark_performance.py` for original fixture reports.
+It rejects mismatched hardware/settings/layer environments and retains timing,
+variance, process-memory and upload regressions in JSON/Markdown. Its tolerances
+are explicit CLI options, separate from unchanged native manifest performance
+policies. [Method and commands](PerformanceArchitecture.md) /
+[actual results and limits](Milestone19ImplementationReport.md).
+
 Native timing includes emulation, adapter snapshot/pixels/audio where exposed, memory capture, extraction, decoding, tracking, reconstruction, mapping, scene preparation and rendering. Renderer preparation and the last completed GPU timing query are recorded when available. Headless staging has no GPU claim.
 
 Post-warmup samples yield median/P95/P99 and counts. Policies specify stage, minimum samples and relative plus absolute millisecond noise allowance. A policy with unit bytes uses memoryBytes distributions and absoluteBytes instead. CPU comparisons require matching CPU brand/logical count, application build, exact Windows NT version and configuration; GPU checks additionally require device and Vulkan driver encoding. Missing hardware/sample evidence produces a skipped comparison.

@@ -1,5 +1,24 @@
 # Third-party dependencies and notices
 
+Milestone 22 optionally links **FFmpeg 8.0.3** shared libraries (LGPL-2.1-or-later),
+commit `8ae0b34901ba60a802f183ee75a250a9fc3e09a5`. The decoder-only build disables GPL,
+nonfree, version-3-only features, network, external codecs and encoders. Enabled
+releases include matching unmodified source, full terms, build recipe/configuration
+and notices under `third_party/ffmpeg`; replacing those shared libraries is allowed.
+See [cinematic presentation](docs/CinematicPresentation.md). Project code remains MIT.
+The separate locally installed FFmpeg 8.0 encoder mentioned below is a fixture build
+tool and is never linked or packaged. Existing dependency/core pins remain unchanged.
+
+Milestone 21 adds decoder-only dr_wav/dr_flac (dr_libs revision
+`e381981afa52800b9a3864df548353ff67252fbc`, MIT-0 option) and stb_vorbis
+(stb revision `6b5799bae8a1fe3792691ef4b72ae26434c3e799`, MIT option).
+Unmodified vendored files, upstream alternatives and SHA-256 identities are in
+`third_party/dr_libs` and `third_party/stb`. Their complete notices are reproduced
+in `THIRD_PARTY_NOTICES.txt` by the existing release notice generator. No existing
+dependency revision, emulator source or license term changes. Original test
+tones use the repository MIT license. FFmpeg 8.0 is used only locally to encode
+test fixtures and is not linked or redistributed.
+
 Milestone 10's PS1 runtime uses the same pinned ares v148 and existing notices. PSn00bSDK v0.24 was audited but is not incorporated or distributed; original PS1 homebrew uses the existing Zig/LLVM build-only toolchain. No Sony firmware or SDK is included. [PS1 revision, archive and license audit](docs/DependencyAudit.md)
 
 Milestone 9 retains ares v148 and adds its bundled N64/paraLLEl-RDP path. The native SDK/application now ships `LICENSE.N64` in addition to `LICENSE.Ares` and `LICENSE.ymfm`. It collects exact source notices for paraLLEl-RDP (MIT), Granite Vulkan/util (MIT), its bundled volk (MIT), and pinned Khronos headers (Apache-2.0 with source copyright notices and full terms). xxHash's BSD-2-Clause notice is already reproduced in ares's root license. See [the reproducible collector](tools/package_n64_notices.py) and [the N64 audit](docs/DependencyAudit.md).

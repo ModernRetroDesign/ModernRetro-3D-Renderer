@@ -282,6 +282,11 @@ Evaluation evaluateFrame(const Manifest &manifest, const Frame &frame, const Fra
         const auto i = std::ranges::find(manifest.references, frame.step, &Checkpoint::frame);
         return i == manifest.references.end() ? nullptr : &*i;
     }();
+    if(reference&&!reference->scene.empty()) {
+        const bool matches=frame.decoded&&frame.decoded->sceneId==reference->scene;
+        metric(result,"decoded.scene-match",double(matches),"match","Independent declared scene checkpoint; no broader scene or progression coverage");
+        if(!matches)issue(result,"decoded.scene","decoding","Declared scene reference differs or the decoder observation is unavailable",frame.decoded?Severity::invalid:Severity::blocking);
+    }
     if (frame.backendFrame != frame.videoFrame && frame.videoFrame)
         issue(result, "frame.video-association", "timing", "Native video and backend frame identifiers differ");
     if (frame.snapshot && frame.snapshot->frame != frame.backendFrame)
@@ -321,6 +326,38 @@ Evaluation evaluateFrame(const Manifest &manifest, const Frame &frame, const Fra
             metric(result, "memory.mapping." + rule.id, std::nullopt, "value", "authored mapping",
                    "No snapshot available");
     std::vector<ReferenceObject> truth;
+    if (reference && !reference->decodedObjects.empty()) {
+        std::vector<PresentedObject> decoded;
+        if (!frame.decoded)
+            issue(result, "decoder-reference.unavailable", "memory",
+                  "Explicit decoded-object reference has no decoded observation", Severity::blocking);
+        if (frame.decoded)
+            for (const auto &o : frame.decoded->objects) {
+                PresentedObject sample;
+                sample.source = o.id;
+                sample.transform = o.transform;
+                sample.visible = o.visible;
+                sample.classification = o.type;
+                if (o.actor)
+                    sample.bounds = o.actor->bounds;
+                if (o.animation) {
+                    sample.clip = o.animation->clip;
+                    sample.animationSeconds = o.animation->seconds;
+                }
+                decoded.push_back(std::move(sample));
+            }
+        auto comparison = compareObjects(reference->decodedObjects, decoded, manifest.tolerances);
+        for (auto &m : comparison.metrics) {
+            m.name = "decoder-reference." + m.name;
+            m.reference = "Explicit independent decoder reference; authored aliases do not prove native identity";
+        }
+        for (auto &i : comparison.issues) {
+            i.code = "decoder-reference." + i.code;
+            i.subsystem = "memory";
+            i.summary = "Decoded-object reference: " + i.summary;
+        }
+        append(result, std::move(comparison));
+    }
     if (reference && !reference->objects.empty())
         truth = reference->objects;
     else if (frame.decoded && frame.scene) {
@@ -350,6 +387,9 @@ Evaluation evaluateFrame(const Manifest &manifest, const Frame &frame, const Fra
         auto objects = compareObjects(truth, frame.presented, manifest.tolerances);
         append(result, std::move(objects));
     } else {
+        if (reference && !reference->objects.empty() && !frame.scene)
+            issue(result, "object.presentation-unavailable", "reconstruction",
+                  "Explicit presentation reference has no reconstructed scene", Severity::blocking);
         metric(result, "position.maximum", std::nullopt, "world units", "independent source or authored reference",
                "Verified objects or usable presentation unavailable");
         metric(result, "detection.true-positive", std::nullopt);

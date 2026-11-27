@@ -1,5 +1,7 @@
 # Milestone 15: descriptor coverage and frozen analysis timings
 
+The November 20, 2026 [PS1 backend decision](PS1CoreReview.md) supersedes the historical PS1 deferral mentioned below. These measurements are unchanged.
+
 Measured November 19, 2026, after recovery commit `f712003`. This records the F10/benchmark stage; [final acceptance](Milestone15CompletionAudit.md) includes subsequent source-interpretation work. This stage changed no adapter, generated overlay, emulator source, pin, firmware or gameplay state.
 
 ## F10 verification

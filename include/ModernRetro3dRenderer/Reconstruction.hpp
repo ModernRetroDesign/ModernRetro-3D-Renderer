@@ -112,6 +112,8 @@ class VisualTracker {
         tracks_.clear();
         velocities_.clear();
         last_.reset();
+        context_.reset();
+        scene_.clear();
     }
 
   private:
@@ -119,6 +121,8 @@ class VisualTracker {
     std::vector<VisualTrack> tracks_;
     std::map<std::uint64_t, Vec3> velocities_;
     std::optional<std::uint64_t> last_;
+    std::optional<analysis::Context> context_;
+    std::string scene_;
 };
 enum class GeometryClass { unknown, staticEnvironment, repeatedProp, movingRigid, character, effect };
 struct GeometryCluster {

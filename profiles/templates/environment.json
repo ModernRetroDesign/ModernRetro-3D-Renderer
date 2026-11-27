@@ -1,0 +1,142 @@
+{
+  "format": "mrr-profile-template",
+  "version": 1,
+  "id": "original-environment",
+  "kind": "environment",
+  "author": "ModernRetro3dRenderer contributors",
+  "license": "MIT",
+  "systems": [
+    "nes-ntsc",
+    "nes-pal",
+    "snes",
+    "genesis",
+    "gba",
+    "master-system",
+    "gameboy",
+    "gameboy-color"
+  ],
+  "limitations": "Presentation recipe and unbound hints only. No source addresses, semantic identities, collisions or native camera ownership are transferred.",
+  "rules": [
+    {
+      "id": "reviewed-recipe",
+      "target": "reconstruction",
+      "value": {
+        "alignmentTolerance": 0.009999999776482582,
+        "author": "ModernRetro3dRenderer contributors",
+        "fallback": "original",
+        "format": "mrr-environment-rules",
+        "id": "original-stone-remaster",
+        "license": "MIT",
+        "requireCamera": true,
+        "rules": [
+          {
+            "category": 0,
+            "color": [
+              0.25,
+              0.44999998807907104,
+              0.550000011920929
+            ],
+            "cornerModule": "",
+            "depth": 2.5,
+            "edgeModule": "",
+            "evidence": {
+              "author": "Original fixture reviewer",
+              "context": {
+                "backend": "",
+                "configuration": "",
+                "console": "",
+                "revision": "",
+                "romHash": ""
+              },
+              "contradictions": [],
+              "dependencies": [],
+              "first": 0,
+              "graphics": [],
+              "last": 0,
+              "memory": [],
+              "method": "",
+              "notes": "Original fixture tile IDs only; target-game classification and alignment require independent review.",
+              "reasons": [],
+              "rule": "",
+              "score": 0.0,
+              "status": 1
+            },
+            "id": "reviewed-ground",
+            "layer": null,
+            "merge": true,
+            "module": "",
+            "requireCollision": false,
+            "slopeRise": 0.0,
+            "thickness": 0.5,
+            "tiles": [
+              1
+            ],
+            "uvRepeat": 1,
+            "z": 0.0
+          },
+          {
+            "category": 2,
+            "color": [
+              0.6000000238418579,
+              0.4000000059604645,
+              0.20000000298023224
+            ],
+            "cornerModule": "",
+            "depth": 2.5,
+            "edgeModule": "",
+            "evidence": {
+              "author": "Original fixture reviewer",
+              "context": {
+                "backend": "",
+                "configuration": "",
+                "console": "",
+                "revision": "",
+                "romHash": ""
+              },
+              "contradictions": [],
+              "dependencies": [],
+              "first": 0,
+              "graphics": [],
+              "last": 0,
+              "memory": [],
+              "method": "",
+              "notes": "Original fixture tile IDs only; target-game classification and alignment require independent review.",
+              "reasons": [],
+              "rule": "",
+              "score": 0.0,
+              "status": 1
+            },
+            "id": "reviewed-platform",
+            "layer": null,
+            "merge": true,
+            "module": "",
+            "requireCollision": false,
+            "slopeRise": 0.0,
+            "thickness": 0.25,
+            "tiles": [
+              2
+            ],
+            "uvRepeat": 1,
+            "z": 0.0
+          }
+        ],
+        "seed": 1,
+        "source": "",
+        "structures": "tilemap",
+        "version": 1
+      },
+      "capabilities": [
+        "tilemap",
+        "camera"
+      ],
+      "observations": [
+        "tilemap",
+        "gameplay"
+      ],
+      "verification": [
+        "Verify source applicability and original/replacement alignment for this exact game revision.",
+        "Run target-game input, transition and replacement regression scenarios."
+      ]
+    }
+  ]
+}

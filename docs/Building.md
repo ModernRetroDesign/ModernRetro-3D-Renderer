@@ -1,5 +1,26 @@
 # Building
 
+The installed application is [local-only](LocalOnly.md). CMake/developer dependency
+downloads described here occur during development, not application operation.
+Use local pinned archives/source overrides to build without internet access.
+
+## Reviewed release packages
+
+Build `mrr_release` with `--config Release` to create a fresh local Windows runtime directory and ZIP with full notices, an explicit public-file allowlist and a SHA-256 manifest. Use the printed archive path; the shared developer output directory may retain private authoring data and tests. Existing private files are preserved and never collected by the release target. See [release packaging and verification](ReleasePackaging.md). No emulator/dependency version or existing license changes are involved.
+
+## Milestone 17 workbench verification
+
+Existing native configurations also build `mrr_profile_workbench` and `mrr_profile_exchange`; no new runtime dependency is required. `profile_workbench` tests evidence/readiness, drafts, templates, wizard persistence, packages and revisions. `profile_workbench_schemas` independently validates the new schemas and seven examples with the existing optional Python jsonschema tool. `profile_batch_native` runs isolated original-NES child processes for failure isolation, resume, timeout and cancellation. `profile_m17_smb_scene_reference` validates the separate opt-in commercial metadata profile without requiring a commercial ROM.
+
+```powershell
+cmake --build out/build/verified --config Release --parallel 8
+ctest --test-dir out/build/verified -C Release --output-on-failure
+cmake --build out/build/verified --config Debug --parallel 8
+ctest --test-dir out/build/verified -C Debug --output-on-failure
+```
+
+Use `-C` with Ninja Multi-Config. The M17 checkpoint registered 48 tests, including 23 GPU-labelled tests; release packaging adds two checks for a current combined total of 50. App-free or unavailable-native configurations register fewer tests. The Debug validation environment uses the installed local validation layer, `VK_LAYER_VALIDATE_SYNC=1`, `VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation` and the established implicit-layer exclusion. Keep actual device/layer availability in the test evidence. Do not replace native tests with mock-only results. See [results](Milestone17ImplementationReport.md) and [authoring commands](ProfileWorkbench.md).
+
 ## Milestone 13 compatibility
 
 Native configurations build `mrr_compatibility_runner` and register separate GB, ares 2D, N64 and PS1 scenarios when their SDK/fixture targets exist. The runner needs no SDL or application renderer; the native N64 core still needs its paraLLEl-RDP Vulkan device. Mock-only configurations still build the compatibility core tests. `BUILD_TESTING` adds isolated acceptance support; with the windowed app and `MRR_ENABLE_GPU_TEST`, CTest also runs `--compatibility-acceptance` on real Vulkan. Build native targets serially in the verified Ninja Multi-Config workspace (`--parallel 1`).
@@ -153,7 +174,7 @@ Local MSVC PDB service conflicts can be worked around by configuring `-DCMAKE_MS
 
 Version 0.11.0 uses the existing toolchain/SDKs. Build Debug and Release, then run ctest --test-dir BUILD -C Debug --output-on-failure (and Release). Core-only builds include game_analysis. Native app builds add analysis_native and GPU-labeled analysis_n64 when their original fixtures are available. GPU builds add vulkan_analysis (--analysis-smoke), which creates a private profile copy and evidence under ignored out/m11-authoring-smoke relative to its working directory.
 
-The checked combined tree is out/build/verified with out/ares-m10-repro/sdk. Older pre-PS1 DLLs have a different instrumentation ABI. Analysis itself does not link SDL/Vulkan; MRR_BUILD_APP=OFF verifies that boundary. GPU tests require an actual presentable device and validation layers. Optional companion exchange testing uses its existing local .NET 10 runtime/binary without downloading/building it. [Interchange verification](ModernRetroToolInteroperability.md).
+The current M16 combined tree is `out/build/verified` with the separately qualified `out/m16-observation-sdk`; the earlier SDK and primary binaries/cache remain preserved. See [the M16 source review](Milestone16Ps1SourceReview.md) for exact identity and scope. Older pre-PS1 DLLs have a different instrumentation ABI. Analysis itself does not link SDL/Vulkan; MRR_BUILD_APP=OFF verifies that boundary. GPU tests require an actual presentable device and validation layers. Optional companion exchange testing uses its existing local .NET 10 runtime/binary without downloading/building it. [Interchange verification](ModernRetroToolInteroperability.md).
 
 ## Milestone 12 reconstruction
 
@@ -173,3 +194,14 @@ Acceptance creates private profiles/assets and captures beneath ignored out/m12-
 ## Milestone 14 local campaigns
 
 Native builds also provide library discovery/batching and `game_library` tests. The existing ares bridge now supports bounded NES 2.0/common mapper layouts, explicit locally supplied GBA BIOS and validated NTSC-U PS1 CUE/BIN sets. Rebuild the bridge from the same pinned source before building the updated adapter; older DLLs do not provide the configured-open entry point. No additional downloaded runtime dependency is required. Firmware stays outside the package. See [library setup and commands](CommercialGameLibrary.md) and [verification](Milestone14Verification.md).
+
+Historical local baseline manifests pin the preserved native digest `c09495c5da7dcc9edad31f845c72a9c083c809b3a34ede4d47de50ae26ecb63e`. Reproduce those with `out/m16-preserved-default/Release/mrr_compatibility_runner.exe` (and the manifest’s original explicit profile/content configuration). The current primary SDK has a different required binary digest and correctly rejects those old pinned recipes; their expectations are not silently rewritten. Current selected-model recipes separately pin the expanded SDK plus measured game/visual fingerprints.
+
+
+## Milestone 23.5 state entry points
+
+The native ares integration must be rebuilt at the existing v148 pin before using
+this feature. The old SDK is intentionally rejected if `mrr-state-interface.txt`
+is absent; no emulator upgrade is needed. Follow [Save States](SaveStates.md) for
+compatibility, private storage and current system restrictions. The old SDK can
+be retained alongside the new integration build for earlier evidence.

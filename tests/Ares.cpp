@@ -6,6 +6,7 @@
 #include <ModernRetro3dRenderer/FixedStep.hpp>
 #include <ModernRetro3dRenderer/NesDemoDecoder.hpp>
 #include <ModernRetro3dRenderer/GraphicsExtraction.hpp>
+#include <ModernRetro3dRenderer/CartridgeLayout.hpp>
 #include <ModernRetro3dRenderer/Profiles.hpp>
 
 #include <algorithm>
@@ -16,6 +17,39 @@
 
 namespace mrr {
 namespace {
+TEST_CASE("ordinary SNES LoROM and HiROM connect upstream SRAM maps without a host bus patch") {
+    // Entirely original bounded test cartridge and SPC idle program, not retail
+    // boot/playability evidence. The cartridge itself writes/reads its SRAM.
+    const auto root=std::filesystem::temp_directory_path()/("mrr-snes-media-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
+    REQUIRE(std::filesystem::create_directory(root));
+    struct Cleanup {std::filesystem::path root;~Cleanup(){std::error_code ec;std::filesystem::remove(root/"ipl.rom",ec);std::filesystem::remove(root/"test.sfc",ec);std::filesystem::remove(root,ec);}}cleanup{root};
+    std::array<uint8_t,64> ipl{};ipl[0]=0x2f;ipl[1]=0xfe;ipl[62]=0xc0;ipl[63]=0xff;
+    {std::ofstream out(root/"ipl.rom",std::ios::binary);out.write(reinterpret_cast<const char*>(ipl.data()),ipl.size());REQUIRE(out.good());}
+    for(const bool hi:{false,true})for(const unsigned prefix:{0U,512U})for(const bool capture:{false,true}){
+        CAPTURE(hi);CAPTURE(prefix);CAPTURE(capture);
+        std::vector<std::uint8_t> rom(hi?65536:32768,0xff);const unsigned header=hi?0xffc0:0x7fc0,entry=hi?0x8000:0;
+        std::fill_n(rom.begin()+header,21,uint8_t(' '));const std::string title="MRR SRAM MAP TEST";std::copy(title.begin(),title.end(),rom.begin()+header);
+        rom[header+21]=hi?0x21:0x20;rom[header+22]=2;rom[header+23]=hi?6:5;rom[header+24]=3;rom[header+25]=1;rom[header+26]=0;rom[header+27]=0;
+        rom[header+28]=rom[header+29]=0xff;rom[header+30]=rom[header+31]=0;rom[header+60]=0;rom[header+61]=0x80;
+        const std::array<uint8_t,25> code{0x78,0x18,0xfb,0xe2,0x20,0xa9,0x5a,0x8f,0, uint8_t(hi?0x60:0),uint8_t(hi?0x20:0x70),0xa9,0,0xaf,0,uint8_t(hi?0x60:0),uint8_t(hi?0x20:0x70),0x8f,0,0,0x7e,0x80,0xfe,0xea,0xea};
+        std::copy(code.begin(),code.end(),rom.begin()+entry);if(prefix)rom.insert(rom.begin(),prefix,0);
+        const auto layout=snesLayout(rom,rom.size());REQUIRE(layout);CHECK(layout->hirom==hi);CHECK(layout->ramBytes==8192);
+        {std::ofstream out(root/"test.sfc",std::ios::binary);out.write(reinterpret_cast<const char*>(rom.data()),rom.size());REQUIRE(out.good());}
+        AresAdapter core;REQUIRE(core.initialize()==EmulatorResult<>{});REQUIRE(core.selectSystem("snes"));REQUIRE(core.configureFirmware(root));REQUIRE(core.loadRom(root/"test.sfc")==EmulatorResult<>{});REQUIRE(core.graphicsCapture(capture));
+        for(unsigned n=0;n<3;++n)REQUIRE(core.stepFrame()==EmulatorResult<>{});
+        std::array<std::byte,8192> save{};REQUIRE(core.readMemory("save-ram",0,save)==EmulatorResult<>{});CHECK(save[0]==std::byte{0x5a});CHECK(std::all_of(save.begin()+1,save.end(),[](auto b){return b==std::byte{0xff};}));
+        std::array<std::byte,1> readBack{};REQUIRE(core.readMemory("cpu-ram",0,readBack)==EmulatorResult<>{});CHECK(readBack[0]==std::byte{0x5a});
+        const auto frame=core.frameNumber();const auto identity=core.cartridge()->sha256;
+        REQUIRE(core.configureFirmware({}));CHECK(core.loadRom(root/"test.sfc")==EmulatorResult<>(EmulatorError::unsupported));CHECK(core.loadDiagnostic().find("INTEGRATION_LIMITATION")!=std::string::npos);CHECK(core.cartridge()->sha256==identity);CHECK(core.frameNumber()==frame);
+        // Unsupported DSP cartridge metadata must fail before replacing this core.
+        rom[header+prefix+22]=3;{std::ofstream out(root/"test.sfc",std::ios::binary);out.write(reinterpret_cast<const char*>(rom.data()),rom.size());}
+        CHECK(core.loadRom(root/"test.sfc")==EmulatorResult<>(EmulatorError::unsupported));CHECK(core.loadDiagnostic().find("coprocessors")!=std::string::npos);CHECK(core.cartridge()->sha256==identity);
+        // MIA may describe an extra expansion-RAM device; do not drop it silently.
+        rom[header+prefix+22]=2;rom[header+prefix+26]=0x33;rom[header+prefix-3]=3;
+        {std::ofstream out(root/"test.sfc",std::ios::binary);out.write(reinterpret_cast<const char*>(rom.data()),rom.size());}
+        REQUIRE(core.configureFirmware(root));CHECK(core.loadRom(root/"test.sfc")==EmulatorResult<>(EmulatorError::backendFailure));CHECK(core.loadDiagnostic().find("unsupported SNES cartridge board")!=std::string::npos);
+    }
+}
 const DecoderMemory contract{std::string(signalYardDecoderId), "cpu-ram", signalYardOffset, signalYardBytes, 1};
 
 class CorruptTelemetry final : public ICartridgeBackend {

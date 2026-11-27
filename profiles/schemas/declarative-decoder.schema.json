@@ -193,6 +193,11 @@
         "indexed": {
           "type": "boolean"
         },
+        "frameDelay": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
         "review": {
           "type": "integer",
           "minimum": 0,
@@ -211,6 +216,29 @@
         "indexed",
         "review",
         "evidence"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "constant": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            },
+            "required": [
+              "constant"
+            ]
+          },
+          "then": {
+            "properties": {
+              "frameDelay": {
+                "const": 0
+              }
+            }
+          }
+        }
       ],
       "additionalProperties": false
     },
@@ -406,6 +434,12 @@
             },
             "frame": {
               "$ref": "#/$defs/mapping"
+            },
+            "count": {
+              "$ref": "#/$defs/mapping"
+            },
+            "event": {
+              "$ref": "#/$defs/mapping"
             }
           },
           "required": [],
@@ -577,6 +611,19 @@
         },
         "camera": {
           "$ref": "#/$defs/camera"
+        },
+        "projectionModel": {
+          "$ref": "#/$defs/projectionModel"
+        },
+        "globals": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "scene": { "$ref": "#/$defs/mapping" },
+            "event": { "$ref": "#/$defs/mapping" },
+            "eventObject": { "$ref": "#/$defs/mapping" }
+          },
+          "additionalProperties": false
         }
       },
       "required": [
@@ -587,6 +634,161 @@
         "readBudget",
         "objects",
         "camera"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "projectionModel"
+            ]
+          },
+          "then": {
+            "properties": {
+              "existingGeometry": {
+                "const": true
+              },
+              "camera": {
+                "properties": {
+                  "existing": {
+                    "const": true
+                  },
+                  "fields": {
+                    "maxProperties": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "complete": {
+                "const": true
+              }
+            },
+            "required": [
+              "complete",
+              "projectionModel"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projectionModel": {
+                "properties": {
+                  "review": {
+                    "enum": [
+                      3,
+                      4
+                    ]
+                  },
+                  "evidence": {
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "projectionModel": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "age": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "programCounter": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "source": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18446744073709551615
+        },
+        "axes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "uniqueItems": true
+        },
+        "grid": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 64
+          }
+        },
+        "viewport": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 32,
+            "maximum": 2048
+          }
+        },
+        "minimum": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": -32768,
+            "maximum": 32767
+          }
+        },
+        "step": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMinimum": 0,
+          "maximum": 65535
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 1e-05,
+          "maximum": 10
+        },
+        "review": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "evidence": {
+          "type": "string",
+          "maxLength": 1024
+        }
+      },
+      "required": [
+        "version",
+        "age",
+        "programCounter",
+        "source",
+        "axes",
+        "grid",
+        "viewport",
+        "minimum",
+        "step",
+        "scale",
+        "review",
+        "evidence"
       ],
       "additionalProperties": false
     }

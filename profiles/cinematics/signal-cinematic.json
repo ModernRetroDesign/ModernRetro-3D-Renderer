@@ -1,0 +1,122 @@
+{
+  "type": "cinematic",
+  "version": 1,
+  "id": "signal-cinematic",
+  "name": "Cinematic Signal \u2014 owned movie and dialogue",
+  "binding": {
+    "system": "nes-ntsc",
+    "backend": "ares",
+    "revision": "0aafd85789215e84e1e43415c07d4c88461b7899",
+    "sha256": "fa5cfe289fcb5e94e54aaba7b753f0611111dd96ac797b74e074b872185eec4e"
+  },
+  "mode": "original",
+  "assets": {
+    "pilot": {
+      "path": "assets/cinematic/pilot.json",
+      "license": "MIT",
+      "author": "Project contributors"
+    },
+    "guide": {
+      "path": "assets/cinematic/guide.json",
+      "license": "MIT",
+      "author": "Project contributors"
+    },
+    "opening": {
+      "path": "assets/cinematic/opening.webm",
+      "license": "MIT",
+      "author": "Project contributors"
+    }
+  },
+  "detection": {
+    "identity": {
+      "region": "cpu-ram",
+      "offset": 1030,
+      "width": 1,
+      "verified": true,
+      "evidence": "CM22 native source MovieId, zero means gameplay",
+      "byteOrder": "little"
+    },
+    "active": {
+      "region": "cpu-ram",
+      "offset": 1031,
+      "width": 1,
+      "verified": true,
+      "evidence": "CM22 source-owned movie-active publication",
+      "byteOrder": "little"
+    },
+    "position": {
+      "region": "cpu-ram",
+      "offset": 1032,
+      "width": 2,
+      "verified": true,
+      "evidence": "CM22 native NMI movie tick at 60 source ticks/second",
+      "byteOrder": "little"
+    },
+    "ticksPerSecond": 60,
+    "skip": {
+      "region": "cpu-ram",
+      "offset": 1034,
+      "width": 1,
+      "verified": true,
+      "evidence": "CM22 source increments counter only on original B-button skip",
+      "byteOrder": "little"
+    },
+    "dialogue": {
+      "region": "cpu-ram",
+      "offset": 1036,
+      "width": 1,
+      "verified": true,
+      "evidence": "CM22 original script selects exact ROM dialogue string ID",
+      "byteOrder": "little"
+    },
+    "guard": {
+      "region": "cpu-ram",
+      "offset": 1024,
+      "bytes": [
+        67,
+        77,
+        50,
+        50,
+        1,
+        64
+      ]
+    }
+  },
+  "sequences": [
+    {
+      "id": "opening",
+      "name": "Signal opening",
+      "sourceId": 1,
+      "verified": true,
+      "evidence": "Owned cinematic-nes/demo.s plays 30 precomputed 128x48 tile frames at 15 fps for 120 native ticks; original B skips and increments source counter",
+      "type": "fmv",
+      "sync": "source",
+      "video": "opening",
+      "audio": "full-replacement",
+      "aspect": "preserve",
+      "expectedDuration": 2,
+      "fadeIn": 0.1,
+      "fadeOut": 0.1,
+      "transition": "dissolve",
+      "cues": [
+        {
+          "begin": 0,
+          "end": 1,
+          "text": "THE SIGNAL IS CLEAR.",
+          "speaker": "PILOT",
+          "portrait": "pilot",
+          "dialogue": 1
+        },
+        {
+          "begin": 1,
+          "end": 2,
+          "text": "RETURN TO THE DECK.",
+          "speaker": "GUIDE",
+          "portrait": "guide",
+          "dialogue": 2
+        }
+      ],
+      "requireDialogue": true
+    }
+  ]
+}

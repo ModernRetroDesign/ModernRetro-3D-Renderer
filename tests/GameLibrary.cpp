@@ -87,6 +87,9 @@ TEST_CASE("SNES content identification checks HiROM metadata and checksum")
     CHECK(std::get<CartridgeFormat>(classifyCartridge(b, b.size())) == CartridgeFormat::snes);
     b[0xffdc] = 0;
     CHECK_FALSE(snesLayout(b, b.size()));
+    b[0xffdc]=0xff;b.insert(b.begin(),512,0);
+    map=snesLayout(b,b.size());REQUIRE(map);CHECK(map->hirom);CHECK(map->header==0x101c0);
+    CHECK(std::get<CartridgeFormat>(classifyCartridge(std::span(b).first(0x10200),b.size()))==CartridgeFormat::snes);
 }
 TEST_CASE("Streaming SHA256 has an independent published digest and bounded reads")
 {

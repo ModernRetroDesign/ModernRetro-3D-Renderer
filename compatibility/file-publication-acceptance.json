@@ -1,0 +1,973 @@
+{
+  "format": "mrr-file-publication-acceptance",
+  "version": 1,
+  "date": "2026-11-25",
+  "implementation": "COMPLETE",
+  "qualification": "PARTIAL",
+  "stabilityQualified": false,
+  "scope": "Windows local NTFS Release. POSIX, new symlink subcases and Debug execution remain unverified.",
+  "api": "mrr::files::publishNewFile(source, destination)",
+  "errors": "PublicationError retains code/category and published() for post-commit fallback cleanup failure.",
+  "windows": {
+    "operation": "MoveFileExW",
+    "flags": [
+      "MOVEFILE_WRITE_THROUGH"
+    ],
+    "replacementAllowed": false,
+    "crossVolumeCopyAllowed": false,
+    "status": "IMPLEMENTED_AND_VERIFIED"
+  },
+  "posix": {
+    "linux": "renameat2 RENAME_NOREPLACE where available; only ENOSYS/EOPNOTSUPP fall back",
+    "other": "Existing link/unlink no-replace path",
+    "status": "IMPLEMENTED_UNVERIFIED"
+  },
+  "regressions": {
+    "publication": {
+      "tests": 2,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 1.81,
+      "evidence": "test-results/file-publication/publication-tests-01.private.xml",
+      "cases": [
+        {
+          "name": "file_publication",
+          "seconds": 0.67811,
+          "result": "PASS"
+        },
+        {
+          "name": "file_publication_processes",
+          "seconds": 1.06708,
+          "result": "PASS"
+        }
+      ]
+    },
+    "inheritedTwelve": {
+      "tests": 12,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 189.68,
+      "evidence": "test-results/file-publication/inherited-twelve-01.private.xml",
+      "cases": [
+        {
+          "name": "vulkan_savestate_gameboy",
+          "seconds": 2.78807,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_savestate_ui",
+          "seconds": 2.47584,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_savestate_audio",
+          "seconds": 2.31362,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_savestate_cinematic",
+          "seconds": 2.3186,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_savestate_ps1",
+          "seconds": 4.91413,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_audio",
+          "seconds": 3.25506,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_cinematic",
+          "seconds": 13.9756,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_cinematic_n64",
+          "seconds": 43.6831,
+          "result": "PASS"
+        },
+        {
+          "name": "compatibility_vulkan_acceptance",
+          "seconds": 74.038,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_art",
+          "seconds": 2.19909,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_character_n64",
+          "seconds": 20.075,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_character_ps1",
+          "seconds": 17.5961,
+          "result": "PASS"
+        }
+      ]
+    },
+    "Release": {
+      "tests": 153,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 961.37,
+      "evidence": "test-results/file-publication/release-complete-01.private.xml",
+      "cases": [
+        {
+          "name": "cinematic_decoder_audit",
+          "seconds": 0.150041,
+          "result": "PASS"
+        },
+        {
+          "name": "cinematic",
+          "seconds": 0.248399,
+          "result": "PASS"
+        },
+        {
+          "name": "file_publication",
+          "seconds": 0.642368,
+          "result": "PASS"
+        },
+        {
+          "name": "art_direction",
+          "seconds": 0.561193,
+          "result": "PASS"
+        },
+        {
+          "name": "environment",
+          "seconds": 0.0575172,
+          "result": "PASS"
+        },
+        {
+          "name": "audio",
+          "seconds": 0.980986,
+          "result": "PASS"
+        },
+        {
+          "name": "local_recording",
+          "seconds": 0.847899,
+          "result": "PASS"
+        },
+        {
+          "name": "display_settings",
+          "seconds": 0.0461271,
+          "result": "PASS"
+        },
+        {
+          "name": "renderer_pipeline_cache",
+          "seconds": 2.00946,
+          "result": "PASS"
+        },
+        {
+          "name": "renderer_startup",
+          "seconds": 0.0546961,
+          "result": "PASS"
+        },
+        {
+          "name": "scene_capture",
+          "seconds": 3.16915,
+          "result": "PASS"
+        },
+        {
+          "name": "controller_profiles",
+          "seconds": 0.108765,
+          "result": "PASS"
+        },
+        {
+          "name": "remaster_project",
+          "seconds": 46.3635,
+          "result": "PASS"
+        },
+        {
+          "name": "remaster_project_performance",
+          "seconds": 136.328,
+          "result": "PASS"
+        },
+        {
+          "name": "launch_preflight",
+          "seconds": 0.252496,
+          "result": "PASS"
+        },
+        {
+          "name": "game_progress_files",
+          "seconds": 0.370812,
+          "result": "PASS"
+        },
+        {
+          "name": "game_disc_sets",
+          "seconds": 0.0905549,
+          "result": "PASS"
+        },
+        {
+          "name": "audio_native",
+          "seconds": 13.6736,
+          "result": "PASS"
+        },
+        {
+          "name": "audio_output",
+          "seconds": 0.150351,
+          "result": "PASS"
+        },
+        {
+          "name": "renderer_m28_cache",
+          "seconds": 2.29029,
+          "result": "PASS"
+        },
+        {
+          "name": "renderer_m28_crt",
+          "seconds": 4.30135,
+          "result": "PASS"
+        },
+        {
+          "name": "renderer_m28_photo",
+          "seconds": 8.41789,
+          "result": "PASS"
+        },
+        {
+          "name": "renderer_m28_recording",
+          "seconds": 5.62768,
+          "result": "PASS"
+        },
+        {
+          "name": "renderer_m28_recording_hdr",
+          "seconds": 5.70278,
+          "result": "PASS"
+        },
+        {
+          "name": "renderer_m28_hdr",
+          "seconds": 4.51978,
+          "result": "PASS"
+        },
+        {
+          "name": "renderer_m28_native_observation",
+          "seconds": 14.0581,
+          "result": "PASS"
+        },
+        {
+          "name": "controller_sdl_routing",
+          "seconds": 0.0931158,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_project_native",
+          "seconds": 107.822,
+          "result": "PASS"
+        },
+        {
+          "name": "savestate_storage",
+          "seconds": 0.0928177,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_savestate_gameboy",
+          "seconds": 2.10261,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_savestate_ui",
+          "seconds": 2.22074,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_savestate_audio",
+          "seconds": 2.23019,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_savestate_cinematic",
+          "seconds": 2.02467,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_savestate_ps1",
+          "seconds": 3.89561,
+          "result": "PASS"
+        },
+        {
+          "name": "savestate_sameboy",
+          "seconds": 0.218404,
+          "result": "PASS"
+        },
+        {
+          "name": "savestate_ares_native_recovery",
+          "seconds": 1.2276,
+          "result": "PASS"
+        },
+        {
+          "name": "savestate_ares_nes-ntsc",
+          "seconds": 0.737986,
+          "result": "PASS"
+        },
+        {
+          "name": "savestate_ares_famicom",
+          "seconds": 0.633633,
+          "result": "PASS"
+        },
+        {
+          "name": "savestate_ares_nes-pal",
+          "seconds": 0.638637,
+          "result": "PASS"
+        },
+        {
+          "name": "savestate_ares_master-system",
+          "seconds": 0.594131,
+          "result": "PASS"
+        },
+        {
+          "name": "savestate_ares_mark-iii",
+          "seconds": 0.573429,
+          "result": "PASS"
+        },
+        {
+          "name": "savestate_ares_genesis",
+          "seconds": 0.550998,
+          "result": "PASS"
+        },
+        {
+          "name": "savestate_ares_mega-drive",
+          "seconds": 0.815436,
+          "result": "PASS"
+        },
+        {
+          "name": "savestate_ares_snes",
+          "seconds": 0.905745,
+          "result": "PASS"
+        },
+        {
+          "name": "savestate_ares_super-famicom",
+          "seconds": 1.01992,
+          "result": "PASS"
+        },
+        {
+          "name": "savestate_ares_gba",
+          "seconds": 0.859219,
+          "result": "PASS"
+        },
+        {
+          "name": "savestate_n64_limitation",
+          "seconds": 3.8431,
+          "result": "PASS"
+        },
+        {
+          "name": "savestate_n64_software_investigation",
+          "seconds": 29.264,
+          "result": "PASS"
+        },
+        {
+          "name": "savestate_ares_ps1",
+          "seconds": 1.12159,
+          "result": "PASS"
+        },
+        {
+          "name": "enhanced2d",
+          "seconds": 0.0360661,
+          "result": "PASS"
+        },
+        {
+          "name": "enhanced2d_native",
+          "seconds": 1.35258,
+          "result": "PASS"
+        },
+        {
+          "name": "performance",
+          "seconds": 0.0705129,
+          "result": "PASS"
+        },
+        {
+          "name": "character",
+          "seconds": 0.257728,
+          "result": "PASS"
+        },
+        {
+          "name": "compatibility",
+          "seconds": 0.180293,
+          "result": "PASS"
+        },
+        {
+          "name": "file_publication_processes",
+          "seconds": 0.803111,
+          "result": "PASS"
+        },
+        {
+          "name": "remaster_project_crash",
+          "seconds": 2.84175,
+          "result": "PASS"
+        },
+        {
+          "name": "performance_reports",
+          "seconds": 0.215804,
+          "result": "PASS"
+        },
+        {
+          "name": "character_bake_export",
+          "seconds": 1.22135,
+          "result": "PASS"
+        },
+        {
+          "name": "release_packaging",
+          "seconds": 1.62561,
+          "result": "PASS"
+        },
+        {
+          "name": "release_notices",
+          "seconds": 0.725959,
+          "result": "PASS"
+        },
+        {
+          "name": "emulator_scope",
+          "seconds": 0.146424,
+          "result": "PASS"
+        },
+        {
+          "name": "sprite_reference_metrics",
+          "seconds": 0.0706905,
+          "result": "PASS"
+        },
+        {
+          "name": "track_continuity_metrics",
+          "seconds": 0.0744873,
+          "result": "PASS"
+        },
+        {
+          "name": "art_schemas",
+          "seconds": 0.199971,
+          "result": "PASS"
+        },
+        {
+          "name": "audio_profile_schemas",
+          "seconds": 0.196567,
+          "result": "PASS"
+        },
+        {
+          "name": "cinematic_profile_schemas",
+          "seconds": 0.192199,
+          "result": "PASS"
+        },
+        {
+          "name": "environment_profile_schemas",
+          "seconds": 0.24037,
+          "result": "PASS"
+        },
+        {
+          "name": "profile_workbench_schemas",
+          "seconds": 0.175351,
+          "result": "PASS"
+        },
+        {
+          "name": "compatibility_schemas",
+          "seconds": 0.771549,
+          "result": "PASS"
+        },
+        {
+          "name": "game_library",
+          "seconds": 1.27307,
+          "result": "PASS"
+        },
+        {
+          "name": "compatibility_gameboy",
+          "seconds": 1.12969,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_art_cinematic",
+          "seconds": 9.46012,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_art_ui",
+          "seconds": 5.02131,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_art_n64",
+          "seconds": 8.92407,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_art_ps1",
+          "seconds": 7.99415,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_audio",
+          "seconds": 3.10538,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_cinematic",
+          "seconds": 12.7167,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_cinematic_n64",
+          "seconds": 33.0582,
+          "result": "PASS"
+        },
+        {
+          "name": "compatibility_ares_2d",
+          "seconds": 9.82191,
+          "result": "PASS"
+        },
+        {
+          "name": "compatibility_n64",
+          "seconds": 5.98257,
+          "result": "PASS"
+        },
+        {
+          "name": "compatibility_ps1",
+          "seconds": 2.36159,
+          "result": "PASS"
+        },
+        {
+          "name": "compatibility_vulkan_acceptance",
+          "seconds": 68.667,
+          "result": "PASS"
+        },
+        {
+          "name": "reconstruction",
+          "seconds": 0.200434,
+          "result": "PASS"
+        },
+        {
+          "name": "game_analysis",
+          "seconds": 0.250569,
+          "result": "PASS"
+        },
+        {
+          "name": "profile_workbench",
+          "seconds": 4.49838,
+          "result": "PASS"
+        },
+        {
+          "name": "foundation",
+          "seconds": 20.5279,
+          "result": "PASS"
+        },
+        {
+          "name": "profile_cli",
+          "seconds": 0.406243,
+          "result": "PASS"
+        },
+        {
+          "name": "profile_m16_ridge_model",
+          "seconds": 0.221494,
+          "result": "PASS"
+        },
+        {
+          "name": "profile_m16_smb_reference",
+          "seconds": 0.24259,
+          "result": "PASS"
+        },
+        {
+          "name": "profile_m17_smb_scene_reference",
+          "seconds": 0.281641,
+          "result": "PASS"
+        },
+        {
+          "name": "gameboy_progress_process",
+          "seconds": 1.6644,
+          "result": "PASS"
+        },
+        {
+          "name": "sameboy_headless",
+          "seconds": 1.4747,
+          "result": "PASS"
+        },
+        {
+          "name": "ps1_progress_process",
+          "seconds": 1.70975,
+          "result": "PASS"
+        },
+        {
+          "name": "ps1_adapter_progress_process",
+          "seconds": 2.66292,
+          "result": "PASS"
+        },
+        {
+          "name": "ps1_progress_port2_process",
+          "seconds": 1.91635,
+          "result": "PASS"
+        },
+        {
+          "name": "ps1_adapter_progress_port2_process",
+          "seconds": 2.54319,
+          "result": "PASS"
+        },
+        {
+          "name": "ps1_hot_media",
+          "seconds": 1.14299,
+          "result": "PASS"
+        },
+        {
+          "name": "disc_fixture_sectors",
+          "seconds": 0.940346,
+          "result": "PASS"
+        },
+        {
+          "name": "disc_native_observation",
+          "seconds": 61.5272,
+          "result": "PASS"
+        },
+        {
+          "name": "controller_native_process",
+          "seconds": 2.35878,
+          "result": "PASS"
+        },
+        {
+          "name": "game_progress_workflow",
+          "seconds": 0.877942,
+          "result": "PASS"
+        },
+        {
+          "name": "progress_performance",
+          "seconds": 2.1085,
+          "result": "PASS"
+        },
+        {
+          "name": "reconstruction_native",
+          "seconds": 2.04568,
+          "result": "PASS"
+        },
+        {
+          "name": "reconstruction_n64",
+          "seconds": 2.08446,
+          "result": "PASS"
+        },
+        {
+          "name": "reconstruction_ps1",
+          "seconds": 0.547905,
+          "result": "PASS"
+        },
+        {
+          "name": "analysis_native",
+          "seconds": 6.01309,
+          "result": "PASS"
+        },
+        {
+          "name": "profile_batch_native",
+          "seconds": 6.17688,
+          "result": "PASS"
+        },
+        {
+          "name": "ps1_native",
+          "seconds": 2.34797,
+          "result": "PASS"
+        },
+        {
+          "name": "analysis_n64",
+          "seconds": 3.5541,
+          "result": "PASS"
+        },
+        {
+          "name": "n64_native_controllers",
+          "seconds": 1.87084,
+          "result": "PASS"
+        },
+        {
+          "name": "n64_native",
+          "seconds": 10.3937,
+          "result": "PASS"
+        },
+        {
+          "name": "progress_storage_crash",
+          "seconds": 1.17843,
+          "result": "PASS"
+        },
+        {
+          "name": "private_save_storage",
+          "seconds": 0.510021,
+          "result": "PASS"
+        },
+        {
+          "name": "cartridge_progress_metadata",
+          "seconds": 0.0781789,
+          "result": "PASS"
+        },
+        {
+          "name": "cartridge_progress_process",
+          "seconds": 9.37567,
+          "result": "PASS"
+        },
+        {
+          "name": "snes_progress_process",
+          "seconds": 2.48014,
+          "result": "PASS"
+        },
+        {
+          "name": "ares_headless",
+          "seconds": 15.0498,
+          "result": "PASS"
+        },
+        {
+          "name": "scene_capture_fresh_nes",
+          "seconds": 4.0202,
+          "result": "PASS"
+        },
+        {
+          "name": "scene_capture_fresh_n64",
+          "seconds": 4.37457,
+          "result": "PASS"
+        },
+        {
+          "name": "scene_capture_fresh_ps1",
+          "seconds": 3.9417,
+          "result": "PASS"
+        },
+        {
+          "name": "scene_capture_fresh_owned",
+          "seconds": 15.8539,
+          "result": "PASS"
+        },
+        {
+          "name": "scene_capture_fresh_gb",
+          "seconds": 3.63746,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_enhanced2d",
+          "seconds": 7.94065,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_enhanced2d_native",
+          "seconds": 10.9917,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_performance",
+          "seconds": 3.34828,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_smoke",
+          "seconds": 1.76181,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_sprites",
+          "seconds": 0.825727,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_arena",
+          "seconds": 1.9059,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_profiles",
+          "seconds": 1.38451,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_graphics",
+          "seconds": 1.90775,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_environment",
+          "seconds": 8.75284,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_art",
+          "seconds": 2.05901,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_sameboy",
+          "seconds": 1.88627,
+          "result": "PASS"
+        },
+        {
+          "name": "application_progress_process",
+          "seconds": 12.3107,
+          "result": "PASS"
+        },
+        {
+          "name": "application_controller_process",
+          "seconds": 6.11444,
+          "result": "PASS"
+        },
+        {
+          "name": "application_launch_process",
+          "seconds": 7.81171,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_reconstruction_2d",
+          "seconds": 2.62577,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_reconstruction_reuse",
+          "seconds": 4.71041,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_reconstruction_n64",
+          "seconds": 3.94819,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_reconstruction_ps1",
+          "seconds": 2.95849,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_analysis",
+          "seconds": 3.95789,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_ares",
+          "seconds": 3.88276,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_master_system",
+          "seconds": 2.3354,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_genesis",
+          "seconds": 2.57534,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_snes",
+          "seconds": 2.87341,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_gba",
+          "seconds": 2.68921,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_performance_n64",
+          "seconds": 3.82562,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_n64",
+          "seconds": 2.84918,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_environment_n64",
+          "seconds": 8.62544,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_character_n64",
+          "seconds": 21.5706,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_performance_ps1",
+          "seconds": 3.53899,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_ps1",
+          "seconds": 2.37976,
+          "result": "PASS"
+        },
+        {
+          "name": "vulkan_character_ps1",
+          "seconds": 17.2492,
+          "result": "PASS"
+        }
+      ]
+    },
+    "Debug": {
+      "result": "BUILD_BLOCKED",
+      "testsRun": 0,
+      "compilerError": "C1902",
+      "affectedFiles": [
+        "src/io/FilePublication.cpp",
+        "src/scene/Scene.cpp"
+      ],
+      "evidence": "test-results/file-publication/build-debug-01.log"
+    }
+  },
+  "observations": {
+    "threadRacesPerRun": 32,
+    "processRacesPerRun": 8,
+    "completeVisibilityPayloadBytes": 4194304,
+    "firstRunCompleteVisibilityObservations": 12,
+    "processKillsPerRun": {
+      "beforeCommit": 4,
+      "afterCommit": 4
+    },
+    "forcedMoveFailureWin32": 32,
+    "crossVolumeRejectionWin32": 17,
+    "symlinkFixtureDeniedWin32": 1314
+  },
+  "limitations": [
+    "No physical power-loss or OS-crash durability claim.",
+    "Process death before commit may leave an owned staging file; after commit final is complete.",
+    "POSIX fallback can retain both names if interrupted after link and before unlink; post-commit cleanup errors report published=true.",
+    "Callers must exclude hostile mutation of owned staging files and ancestors.",
+    "New source/dangling destination/parent symlink subcases unavailable: Windows denied fixture creation (1314).",
+    "POSIX execution unavailable: WSL is not installed. Conservative unsupported-rename detection propagates EINVAL without fallback.",
+    "Debug compilation blocked by C1902; stale Debug executables were not run.",
+    "Full Release CTest used -j1; its early prefix briefly overlapped the last targeted PS1 process. Targeted run ended before project/performance and all subsequent tests.",
+    "A green Release run does not establish cross-platform or full Debug regression stability."
+  ],
+  "preserved": [
+    "Earlier evidence and source checkpointed privately",
+    "Intentional hardlink rejection tests unchanged",
+    "Project vault materialization unchanged",
+    "README AI-agent attribution unchanged",
+    "N64 and retail PS1 production states disabled",
+    "PS1 disc compatibility restrictions unchanged",
+    "Pinned ares and SameBoy sources/overlays unchanged",
+    "M27.5 investigation remains interrupted"
+  ],
+  "sourceFiles": [
+    "src/application/ConsoleArt.cpp",
+    "src/audio/AudioProfile.cpp",
+    "src/cinematic/CinematicProfile.cpp",
+    "src/environment/EnvironmentProfile.cpp",
+    "src/project/ProjectIo.cpp",
+    "CMakeLists.txt",
+    "src/profiles/ProfileManager.cpp",
+    "include/ModernRetro3dRenderer/FilePublication.hpp",
+    "src/io/FilePublication.cpp",
+    "tests/FilePublication.cpp",
+    "tests/FilePublicationChild.cpp",
+    "tests/FilePublicationProcesses.py",
+    "docs/FilePublicationRefactor.md",
+    "compatibility/file-publication-acceptance.json",
+    "DEVELOPMENT_STATUS.md",
+    "compatibility/renderer-m28-acceptance.json",
+    "docs/Milestone28ImplementationReport.md"
+  ],
+  "postReportPackaging": {
+    "tests": "2",
+    "failures": "0",
+    "skipped": "0",
+    "time": "1",
+    "evidence": "test-results/file-publication/post-report-packaging-02.private.xml"
+  },
+  "validationDiagnosticCases": [],
+  "m28TargetsPassed": [
+    "local_recording",
+    "display_settings",
+    "renderer_pipeline_cache",
+    "renderer_startup",
+    "renderer_m28_cache",
+    "renderer_m28_crt",
+    "renderer_m28_photo",
+    "renderer_m28_recording",
+    "renderer_m28_recording_hdr",
+    "renderer_m28_hdr",
+    "renderer_m28_native_observation"
+  ]
+}

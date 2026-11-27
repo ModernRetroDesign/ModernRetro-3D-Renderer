@@ -1,0 +1,1885 @@
+{
+  "format": "mrr-milestone-acceptance",
+  "version": 1,
+  "milestone": "25",
+  "date": "2026-11-22",
+  "overall": "COMPLETE_SCOPED",
+  "scope": "Owned original NES UI fixture and original renderer/media assets; no new commercial-game qualification",
+  "productionStateGates": {
+    "n64": false,
+    "retailDiscPs1": false
+  },
+  "criteria": [
+    {
+      "id": 1,
+      "featureId": "M25-01",
+      "criterion": "A complete project can be created.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterProject.hpp",
+        "src/project/RemasterProject.cpp",
+        "src/application/ProjectWorkspace.cpp"
+      ],
+      "executedTest": [
+        "remaster_project",
+        "vulkan_project_native"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml"
+      ],
+      "remainingLimitations": "Verified with the exact original owned NES UI fixture and tested formats; broader retail and per-system M25 workflow qualification remains separate."
+    },
+    {
+      "id": 2,
+      "featureId": "M25-02",
+      "criterion": "A project can be saved.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterProject.hpp",
+        "src/project/RemasterProject.cpp",
+        "src/application/ProjectWorkspace.cpp"
+      ],
+      "executedTest": [
+        "remaster_project",
+        "vulkan_project_native"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml"
+      ],
+      "remainingLimitations": "Verified with the exact original owned NES UI fixture and tested formats; broader retail and per-system M25 workflow qualification remains separate."
+    },
+    {
+      "id": 3,
+      "featureId": "M25-03",
+      "criterion": "A saved project can be reopened.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterProject.hpp",
+        "src/project/RemasterProject.cpp",
+        "src/application/ProjectWorkspace.cpp"
+      ],
+      "executedTest": [
+        "remaster_project",
+        "vulkan_project_native"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml"
+      ],
+      "remainingLimitations": "Verified with the exact original owned NES UI fixture and tested formats; broader retail and per-system M25 workflow qualification remains separate."
+    },
+    {
+      "id": 4,
+      "featureId": "M25-04",
+      "criterion": "Save As creates an independent project.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterProject.hpp",
+        "src/project/RemasterProject.cpp",
+        "src/application/ProjectWorkspace.cpp"
+      ],
+      "executedTest": [
+        "remaster_project",
+        "vulkan_project_native"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml"
+      ],
+      "remainingLimitations": "Verified with the exact original owned NES UI fixture and tested formats; broader retail and per-system M25 workflow qualification remains separate."
+    },
+    {
+      "id": 5,
+      "featureId": "M25-05",
+      "criterion": "Dirty-state tracking works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterProject.hpp",
+        "src/project/RemasterProject.cpp",
+        "src/application/ProjectWorkspace.cpp"
+      ],
+      "executedTest": [
+        "remaster_project",
+        "vulkan_project_native"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml"
+      ],
+      "remainingLimitations": "Verified with the exact original owned NES UI fixture and tested formats; broader retail and per-system M25 workflow qualification remains separate."
+    },
+    {
+      "id": 6,
+      "featureId": "M25-06",
+      "criterion": "Supported component references survive save/reopen.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterProject.hpp",
+        "src/project/RemasterProject.cpp",
+        "src/application/ProjectWorkspace.cpp"
+      ],
+      "executedTest": [
+        "remaster_project",
+        "vulkan_project_native"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml"
+      ],
+      "remainingLimitations": "Verified with the exact original owned NES UI fixture and tested formats; broader retail and per-system M25 workflow qualification remains separate."
+    },
+    {
+      "id": 7,
+      "featureId": "M25-07",
+      "criterion": "Missing components are reported.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterProject.hpp",
+        "src/project/RemasterProject.cpp",
+        "src/application/ProjectWorkspace.cpp"
+      ],
+      "executedTest": [
+        "remaster_project",
+        "vulkan_project_native"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml"
+      ],
+      "remainingLimitations": "Verified with the exact original owned NES UI fixture and tested formats; broader retail and per-system M25 workflow qualification remains separate."
+    },
+    {
+      "id": 8,
+      "featureId": "M25-08",
+      "criterion": "Existing profiles remain backward compatible.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterProject.hpp",
+        "src/project/RemasterProject.cpp",
+        "src/application/ProjectWorkspace.cpp"
+      ],
+      "executedTest": [
+        "remaster_project",
+        "vulkan_project_native"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml"
+      ],
+      "remainingLimitations": "Verified with the exact original owned NES UI fixture and tested formats; broader retail and per-system M25 workflow qualification remains separate."
+    },
+    {
+      "id": 9,
+      "featureId": "M25-09",
+      "criterion": "Project-wide reversible edits work for representative supported workspaces.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterProject.hpp",
+        "src/project/RemasterProject.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectDraftAdapters.cpp",
+        "tests/ProjectCrash.py",
+        "tests/ProjectCrashChild.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: actual editor history, timed UI autosave, automatic startup recovery and persisted-edit restoration",
+        "remaster_project_crash: 24 real subprocess termination boundaries",
+        "remaster_project"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/transaction-checks-03.xml"
+      ],
+      "remainingLimitations": "UI workspace restart and real writer-process termination are distinct tests. Device power loss and hostile concurrent mutation are not certified."
+    },
+    {
+      "id": 10,
+      "featureId": "M25-10",
+      "criterion": "Undo works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterProject.hpp",
+        "src/project/RemasterProject.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectDraftAdapters.cpp",
+        "tests/ProjectCrash.py",
+        "tests/ProjectCrashChild.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: actual editor history, timed UI autosave, automatic startup recovery and persisted-edit restoration",
+        "remaster_project_crash: 24 real subprocess termination boundaries",
+        "remaster_project"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/transaction-checks-03.xml"
+      ],
+      "remainingLimitations": "UI workspace restart and real writer-process termination are distinct tests. Device power loss and hostile concurrent mutation are not certified."
+    },
+    {
+      "id": 11,
+      "featureId": "M25-11",
+      "criterion": "Redo works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterProject.hpp",
+        "src/project/RemasterProject.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectDraftAdapters.cpp",
+        "tests/ProjectCrash.py",
+        "tests/ProjectCrashChild.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: actual editor history, timed UI autosave, automatic startup recovery and persisted-edit restoration",
+        "remaster_project_crash: 24 real subprocess termination boundaries",
+        "remaster_project"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/transaction-checks-03.xml"
+      ],
+      "remainingLimitations": "UI workspace restart and real writer-process termination are distinct tests. Device power loss and hostile concurrent mutation are not certified."
+    },
+    {
+      "id": 12,
+      "featureId": "M25-12",
+      "criterion": "Autosave works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterProject.hpp",
+        "src/project/RemasterProject.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectDraftAdapters.cpp",
+        "tests/ProjectCrash.py",
+        "tests/ProjectCrashChild.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: actual editor history, timed UI autosave, automatic startup recovery and persisted-edit restoration",
+        "remaster_project_crash: 24 real subprocess termination boundaries",
+        "remaster_project"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/transaction-checks-03.xml"
+      ],
+      "remainingLimitations": "UI workspace restart and real writer-process termination are distinct tests. Device power loss and hostile concurrent mutation are not certified."
+    },
+    {
+      "id": 13,
+      "featureId": "M25-13",
+      "criterion": "Valid recovery checkpoints are detected.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterProject.hpp",
+        "src/project/RemasterProject.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectDraftAdapters.cpp",
+        "tests/ProjectCrash.py",
+        "tests/ProjectCrashChild.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: actual editor history, timed UI autosave, automatic startup recovery and persisted-edit restoration",
+        "remaster_project_crash: 24 real subprocess termination boundaries",
+        "remaster_project"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/transaction-checks-03.xml"
+      ],
+      "remainingLimitations": "UI workspace restart and real writer-process termination are distinct tests. Device power loss and hostile concurrent mutation are not certified."
+    },
+    {
+      "id": 14,
+      "featureId": "M25-14",
+      "criterion": "Recovery restores actual persisted edits.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterProject.hpp",
+        "src/project/RemasterProject.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectDraftAdapters.cpp",
+        "tests/ProjectCrash.py",
+        "tests/ProjectCrashChild.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: actual editor history, timed UI autosave, automatic startup recovery and persisted-edit restoration",
+        "remaster_project_crash: 24 real subprocess termination boundaries",
+        "remaster_project"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/transaction-checks-03.xml"
+      ],
+      "remainingLimitations": "UI workspace restart and real writer-process termination are distinct tests. Device power loss and hostile concurrent mutation are not certified."
+    },
+    {
+      "id": 15,
+      "featureId": "M25-15",
+      "criterion": "Abrupt termination preserves the last committed project.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterProject.hpp",
+        "src/project/RemasterProject.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectDraftAdapters.cpp",
+        "tests/ProjectCrash.py",
+        "tests/ProjectCrashChild.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: actual editor history, timed UI autosave, automatic startup recovery and persisted-edit restoration",
+        "remaster_project_crash: 24 real subprocess termination boundaries",
+        "remaster_project"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/transaction-checks-03.xml"
+      ],
+      "remainingLimitations": "UI workspace restart and real writer-process termination are distinct tests. Device power loss and hostile concurrent mutation are not certified."
+    },
+    {
+      "id": 16,
+      "featureId": "M25-16",
+      "criterion": "Failed publications do not destroy prior valid revisions.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterProject.hpp",
+        "src/project/RemasterProject.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectDraftAdapters.cpp",
+        "tests/ProjectCrash.py",
+        "tests/ProjectCrashChild.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: actual editor history, timed UI autosave, automatic startup recovery and persisted-edit restoration",
+        "remaster_project_crash: 24 real subprocess termination boundaries",
+        "remaster_project"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/transaction-checks-03.xml"
+      ],
+      "remainingLimitations": "UI workspace restart and real writer-process termination are distinct tests. Device power loss and hostile concurrent mutation are not certified."
+    },
+    {
+      "id": 17,
+      "featureId": "M25-17",
+      "criterion": "A complete remaster package can be exported.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterPackage.hpp",
+        "src/project/ProjectValidation.cpp",
+        "src/project/RemasterPackage.cpp",
+        "tests/RemasterProject.cpp",
+        "tests/RemasterFixture.hpp"
+      ],
+      "executedTest": [
+        "remaster_project: original complete closure, rights/notices, integrity, missing resources and a 16 MiB texture",
+        "vulkan_project_native: nine-component/53-file package and production consumers"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/large-asset-tests-release.log",
+        "test-results/milestone25/large-asset-tests-debug.log"
+      ],
+      "remainingLimitations": "Supported existing formats only; explicit rights review is required. The configured 512 MiB/file and 2 GiB total defaults are bounds, not throughput certification at those maxima."
+    },
+    {
+      "id": 18,
+      "featureId": "M25-18",
+      "criterion": "Required visual assets are included.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterPackage.hpp",
+        "src/project/ProjectValidation.cpp",
+        "src/project/RemasterPackage.cpp",
+        "tests/RemasterProject.cpp",
+        "tests/RemasterFixture.hpp"
+      ],
+      "executedTest": [
+        "remaster_project: original complete closure, rights/notices, integrity, missing resources and a 16 MiB texture",
+        "vulkan_project_native: nine-component/53-file package and production consumers"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/large-asset-tests-release.log",
+        "test-results/milestone25/large-asset-tests-debug.log"
+      ],
+      "remainingLimitations": "Supported existing formats only; explicit rights review is required. The configured 512 MiB/file and 2 GiB total defaults are bounds, not throughput certification at those maxima."
+    },
+    {
+      "id": 19,
+      "featureId": "M25-19",
+      "criterion": "Required audio assets are included.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterPackage.hpp",
+        "src/project/ProjectValidation.cpp",
+        "src/project/RemasterPackage.cpp",
+        "tests/RemasterProject.cpp",
+        "tests/RemasterFixture.hpp"
+      ],
+      "executedTest": [
+        "remaster_project: original complete closure, rights/notices, integrity, missing resources and a 16 MiB texture",
+        "vulkan_project_native: nine-component/53-file package and production consumers"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/large-asset-tests-release.log",
+        "test-results/milestone25/large-asset-tests-debug.log"
+      ],
+      "remainingLimitations": "Supported existing formats only; explicit rights review is required. The configured 512 MiB/file and 2 GiB total defaults are bounds, not throughput certification at those maxima."
+    },
+    {
+      "id": 20,
+      "featureId": "M25-20",
+      "criterion": "Required cinematic assets are included.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterPackage.hpp",
+        "src/project/ProjectValidation.cpp",
+        "src/project/RemasterPackage.cpp",
+        "tests/RemasterProject.cpp",
+        "tests/RemasterFixture.hpp"
+      ],
+      "executedTest": [
+        "remaster_project: original complete closure, rights/notices, integrity, missing resources and a 16 MiB texture",
+        "vulkan_project_native: nine-component/53-file package and production consumers"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/large-asset-tests-release.log",
+        "test-results/milestone25/large-asset-tests-debug.log"
+      ],
+      "remainingLimitations": "Supported existing formats only; explicit rights review is required. The configured 512 MiB/file and 2 GiB total defaults are bounds, not throughput certification at those maxima."
+    },
+    {
+      "id": 21,
+      "featureId": "M25-21",
+      "criterion": "Required environment profiles are included.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterPackage.hpp",
+        "src/project/ProjectValidation.cpp",
+        "src/project/RemasterPackage.cpp",
+        "tests/RemasterProject.cpp",
+        "tests/RemasterFixture.hpp"
+      ],
+      "executedTest": [
+        "remaster_project: original complete closure, rights/notices, integrity, missing resources and a 16 MiB texture",
+        "vulkan_project_native: nine-component/53-file package and production consumers"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/large-asset-tests-release.log",
+        "test-results/milestone25/large-asset-tests-debug.log"
+      ],
+      "remainingLimitations": "Supported existing formats only; explicit rights review is required. The configured 512 MiB/file and 2 GiB total defaults are bounds, not throughput certification at those maxima."
+    },
+    {
+      "id": 22,
+      "featureId": "M25-22",
+      "criterion": "Required art-direction profiles are included.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterPackage.hpp",
+        "src/project/ProjectValidation.cpp",
+        "src/project/RemasterPackage.cpp",
+        "tests/RemasterProject.cpp",
+        "tests/RemasterFixture.hpp"
+      ],
+      "executedTest": [
+        "remaster_project: original complete closure, rights/notices, integrity, missing resources and a 16 MiB texture",
+        "vulkan_project_native: nine-component/53-file package and production consumers"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/large-asset-tests-release.log",
+        "test-results/milestone25/large-asset-tests-debug.log"
+      ],
+      "remainingLimitations": "Supported existing formats only; explicit rights review is required. The configured 512 MiB/file and 2 GiB total defaults are bounds, not throughput certification at those maxima."
+    },
+    {
+      "id": 23,
+      "featureId": "M25-23",
+      "criterion": "UI and dialogue profiles are supported.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterPackage.hpp",
+        "src/project/ProjectValidation.cpp",
+        "src/project/RemasterPackage.cpp",
+        "tests/RemasterProject.cpp",
+        "tests/RemasterFixture.hpp"
+      ],
+      "executedTest": [
+        "remaster_project: original complete closure, rights/notices, integrity, missing resources and a 16 MiB texture",
+        "vulkan_project_native: nine-component/53-file package and production consumers"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/large-asset-tests-release.log",
+        "test-results/milestone25/large-asset-tests-debug.log"
+      ],
+      "remainingLimitations": "Embedded HUD/dialogue/font/portrait and authored subtitle/movie resources qualify. Native UI-game music/dialogue/cinematic semantic bindings remain unverified and retain Original defaults."
+    },
+    {
+      "id": 24,
+      "featureId": "M25-24",
+      "criterion": "Dependency closure is validated.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterPackage.hpp",
+        "src/project/ProjectValidation.cpp",
+        "src/project/RemasterPackage.cpp",
+        "tests/RemasterProject.cpp",
+        "tests/RemasterFixture.hpp"
+      ],
+      "executedTest": [
+        "remaster_project: original complete closure, rights/notices, integrity, missing resources and a 16 MiB texture",
+        "vulkan_project_native: nine-component/53-file package and production consumers"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/large-asset-tests-release.log",
+        "test-results/milestone25/large-asset-tests-debug.log"
+      ],
+      "remainingLimitations": "Supported existing formats only; explicit rights review is required. The configured 512 MiB/file and 2 GiB total defaults are bounds, not throughput certification at those maxima."
+    },
+    {
+      "id": 25,
+      "featureId": "M25-25",
+      "criterion": "Missing required dependencies block export.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterPackage.hpp",
+        "src/project/ProjectValidation.cpp",
+        "src/project/RemasterPackage.cpp",
+        "tests/RemasterProject.cpp",
+        "tests/RemasterFixture.hpp"
+      ],
+      "executedTest": [
+        "remaster_project: original complete closure, rights/notices, integrity, missing resources and a 16 MiB texture",
+        "vulkan_project_native: nine-component/53-file package and production consumers"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/large-asset-tests-release.log",
+        "test-results/milestone25/large-asset-tests-debug.log"
+      ],
+      "remainingLimitations": "Supported existing formats only; explicit rights review is required. The configured 512 MiB/file and 2 GiB total defaults are bounds, not throughput certification at those maxima."
+    },
+    {
+      "id": 26,
+      "featureId": "M25-26",
+      "criterion": "Rights declarations are checked.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterPackage.hpp",
+        "src/project/ProjectValidation.cpp",
+        "src/project/RemasterPackage.cpp",
+        "tests/RemasterProject.cpp",
+        "tests/RemasterFixture.hpp"
+      ],
+      "executedTest": [
+        "remaster_project: original complete closure, rights/notices, integrity, missing resources and a 16 MiB texture",
+        "vulkan_project_native: nine-component/53-file package and production consumers"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/large-asset-tests-release.log",
+        "test-results/milestone25/large-asset-tests-debug.log"
+      ],
+      "remainingLimitations": "Supported existing formats only; explicit rights review is required. The configured 512 MiB/file and 2 GiB total defaults are bounds, not throughput certification at those maxima."
+    },
+    {
+      "id": 27,
+      "featureId": "M25-27",
+      "criterion": "Private and protected source content is excluded.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterPackage.hpp",
+        "src/project/ProjectValidation.cpp",
+        "src/project/RemasterPackage.cpp",
+        "tests/RemasterProject.cpp",
+        "tests/RemasterFixture.hpp"
+      ],
+      "executedTest": [
+        "remaster_project: original complete closure, rights/notices, integrity, missing resources and a 16 MiB texture",
+        "vulkan_project_native: nine-component/53-file package and production consumers"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/large-asset-tests-release.log",
+        "test-results/milestone25/large-asset-tests-debug.log"
+      ],
+      "remainingLimitations": "Supported existing formats only; explicit rights review is required. The configured 512 MiB/file and 2 GiB total defaults are bounds, not throughput certification at those maxima."
+    },
+    {
+      "id": 28,
+      "featureId": "M25-28",
+      "criterion": "Package integrity is validated.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "include/ModernRetro3dRenderer/RemasterPackage.hpp",
+        "src/project/ProjectValidation.cpp",
+        "src/project/RemasterPackage.cpp",
+        "tests/RemasterProject.cpp",
+        "tests/RemasterFixture.hpp"
+      ],
+      "executedTest": [
+        "remaster_project: original complete closure, rights/notices, integrity, missing resources and a 16 MiB texture",
+        "vulkan_project_native: nine-component/53-file package and production consumers"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/large-asset-tests-release.log",
+        "test-results/milestone25/large-asset-tests-debug.log"
+      ],
+      "remainingLimitations": "Supported existing formats only; explicit rights review is required. The configured 512 MiB/file and 2 GiB total defaults are bounds, not throughput certification at those maxima."
+    },
+    {
+      "id": 29,
+      "featureId": "M25-29",
+      "criterion": "Packages can be installed.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/project/PackageTransaction.cpp",
+        "src/project/RemasterPackage.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectPresentation.hpp",
+        "src/application/ConsoleSession.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: real production lifecycle, stale-target refusal, failed/cancelled preparation, sprite/audio precedence and rollback",
+        "remaster_project: dependency, semantic conflict, ownership and transactional HEAD cases",
+        "remaster_project_crash"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/transaction-checks-03.xml"
+      ],
+      "remainingLimitations": "Overrides select whole presentation profiles. Unsafe semantic merges are rejected; unresolved dependency graphs require explicit review/disable. Postcommit cleanup preserves changed/unknown files."
+    },
+    {
+      "id": 30,
+      "featureId": "M25-30",
+      "criterion": "Installed packages can be listed.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/project/PackageTransaction.cpp",
+        "src/project/RemasterPackage.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectPresentation.hpp",
+        "src/application/ConsoleSession.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: real production lifecycle, stale-target refusal, failed/cancelled preparation, sprite/audio precedence and rollback",
+        "remaster_project: dependency, semantic conflict, ownership and transactional HEAD cases",
+        "remaster_project_crash"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/transaction-checks-03.xml"
+      ],
+      "remainingLimitations": "Overrides select whole presentation profiles. Unsafe semantic merges are rejected; unresolved dependency graphs require explicit review/disable. Postcommit cleanup preserves changed/unknown files."
+    },
+    {
+      "id": 31,
+      "featureId": "M25-31",
+      "criterion": "Packages can be enabled.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/project/PackageTransaction.cpp",
+        "src/project/RemasterPackage.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectPresentation.hpp",
+        "src/application/ConsoleSession.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: real production lifecycle, stale-target refusal, failed/cancelled preparation, sprite/audio precedence and rollback",
+        "remaster_project: dependency, semantic conflict, ownership and transactional HEAD cases",
+        "remaster_project_crash"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/transaction-checks-03.xml"
+      ],
+      "remainingLimitations": "Overrides select whole presentation profiles. Unsafe semantic merges are rejected; unresolved dependency graphs require explicit review/disable. Postcommit cleanup preserves changed/unknown files."
+    },
+    {
+      "id": 32,
+      "featureId": "M25-32",
+      "criterion": "Packages can be disabled.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/project/PackageTransaction.cpp",
+        "src/project/RemasterPackage.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectPresentation.hpp",
+        "src/application/ConsoleSession.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: real production lifecycle, stale-target refusal, failed/cancelled preparation, sprite/audio precedence and rollback",
+        "remaster_project: dependency, semantic conflict, ownership and transactional HEAD cases",
+        "remaster_project_crash"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/transaction-checks-03.xml"
+      ],
+      "remainingLimitations": "Overrides select whole presentation profiles. Unsafe semantic merges are rejected; unresolved dependency graphs require explicit review/disable. Postcommit cleanup preserves changed/unknown files."
+    },
+    {
+      "id": 33,
+      "featureId": "M25-33",
+      "criterion": "Packages can be upgraded.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/project/PackageTransaction.cpp",
+        "src/project/RemasterPackage.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectPresentation.hpp",
+        "src/application/ConsoleSession.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: real production lifecycle, stale-target refusal, failed/cancelled preparation, sprite/audio precedence and rollback",
+        "remaster_project: dependency, semantic conflict, ownership and transactional HEAD cases",
+        "remaster_project_crash"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/transaction-checks-03.xml"
+      ],
+      "remainingLimitations": "Overrides select whole presentation profiles. Unsafe semantic merges are rejected; unresolved dependency graphs require explicit review/disable. Postcommit cleanup preserves changed/unknown files."
+    },
+    {
+      "id": 34,
+      "featureId": "M25-34",
+      "criterion": "Previous versions can be restored where retained.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/project/PackageTransaction.cpp",
+        "src/project/RemasterPackage.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectPresentation.hpp",
+        "src/application/ConsoleSession.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: real production lifecycle, stale-target refusal, failed/cancelled preparation, sprite/audio precedence and rollback",
+        "remaster_project: dependency, semantic conflict, ownership and transactional HEAD cases",
+        "remaster_project_crash"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/transaction-checks-03.xml"
+      ],
+      "remainingLimitations": "Overrides select whole presentation profiles. Unsafe semantic merges are rejected; unresolved dependency graphs require explicit review/disable. Postcommit cleanup preserves changed/unknown files."
+    },
+    {
+      "id": 35,
+      "featureId": "M25-35",
+      "criterion": "Packages can be uninstalled.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/project/PackageTransaction.cpp",
+        "src/project/RemasterPackage.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectPresentation.hpp",
+        "src/application/ConsoleSession.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: real production lifecycle, stale-target refusal, failed/cancelled preparation, sprite/audio precedence and rollback",
+        "remaster_project: dependency, semantic conflict, ownership and transactional HEAD cases",
+        "remaster_project_crash"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/transaction-checks-03.xml"
+      ],
+      "remainingLimitations": "Overrides select whole presentation profiles. Unsafe semantic merges are rejected; unresolved dependency graphs require explicit review/disable. Postcommit cleanup preserves changed/unknown files."
+    },
+    {
+      "id": 36,
+      "featureId": "M25-36",
+      "criterion": "Installation failure does not corrupt existing packages.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/project/PackageTransaction.cpp",
+        "src/project/RemasterPackage.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectPresentation.hpp",
+        "src/application/ConsoleSession.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: real production lifecycle, stale-target refusal, failed/cancelled preparation, sprite/audio precedence and rollback",
+        "remaster_project: dependency, semantic conflict, ownership and transactional HEAD cases",
+        "remaster_project_crash"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/transaction-checks-03.xml"
+      ],
+      "remainingLimitations": "Overrides select whole presentation profiles. Unsafe semantic merges are rejected; unresolved dependency graphs require explicit review/disable. Postcommit cleanup preserves changed/unknown files."
+    },
+    {
+      "id": 37,
+      "featureId": "M25-37",
+      "criterion": "Shared dependencies remain intact.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/project/PackageTransaction.cpp",
+        "src/project/RemasterPackage.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectPresentation.hpp",
+        "src/application/ConsoleSession.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: real production lifecycle, stale-target refusal, failed/cancelled preparation, sprite/audio precedence and rollback",
+        "remaster_project: dependency, semantic conflict, ownership and transactional HEAD cases",
+        "remaster_project_crash"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/transaction-checks-03.xml"
+      ],
+      "remainingLimitations": "Overrides select whole presentation profiles. Unsafe semantic merges are rejected; unresolved dependency graphs require explicit review/disable. Postcommit cleanup preserves changed/unknown files."
+    },
+    {
+      "id": 38,
+      "featureId": "M25-38",
+      "criterion": "Original games and private saves remain unchanged.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/project/PackageTransaction.cpp",
+        "src/project/RemasterPackage.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectPresentation.hpp",
+        "src/application/ConsoleSession.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: real production lifecycle, stale-target refusal, failed/cancelled preparation, sprite/audio precedence and rollback",
+        "remaster_project: dependency, semantic conflict, ownership and transactional HEAD cases",
+        "remaster_project_crash"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/transaction-checks-03.xml",
+        "test-results/milestone25/private-preservation.private.json",
+        "test-results/milestone25/final-protected-source.private.json"
+      ],
+      "remainingLimitations": "Frozen native comparison covers physical NES cpu-ram, published native video/PCM/source frame after 80 neutral-input frames. It does not establish hidden hardware state or save-state equivalence."
+    },
+    {
+      "id": 39,
+      "featureId": "M25-39",
+      "criterion": "Cross-pack conflicts are detected.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/project/PackageTransaction.cpp",
+        "src/project/RemasterPackage.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectPresentation.hpp",
+        "src/application/ConsoleSession.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: real production lifecycle, stale-target refusal, failed/cancelled preparation, sprite/audio precedence and rollback",
+        "remaster_project: dependency, semantic conflict, ownership and transactional HEAD cases",
+        "remaster_project_crash"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/transaction-checks-03.xml"
+      ],
+      "remainingLimitations": "Overrides select whole presentation profiles. Unsafe semantic merges are rejected; unresolved dependency graphs require explicit review/disable. Postcommit cleanup preserves changed/unknown files."
+    },
+    {
+      "id": 40,
+      "featureId": "M25-40",
+      "criterion": "Explicit load order works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/project/PackageTransaction.cpp",
+        "src/project/RemasterPackage.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectPresentation.hpp",
+        "src/application/ConsoleSession.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: real production lifecycle, stale-target refusal, failed/cancelled preparation, sprite/audio precedence and rollback",
+        "remaster_project: dependency, semantic conflict, ownership and transactional HEAD cases",
+        "remaster_project_crash"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/transaction-checks-03.xml"
+      ],
+      "remainingLimitations": "Overrides select whole presentation profiles. Unsafe semantic merges are rejected; unresolved dependency graphs require explicit review/disable. Postcommit cleanup preserves changed/unknown files."
+    },
+    {
+      "id": 41,
+      "featureId": "M25-41",
+      "criterion": "Reversible precedence changes work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/project/PackageTransaction.cpp",
+        "src/project/RemasterPackage.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectPresentation.hpp",
+        "src/application/ConsoleSession.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: real production lifecycle, stale-target refusal, failed/cancelled preparation, sprite/audio precedence and rollback",
+        "remaster_project: dependency, semantic conflict, ownership and transactional HEAD cases",
+        "remaster_project_crash"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/transaction-checks-03.xml"
+      ],
+      "remainingLimitations": "Overrides select whole presentation profiles. Unsafe semantic merges are rejected; unresolved dependency graphs require explicit review/disable. Postcommit cleanup preserves changed/unknown files."
+    },
+    {
+      "id": 42,
+      "featureId": "M25-42",
+      "criterion": "Unsafe conflicts block activation.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/project/PackageTransaction.cpp",
+        "src/project/RemasterPackage.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectPresentation.hpp",
+        "src/application/ConsoleSession.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: real production lifecycle, stale-target refusal, failed/cancelled preparation, sprite/audio precedence and rollback",
+        "remaster_project: dependency, semantic conflict, ownership and transactional HEAD cases",
+        "remaster_project_crash"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/transaction-checks-03.xml"
+      ],
+      "remainingLimitations": "Overrides select whole presentation profiles. Unsafe semantic merges are rejected; unresolved dependency graphs require explicit review/disable. Postcommit cleanup preserves changed/unknown files."
+    },
+    {
+      "id": 43,
+      "featureId": "M25-43",
+      "criterion": "Project preflight works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/project/ProjectValidation.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectPresentation.hpp"
+      ],
+      "executedTest": [
+        "remaster_project: missing/incompatible references, format/privacy/integrity gates",
+        "vulkan_project_native: Original fallback and unchanged native observations"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml"
+      ],
+      "remainingLimitations": "Configuration validation never establishes game playability, complete semantic coverage or native save-state continuation."
+    },
+    {
+      "id": 44,
+      "featureId": "M25-44",
+      "criterion": "Package preflight works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/project/ProjectValidation.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectPresentation.hpp"
+      ],
+      "executedTest": [
+        "remaster_project: missing/incompatible references, format/privacy/integrity gates",
+        "vulkan_project_native: Original fallback and unchanged native observations"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml"
+      ],
+      "remainingLimitations": "Configuration validation never establishes game playability, complete semantic coverage or native save-state continuation."
+    },
+    {
+      "id": 45,
+      "featureId": "M25-45",
+      "criterion": "Unsupported capabilities are reported accurately.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/project/ProjectValidation.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectPresentation.hpp"
+      ],
+      "executedTest": [
+        "remaster_project: missing/incompatible references, format/privacy/integrity gates",
+        "vulkan_project_native: Original fallback and unchanged native observations"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml"
+      ],
+      "remainingLimitations": "Configuration validation never establishes game playability, complete semantic coverage or native save-state continuation."
+    },
+    {
+      "id": 46,
+      "featureId": "M25-46",
+      "criterion": "Missing assets fail safely.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/project/ProjectValidation.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectPresentation.hpp"
+      ],
+      "executedTest": [
+        "remaster_project: missing/incompatible references, format/privacy/integrity gates",
+        "vulkan_project_native: Original fallback and unchanged native observations"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml"
+      ],
+      "remainingLimitations": "Configuration validation never establishes game playability, complete semantic coverage or native save-state continuation."
+    },
+    {
+      "id": 47,
+      "featureId": "M25-47",
+      "criterion": "Original presentation fallback remains functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/project/ProjectValidation.cpp",
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectPresentation.hpp"
+      ],
+      "executedTest": [
+        "remaster_project: missing/incompatible references, format/privacy/integrity gates",
+        "vulkan_project_native: Original fallback and unchanged native observations"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml"
+      ],
+      "remainingLimitations": "Configuration validation never establishes game playability, complete semantic coverage or native save-state continuation."
+    },
+    {
+      "id": 48,
+      "featureId": "M25-48",
+      "criterion": "Project operations are available through working UI controls.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectDraftAdapters.cpp",
+        "src/application/ConsoleSession.cpp",
+        "src/application/ProjectAcceptance.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: 26 controller operations through real production handlers; rendered UI tabs and recovery"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml"
+      ],
+      "remainingLimitations": "Automated controller actions and inspected rendered tabs are distinct from a fully manual click-through. Existing workspace validate/save/capture steps remain explicit."
+    },
+    {
+      "id": 49,
+      "featureId": "M25-49",
+      "criterion": "Package operations are available through working UI controls.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectDraftAdapters.cpp",
+        "src/application/ConsoleSession.cpp",
+        "src/application/ProjectAcceptance.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: 26 controller operations through real production handlers; rendered UI tabs and recovery"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml"
+      ],
+      "remainingLimitations": "Automated controller actions and inspected rendered tabs are distinct from a fully manual click-through. Existing workspace validate/save/capture steps remain explicit."
+    },
+    {
+      "id": 50,
+      "featureId": "M25-50",
+      "criterion": "Conflict review is available.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectDraftAdapters.cpp",
+        "src/application/ConsoleSession.cpp",
+        "src/application/ProjectAcceptance.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: 26 controller operations through real production handlers; rendered UI tabs and recovery"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml"
+      ],
+      "remainingLimitations": "Automated controller actions and inspected rendered tabs are distinct from a fully manual click-through. Existing workspace validate/save/capture steps remain explicit."
+    },
+    {
+      "id": 51,
+      "featureId": "M25-51",
+      "criterion": "Autosave/recovery status is visible.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectDraftAdapters.cpp",
+        "src/application/ConsoleSession.cpp",
+        "src/application/ProjectAcceptance.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: 26 controller operations through real production handlers; rendered UI tabs and recovery"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml"
+      ],
+      "remainingLimitations": "Automated controller actions and inspected rendered tabs are distinct from a fully manual click-through. Existing workspace validate/save/capture steps remain explicit."
+    },
+    {
+      "id": 52,
+      "featureId": "M25-52",
+      "criterion": "Installation and activation errors are understandable.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "src/application/ProjectWorkspace.cpp",
+        "src/application/ProjectDraftAdapters.cpp",
+        "src/application/ConsoleSession.cpp",
+        "src/application/ProjectAcceptance.cpp"
+      ],
+      "executedTest": [
+        "vulkan_project_native: 26 controller operations through real production handlers; rendered UI tabs and recovery"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml"
+      ],
+      "remainingLimitations": "Automated controller actions and inspected rendered tabs are distinct from a fully manual click-through. Existing workspace validate/save/capture steps remain explicit."
+    },
+    {
+      "id": 53,
+      "featureId": "M25-53",
+      "criterion": "M24 art CLI release inclusion is reviewed and corrected if appropriate.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "tools/release_package.py",
+        "cmake/Release.cmake",
+        "tests/ReleasePackaging.py"
+      ],
+      "executedTest": [
+        "release_packaging",
+        "extracted mrr_art_batch: original stone job, usage error, invalid source path"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/release-archive-03.private.json",
+        "test-results/milestone25/release-archive-03.log"
+      ],
+      "remainingLimitations": "Original asset job on this Windows machine; no broad end-user hardware qualification."
+    },
+    {
+      "id": 54,
+      "featureId": "M25-54",
+      "criterion": "A fresh private application archive is tested.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "tools/release_package.py",
+        "cmake/ReleaseFiles.txt",
+        "cmake/CopyPublicRuntime.cmake"
+      ],
+      "executedTest": [
+        "383 extracted file hashes and required notices",
+        "extracted --art-gpu-smoke",
+        "extracted art CLI valid/invalid jobs"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/release-archive-03.private.json",
+        "test-results/milestone25/release-app-smoke-03.log"
+      ],
+      "remainingLimitations": "Private local ZIP only; no beta or publication. A clean separate-machine installation is not certified."
+    },
+    {
+      "id": 55,
+      "featureId": "M25-55",
+      "criterion": "Previous tests pass.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "CMakeLists.txt",
+        "src/application/ProjectAcceptance.cpp",
+        "tests/ProjectPerformance.cpp"
+      ],
+      "executedTest": [
+        "complete Release and Debug suites: 110 tests each",
+        "final affected Debug checks: 6 tests",
+        "final actual automatic-recovery/native UI checks in both configurations",
+        "application-free 31/32 full tests plus final affected cases"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/production-affected-debug-01.xml",
+        "test-results/milestone25/headless-off-tests-01.xml",
+        "test-results/milestone25/headless-on-tests-01.xml",
+        "test-results/milestone25/headless-off-affected-02.xml",
+        "test-results/milestone25/headless-on-affected-02.xml"
+      ],
+      "remainingLimitations": "Tested local configurations and existing original fixtures. Vulkan validation was enabled in Debug production workflow; no general retail certification."
+    },
+    {
+      "id": 56,
+      "featureId": "M25-56",
+      "criterion": "New tests pass.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "CMakeLists.txt",
+        "src/application/ProjectAcceptance.cpp",
+        "tests/ProjectPerformance.cpp"
+      ],
+      "executedTest": [
+        "complete Release and Debug suites: 110 tests each",
+        "final affected Debug checks: 6 tests",
+        "final actual automatic-recovery/native UI checks in both configurations",
+        "application-free 31/32 full tests plus final affected cases"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/production-affected-debug-01.xml",
+        "test-results/milestone25/headless-off-tests-01.xml",
+        "test-results/milestone25/headless-on-tests-01.xml",
+        "test-results/milestone25/headless-off-affected-02.xml",
+        "test-results/milestone25/headless-on-affected-02.xml"
+      ],
+      "remainingLimitations": "Tested local configurations and existing original fixtures. Vulkan validation was enabled in Debug production workflow; no general retail certification."
+    },
+    {
+      "id": 57,
+      "featureId": "M25-57",
+      "criterion": "Available GPU tests pass.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "CMakeLists.txt",
+        "src/application/ProjectAcceptance.cpp",
+        "tests/ProjectPerformance.cpp"
+      ],
+      "executedTest": [
+        "complete Release and Debug suites: 110 tests each",
+        "final affected Debug checks: 6 tests",
+        "final actual automatic-recovery/native UI checks in both configurations",
+        "application-free 31/32 full tests plus final affected cases"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/production-affected-debug-01.xml",
+        "test-results/milestone25/headless-off-tests-01.xml",
+        "test-results/milestone25/headless-on-tests-01.xml",
+        "test-results/milestone25/headless-off-affected-02.xml",
+        "test-results/milestone25/headless-on-affected-02.xml"
+      ],
+      "remainingLimitations": "Tested local configurations and existing original fixtures. Vulkan validation was enabled in Debug production workflow; no general retail certification."
+    },
+    {
+      "id": 58,
+      "featureId": "M25-58",
+      "criterion": "Vulkan validation runs where available.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "CMakeLists.txt",
+        "src/application/ProjectAcceptance.cpp",
+        "tests/ProjectPerformance.cpp"
+      ],
+      "executedTest": [
+        "complete Release and Debug suites: 110 tests each",
+        "final affected Debug checks: 6 tests",
+        "final actual automatic-recovery/native UI checks in both configurations",
+        "application-free 31/32 full tests plus final affected cases"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/production-affected-debug-01.xml",
+        "test-results/milestone25/headless-off-tests-01.xml",
+        "test-results/milestone25/headless-on-tests-01.xml",
+        "test-results/milestone25/headless-off-affected-02.xml",
+        "test-results/milestone25/headless-on-affected-02.xml"
+      ],
+      "remainingLimitations": "Tested local configurations and existing original fixtures. Vulkan validation was enabled in Debug production workflow; no general retail certification."
+    },
+    {
+      "id": 59,
+      "featureId": "M25-59",
+      "criterion": "Emulator authority remains unchanged.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "AGENTS.md",
+        "compatibility/emulator-observation-policy.json",
+        "adapters/ares/NativeState.cpp",
+        "src/application/ConsoleStates.cpp"
+      ],
+      "executedTest": [
+        "emulator_scope with pinned archives/SDK overlays",
+        "existing N64/PS1 production state gates",
+        "vulkan_project_native: 42 frozen comparisons and zero native state operations"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/final-core-scope.private.json",
+        "test-results/milestone25/final-protected-source.private.json"
+      ],
+      "remainingLimitations": "No claim of N64/PS1 restoration correctness. Production N64 and retail/disc PS1 remain disabled; the existing exact owned-EXE exception is unchanged."
+    },
+    {
+      "id": 60,
+      "featureId": "M25-60",
+      "criterion": "N64 production save/load remains disabled.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "AGENTS.md",
+        "compatibility/emulator-observation-policy.json",
+        "adapters/ares/NativeState.cpp",
+        "src/application/ConsoleStates.cpp"
+      ],
+      "executedTest": [
+        "emulator_scope with pinned archives/SDK overlays",
+        "existing N64/PS1 production state gates",
+        "vulkan_project_native: 42 frozen comparisons and zero native state operations"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/final-core-scope.private.json",
+        "test-results/milestone25/final-protected-source.private.json"
+      ],
+      "remainingLimitations": "No claim of N64/PS1 restoration correctness. Production N64 and retail/disc PS1 remain disabled; the existing exact owned-EXE exception is unchanged."
+    },
+    {
+      "id": 61,
+      "featureId": "M25-61",
+      "criterion": "Retail PS1 save/load remains disabled.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "AGENTS.md",
+        "compatibility/emulator-observation-policy.json",
+        "adapters/ares/NativeState.cpp",
+        "src/application/ConsoleStates.cpp"
+      ],
+      "executedTest": [
+        "emulator_scope with pinned archives/SDK overlays",
+        "existing N64/PS1 production state gates",
+        "vulkan_project_native: 42 frozen comparisons and zero native state operations"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/final-core-scope.private.json",
+        "test-results/milestone25/final-protected-source.private.json"
+      ],
+      "remainingLimitations": "No claim of N64/PS1 restoration correctness. Production N64 and retail/disc PS1 remain disabled; the existing exact owned-EXE exception is unchanged."
+    },
+    {
+      "id": 62,
+      "featureId": "M25-62",
+      "criterion": "No emulator-core modifications occur.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "AGENTS.md",
+        "compatibility/emulator-observation-policy.json",
+        "adapters/ares/NativeState.cpp",
+        "src/application/ConsoleStates.cpp"
+      ],
+      "executedTest": [
+        "emulator_scope with pinned archives/SDK overlays",
+        "existing N64/PS1 production state gates",
+        "vulkan_project_native: 42 frozen comparisons and zero native state operations"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/automatic-recovery-release-01.xml",
+        "test-results/milestone25/automatic-recovery-debug-01.xml",
+        "test-results/milestone25/production-native-release.private.json",
+        "test-results/milestone25/production-native-debug.private.json",
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/final-core-scope.private.json",
+        "test-results/milestone25/final-protected-source.private.json"
+      ],
+      "remainingLimitations": "No claim of N64/PS1 restoration correctness. Production N64 and retail/disc PS1 remain disabled; the existing exact owned-EXE exception is unchanged."
+    },
+    {
+      "id": 63,
+      "featureId": "M25-63",
+      "criterion": "Dependencies remain license compliant.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "cmake/Dependencies.cmake",
+        "THIRD_PARTY_LICENSES.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "cmake/Media.cmake"
+      ],
+      "executedTest": [
+        "release_notices",
+        "cinematic_decoder_audit",
+        "private archive matching audited SDK identities and corresponding source/notices"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/release-archive-03.private.json",
+        "test-results/milestone25/final-protected-source.private.json"
+      ],
+      "remainingLimitations": "Existing pinned dependencies and unchanged license texts; no new runtime dependency."
+    },
+    {
+      "id": 64,
+      "featureId": "M25-64",
+      "criterion": "Commercial game content remains private.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "tools/release_package.py",
+        "src/project/ProjectValidation.cpp",
+        ".gitignore"
+      ],
+      "executedTest": [
+        "release_packaging: private/protected rejection",
+        "complete package privacy/rights cases",
+        "private-state preservation and source/ZIP inventory"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/final-release-03.xml",
+        "test-results/milestone25/final-debug-01.xml",
+        "test-results/milestone25/private-preservation.private.json",
+        "test-results/milestone25/release-archive-03.private.json"
+      ],
+      "remainingLimitations": "Explicit redistribution review remains required; no commercial data, private saves or reports were uploaded or published."
+    },
+    {
+      "id": 65,
+      "featureId": "M25-65",
+      "criterion": "README.md contains the required AI-development attribution.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "README.md"
+      ],
+      "executedTest": [
+        "exact three required AI disclosure paragraphs"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/final-protected-source.private.json"
+      ],
+      "remainingLimitations": "Permanent README attribution retained."
+    },
+    {
+      "id": 66,
+      "featureId": "M25-66",
+      "criterion": "DEVELOPMENT_STATUS.md reflects actual verified behavior.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "DEVELOPMENT_STATUS.md",
+        "docs/Milestone25ImplementationReport.md",
+        "docs/Milestone25Verification.md"
+      ],
+      "executedTest": [
+        "final evidence reconciliation"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/final-verification.private.json"
+      ],
+      "remainingLimitations": "Status is scoped to measured acceptance; historical audit and unsupported capabilities remain identified."
+    },
+    {
+      "id": 67,
+      "featureId": "M25-67",
+      "criterion": "A machine-readable acceptance matrix is produced.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "sourceFiles": [
+        "compatibility/remaster-project-m25-acceptance.json"
+      ],
+      "executedTest": [
+        "67 unique feature IDs and required evidence fields validated against existing sources/artifacts"
+      ],
+      "testResult": "PASS",
+      "evidenceArtifacts": [
+        "test-results/milestone25/final-verification.private.json"
+      ],
+      "remainingLimitations": "Criterion-level scoped acceptance; does not supersede emulator/game qualification."
+    }
+  ],
+  "summary": {
+    "baselineRelease": {
+      "passed": 106,
+      "total": 106,
+      "seconds": 419.35
+    },
+    "fullRelease": {
+      "passed": 110,
+      "total": 110,
+      "seconds": 503.68
+    },
+    "fullDebug": {
+      "passed": 110,
+      "total": 110,
+      "seconds": 1501.63
+    },
+    "finalAffectedDebug": {
+      "passed": 6,
+      "total": 6,
+      "seconds": 224.66
+    },
+    "finalAutomaticRecoveryRelease": {
+      "passed": 1,
+      "total": 1,
+      "seconds": 48.63
+    },
+    "finalAutomaticRecoveryDebug": {
+      "passed": 1,
+      "total": 1,
+      "seconds": 110.89
+    },
+    "headlessDecoderOff": {
+      "passed": 31,
+      "total": 31
+    },
+    "headlessDecoderOn": {
+      "passed": 32,
+      "total": 32
+    },
+    "finalAffectedHeadlessEach": {
+      "passed": 2,
+      "total": 2
+    },
+    "ownedComponents": 9,
+    "ownedPackageFiles": 53,
+    "uiControllerOperations": 26,
+    "frozenNativeComparisons": 42,
+    "nativeStateOperations": 0,
+    "realProcessTerminationBoundaries": 24,
+    "releaseFiles": 383,
+    "published": false
+  }
+}

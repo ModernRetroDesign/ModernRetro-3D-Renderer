@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MIT
 #include "CompatibilityAcceptance.hpp"
 #include <ModernRetro3dRenderer/ProfileRuntime.hpp>
+#include <ModernRetro3dRenderer/ProfileExchange.hpp>
+#include <ModernRetro3dRenderer/ProfileAnalysis.hpp>
+#include <nlohmann/json.hpp>
 #include <chrono>
 #include <algorithm>
 #include <iostream>
@@ -70,8 +73,8 @@ int acceptance(IRenderer *renderer, const std::filesystem::path &profiles, const
         return m;
     };
     const auto run = [&](Manifest m, std::function<void(Frame &)> inspect = {},
-                         std::function<void(NativeScenarioHost &)> probe = {}) {
-        TestHost host({local, content, renderer, atlas, texture});
+                         std::function<void(NativeScenarioHost &)> probe = {},std::filesystem::path profileRoot = {}) {
+        TestHost host({profileRoot.empty()?local:profileRoot, content, renderer, atlas, texture});
         host.inspect = std::move(inspect);
         Runner runner;
         runner.start(m, host);
@@ -93,6 +96,50 @@ int acceptance(IRenderer *renderer, const std::filesystem::path &profiles, const
                   runner.checkpointFrame() ? &*runner.checkpointFrame() : nullptr, policy);
         std::cout << m.id << ": " << name(result.report.outcome) << " (" << result.report.executed << " real frames)\n";
         return result;
+    };
+    const auto community=[&](Manifest m,const Result& baseline) {
+        using Json=nlohmann::json;
+        authoring::Attribution provenance{"ModernRetro3dRenderer contributors","MIT","Original redistributable project fixtures",
+            "ModernRetro3dRenderer LICENSE",true,true};
+        std::map<std::string,authoring::Attribution> assetRights;
+        const auto prepared=manager.prepare(m.visualProfile);
+        for(const auto& [file,unused]:prepared->dependencies) {
+            static_cast<void>(unused);const auto relative=file.lexically_relative(std::filesystem::canonical(local)).generic_string();
+            if(relative.starts_with("assets/"))assetRights.emplace(relative,provenance);
+        }
+        auto package=authoring::collectPackage(manager,m.visualProfile,provenance,assetRights);
+        auto changedPackage=package;
+        for(auto& [path,bytes]:changedPackage.files)if(path.starts_with("visuals/")){auto altered=Json::parse(bytes);altered["rendering"]["lighting"]=.321;bytes=altered.dump();}
+        bool mismatched{};try{authoring::attachQualityClaim(changedPackage,baseline.report);}catch(const std::exception&){mismatched=true;}
+        require(mismatched,"A report was attached to different visual profile bytes");
+        package.quality="verified-scenarios";package.testReferences={baseline.report.id};
+        authoring::attachQualityClaim(package,baseline.report);
+        package.limitations="Original fixture and this exact scenario only; imported claim requires local rerun.";
+        const auto encoded=authoring::serializePackage(package);
+        analysis::writeLocalJson(root,"m17-"+m.system+"-package.json",encoded,2000000);
+        const auto imported=authoring::parsePackage(encoded);const auto clean=root/("m17-import-"+m.system);
+        authoring::quarantinePackage(clean,imported);
+        const auto metadata=Json::parse(analysis::readLocalJson(clean/"community-import.json"));
+        require(metadata.at("localVerification")==false&&metadata.at("activationRequired")==true,"Imported quality bypassed local verification");
+        require(metadata.at("qualityEvidence").at("scenarios")[0]==baseline.report.scenario,"Package lost scenario quality provenance");
+        m.id="m17-community-"+m.system;const auto activated=run(m,{}, {},clean);
+        require(activated.report.outcome==Outcome::passed,"M17 clean package failed actual native/Vulkan replacement activation");authority(baseline,activated);
+        auto invalid=imported;const auto visual="visuals/"+m.visualProfile+".json";
+        auto document=Json::parse(invalid.files.at(visual));document["rendering"]["mode"]="invalid-package-update";invalid.files[visual]=document.dump();
+        bool rejected{};try{authoring::quarantinePackage(root/("m17-invalid-"+m.system),invalid);}catch(const std::exception&){rejected=true;}
+        require(rejected&&!std::filesystem::exists(root/("m17-invalid-"+m.system)),"Invalid community update was published");
+        m.id="m17-community-preserved-"+m.system;const auto preserved=run(m,{}, {},clean);
+        require(preserved.report.outcome==Outcome::passed,"Rejected community update damaged the previous valid import");authority(activated,preserved);
+        std::filesystem::create_directory(root/("m17-revisions-"+m.system));authoring::RevisionStore revisions(root/("m17-revisions-"+m.system));
+        const auto revision=revisions.save(imported,"Original fixture reviewer",revisions.head(),{activated.report.id});
+        require(revisions.read(revision.id).snapshot.files==imported.files,"Native-tested profile revision changed mappings");
+        const auto savedHead=revisions.head();bool invalidRevision{};
+        try{revisions.save(invalid,"Invalid update probe",savedHead);}catch(const std::exception&){invalidRevision=true;}
+        require(invalidRevision&&revisions.head()==savedHead,"Failed profile revision advanced the working head");
+        const auto analyzed=authoring::analyzeRecording(manager,baseline.recording,"m17-observed-"+m.system,"Observed original fixture","enhanced2d");
+        authoring::saveDraft(root/("m17-draft-"+m.system),analyzed.draft);
+        analysis::writeLocalJson(root,"m17-analysis-"+m.system+".json",analyzed.reportJson);
+        std::cout<<"M17 "<<m.system<<": inactive evidence-backed draft, data-only package, isolated native/Vulkan activation, rejected update and preserved replacement passed\n";
     };
     auto a = manifest("nes-ntsc");
     a.id = "acceptance-a-2d";
@@ -123,6 +170,7 @@ int acceptance(IRenderer *renderer, const std::filesystem::path &profiles, const
     const auto fixed = run(fixedA);
     require(fixed.report.outcome == Outcome::passed, "A: corrected mapping still fails");
     authority(original, fixed);
+    community(fixedA,fixed);
     auto b = manifest("n64");
     b.id = "acceptance-b-native-geometry";
     b.mode = "geometry";
@@ -152,6 +200,7 @@ int acceptance(IRenderer *renderer, const std::filesystem::path &profiles, const
     const auto goodModern = run(modern);
     require(goodModern.report.outcome == Outcome::passed, "B: modern mesh mapping failed");
     authority(geometry, goodModern);
+    community(modern,goodModern);
     edit.offset = {3, 0, 0};
     manager.saveCopy(*manager.prepare("m13-b-modern"), "m13-b-wrong", {}, edit);
     auto badModern = modern;
@@ -259,6 +308,19 @@ int acceptance(IRenderer *renderer, const std::filesystem::path &profiles, const
         require(restored.report.outcome == Outcome::passed, "D: restored shared component remains regressed");
         authority(baseline, restored);
     }
+    // A scene may have UI and no replacement world geometry. It must still
+    // render native fallback, and discarded replacement observations cannot
+    // become evidence of verified reconstruction.
+    UIProfile unknownUI;UIBinding hp;hp.id="hp";hp.source="health-unavailable";hp.kind=UIKind::bar;unknownUI.bindings.push_back(hp);
+    const auto uiFile=manager.saveCopy(*manager.prepare(a.visualProfile),"m20-ui-unavailable",{}, {},unknownUI);
+    auto uiJson=nlohmann::json::parse(analysis::readLocalJson(uiFile));uiJson["rendering"]["world"]="original";uiJson["fallback"]="original";uiJson["rules"]=nlohmann::json::array();
+    analysis::writeLocalJson(local,"visuals/m20-ui-unavailable.json",uiJson.dump(2));
+    auto uiCase=a;uiCase.id="m20-ui-unavailable";uiCase.visualProfile="m20-ui-unavailable";
+    unsigned uiFallbackFrames{};
+    {NativeScenarioHost host({local,content,renderer,atlas,texture});host.open(uiCase,content/"signalyard.nes");
+        for(unsigned i=0;i<100;++i){auto frame=host.advance({},i==99);if(i<80)continue;require(frame.rendered&&frame.fallback&&!frame.scene&&frame.presented.empty(),"UI fallback was omitted or promoted discarded replacements to verified scene evidence");
+            require(std::ranges::any_of(frame.measurements,[](const auto& m){return m.name=="ui.original-fallback"&&m.value==1;}),"Missing UI fallback diagnostic");++uiFallbackFrames;}}
+    std::cout<<"M20 NativeHost unavailable-UI fallback: "<<uiFallbackFrames<<" actual Vulkan frames; discarded replacement evidence suppressed\n";
     std::string report =
         "# Milestone 13 real-emulator A–D acceptance\n\nA: NES real emulator; wrong atlas actor and world offset "
         "detected, validated profile correction passed.\n\nB: N64 original geometry and modern mesh rendered in "

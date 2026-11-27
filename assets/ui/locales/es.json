@@ -1,0 +1,480 @@
+{
+  "format": "mrr-ui-catalog",
+  "version": 1,
+  "locale": "es",
+  "review": "provisional-unreviewed",
+  "strings": [
+    {
+      "key": "app.title",
+      "value": "ModernRetro3dRenderer"
+    },
+    {
+      "key": "menu.home",
+      "value": "Inicio"
+    },
+    {
+      "key": "menu.settings",
+      "value": "Ajustes"
+    },
+    {
+      "key": "menu.library",
+      "value": "Biblioteca de juegos"
+    },
+    {
+      "key": "menu.projects",
+      "value": "Proyectos y paquetes"
+    },
+    {
+      "key": "menu.capture",
+      "value": "Visor de escenas capturadas"
+    },
+    {
+      "key": "menu.graphics",
+      "value": "Gráficos"
+    },
+    {
+      "key": "menu.controllers",
+      "value": "Mandos"
+    },
+    {
+      "key": "menu.audio",
+      "value": "Audio"
+    },
+    {
+      "key": "menu.display",
+      "value": "Pantalla y CRT"
+    },
+    {
+      "key": "menu.profiles",
+      "value": "Perfiles gráficos"
+    },
+    {
+      "key": "menu.analysis",
+      "value": "Análisis del juego"
+    },
+    {
+      "key": "menu.reconstruction",
+      "value": "Reconstrucción"
+    },
+    {
+      "key": "menu.cinematics",
+      "value": "Cinemáticas"
+    },
+    {
+      "key": "menu.environment",
+      "value": "Entorno"
+    },
+    {
+      "key": "menu.art",
+      "value": "Dirección artística"
+    },
+    {
+      "key": "menu.coverage",
+      "value": "Cobertura de remasterización"
+    },
+    {
+      "key": "menu.comparison",
+      "value": "Original y remasterizado"
+    },
+    {
+      "key": "menu.photo",
+      "value": "Modo foto"
+    },
+    {
+      "key": "menu.recording",
+      "value": "Grabación local"
+    },
+    {
+      "key": "menu.compatibility",
+      "value": "Compatibilidad"
+    },
+    {
+      "key": "menu.help",
+      "value": "Ayuda"
+    },
+    {
+      "key": "menu.diagnostics",
+      "value": "Diagnósticos locales"
+    },
+    {
+      "key": "action.back",
+      "value": "Atrás"
+    },
+    {
+      "key": "action.next",
+      "value": "Siguiente"
+    },
+    {
+      "key": "action.skip",
+      "value": "Omitir paso opcional"
+    },
+    {
+      "key": "action.cancel",
+      "value": "Cancelar"
+    },
+    {
+      "key": "action.apply",
+      "value": "Aplicar ajustes"
+    },
+    {
+      "key": "action.reload",
+      "value": "Recargar ajustes guardados"
+    },
+    {
+      "key": "action.close",
+      "value": "Cerrar"
+    },
+    {
+      "key": "action.finish",
+      "value": "Finalizar configuración"
+    },
+    {
+      "key": "action.reopen",
+      "value": "Volver a configurar"
+    },
+    {
+      "key": "action.return",
+      "value": "Volver al juego"
+    },
+    {
+      "key": "action.launch",
+      "value": "Iniciar configuración revisada"
+    },
+    {
+      "key": "action.review",
+      "value": "Revisar configuración de inicio"
+    },
+    {
+      "key": "action.export",
+      "value": "Exportar informe revisado localmente"
+    },
+    {
+      "key": "action.dismiss",
+      "value": "Descartar aviso"
+    },
+    {
+      "key": "action.exit",
+      "value": "Salir de la aplicación"
+    },
+    {
+      "key": "settings.title",
+      "value": "Ajustes de la aplicación"
+    },
+    {
+      "key": "settings.scale",
+      "value": "Escala de la interfaz"
+    },
+    {
+      "key": "settings.theme",
+      "value": "Tema"
+    },
+    {
+      "key": "settings.theme.default",
+      "value": "Predeterminado"
+    },
+    {
+      "key": "settings.theme.dark",
+      "value": "Oscuro de alto contraste"
+    },
+    {
+      "key": "settings.theme.light",
+      "value": "Claro de alto contraste"
+    },
+    {
+      "key": "settings.targets",
+      "value": "Controles más grandes"
+    },
+    {
+      "key": "settings.motion",
+      "value": "Reducir movimiento decorativo"
+    },
+    {
+      "key": "settings.motion.scope",
+      "value": "Reduce el parpadeo del cursor de texto. No cambia el juego original ni el contenido animado intencional."
+    },
+    {
+      "key": "settings.language",
+      "value": "Idioma de la aplicación"
+    },
+    {
+      "key": "language.en",
+      "value": "Inglés"
+    },
+    {
+      "key": "language.es",
+      "value": "Español (borrador provisional)"
+    },
+    {
+      "key": "language.review",
+      "value": "El español es un borrador provisional sin revisión lingüística humana. Algunas áreas siguen en inglés."
+    },
+    {
+      "key": "settings.saved",
+      "value": "Ajustes guardados."
+    },
+    {
+      "key": "settings.changed",
+      "value": "Los ajustes cambiaron en otra ventana. Se conserva el archivo válido anterior. Recárgalo y vuelve a aplicar los cambios."
+    },
+    {
+      "key": "settings.invalid",
+      "value": "No se pudieron cargar los ajustes. Se usan valores seguros; se conserva el archivo existente."
+    },
+    {
+      "key": "settings.failed",
+      "value": "No se pudo confirmar el guardado de los ajustes. Recarga para comprobar los ajustes válidos actuales antes de reintentar."
+    },
+    {
+      "key": "setup.title",
+      "value": "Configuración inicial"
+    },
+    {
+      "key": "setup.welcome",
+      "value": "Bienvenido. Puedes usar las demostraciones originales sin cuentas, internet, BIOS ni juegos comerciales."
+    },
+    {
+      "key": "setup.graphics",
+      "value": "Dispositivo gráfico y capacidades del renderizador"
+    },
+    {
+      "key": "setup.display",
+      "value": "Elige los ajustes de pantalla y lectura"
+    },
+    {
+      "key": "setup.audio",
+      "value": "Revisa la salida de audio"
+    },
+    {
+      "key": "setup.input",
+      "value": "Revisa los mandos y el control de entrada"
+    },
+    {
+      "key": "setup.library",
+      "value": "Elige una biblioteca local opcional"
+    },
+    {
+      "key": "setup.projects",
+      "value": "Elige una carpeta de proyectos opcional"
+    },
+    {
+      "key": "setup.privacy",
+      "value": "Privacidad y diagnósticos locales"
+    },
+    {
+      "key": "setup.presentation",
+      "value": "Elige una preferencia de presentación"
+    },
+    {
+      "key": "setup.summary",
+      "value": "Revisar y guardar"
+    },
+    {
+      "key": "setup.cancelled",
+      "value": "Configuración cancelada. No se han reemplazado los ajustes existentes."
+    },
+    {
+      "key": "path.library",
+      "value": "Carpeta de la biblioteca"
+    },
+    {
+      "key": "path.projects",
+      "value": "Carpeta de proyectos de remasterización"
+    },
+    {
+      "key": "privacy.local",
+      "value": "Guardar diagnósticos limitados de la aplicación localmente"
+    },
+    {
+      "key": "privacy.offline",
+      "value": "Aplicación de uso exclusivamente local. Sin cuentas, servicios de red, envíos automáticos, comprobaciones de actualizaciones ni descargas remotas."
+    },
+    {
+      "key": "diagnostics.title",
+      "value": "Revisar informe de diagnóstico"
+    },
+    {
+      "key": "diagnostics.excluded",
+      "value": "Se excluyen juegos, firmware, RAM, partidas, tarjetas, capturas, grabaciones, rutas personales y registros arbitrarios."
+    },
+    {
+      "key": "diagnostics.consent",
+      "value": "He revisado estas categorías y acepto guardar el informe localmente."
+    },
+    {
+      "key": "diagnostics.destination",
+      "value": "Destino local del nuevo informe"
+    },
+    {
+      "key": "diagnostics.exported",
+      "value": "Informe guardado localmente. Tú decides si lo compartes y dónde."
+    },
+    {
+      "key": "diagnostics.failed",
+      "value": "No se completó la exportación. No se han reemplazado informes existentes ni datos del usuario."
+    },
+    {
+      "key": "diagnostics.abnormal",
+      "value": "Una sesión anterior no registró una salida normal. Esto no identifica la causa. La recuperación de proyectos es independiente."
+    },
+    {
+      "key": "help.navigation",
+      "value": "Tab y Mayus+Tab cambian el foco; Intro activa botones. Tab permite escribir en deslizadores; Escape y Espacio permiten ajustar con flechas. Escape vuelve atras. Ctrl+F1 abre el menu. Guia se puede activar en Ajustes; Inicio pertenece al juego."
+    },
+    {
+      "key": "help.isolation",
+      "value": "El menú controla la entrada mientras está abierto. Suelta los controles antes de volver al juego."
+    },
+    {
+      "key": "help.screenreader",
+      "value": "La compatibilidad nativa con lectores de pantalla no está verificada. La navegación con teclado no demuestra accesibilidad completa ni conformidad con WCAG."
+    },
+    {
+      "key": "capabilities.title",
+      "value": "Capacidades y restricciones"
+    },
+    {
+      "key": "capabilities.preflight",
+      "value": "La revisión de inicio comprueba la configuración, no la compatibilidad completa del juego."
+    },
+    {
+      "key": "capabilities.n64",
+      "value": "Los estados del emulador N64 están deshabilitados en producción. Las partidas del cartucho son independientes. La reconstrucción depende de los microcódigos observados y verificados."
+    },
+    {
+      "key": "capabilities.ps1",
+      "value": "Los estados del emulador PS1 para discos comerciales están deshabilitados. Las tarjetas de memoria son independientes. La continuidad visual completa entre discos sigue sin verificarse."
+    },
+    {
+      "key": "capabilities.hdr",
+      "value": "Las pruebas numéricas de scRGB no demuestran calibración HDR física. La salida HDR10 no está implementada."
+    },
+    {
+      "key": "capabilities.physical",
+      "value": "La verificación de mandos físicos es independiente de las pruebas virtuales."
+    },
+    {
+      "key": "status.detected",
+      "value": "Detectado"
+    },
+    {
+      "key": "status.initialized",
+      "value": "Inicializado"
+    },
+    {
+      "key": "status.enabled",
+      "value": "Habilitado"
+    },
+    {
+      "key": "status.disabled",
+      "value": "Deshabilitado"
+    },
+    {
+      "key": "status.partial",
+      "value": "Parcial"
+    },
+    {
+      "key": "status.unverified",
+      "value": "Sin verificar"
+    },
+    {
+      "key": "status.unavailable",
+      "value": "No disponible"
+    },
+    {
+      "key": "status.experimental",
+      "value": "Experimental"
+    },
+    {
+      "key": "items.one",
+      "value": "{count} elemento"
+    },
+    {
+      "key": "items.other",
+      "value": "{count} elementos"
+    },
+    {
+      "key": "setup.progress",
+      "value": "Paso {current} de {total}"
+    },
+    {
+      "key": "mode.enhanced2d",
+      "value": "2D mejorado"
+    },
+    {
+      "key": "mode.hybrid",
+      "value": "De 2D a 2,5D"
+    },
+    {
+      "key": "mode.reconstruction",
+      "value": "De 2D a 3D"
+    },
+    {
+      "key": "mode.directional",
+      "value": "Personajes 3D como sprites direccionales"
+    },
+    {
+      "key": "mode.retro",
+      "value": "De 3D a 2D retro"
+    },
+    {
+      "key": "mode.enhanced3d",
+      "value": "3D mejorado"
+    },
+    {
+      "key": "settings.gamepad_menu",
+      "value": "Usar Guía para abrir el menú de la aplicación"
+    },
+    {
+      "key": "menu.preflight",
+      "value": "Informe de compatibilidad de inicio"
+    },
+    {
+      "key": "setup.graphics.scope",
+      "value": "El renderizador ya inicio el dispositivo Vulkan seleccionado. La verificacion de dispositivo y HDR es independiente; las capacidades anunciadas no son pruebas."
+    },
+    {
+      "key": "setup.display.scope",
+      "value": "La legibilidad y el idioma se cambian en Ajustes. SDR es la base segura; use los controles de pantalla existentes para HDR verificado."
+    },
+    {
+      "key": "setup.audio.scope",
+      "value": "Use el espacio de audio existente al cargar un juego o ejemplo compatible. La configuracion no cambia los tiempos de audio originales ni requiere medios."
+    },
+    {
+      "key": "setup.paths.scope",
+      "value": "Opcional. Se guarda como ubicacion inicial privada. Este paso no analiza, crea, mueve ni migra archivos."
+    },
+    {
+      "key": "setup.presentation.scope",
+      "value": "Los modos visuales requieren un perfil compatible y datos de origen. Elija uno en el espacio de juego existente; la imagen original sigue disponible."
+    },
+    {
+      "key": "setup.summary.scope",
+      "value": "Finalizar guarda las preferencias de interfaz y ubicaciones opcionales. Las partidas, tarjetas, proyectos y paquetes no cambian."
+    },
+    {
+      "key": "diagnostics.preview",
+      "value": "Preparar una vista previa"
+    },
+    {
+      "key": "diagnostics.export",
+      "value": "Guardar el informe revisado"
+    },
+    {
+      "key": "diagnostics.dismiss",
+      "value": "Cerrar el aviso"
+    },
+    {
+      "key": "diagnostics.capacity",
+      "value": "El historial local alcanzo su limite. Se conservan los registros; la recopilacion automatica se ha detenido."
+    },
+    {
+      "key": "diagnostics.unavailable",
+      "value": "Los diagnosticos de sesion no estan disponibles. No se deduce la causa. Se conservan los datos y registros existentes."
+    },
+    {
+      "key": "diagnostics.retention",
+      "value": "El historial se limita a 32 sesiones (64 KiB como maximo). No hay envios ni borrado automatico. Los informes son archivos locales bajo su control. Este informe es un conjunto JSON, no un volcado de memoria."
+    }
+  ]
+}

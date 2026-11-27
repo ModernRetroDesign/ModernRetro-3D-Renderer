@@ -9,8 +9,11 @@ bool openMasterSystem(MrrAres& host, unsigned system, std::span<const uint8_t> i
     pak->setAttribute("board", "Sega");
     pak->setAttribute("ms", true);
     pak->append("program.rom", {image.data(), image.size()});
+    // Pinned MIA MasterSystem::analyze selects 32 KiB for its ordinary Sega
+    // board. Other mappers/peripherals are separate integration limitations.
+    if(!host.provisionSave("save.ram",32*1024))return false;
     const char* model = system == MRR_MARK_III ? "[Sega] Mark III (NTSC-J)" : "[Sega] Master System (NTSC-U)";
-    if (!sms::load(host.root, model) || !host.connect(sms::cartridgeSlot.port) || !host.connect(sms::controllerPort1.port, "Gamepad")) {
+    if (!sms::load(host.root, model) || !host.connect(sms::cartridgeSlot.port) || !host.connectController(sms::controllerPort1.port,0,"Gamepad") || !host.connectController(sms::controllerPort2.port,1,"Gamepad")) {
         return false;
     }
     sms::vdp.screen->setOverscan(true);

@@ -1,0 +1,133 @@
+{
+  "format": "mrr-native-authority-qualification",
+  "version": 1,
+  "category": "INITIALIZATION_LIMITATION",
+  "scopeClassification": "D: cause of initial differences unresolved; no emulation repair",
+  "backend": {
+    "id": "ares",
+    "version": "v148",
+    "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+    "initialIntegrationBinarySha256": "9afc96f9361dfc7982e138ad4c49728fa1d9348f46308fa4ca41c031009c9db7",
+    "finalIntegrationBinarySha256": "2aa036428e3285009e94df2d2d0df24c604f75d1f244ca2041e6e61f333916e8"
+  },
+  "game": {
+    "title": "Super Metroid (Japan, USA) (En,Ja)",
+    "sha256": "12b77c4bc9c1832cee8881244659065ee1d84c70c3d29e6eaf92e6798cc2ca72"
+  },
+  "firmware": {
+    "file": "ipl.rom",
+    "bytes": 64,
+    "sha256": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+    "source": "Explicit local pinned-checkout resource; never embedded or packaged"
+  },
+  "reproduction": "1800 neutral warmup; Start 2, neutral 120, right 120, right+primary 2, right 118; two cold-load repeats; original comparison begins at 1801",
+  "initialCaptureOffOn": {
+    "stepsPerRun": 2162,
+    "wramBytes": 131072,
+    "saveRamBytes": 8192,
+    "configuration": "; snes-normal-boot; firmware-sha256=c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f; cartridge-save=cold-volatile; board=pinned-mia",
+    "differences": {
+      "backendFrame": {
+        "count": 0,
+        "first": null
+      },
+      "wram": {
+        "count": 2162,
+        "first": 1
+      },
+      "saveRam": {
+        "count": 0,
+        "first": null
+      },
+      "video": {
+        "count": 0,
+        "first": null
+      },
+      "audio": {
+        "count": 1392,
+        "first": 379
+      }
+    },
+    "allAvailableRamVideoAudioMatch": false,
+    "availableSnapshots": [
+      {
+        "wram": 2162,
+        "saveRam": 2162
+      },
+      {
+        "wram": 2162,
+        "saveRam": 2162
+      }
+    ]
+  },
+  "finalCaptureOffOnAndOffOff": {
+    "1": {
+      "stepsPerRun": 2162,
+      "wramBytes": 131072,
+      "saveRamBytes": 8192,
+      "configuration": "; snes-normal-boot; firmware-sha256=c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f; cartridge-save=cold-volatile; board=pinned-mia",
+      "differences": {
+        "backendFrame": {
+          "count": 0,
+          "first": null
+        },
+        "wram": {
+          "count": 0,
+          "first": null
+        },
+        "saveRam": {
+          "count": 0,
+          "first": null
+        },
+        "video": {
+          "count": 0,
+          "first": null
+        },
+        "audio": {
+          "count": 0,
+          "first": null
+        }
+      },
+      "strictMatch": true
+    },
+    "off2": {
+      "stepsPerRun": 2162,
+      "wramBytes": 131072,
+      "saveRamBytes": 8192,
+      "configuration": "; snes-normal-boot; firmware-sha256=c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f; cartridge-save=cold-volatile; board=pinned-mia",
+      "differences": {
+        "backendFrame": {
+          "count": 0,
+          "first": null
+        },
+        "wram": {
+          "count": 0,
+          "first": null
+        },
+        "saveRam": {
+          "count": 0,
+          "first": null
+        },
+        "video": {
+          "count": 0,
+          "first": null
+        },
+        "audio": {
+          "count": 0,
+          "first": null
+        }
+      },
+      "strictMatch": true
+    }
+  },
+  "expected": "Cold-load internal state equality is not presumed. Retain strict output comparisons and unavailable observations; test only the specified exposed scope.",
+  "sourceEvidence": [
+    "Pinned sfc/cpu/cpu.cpp CPU::power calls random.array on WRAM at cold power.",
+    "Pinned sfc/dsp/dsp.cpp DSP::power calls random.array on APURAM and DSP registers at cold power.",
+    "All source bodies and their initialization behavior remain unchanged."
+  ],
+  "uncertainty": "The initial WRAM/audio differences are preserved. The source randomization alone does not prove the cause of each observed audio difference. Final matching pairs do not prove a fix or generalize across binaries, initialization or save states. No stock upstream frontend comparison or confirmed upstream defect.",
+  "captureDisabledResult": "Final independent off/off pair matches all tested WRAM/SRAM/video/audio/step digests. No renderer/reconstruction is involved. Ordinary adapter snapshots/audio delivery remain.",
+  "reconstructionImpact": "No retail semantic/geometry/camera/replacement promotion. Full internal/save-state equivalence unavailable.",
+  "disposition": "No emulator patch, seed, forced CPU/WRAM/ARAM state, comparison relaxation or upstream submission."
+}

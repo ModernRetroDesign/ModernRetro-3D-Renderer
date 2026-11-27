@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "ReconstructionWorkspace.hpp"
+#include "AuthoringUiScale.hpp"
 #include <ModernRetro3dRenderer/AnalysisStorage.hpp>
 #include <ModernRetro3dRenderer/DeclarativeDecoder.hpp>
 #include <imgui.h>
@@ -7,6 +8,8 @@
 #include <algorithm>
 #include <chrono>
 #include <cstdio>
+#include <fstream>
+#include <regex>
 #include <sstream>
 #include <stdexcept>
 
@@ -102,6 +105,12 @@ void ReconstructionWorkspace::bind(analysis::Context context) {
     previewEngine_.clear();
     previewEnabled = false;
     message = "Capture observations; automated results remain suggestions until reviewed.";
+}
+void ReconstructionWorkspace::discontinuity() {
+    cancel();history_.clear();historyBytes_=0;tracker_.clear();trackedFrame_=0;
+    previewEngine_.clear();animator_.reset();previewEnabled=characterViewer_=false;characterTime_=0;
+    captureRequested_=analyzeRequested_=false;
+    message="Native timeline restored: transient tracking/previews cleared; authored project and assets retained";
 }
 void ReconstructionWorkspace::observe(reconstruction::Observation observation) {
     if (!history_.empty() && observation.frame == history_.back().frame)
@@ -243,9 +252,9 @@ void ReconstructionWorkspace::bake() {
     worker_ = std::jthread([this, source, settings](std::stop_token stop) {
         Results result;
         try {
-            auto baked = bakeSprites(source, settings, stop, &progress_);
-            if (!baked.cancelled)
-                result.baked = std::move(baked);
+            auto baked = bakeCache_.get(source, settings, stop, &progress_);
+            if (!baked->cancelled)
+                result.baked = *baked;
         } catch (const std::exception &e) {
             result.error = e.what();
         }
@@ -450,8 +459,44 @@ bool ReconstructionWorkspace::update(ProfileRuntime &runtime, const FrameState *
         }
         if (importModel_) {
             importModel_ = false;
-            model = parseModel(analysis::readLocalJson(std::filesystem::path(modelPath_), 4 * 1024 * 1024));
-            message = "Loaded supplied mesh-pose model; only its declared clips are available.";
+            const std::filesystem::path path=modelPath_;
+            if(path.extension()==".gltf"||path.extension()==".glb") {
+                const auto read=[](const std::filesystem::path &p){
+                    require(std::filesystem::is_regular_file(p)&&std::filesystem::file_size(p)<=8*1024*1024,"Skeletal source file exceeds budget or is missing");
+                    std::ifstream f(p,std::ios::binary);return std::string(std::istreambuf_iterator<char>(f),{});
+                };
+                const auto dir=std::filesystem::weakly_canonical(path.parent_path());
+                auto rig=character::readSkeletalGltf(read(path),[&](auto uri){
+                    const auto p=std::filesystem::weakly_canonical(dir/std::string(uri));
+                    const auto rel=p.lexically_relative(dir);require(!rel.empty()&&*rel.begin()!="..","Skeletal buffer link escapes selected folder");return read(p);
+                });
+                model=skeletalModel(rig,"local-character","User review required","UNVERIFIED","local user-selected glTF/GLB; redistribution rights unverified",16);
+                message="Loaded validated skeletal clips for local baking. Set author/license and verify source rights before sharing.";
+            } else {
+                model = parseModel(analysis::readLocalJson(path, 4 * 1024 * 1024));
+                message = "Loaded supplied mesh-pose clips.";
+            }
+        }
+        if(characterBake_) {
+            characterBake_=false;require(runtime.active()&&runtime.active()->profile().assets.contains(characterRig_),"Select a loaded rig");
+            auto rig=*runtime.active()->profile().assets.at(characterRig_)->skeleton;
+            model=skeletalModel(rig,"local-character","User review required","UNVERIFIED","local profile skeletal asset; rights require review",16);
+            message="Sent skeletal clips to Sprite Baker; select clips and pixel style there.";
+        }
+        if(characterSave_) {
+            characterSave_=false;require(runtime.active(),"Load a profile first");
+            const auto settings=character::parseSettings(characterJson_);static_cast<void>(settings);
+            auto source=Json::parse(runtime.active()->profile().sourceJson);
+            require(characterRule_<source.at("rules").size(),"Select a character rule");
+            source["rules"][characterRule_]["appearance"]["character"]=Json::parse(characterJson_);
+            source["id"]=characterProfileId_;source["name"]="Local character draft";
+            require(std::regex_match(characterProfileId_,std::regex("[A-Za-z0-9][A-Za-z0-9_.-]{0,63}")),"Choose a simple private draft ID");
+            const auto path="generated/characters/visuals/"+characterProfileId_+".json";
+            require(!std::filesystem::exists(root_/path),"Choose a new draft ID; existing drafts are preserved");
+            analysis::writeLocalJson(root_,path,source.dump(2));
+            static_cast<void>(runtime.manager().prepare(characterProfileId_));
+            require(activate(characterProfileId_),"Character draft failed activation; previous profile retained");
+            message="Saved, validated and activated private character draft. Release packages exclude it.";
         }
         if (saveRequested_) {
             saveRequested_ = false;
@@ -552,6 +597,44 @@ bool ReconstructionWorkspace::update(ProfileRuntime &runtime, const FrameState *
     return dirty;
 }
 void ReconstructionWorkspace::preview(RenderScene &scene, const FrameState &frame, const ProfilePresentation *active) {
+    if(characterViewer_&&active&&active->profile().assets.contains(characterRig_)) {
+        const auto &asset=*active->profile().assets.at(characterRig_);
+        if(asset.skeleton&&active->handles().contains(characterRig_))try {
+            const auto &rig=*asset.skeleton;const auto clip=std::ranges::find(rig.clips,characterClip_,&character::Clip::name);
+            if(clip!=rig.clips.end()) {
+                auto pose=character::sample(rig,*clip,characterTime_+frame.simulationSeconds*characterRate_,true);
+                character::constrainRoot(rig,pose,{characterRootLimit_,true});
+                if(!characterJson_.empty()) {
+                    const auto settings=character::parseSettings(characterJson_);
+                    if(!settings.retargetSource.empty()&&active->profile().assets.contains(settings.retargetSource)&&active->profile().assets.at(settings.retargetSource)->skeleton) {
+                        const auto &source=*active->profile().assets.at(settings.retargetSource)->skeleton;
+                        const auto sourceClip=std::ranges::find(source.clips,characterClip_,&character::Clip::name);
+                        if(sourceClip!=source.clips.end())pose=character::retarget(source,character::sample(source,*sourceClip,characterTime_+frame.simulationSeconds*characterRate_,true),rig,settings.retarget);
+                        character::constrainRoot(rig,pose,settings.root);
+                    }
+                }
+                auto palette=std::make_shared<const std::vector<Matrix>>(character::skinPalette(rig,pose));
+                scene.meshes.clear();scene.sprites.clear();scene.backgrounds.clear();scene.sourceView.reset();
+                scene.camera={{2,1.5F,4},{0,.8F,0},Projection::perspective,.7F};
+                for(unsigned i=0;i<rig.primitives.size();++i) {
+                    scene.meshes.push_back({Primitive::box,{},rig.primitives[i].material,{},active->handles().at(characterRig_).primitives.at(i)});
+                    scene.meshes.back().skin=palette;
+                }
+                if(characterBones_)for(const auto &g:character::globals(rig,pose))
+                    scene.meshes.push_back({Primitive::box,{{g[12],g[13],g[14]},{},{.045F,.045F,.045F}},{{1,.1F,.1F},0,1},{}});
+                if(!characterJson_.empty()) {
+                    const auto settings=character::parseSettings(characterJson_);
+                    for(const auto &a:settings.attachments)if(active->handles().contains(a.asset)) {
+                        auto local=character::attachmentTransform(rig,pose,a.anchor,characterClip_);
+                        if(local&&active->handles().at(a.asset).mesh) {
+                            scene.meshes.push_back({Primitive::box,{},{{.7F,.7F,.8F}},{},active->handles().at(a.asset).mesh});scene.meshes.back().local=*local;
+                        }
+                    }
+                }
+            }
+        }catch(const std::exception &e){message=e.what();}
+        return;
+    }
     if (!previewEnabled)
         return;
     using namespace reconstruction;
@@ -603,8 +686,8 @@ void ReconstructionWorkspace::draw(ProfileRuntime &runtime, const FrameState *fr
     using namespace reconstruction;
     if (!visible)
         return;
-    ImGui::SetNextWindowPos({16, 16}, ImGuiCond_FirstUseEver);
-    const float uiScale = std::clamp(ImGui::GetIO().DisplaySize.x / 1920.F, 1.F, 2.F);
+    const float uiScale = authoringUiScale();
+    ImGui::SetNextWindowPos({16*uiScale, 16*uiScale}, ImGuiCond_FirstUseEver);
     ImGui::SetNextWindowSize({std::min(960 * uiScale, ImGui::GetIO().DisplaySize.x * .92F),
                               std::min(680 * uiScale, ImGui::GetIO().DisplaySize.y * .9F)}, ImGuiCond_FirstUseEver);
     ImGui::SetNextWindowBgAlpha(.98F);
@@ -612,7 +695,7 @@ void ReconstructionWorkspace::draw(ProfileRuntime &runtime, const FrameState *fr
         ImGui::End();
         return;
     }
-    ImGui::SetWindowFontScale(uiScale);
+    ImGui::SetWindowFontScale(authoringUiFontScale());
     ImGui::TextWrapped("%s / %s / ROM %s", project.context.backend.c_str(), project.context.console.c_str(),
                        project.context.romHash.c_str());
     ImGui::TextWrapped("%s", message.c_str());
@@ -625,6 +708,18 @@ void ReconstructionWorkspace::draw(ProfileRuntime &runtime, const FrameState *fr
     ImGui::Checkbox("Preview accepted presentation only", &previewEnabled);
     ImGui::TextDisabled(
         "Scores are support values, not probabilities. No reconstructed mesh controls gameplay/collision.");
+    if (const auto* active=runtime.active(); active && ImGui::CollapsingHeader("Last source / replacement decisions")) {
+        ImGui::TextWrapped("Profile %s. Retain keeps source graphics; replace/hide applies only to one decoded "
+                           "instance. Semantic confidence comes from the reviewed profile evidence.",
+                           active->profile().id.c_str());
+        for (const auto& decision : active->replacementDecisions()) {
+            const auto source=decision.source?std::to_string(*decision.source):"unavailable";
+            ImGui::BulletText("Source %s | %s | rule %s | asset %s",source.c_str(),decision.action.c_str(),
+                             decision.rule.empty()?"fallback":decision.rule.c_str(),
+                             decision.asset.empty()?"none / builtin":decision.asset.c_str());
+            ImGui::TextWrapped("%s",decision.reason.c_str());
+        }
+    }
     if (ImGui::BeginTabBar("Reconstruction panels")) {
         if (ImGui::BeginTabItem("Source Graphics", nullptr, requestedTab_ == 0 ? ImGuiTabItemFlags_SetSelected : 0)) {
             if (original && width && height)
@@ -1044,8 +1139,8 @@ void ReconstructionWorkspace::draw(ProfileRuntime &runtime, const FrameState *fr
                                         "User-specified - verify rights", runtime.active()->profile().path.string());
                 ImGui::EndCombo();
             }
-            text("Mesh-pose model JSON path", modelPath_, 1024);
-            if (ImGui::Button("Load declared mesh-pose clips"))
+            text("Skeletal glTF/GLB or mesh-pose JSON path", modelPath_, 1024);
+            if (ImGui::Button("Load authorized model clips"))
                 importModel_ = true;
             text("Model author", model.author, 128);
             text("Model license", model.license, 128);
@@ -1059,8 +1154,20 @@ void ReconstructionWorkspace::draw(ProfileRuntime &runtime, const FrameState *fr
             }
             number("Resolution per frame", bakeSettings.resolution, 8, 256);
             number("Samples per clip", bakeSettings.frames, 1, 64);
+            ImGui::InputDouble("Skeletal samples per second (0 = count)",&bakeSettings.sampleFps,.5,1,"%.2f");
+            ImGui::InputDouble("Skeletal range start seconds",&bakeSettings.startSeconds,.05,.1,"%.3f");
+            ImGui::InputDouble("Skeletal range end (0 = clip end)",&bakeSettings.endSeconds,.05,.1,"%.3f");
+            ImGui::Checkbox("Sample skeletal keyframe times",&bakeSettings.keyframeAligned);
+            number("Transparent padding pixels",bakeSettings.padding,0,8);
             number("Clip duration ms", bakeSettings.durationMs, 1, 60000);
             ImGui::SliderFloat("Camera elevation", &bakeSettings.elevation, -.8F, .8F);
+            ImGui::SliderAngle("Starting view angle",&bakeSettings.startAngle,-180,180);
+            number("Shading bands (0 = smooth)",bakeSettings.shadingBands,0,32);
+            if(ImGui::Button("8-bit style"))bakeSettings.pixels=pixelPreset("8bit");ImGui::SameLine();
+            if(ImGui::Button("16-bit style"))bakeSettings.pixels=pixelPreset("16bit");ImGui::SameLine();
+            if(ImGui::Button("32-bit style"))bakeSettings.pixels=pixelPreset("32bit");ImGui::SameLine();
+            if(ImGui::Button("HD style"))bakeSettings.pixels=pixelPreset("hd");
+            ImGui::Checkbox("One-pixel silhouette outline",&bakeSettings.pixels.outline);
             ImGui::SliderFloat("Framing margin", &bakeSettings.margin, .02F, .8F);
             ImGui::SliderFloat("Baking ambient light", &bakeSettings.ambient, 0, 1);
             ImGui::DragFloat3("Baking light direction", &bakeSettings.light.x, .05F, -8, 8);
@@ -1085,7 +1192,7 @@ void ReconstructionWorkspace::draw(ProfileRuntime &runtime, const FrameState *fr
             }
             ImGui::Checkbox("Bake all available source clips", &allClips_);
             ImGui::TextUnformatted("Available source clips:");
-            for (const auto &clip : model.clips) {
+            for (auto &clip : model.clips) {
                 bool selected =
                     allClips_ || std::ranges::find(bakeSettings.clips, clip.name) != bakeSettings.clips.end();
                 ImGui::BeginDisabled(allClips_);
@@ -1096,6 +1203,7 @@ void ReconstructionWorkspace::draw(ProfileRuntime &runtime, const FrameState *fr
                         std::erase(bakeSettings.clips, clip.name);
                 }
                 ImGui::EndDisabled();
+                ImGui::SameLine();ImGui::PushID(clip.name.c_str());ImGui::Checkbox("Loop clip",&clip.loop);ImGui::PopID();
             }
             if (ImGui::Button("Bake authorized model to directional frames"))
                 bakeRequested_ = true;
@@ -1105,7 +1213,7 @@ void ReconstructionWorkspace::draw(ProfileRuntime &runtime, const FrameState *fr
                 ImGui::Text("%u x %u | %zu frames | %.2f ms", baked_->image.width, baked_->image.height,
                             baked_->atlas.frames.size(), baked_->milliseconds);
                 text("Relative output stem", bakeStem_, 240);
-                if (ImGui::Button("Export RGBA, native atlas, metadata and transparent TGA"))
+                if (ImGui::Button("Export PNG, RGBA, native atlas, metadata and TGA"))
                     exportBaked_ = true;
             }
             ImGui::EndTabItem();
@@ -1132,6 +1240,46 @@ void ReconstructionWorkspace::draw(ProfileRuntime &runtime, const FrameState *fr
                 loadRequested_ = true;
             ImGui::Text("Signature database: %zu records | no source ROM/image payload exported in project",
                         project.signatures.records().size());
+            ImGui::EndTabItem();
+        }
+        if(ImGui::BeginTabItem("Character",nullptr,requestedTab_==6?ImGuiTabItemFlags_SetSelected:0)) {
+            ImGui::TextWrapped("Character viewer and profile editor. Playback, retargeting and attachments affect presentation only.");
+            if(auto *p=runtime.active()) {
+                if(ImGui::BeginCombo("Loaded skeletal rig",characterRig_.c_str())) {
+                    for(const auto &[name,asset]:p->profile().assets)if(asset->skeleton&&ImGui::Selectable(name.c_str(),name==characterRig_))characterRig_=name;
+                    ImGui::EndCombo();
+                }
+                if(p->profile().assets.contains(characterRig_)&&p->profile().assets.at(characterRig_)->skeleton) {
+                    const auto &rig=*p->profile().assets.at(characterRig_)->skeleton;
+                    if(ImGui::BeginCombo("Preview clip",characterClip_.c_str())) {
+                        for(const auto &c:rig.clips)if(ImGui::Selectable(c.name.c_str(),c.name==characterClip_))characterClip_=c.name;ImGui::EndCombo();
+                    }
+                    ImGui::Checkbox("Show character viewer",&characterViewer_);ImGui::Checkbox("Show joint markers",&characterBones_);
+                    ImGui::SliderFloat("Preview playback rate",&characterRate_,0,4);ImGui::SliderFloat("Preview offset seconds",&characterTime_,0,10);
+                    ImGui::SliderFloat("Preview local root offset limit",&characterRootLimit_,0,2);
+                    if(ImGui::Button("Send skeletal clips to Sprite Baker"))characterBake_=true;
+                    if(ImGui::TreeNode("Skeleton hierarchy")) {
+                        for(unsigned i=0;i<rig.nodes.size();++i)ImGui::Text("%u: %s | parent %d",i,rig.nodes[i].name.c_str(),rig.nodes[i].parent);ImGui::TreePop();
+                    }
+                }
+                for(const auto &[id,track]:p->characters().tracks) {
+                    const auto &d=track.playback.diagnostics();ImGui::Text("Object %llu: %s -> %s | phase %.3f blend %.3f rate %.2f",static_cast<unsigned long long>(id),d.previous.c_str(),d.current.c_str(),d.phase,d.blendWeight,d.rate);
+                    ImGui::TextWrapped("%s | %s | removed root %.3f %.3f %.3f",track.confidence.c_str(),d.reason.c_str(),d.removedRoot.x,d.removedRoot.y,d.removedRoot.z);
+                    ImGui::TextUnformatted(d.observedPhase?"Current clip uses observed source phase":"Current clip uses local snapshot-clock phase");
+                }
+                const auto document=Json::parse(p->profile().sourceJson);
+                if(ImGui::BeginCombo("Character mapping rule",std::to_string(characterRule_).c_str())) {
+                    for(unsigned i=0;i<document.at("rules").size();++i)if(document["rules"][i]["appearance"].contains("character")) {
+                        const auto label=document["rules"][i]["id"].get<std::string>();if(ImGui::Selectable(label.c_str(),i==characterRule_)){characterRule_=i;characterJson_=document["rules"][i]["appearance"]["character"].dump(2);}
+                    }ImGui::EndCombo();
+                }
+                ImGui::TextWrapped("Edit clip mappings (rate/fade/priority/loop), root policy, retarget joint maps/aliases/orientation/scale and named-joint attachment offsets/states/events below.");
+                std::array<char,32768> buffer{};std::snprintf(buffer.data(),buffer.size(),"%s",characterJson_.c_str());
+                if(ImGui::InputTextMultiline("Character settings",buffer.data(),buffer.size(),{-1,240}))characterJson_=buffer.data();
+                if(ImGui::Button("Validate character settings"))try{static_cast<void>(character::parseSettings(characterJson_));message="Character fields valid; saving also validates asset/clip/joint references.";}catch(const std::exception &e){message=e.what();}
+                text("Private draft ID",characterProfileId_,64);
+                if(ImGui::Button("Save, validate and activate private character draft"))characterSave_=true;
+            }
             ImGui::EndTabItem();
         }
         requestedTab_.reset();

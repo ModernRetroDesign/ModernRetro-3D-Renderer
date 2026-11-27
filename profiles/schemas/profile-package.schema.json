@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MRR offline profile package v1",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "id",
+    "visual",
+    "qualityClaim",
+    "localVerification",
+    "limitations",
+    "provenance",
+    "testReferences",
+    "assetRights",
+    "files"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "mrr-profile-package"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "visual": {
+      "$ref": "#/$defs/id"
+    },
+    "qualityClaim": {
+      "enum": [
+        "draft",
+        "experimental",
+        "partially-verified",
+        "verified-scenes",
+        "verified-scenarios",
+        "stable-tested-scenarios"
+      ]
+    },
+    "localVerification": {
+      "const": false
+    },
+    "limitations": {
+      "type": "string",
+      "maxLength": 8192
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "testReferences": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024
+      }
+    },
+    "assetRights": {
+      "type": "object",
+      "maxProperties": 125,
+      "additionalProperties": {
+        "$ref": "#/$defs/provenance"
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "bytes",
+          "encoding",
+          "data"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 240,
+            "pattern": "^(systems|games|visuals|assets)/[A-Za-z0-9_./-]+\\.(json|rgba|gltf|glb|bin)$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4194304
+          },
+          "encoding": {
+            "const": "hex"
+          },
+          "data": {
+            "type": "string",
+            "maxLength": 8388608,
+            "pattern": "^([0-9a-f]{2})*$"
+          }
+        }
+      }
+    },
+    "qualityEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lastVerification": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "backendVersion": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "backendCommit": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "backendBinaryDigest": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "gameRevision": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "visualRevision": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "modes": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "scenes": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "objects": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "animations": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "missingAssets": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "scenarios": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        }
+      },
+      "required": [
+        "lastVerification",
+        "backendVersion",
+        "backendCommit",
+        "backendBinaryDigest",
+        "gameRevision",
+        "visualRevision",
+        "modes",
+        "scenes",
+        "objects",
+        "animations",
+        "missingAssets",
+        "scenarios"
+      ]
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}$"
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "author",
+        "license",
+        "source",
+        "attribution",
+        "redistributionAllowed",
+        "originalReplacement"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "attribution": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "redistributionAllowed": {
+          "const": true
+        },
+        "originalReplacement": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,750 @@
+{
+  "actors": {
+    "articulated-robot": {
+      "billboard": "upright",
+      "clips": {
+        "attack": {
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 48,
+                  "ms": 167
+                },
+                {
+                  "index": 49,
+                  "ms": 166
+                },
+                {
+                  "index": 50,
+                  "ms": 166
+                },
+                {
+                  "index": 51,
+                  "ms": 1
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 52,
+                  "ms": 167
+                },
+                {
+                  "index": 53,
+                  "ms": 166
+                },
+                {
+                  "index": 54,
+                  "ms": 166
+                },
+                {
+                  "index": 55,
+                  "ms": 1
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 56,
+                  "ms": 167
+                },
+                {
+                  "index": 57,
+                  "ms": 166
+                },
+                {
+                  "index": 58,
+                  "ms": 166
+                },
+                {
+                  "index": 59,
+                  "ms": 1
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 60,
+                  "ms": 167
+                },
+                {
+                  "index": 61,
+                  "ms": 166
+                },
+                {
+                  "index": 62,
+                  "ms": 166
+                },
+                {
+                  "index": 63,
+                  "ms": 1
+                }
+              ]
+            }
+          ],
+          "loop": false
+        },
+        "idle": {
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 250
+                },
+                {
+                  "index": 1,
+                  "ms": 250
+                },
+                {
+                  "index": 2,
+                  "ms": 250
+                },
+                {
+                  "index": 3,
+                  "ms": 250
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 250
+                },
+                {
+                  "index": 5,
+                  "ms": 250
+                },
+                {
+                  "index": 6,
+                  "ms": 250
+                },
+                {
+                  "index": 7,
+                  "ms": 250
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 8,
+                  "ms": 250
+                },
+                {
+                  "index": 9,
+                  "ms": 250
+                },
+                {
+                  "index": 10,
+                  "ms": 250
+                },
+                {
+                  "index": 11,
+                  "ms": 250
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 12,
+                  "ms": 250
+                },
+                {
+                  "index": 13,
+                  "ms": 250
+                },
+                {
+                  "index": 14,
+                  "ms": 250
+                },
+                {
+                  "index": 15,
+                  "ms": 250
+                }
+              ]
+            }
+          ],
+          "loop": true
+        },
+        "jump": {
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 32,
+                  "ms": 233
+                },
+                {
+                  "index": 33,
+                  "ms": 234
+                },
+                {
+                  "index": 34,
+                  "ms": 232
+                },
+                {
+                  "index": 35,
+                  "ms": 1
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 36,
+                  "ms": 233
+                },
+                {
+                  "index": 37,
+                  "ms": 234
+                },
+                {
+                  "index": 38,
+                  "ms": 232
+                },
+                {
+                  "index": 39,
+                  "ms": 1
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 40,
+                  "ms": 233
+                },
+                {
+                  "index": 41,
+                  "ms": 234
+                },
+                {
+                  "index": 42,
+                  "ms": 232
+                },
+                {
+                  "index": 43,
+                  "ms": 1
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 44,
+                  "ms": 233
+                },
+                {
+                  "index": 45,
+                  "ms": 234
+                },
+                {
+                  "index": 46,
+                  "ms": 232
+                },
+                {
+                  "index": 47,
+                  "ms": 1
+                }
+              ]
+            }
+          ],
+          "loop": false
+        },
+        "walk": {
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 16,
+                  "ms": 200
+                },
+                {
+                  "index": 17,
+                  "ms": 200
+                },
+                {
+                  "index": 18,
+                  "ms": 200
+                },
+                {
+                  "index": 19,
+                  "ms": 200
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 20,
+                  "ms": 200
+                },
+                {
+                  "index": 21,
+                  "ms": 200
+                },
+                {
+                  "index": 22,
+                  "ms": 200
+                },
+                {
+                  "index": 23,
+                  "ms": 200
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 24,
+                  "ms": 200
+                },
+                {
+                  "index": 25,
+                  "ms": 200
+                },
+                {
+                  "index": 26,
+                  "ms": 200
+                },
+                {
+                  "index": 27,
+                  "ms": 200
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 28,
+                  "ms": 200
+                },
+                {
+                  "index": 29,
+                  "ms": 200
+                },
+                {
+                  "index": 30,
+                  "ms": 200
+                },
+                {
+                  "index": 31,
+                  "ms": 200
+                }
+              ]
+            }
+          ],
+          "loop": true
+        }
+      },
+      "defaultClip": "idle",
+      "directionOffsetDegrees": 0.0,
+      "hysteresisDegrees": 3,
+      "pivot": [
+        0.5,
+        0.8223568201065063
+      ],
+      "size": [
+        2.3552000522613525,
+        2.3552000522613525
+      ]
+    }
+  },
+  "frames": [
+    {
+      "height": 32,
+      "width": 32,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 32,
+      "y": 0
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 64,
+      "y": 0
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 96,
+      "y": 0
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 128,
+      "y": 0
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 160,
+      "y": 0
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 192,
+      "y": 0
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 224,
+      "y": 0
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 0,
+      "y": 32
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 32,
+      "y": 32
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 64,
+      "y": 32
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 96,
+      "y": 32
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 128,
+      "y": 32
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 160,
+      "y": 32
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 192,
+      "y": 32
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 224,
+      "y": 32
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 0,
+      "y": 64
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 32,
+      "y": 64
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 64,
+      "y": 64
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 96,
+      "y": 64
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 128,
+      "y": 64
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 160,
+      "y": 64
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 192,
+      "y": 64
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 224,
+      "y": 64
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 0,
+      "y": 96
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 32,
+      "y": 96
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 64,
+      "y": 96
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 96,
+      "y": 96
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 128,
+      "y": 96
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 160,
+      "y": 96
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 192,
+      "y": 96
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 224,
+      "y": 96
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 0,
+      "y": 128
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 32,
+      "y": 128
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 64,
+      "y": 128
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 96,
+      "y": 128
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 128,
+      "y": 128
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 160,
+      "y": 128
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 192,
+      "y": 128
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 224,
+      "y": 128
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 0,
+      "y": 160
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 32,
+      "y": 160
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 64,
+      "y": 160
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 96,
+      "y": 160
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 128,
+      "y": 160
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 160,
+      "y": 160
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 192,
+      "y": 160
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 224,
+      "y": 160
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 0,
+      "y": 192
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 32,
+      "y": 192
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 64,
+      "y": 192
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 96,
+      "y": 192
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 128,
+      "y": 192
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 160,
+      "y": 192
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 192,
+      "y": 192
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 224,
+      "y": 192
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 0,
+      "y": 224
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 32,
+      "y": 224
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 64,
+      "y": 224
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 96,
+      "y": 224
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 128,
+      "y": 224
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 160,
+      "y": 224
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 192,
+      "y": 224
+    },
+    {
+      "height": 32,
+      "width": 32,
+      "x": 224,
+      "y": 224
+    }
+  ],
+  "height": 256,
+  "texture": "robot-4.rgba",
+  "version": 1,
+  "width": 256
+}

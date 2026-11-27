@@ -1,4 +1,5 @@
 #include <ModernRetro3dRenderer/Ps1Graphics.hpp>
+#include "AresBridge.h"
 #include <algorithm>
 #include <bit>
 #include <chrono>
@@ -75,7 +76,7 @@ std::optional<Ps1Capture> readPs1Capture(const IEmulatorBackend& core){
     std::array<std::byte,32> state{};
     if(!read(core,"ps1-capture-state",state)||word(state,0)!=1||word(state,7)!=1||!word(state,1)) return {};
     const auto draws=word(state,2),transforms=word(state,3),words=word(state,4),links=word(state,5);
-    if(draws>512||transforms>512||words>16384||links>512) return {};
+    if(draws>MRR_PS1_DRAW_LIMIT||transforms>MRR_PS1_GTE_LIMIT||words>16384||links>MRR_PS1_DMA_LIMIT) return {};
     Ps1Capture capture;capture.serial=word(state,1);capture.dropped=word(state,6);
     std::vector<std::byte> gpu(draws*256),gte(transforms*528),gp0(words*4),dma(links*8);
     capture.vram.resize(1024*512*2);
@@ -87,7 +88,7 @@ std::optional<Ps1Capture> readPs1Capture(const IEmulatorBackend& core){
         for(unsigned j=0;j<20;++j)p.nativeState[j]=word(data,j);
         p.vertexCount=word(data,20);p.width=word(data,21);p.height=word(data,22);
         if(!p.vertexCount||p.vertexCount>4||p.opcode>0x7f||(p.opcode!=2&&p.opcode<0x20)) return {};
-        if(p.transformCount>512||p.commandWord>words||p.nativeState[12]>960||p.nativeState[13]>256||
+        if(p.transformCount>MRR_PS1_GTE_LIMIT||p.commandWord>words||p.nativeState[12]>960||p.nativeState[13]>256||
             p.nativeState[14]>1008||p.nativeState[15]>511||p.nativeState[18]>248||p.nativeState[19]>248)return {};
         p.kind=p.opcode==2?SourcePrimitiveKind::fill:p.opcode<0x40?(p.vertexCount==4?SourcePrimitiveKind::quad:SourcePrimitiveKind::triangle):
             p.opcode<0x60?SourcePrimitiveKind::line:SourcePrimitiveKind::rectangle;
@@ -117,7 +118,7 @@ std::optional<Ps1Capture> readPs1Capture(const IEmulatorBackend& core){
     return capture;
 }
 
-std::optional<Ps1Texture> decodePs1Texture(std::span<const std::byte> vram,const SourcePrimitive& p){
+std::optional<Ps1Texture> decodePs1Texture(std::span<const std::byte> vram,const SourcePrimitive& p,bool wholePage){
     if(vram.size()!=1024*512*2||!p.textured||!p.vertexCount||p.vertexCount>4||p.nativeState[11]>2||
         (p.kind==SourcePrimitiveKind::rectangle&&(!p.width||!p.height))) return {};
     unsigned minU=255,minV=255,maxU=0,maxV=0;
@@ -127,6 +128,7 @@ std::optional<Ps1Texture> decodePs1Texture(std::span<const std::byte> vram,const
         minV=std::min(minV,unsigned(p.uv[i].y));maxV=std::max(maxV,unsigned(p.uv[i].y));
     }
     if(p.kind==SourcePrimitiveKind::rectangle){maxU=std::min(255U,minU+p.width-1);maxV=std::min(255U,minV+p.height-1);}
+    if(wholePage){minU=minV=0;maxU=maxV=255;}
     Ps1Texture out;out.minimumUV={float(minU),float(minV)};
     out.image={maxU-minU+1,maxV-minV+1,{}};out.image.rgba.resize(out.image.width*out.image.height*4);
     const auto pixel=[&](unsigned x,unsigned y){const auto at=((y&511)*1024+(x&1023))*2;
@@ -164,10 +166,23 @@ std::shared_ptr<const Graphics3DFrame> Ps1GraphicsExtractor::extract(const IEmul
     const auto capture=readPs1Capture(core);
     frame->reason="No completed PS1 capture; native video remains available";
     if(!capture)return frame;
+    const auto* cartridge=dynamic_cast<const ICartridgeBackend*>(&core);
+    const auto context=cartridge&&cartridge->cartridge()?cartridge->cartridge()->sha256:
+        "unidentified/"+std::to_string(frame->sourceFrame);
+    if(sourceBackend_!=&core || sourceContext_!=context) {
+        projectionAssociator_.clear();sourceBackend_=&core;sourceContext_=context;
+    }
+    // The recognized original fixture already has independently verified world
+    // associations below. Avoid duplicating its full geometry in recordings.
+    if(frame->sourceFrame && context!=ps1DemoDigest)
+        frame->sourceProjection=projectionAssociator_.observe(frame->sourceFrame,context,*capture);
     frame->confidence=GraphicsConfidence::partial;frame->primitives=capture->primitives;frame->dropped=capture->dropped;
     frame->nativeWords=unsigned(capture->gp0.size());
     std::vector<VramWrite> writes;
     const bool completeCommands=auditWords(capture->gp0,frame->unsupportedCommands,writes);
+    frame->commandStreamComplete=completeCommands;
+    const bool wholePage=context!=ps1DemoDigest;
+    std::map<std::array<unsigned,9>,std::string> pageIdentities;
     const auto textureStart=std::chrono::steady_clock::now();
     for(auto& p:frame->primitives){
         if(p.kind==SourcePrimitiveKind::triangle||p.kind==SourcePrimitiveKind::quad){
@@ -177,6 +192,16 @@ std::shared_ptr<const Graphics3DFrame> Ps1GraphicsExtractor::extract(const IEmul
         }
         if(!p.textured)continue;
         if(unresolvedTexture(p,writes)){++frame->unsupportedTextures;continue;}
+        std::array<unsigned,9> page{};std::copy_n(p.nativeState.begin()+11,9,page.begin());
+        if(wholePage) {
+            if(const auto found=pageIdentities.find(page);found!=pageIdentities.end())p.pageTexture=found->second;
+            else if(pageIdentities.size()<16)if(const auto full=decodePs1Texture(capture->vram,p,true)) {
+                p.pageTexture="ps1/page/"+signature(std::as_bytes(std::span(full->image.rgba)));
+                pageIdentities.emplace(page,p.pageTexture);
+                if(std::ranges::none_of(frame->sourcePages,[&](const auto& t){return t.identity==p.pageTexture;}))
+                    frame->sourcePages.push_back({p.pageTexture,full->image});
+            }
+        }
         const auto texture=decodePs1Texture(capture->vram,p);
         if(!texture){++frame->unsupportedTextures;continue;}
         p.texture="ps1/"+signature(std::as_bytes(std::span(texture->image.rgba)))+"/"+std::to_string(texture->image.width)+"x"+std::to_string(texture->image.height);
@@ -189,7 +214,6 @@ std::shared_ptr<const Graphics3DFrame> Ps1GraphicsExtractor::extract(const IEmul
     if(textureCache_.size()>16)std::erase_if(textureCache_,[&](const auto& t){return std::ranges::none_of(frame->textures,[&](const auto& used){return used.identity==t.first;});});
     frame->textureMilliseconds=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-textureStart).count();
     frame->reason="Captured GPU primitives are screen space; no verified homebrew world contract";
-    const auto* cartridge=dynamic_cast<const ICartridgeBackend*>(&core);
     if(!cartridge||!cartridge->cartridge()||cartridge->cartridge()->sha256!=ps1DemoDigest)return frame;
     if(!completeCommands||frame->unsupportedCommands){frame->reason="Unrecognized, truncated or unsupported raw GP0 transfer";return frame;}
     std::array<std::byte,4096> task{};std::array<std::byte,1024> telemetry{};

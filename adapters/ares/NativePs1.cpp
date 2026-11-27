@@ -7,16 +7,17 @@
 #include <chrono>
 #include "MrrPs1Hooks.hpp"
 #include <nall/vfs/cdrom.hpp>
+#include <ModernRetro3dRenderer/Ps1MemoryCard.hpp>
 
 namespace ps1 = ares::PlayStation;
 
 namespace {
 // Explicit little-endian words: no compiler object layout crosses the bridge.
 struct Capture {
-    std::array<uint32_t, 64*512> draws{}, completedDraws{};
-    std::array<uint32_t, 132*512> gte{}, completedGte{};
+    std::array<uint32_t, 64*MRR_PS1_DRAW_LIMIT> draws{}, completedDraws{};
+    std::array<uint32_t, 132*MRR_PS1_GTE_LIMIT> gte{}, completedGte{};
     std::array<uint32_t, 16384> words{}, completedWords{};
-    std::array<uint32_t, 2*512> dma{}, completedDma{};
+    std::array<uint32_t, 2*MRR_PS1_DMA_LIMIT> dma{}, completedDma{};
     std::array<uint8_t, 1024*512*2> vram{};
     unsigned drawCount{}, gteCount{}, wordCount{}, dmaCount{}, dropped{}, serial{};
     unsigned completeDrawCount{}, completeGteCount{}, completeWordCount{}, completeDmaCount{}, completeDropped{};
@@ -31,6 +32,32 @@ template<class Callback> void observe(Callback callback, uint64_t MrrAresCosts::
 }
 void copyWords(std::span<uint8_t> out, const auto& words) {
     for (unsigned i=0; i<out.size()/4; ++i) for(unsigned j=0;j<4;++j) out[i*4+j]=uint8_t(words[i]>>(j*8));
+}
+void cardDescriptor(MrrAres& host,unsigned index,bool present){
+    const std::string name=index?"card-2.mcd":"card-1.mcd";
+    std::erase_if(host.saveDevices,[&](const auto& device){return device.first==name;});
+    host.options.ps1CardMask&=~(1U<<index);
+    if(present){host.saveDevices.emplace_back(name,128*1024);host.options.ps1CardMask|=1U<<index;}
+    std::ranges::sort(host.saveDevices,{},[](const auto& device){return device.first;});
+}
+bool connectCard(MrrAres& host,unsigned index,std::span<const uint8_t> bytes){
+    if(!bytes.empty()&&!mrr::media::validPs1RawCard(bytes))return false;
+    auto pak=std::make_shared<nall::vfs::directory>();
+    pak->append("save.card",128*1024);auto fp=pak->write("save.card");if(!fp)return false;
+    fp->setAttribute("loaded",!bytes.empty());
+    if(!bytes.empty())std::ranges::copy(bytes,fp->data());
+    // A missing file is formatted by the unchanged upstream peripheral's normal
+    // constructor, not by a host-generated hardware state or card template.
+    const auto port=index?ps1::memoryCardPort2.port:ps1::memoryCardPort1.port;
+    host.cardPaks[index]=pak;
+    try{if(host.connect(port,"Memory Card")){cardDescriptor(host,index,true);return true;}}
+    catch(...){/* Report the actual empty port after a failed normal allocation. */}
+    port->disconnect();host.cardPaks[index].reset();cardDescriptor(host,index,false);return false;
+}
+bool prepareCard(MrrAres& host,unsigned index){
+    if(!(host.options.ps1CardMask&(1U<<index)))return true;
+    const auto initial=std::ranges::find(host.initialSaves,index?"card-2.mcd":"card-1.mcd",&MrrAres::SaveMedia::name);
+    return connectCard(host,index,initial==host.initialSaves.end()?std::span<const uint8_t>{}:std::span<const uint8_t>(initial->data));
 }
 }
 void mrrPs1Render(const void* render) { observe([&](auto& h) { if(h.ps1Render) h.ps1Render(render); },&MrrAresCosts::captureGpu); }
@@ -83,12 +110,54 @@ bool openPs1(MrrAres& host, unsigned, std::span<const uint8_t> image) {
     host.loadFailure="PS1 disc tray connection failed";
     if(!host.connect(ps1::disc.tray))return false;
     host.loadFailure="PS1 controller connection failed";
-    if(!host.connect(ps1::controllerPort1.port,"Digital Gamepad"))return false;
+    if(!host.connectController(ps1::controllerPort1.port,0,"Digital Gamepad")||
+       !host.connectController(ps1::controllerPort2.port,1,"Digital Gamepad"))return false;
+    host.loadFailure="PS1 memory card format or normal peripheral connection rejected";
+    if(!prepareCard(host,0)||!prepareCard(host,1))return false;
+    host.ps1CardBusy=[] {
+        return unsigned(ps1::memoryCardPort1.active())|(unsigned(ps1::memoryCardPort2.active())<<1);
+    };
+    host.ps1CardMask=[] {
+        return unsigned(bool(ps1::memoryCardPort1.port->connected()))|(unsigned(bool(ps1::memoryCardPort2.port->connected()))<<1);
+    };
+    host.ps1CardMount=[&host](unsigned index,bool connected,std::span<const uint8_t> bytes){
+        if(index>=2)return false;
+        const auto port=index?ps1::memoryCardPort2.port:ps1::memoryCardPort1.port;
+        if(!port||!port->hotSwappable())return false;
+        if(connected)return connectCard(host,index,bytes);
+        if(!port->connected())return false;
+        port->disconnect();host.cardPaks[index].reset();cardDescriptor(host,index,false);return true;
+    };
+    host.ps1Eject=[&host] {
+        if(!ps1::disc.tray||!ps1::disc.tray->hotSwappable()||!ps1::disc.tray->connected())return false;
+        ps1::disc.tray->disconnect();host.discPath.clear();return true;
+    };
+    host.ps1Insert=[&host](const char* path) {
+        if(!ps1::disc.tray||!ps1::disc.tray->hotSwappable()||ps1::disc.tray->connected())return false;
+        const auto file=nall::vfs::cdrom::open(path);
+        if(!file||!file->size()||file->size()>1100ULL*1024*1024)return false;
+        auto pak=std::make_shared<nall::vfs::directory>();
+        pak->setAttribute("title","Local PlayStation disc");pak->setAttribute("region","NTSC-U");
+        pak->setAttribute("audio",false);pak->setAttribute("executable",false);pak->append("cd.rom",file);
+        host.cartridgePak=pak;
+        if(!host.connect(ps1::disc.tray)||!ps1::disc.fd){ps1::disc.tray->disconnect();return false;}
+        host.discPath=path;return true;
+    };
     host.controller = {{{"Right", MRR_RIGHT}, {"Left", MRR_LEFT}, {"Up", MRR_UP}, {"Down", MRR_DOWN},
         {"Cross", MRR_A}, {"Circle", MRR_B}, {"Square", MRR_X}, {"Triangle", MRR_Y},
         {"Select", MRR_SELECT}, {"Start", MRR_START}, {"L1", MRR_L}, {"R1", MRR_R},
         {"L2", MRR_L2}, {"R2", MRR_R2}}};
     host.rate = 60; // Upstream PS1's current rounded NTSC refresh hint.
+    host.presentationDevice=[](unsigned* d) {
+        const auto& g=ps1::gpu;const auto& i=g.io;
+        const unsigned values[]{unsigned(i.displayDisable),unsigned(i.displayStartX),unsigned(i.displayStartY),
+            unsigned(i.displayRangeX1),unsigned(i.displayRangeX2),unsigned(i.displayRangeY1),unsigned(i.displayRangeY2),
+            unsigned(i.colorDepth),unsigned(i.interlace),unsigned(i.field),unsigned(i.mode),
+            unsigned(i.drawingAreaOriginX1),unsigned(i.drawingAreaOriginY1),unsigned(i.drawingAreaOriginX2),unsigned(i.drawingAreaOriginY2),
+            unsigned(i.drawingAreaOffsetX),unsigned(i.drawingAreaOffsetY),unsigned(i.checkMaskBit),unsigned(i.forceMaskBit),
+            unsigned(g.display.width),unsigned(g.display.height),unsigned(g.display.dotclock),unsigned(i.hcounter),unsigned(i.vcounter)};
+        std::copy(std::begin(values),std::end(values),d);
+    };
     const auto capture = std::make_shared<Capture>();
     host.captureControl = [&host,capture](bool enabled) {
         host.captureEnabled=enabled; std::memset(capture.get(),0,sizeof(Capture));
@@ -101,14 +170,14 @@ bool openPs1(MrrAres& host, unsigned, std::span<const uint8_t> image) {
         else ++capture->dropped;
     };
     host.ps1Dma = [capture](uint32_t address,uint32_t tag) {
-        if(capture->dmaCount<512) {
+        if(capture->dmaCount<MRR_PS1_DMA_LIMIT) {
             capture->dma[capture->dmaCount*2]=address; capture->dma[capture->dmaCount++*2+1]=tag;
         } else ++capture->dropped;
     };
     host.ps1Render = [capture](const void* input) {
         const auto& r=*static_cast<const ps1::GPU::Render*>(input);
         if(r.command>=0x100) return;
-        if(capture->drawCount>=512) { ++capture->dropped; return; }
+        if(capture->drawCount>=MRR_PS1_DRAW_LIMIT) { ++capture->dropped; return; }
         auto* d=capture->draws.data()+64*capture->drawCount++;
         std::fill_n(d,64,0);
         d[0]=r.command; d[1]=capture->gteCount; d[2]=capture->wordCount;
@@ -130,7 +199,7 @@ bool openPs1(MrrAres& host, unsigned, std::span<const uint8_t> image) {
         }
     };
     host.ps1Gte = [capture](bool before) {
-        if(capture->gteCount>=512) { if(before) ++capture->dropped; return; }
+        if(capture->gteCount>=MRR_PS1_GTE_LIMIT) { if(before) ++capture->dropped; return; }
         auto* d=capture->gte.data()+capture->gteCount*132;
         if(before) { d[0]=ps1::cpu.pipeline.instruction; d[1]=ps1::cpu.pipeline.address;d[2]=capture->gteCount;d[3]=capture->drawCount; }
         const auto base=before?4:68;

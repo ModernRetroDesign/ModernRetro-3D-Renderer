@@ -1,0 +1,40 @@
+{
+  "format": "mrr-profile-template",
+  "version": 1,
+  "id": "original-graphics-architecture",
+  "kind": "graphics-architecture",
+  "author": "ModernRetro3dRenderer contributors",
+  "license": "MIT",
+  "systems": [
+    "nes-ntsc",
+    "nes-pal",
+    "snes",
+    "genesis",
+    "gba",
+    "master-system",
+    "gameboy",
+    "gameboy-color"
+  ],
+  "limitations": "Presentation recipe and unbound hints only. No source addresses, semantic identities, collisions or native camera ownership are transferred.",
+  "rules": [
+    {
+      "id": "reviewed-recipe",
+      "target": "rendering",
+      "value": {
+        "mode": "enhanced2d",
+        "characters": "sprites",
+        "world": "original"
+      },
+      "capabilities": [
+        "sprites"
+      ],
+      "observations": [
+        "sprites"
+      ],
+      "verification": [
+        "Verify source applicability and original/replacement alignment for this exact game revision.",
+        "Run target-game input, transition and replacement regression scenarios."
+      ]
+    }
+  ]
+}

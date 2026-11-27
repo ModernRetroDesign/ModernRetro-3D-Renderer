@@ -10,6 +10,50 @@
 using namespace mrr;
 using namespace mrr::compatibility;
 using Json = nlohmann::json;
+TEST_CASE("M17 independent scene references reject wrong and unavailable selectors") {
+    Manifest m;m.id="scene-reference";m.system="fixture";m.backend="fixture";m.sha256=std::string(64,'a');
+    m.inputs={{2,{},{}}};m.checkpoints={2};Checkpoint expected;expected.frame=2;expected.scene="reviewed-gameplay-1";m.references={expected};
+    m=Manifest::parse(m.serialize());CHECK(m.references[0].scene==expected.scene);
+    Frame f;f.step=2;f.backendFrame=2;auto checked=evaluateFrame(m,f);
+    CHECK(std::ranges::any_of(checked.issues,[](const auto& i){return i.code=="decoded.scene";}));
+    f.decoded=FrameState{};f.decoded->number=2;f.decoded->sceneId="wrong";checked=evaluateFrame(m,f);
+    CHECK(std::ranges::any_of(checked.issues,[](const auto& i){return i.code=="decoded.scene";}));
+    f.decoded->sceneId=expected.scene;checked=evaluateFrame(m,f);
+    CHECK(std::ranges::none_of(checked.issues,[](const auto& i){return i.code=="decoded.scene";}));
+}
+TEST_CASE("M16 independent decoded references fail without presentation or matching observations") {
+    Manifest m;
+    m.id="decoded-reference";m.system="fixture";m.backend="fixture";m.sha256=std::string(64,'a');
+    m.inputs={{2,{},{}}};m.checkpoints={2};m.mode="extraction";
+    Checkpoint c;c.frame=2;
+    ReferenceObject ref;ref.id=1;ref.position=Vec3{2,3,0};ref.type=ObjectType::player;
+    c.decodedObjects.push_back(ref);m.references.push_back(c);
+    m=Manifest::parse(m.serialize());
+    REQUIRE(m.references[0].decodedObjects.size()==1);
+    Frame f;f.step=2;f.backendFrame=2;
+    auto result=evaluateFrame(m,f);
+    CHECK(std::ranges::any_of(result.issues,[](const auto& i){return i.code=="decoder-reference.object.missing";}));
+    CHECK(std::ranges::any_of(result.issues,[](const auto& i){return i.code=="decoder-reference.unavailable";}));
+    FrameState decoded;decoded.number=2;
+    ObjectState o;o.id=1;o.type=ObjectType::player;o.transform.position={2,3,0};decoded.objects.push_back(o);
+    f.decoded=decoded;
+    result=evaluateFrame(m,f);
+    CHECK(result.issues.empty());
+    const auto metric=std::ranges::find(result.metrics,"decoder-reference.position.maximum",&Metric::name);
+    REQUIRE(metric!=result.metrics.end());CHECK(metric->value==0);
+    f.decoded->objects[0].transform.position.x+=1;
+    result=evaluateFrame(m,f);
+    CHECK(std::ranges::any_of(result.issues,[](const auto& i){return i.code=="decoder-reference.object.position";}));
+    f.decoded->objects.push_back(f.decoded->objects.front());
+    result=evaluateFrame(m,f);
+    CHECK(std::ranges::any_of(result.issues,[](const auto& i){return i.code=="decoder-reference.replacement.duplicate";}));
+    m.references[0].decodedObjects.push_back(ref);CHECK_THROWS(Manifest::parse(m.serialize()));
+    m.references[0].decodedObjects.resize(1);m.references[0].decodedObjects[0].direction=1;
+    CHECK_THROWS(Manifest::parse(m.serialize()));
+    m.references[0].decodedObjects.clear();m.references[0].objects={ref};
+    result=evaluateFrame(m,f);
+    CHECK(std::ranges::any_of(result.issues,[](const auto& i){return i.code=="object.presentation-unavailable";}));
+}
 namespace {
 Manifest scenario() {
     Manifest m;
@@ -107,6 +151,15 @@ TEST_CASE("Compatibility manifests round trip and enforce bounded identity/timel
     j["checkpoints"] = {2, 2};
     CHECK_THROWS(Manifest::parse(j.dump()));
 }
+TEST_CASE("loader restrictions are integration limitations and execute no emulation"){
+    struct Restricted final:IScenarioHost{
+        HostInfo open(const Manifest&,const std::filesystem::path&)override{throw IntegrationLoadLimitation("INTEGRATION_LIMITATION: regional N64 PIF firmware missing");}
+        Frame advance(InputState,bool)override{throw std::runtime_error("must not execute");}
+        std::optional<std::uint64_t> observedFrame()const noexcept override{return {};}
+    }host;
+    auto m=scenario();m.required={true,false,false,false,false,false};Runner runner;runner.start(m,host);
+    const auto& report=runner.report();CHECK(report.outcome==Outcome::blocked);CHECK(report.executed==0);REQUIRE(report.issues.size()==1);CHECK(report.issues[0].code=="integration.load-limitation");CHECK(report.issues[0].subsystem=="integration");CHECK(runner.recording().frames.empty());
+}
 TEST_CASE("Upstream emulator limitations produce diagnostic guidance instead of renderer correction candidates") {
     Host host;
     auto report = run(scenario(), host);
@@ -127,6 +180,16 @@ TEST_CASE("Upstream emulator limitations produce diagnostic guidance instead of 
     const auto round = Report::parse(report.serialize());
     CHECK(round.issues[0].code == upstreamEmulatorLimitation);
     CHECK(round.issues[0].hypothesis);
+}
+TEST_CASE("save IO restrictions retain executed frames and are not emulator failures"){
+    struct SaveFailure final:IScenarioHost{
+        Host inner;
+        HostInfo open(const Manifest& m,const std::filesystem::path& p)override{return inner.open(m,p);}
+        Frame advance(InputState i,bool b)override{static_cast<void>(inner.advance(i,b));throw IntegrationLoadLimitation("INTEGRATION_LIMITATION: private save destination unavailable");}
+        std::optional<std::uint64_t> observedFrame()const noexcept override{return inner.frame;}
+    }host;
+    auto m=scenario();Runner runner;runner.start(m,host);runner.advance(1);
+    const auto& result=runner.report();CHECK(result.executed==1);CHECK(result.outcome==Outcome::blocked);REQUIRE(result.issues.size()==1);CHECK(result.issues[0].code=="integration.save-limitation");CHECK(result.issues[0].subsystem=="integration");CHECK(runner.recording().frames.empty());
 }
 TEST_CASE("Compatibility stages and revisions require evidence independently of filenames") {
     Database db;
@@ -256,6 +319,21 @@ TEST_CASE("Cancellation and hardware-unavailable scenarios are not counted as pa
     runner.start(manifest, host);
     CHECK(runner.report().outcome == Outcome::skipped);
     CHECK(runner.report().executed == 0);
+}
+TEST_CASE("M16 fallback observations cannot displace a later critical replay failure") {
+    Host host;auto m=scenario();m.inputs={{16,{},"long fallback"}};m.checkpoints={16};
+    host.fault=[](Frame& frame,unsigned iteration) {
+        frame.fallback=true;frame.graphicsReason="Expected unavailable source";
+        if(iteration==2&&frame.backendFrame==12) {
+            auto memory=std::make_shared<analysis::Snapshot>(*frame.snapshot);memory->videoDigest++;
+            frame.snapshot=memory;
+        }
+    };
+    Limits limits;limits.issues=2;Runner runner(limits);runner.start(m,host);
+    while(runner.running())runner.advance(8);
+    CHECK(runner.report().outcome==Outcome::diverged);CHECK(runner.report().firstDivergence==12);
+    CHECK(runner.report().issues.size()<=2);
+    CHECK(std::ranges::any_of(runner.report().issues,[](const auto& i){return i.code=="replay.divergence";}));
 }
 TEST_CASE("Performance comparisons gate hardware and measurement noise") {
     Host host;
@@ -470,20 +548,45 @@ TEST_CASE("Memory regression policies use bytes and sample noise independently o
 TEST_CASE("Public catalog and every shipped scenario retain honest content and stage identity") {
     const auto root = std::filesystem::path(MRR_TEST_COMPATIBILITY_ROOT);
     const auto database = Database::parse(analysis::readLocalJson(root / "database.json"));
-    REQUIRE(database.games().size() == 68);
-    unsigned planned{}, publicGames{}, scenarios{};
+    unsigned planned{}, publicGames{}, localGames{}, m17Games{}, scopedSceneProfiles{}, scenarios{};
     for (const auto &game : database.games()) {
         if (game.sha256.empty()) {
             ++planned;
             for (const auto &stage : game.stages)
                 CHECK(stage.status == Status::notTested);
-        } else {
+        } else if (game.redistributable) {
             ++publicGames;
             CHECK(knownPublicContent(game.sha256));
+        } else {
+            ++localGames;
+            CHECK_FALSE(knownPublicContent(game.sha256));
+            CHECK(game.gameProfile.empty());
+            if(game.id.starts_with("m17-")) {
+                ++m17Games;
+                CHECK(game.backend.binaryDigest=="acea0571e05b6e766a88b4d42f7265b0870c90d953d268896a2b499ea66a4d60");
+            }
+            const bool scopedScene=game.id=="m17-nes-ntsc-0b3d9e1f01ed";
+            if(scopedScene) {
+                ++scopedSceneProfiles;
+                CHECK(game.sha256=="0b3d9e1f01ed1668205bab34d6c82b0e281456e137352e4f36a9b2cfa3b66dea");
+                CHECK(std::ranges::find(game.visuals,"m17-smb-scene-reference-visual")!=game.visuals.end());
+            }
+            for (unsigned stage=2;stage<6;++stage) {
+                CHECK(game.stages[stage].status==(scopedScene&&stage<4?Status::partial:Status::notTested));
+                if(scopedScene&&stage<4) {
+                    CHECK_FALSE(game.stages[stage].evidence.empty());
+                    CHECK_FALSE(game.stages[stage].limitations.empty());
+                    CHECK_FALSE(game.stages[stage].scenarios.empty());
+                }
+            }
         }
     }
     CHECK(planned == 60);
     CHECK(publicGames == 8);
+    CHECK(localGames == 21);
+    CHECK(m17Games == 9);
+    CHECK(scopedSceneProfiles == 1);
+    CHECK(database.games().size() == planned+publicGames+localGames);
     for (const auto &entry : std::filesystem::directory_iterator(root / "scenarios"))
         if (entry.path().extension() == ".json") {
             const auto manifest = Manifest::parse(analysis::readLocalJson(entry.path()));
@@ -492,6 +595,26 @@ TEST_CASE("Public catalog and every shipped scenario retain honest content and s
             ++scenarios;
         }
     CHECK(scenarios >= 16);
+}
+TEST_CASE("M16 local scenario metadata stays separate from redistributable CI fixtures") {
+    const auto root=std::filesystem::path(MRR_TEST_COMPATIBILITY_ROOT);
+    const auto suite=Json::parse(analysis::readLocalJson(root/"local-m16.json"));
+    const auto paths=suite.at("tests").get<std::vector<std::string>>();
+    REQUIRE(paths.size()==14); // Twelve initial exact revisions plus two held-out input sequences.
+    for (const auto& path:paths) {
+        CHECK(path.starts_with("local/scenarios/m16-"));
+        const auto manifest=Manifest::parse(analysis::readLocalJson(root/path));
+        CHECK_FALSE(knownPublicContent(manifest.sha256));
+        CHECK(manifest.content.empty());
+        CHECK_FALSE(manifest.captureImages);
+        CHECK(manifest.bindings.empty());
+        CHECK(manifest.references.empty());
+        CHECK(manifest.gameProfile.empty());
+        CHECK(manifest.backendCommit=="0aafd85789215e84e1e43415c07d4c88461b7899");
+        for(unsigned stage=2;stage<6;++stage) CHECK_FALSE(manifest.required[stage]);
+    }
+    const auto ci=Json::parse(analysis::readLocalJson(root/"public-all.json"));
+    for(const auto& path:ci.at("tests").get<std::vector<std::string>>()) CHECK_FALSE(path.starts_with("local/"));
 }
 TEST_CASE("Skipped preconditions export metadata without fabricating an empty captured recording") {
     Host host;

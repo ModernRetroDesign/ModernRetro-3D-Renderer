@@ -1,5 +1,7 @@
 # Milestone 15 active-goal completion audit
 
+This records the November 19 scope and results. The November 20 [PS1 backend decision](PS1CoreReview.md) supersedes its PS1 deferral without changing these historical measurements or authorizing core repairs.
+
 Verified November 19, 2026. This audit evaluates the active goal as written; it does not invent deliverables from an unavailable full Milestone 15 specification or certify arbitrary commercial reconstruction.
 
 ## Objective

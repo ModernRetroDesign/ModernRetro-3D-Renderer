@@ -26,14 +26,17 @@ public:
     explicit CartridgeSession(std::span<const CartridgeBackend> available) : available_(available) {}
     ~CartridgeSession();
     EmulatorResult<> load(const std::filesystem::path& path, std::string_view backend = {}, std::string_view system = {},
-                          const std::filesystem::path& firmwareRoot = {});
+                          const std::filesystem::path& firmwareRoot = {},const std::filesystem::path& saveRoot = {},
+                          const PeripheralConfiguration& peripherals = {});
     std::span<const CartridgeBackend> available() const noexcept { return available_; }
     const CartridgeBackend* descriptor() const noexcept { return descriptor_; }
     ICartridgeBackend* active() noexcept { return active_.get(); }
     const ICartridgeBackend* active() const noexcept { return active_.get(); }
+    const std::string& loadDiagnostic()const noexcept{return loadFailure_;}
 private:
     std::span<const CartridgeBackend> available_;
     const CartridgeBackend* descriptor_{};
     std::unique_ptr<ICartridgeBackend> active_;
+    std::string loadFailure_;
 };
 } // namespace mrr

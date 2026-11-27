@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: MIT
+#pragma once
+namespace mrr::renderer_build {
+inline constexpr const char *version = "@PROJECT_VERSION@";
+inline constexpr const char *revision = "@mrr_git_revision@";
+inline constexpr const char *source = "@renderer_source_digest@";
+inline constexpr const char *compiler = "@CMAKE_CXX_COMPILER_ID@-@CMAKE_CXX_COMPILER_VERSION@";
+}

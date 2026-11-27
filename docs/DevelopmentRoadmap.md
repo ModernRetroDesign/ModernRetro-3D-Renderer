@@ -1,5 +1,14 @@
 # Development roadmap
 
+Current position (November 22, 2026): M1–24 have bounded, fixture-specific
+implementation and acceptance evidence. The post-M24 audit is the current
+capability inventory. Milestone 25 project/package/recovery implementation is in
+progress; its plan is [Milestone25Plan.md](Milestone25Plan.md).
+
+The numbered table below is the early historical outline, not the final sequence
+or a claim that optional ray tracing/public release is complete. Refer to
+[DEVELOPMENT_STATUS.md](../DEVELOPMENT_STATUS.md) for measured current behavior.
+
 | Milestone | Scope |
 | --- | --- |
 | 1 | SDL3/Vulkan foundation, deterministic 2D mock, scene snapshots, camera, overlay and tests |
@@ -13,6 +22,8 @@
 | 9 | Profile and asset editors, memory and geometry inspection, and export |
 | 10 | Stabilization, release license review, distributable examples and free public release |
 
-## Next implementation task
+## Historical initial integration task (superseded)
 
-Evaluate one pinned ares core in a headless harness with original, license-compatible test content. Establish the core's build and distribution boundary before linking it, then verify input, timing, reset, framebuffer delivery and read-only memory evidence. Use the established adapter and decoder interfaces for any additional capabilities the selected core can verify.
+The initial pinned ares evaluation has been completed. Current integration uses
+the established v148 pin and exact capability gates. Subsequent work must not
+repeat that evaluation by adding/upgrading cores or modifying hardware behavior.

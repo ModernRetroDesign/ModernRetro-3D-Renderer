@@ -1,0 +1,10 @@
+Original mathematical test tones generated for ModernRetro3dRenderer.
+Copyright (c) 2026 ModernRetro3dRenderer contributors. SPDX-License-Identifier: MIT
+No recordings, game audio or third-party musical compositions are included.
+pattern.wav: 4800 stereo PCM16 frames at 48000 Hz; 64-sample sine period,
+8192 peak, opposite polarity right channel. FLAC and Vorbis encode that WAV.
+mono.wav: 2400 mono PCM16 frames at 24000 Hz, same mathematical waveform.
+rate44100.wav: 4410 stereo PCM16 frames at 44100 Hz, 63-sample sine period,
+8192 peak, identical channels; an exact 100 ms source for rational-phase tests.
+The FLAC and Vorbis fixtures were encoded locally with FFmpeg 8.0; the encoder
+and its dependencies are not bundled in the application or release packages.

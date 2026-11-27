@@ -1,0 +1,18 @@
+# Emulator integration limitations
+
+This audit describes the project's current adapters, not missing upstream emulator features or a verdict that a game is broken. The dependency pins and licenses are unchanged. Hardware-emulation repairs, forced initialization and comparison relaxation remain outside scope.
+
+| Integration | Save-file status | Other integration limits |
+| --- | --- | --- |
+| ares SNES | Private SRAM load/persist for supported ordinary LoROM/HiROM. Normal SPC IPL required. | 32 KiB–4 MiB ROMs, optional copier prefix, at most 128 KiB SRAM; unsupported/ambiguous/extended boards, coprocessor firmware, RTC and accessories require separate integration. PAL and additional revisions need qualification. |
+| ares N64 | Private EEPROM/SRAM/Flash files via normal VFS media. Mario 64 EEPROM and Ocarina SRAM are retail-tested. | Regional PIF required; bounded cartridge sizes/regions; RTC, 64DD, controller paks and other accessory saves are not integrated. Retail Flash, PAL and other revisions remain unqualified. The preserved Ocarina repeated-load divergence is not resolved by persistence. |
+| SameBoy GB/GBC | Upstream battery-buffer import/export is already wrapped, including the core's chosen battery layout. **Desktop battery-file management is not wired to those APIs.** | Qualified native save-state UI exists under the exact state capability gates; continuous rewind remains partial. Link/peripheral interfaces and live CPU-register tooling are not integrated. See [SaveStates.md](SaveStates.md). |
+| ares NES/Famicom | Cartridge RAM may be provisioned for supported boards, but file import/persistence is not wired. | Bounded mapper 0–4/iNES/NES 2.0 subset; unsupported submappers, trainers, four-screen and other boards need integration. No automatic board-accuracy repair. |
+| ares Master System/Mark III | The host supplies program ROM, not persistent cartridge save files. | Bounded Sega cartridge path, regional/controller assumptions and unsupported mapper/accessory paths; no generalized retail compatibility guarantee. |
+| ares Genesis/Mega Drive | SRAM-declaring retail cartridges are explicitly rejected by the adapter; save files are not integrated. | Bounded ROM-only path and three-button pad; expanded boards, EEPROM, six-button support, Sega CD and 32X are not integrated. |
+| ares GBA | Volatile backup devices are selected from SDK signatures. File loading/persistence is not wired. | Local BIOS required for retail. EEPROM starts with upstream auto-detection; backup identification is signature-based, not general game qualification. RTC/peripheral and other special cases need integration. |
+| ares PS1 | Memory-card connection/file management is not integrated. | Experimental backend qualification; validated NTSC-U CUE/BIN and explicit BIOS only for retail. CHD, multi-disc switching/M3U execution, other regions, DualShock analog integration and portable save states are unavailable or unqualified. Preserved replay differences are not repaired here. |
+
+Across adapters, successful native boot is separate from verified extraction, semantic objects, cameras, animation, geometry and replacement. Unmatched or unsupported reconstruction retains original video. Unavailable data is not promoted to verified reconstruction.
+
+Existing evidence includes [SNES loading](SnesRetailLoading.md), [N64 loading](N64RetailLoading.md), [SameBoy APIs](SameBoyAdapter.md), [PS1 backend review](PS1CoreReview.md), [commercial-content boundaries](CommercialGameLibrary.md), and [the controlled scope audit](Milestone15ScopeAudit.md). Current private save behavior and file-format restrictions are documented in [SaveFilePersistence.md](SaveFilePersistence.md).

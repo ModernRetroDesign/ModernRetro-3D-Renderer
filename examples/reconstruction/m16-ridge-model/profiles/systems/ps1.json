@@ -1,0 +1,89 @@
+{
+  "type": "system",
+  "version": 1,
+  "id": "ps1",
+  "name": "PlayStation - reviewed selected source-model contract",
+  "backend": "ares",
+  "coordinates": {
+    "up": "y",
+    "handedness": "right",
+    "units": 1
+  },
+  "nativeResolution": [
+    320,
+    240
+  ],
+  "nativeHz": 60,
+  "capabilities": [
+    {
+      "key": "scene",
+      "status": "inferred",
+      "evidence": "Exact-title selected model only; source-group alias is authored. Game-world and native entity semantics unavailable."
+    },
+    {
+      "key": "instance",
+      "status": "inferred",
+      "evidence": "Exact-title selected model only; source-group alias is authored. Game-world and native entity semantics unavailable."
+    },
+    {
+      "key": "geometry",
+      "status": "inferred",
+      "evidence": "Exact-title selected model only; source-group alias is authored. Game-world and native entity semantics unavailable."
+    },
+    {
+      "key": "texture",
+      "status": "inferred",
+      "evidence": "Exact-title selected model only; source-group alias is authored. Game-world and native entity semantics unavailable."
+    }
+  ],
+  "memoryRegions": [
+    {
+      "id": "cpu-ram",
+      "start": 0,
+      "size": 2097152,
+      "access": "read"
+    },
+    {
+      "id": "scratchpad",
+      "start": 528482304,
+      "size": 1024,
+      "access": "read"
+    },
+    {
+      "id": "vram",
+      "start": 0,
+      "size": 1048576,
+      "access": "read"
+    },
+    {
+      "id": "ps1-gpu",
+      "start": 0,
+      "size": 262144,
+      "access": "read"
+    },
+    {
+      "id": "ps1-gte",
+      "start": 0,
+      "size": 540672,
+      "access": "read"
+    },
+    {
+      "id": "ps1-gp0",
+      "start": 0,
+      "size": 65536,
+      "access": "read"
+    },
+    {
+      "id": "ps1-dma",
+      "start": 0,
+      "size": 16384,
+      "access": "read"
+    },
+    {
+      "id": "ps1-capture-state",
+      "start": 0,
+      "size": 32,
+      "access": "read"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+Original ModernRetro3dRenderer environment presentation assets
+Copyright (c) 2026 ModernRetro3dRenderer contributors
+SPDX-License-Identifier: MIT
+The project root LICENSE applies. thunder.wav is synthesized by
+tools/generate_environment_assets.py; the same script creates six original
+solid-color sky-*.png cubemap orientation fixtures. No recordings, ROMs, BIOS
+or game data. These diagnostic sky faces do not represent retail environments.

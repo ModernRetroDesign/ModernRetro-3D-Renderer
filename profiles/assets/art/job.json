@@ -1,0 +1,138 @@
+{
+  "type": "mrr-art-job",
+  "version": 1,
+  "assets": [
+    {
+      "id": "stone",
+      "file": "stone.rgba",
+      "width": 16,
+      "height": 16,
+      "heightMap": "stone-height.rgba",
+      "emissiveMap": "stone-height.rgba",
+      "texture": {
+        "scale": 4,
+        "resample": 0
+      },
+      "maps": {
+        "metallic": 0
+      },
+      "provenance": {
+        "source": "tools/generate_art_fixtures.py",
+        "author": "ModernRetro3dRenderer",
+        "license": "MIT",
+        "authored": true,
+        "redistributionAllowed": true
+      }
+    },
+    {
+      "id": "wood",
+      "file": "wood.rgba",
+      "width": 16,
+      "height": 16,
+      "heightMap": "wood-height.rgba",
+      "emissiveMap": "wood-height.rgba",
+      "texture": {
+        "scale": 4,
+        "resample": 0
+      },
+      "maps": {
+        "metallic": 0
+      },
+      "provenance": {
+        "source": "tools/generate_art_fixtures.py",
+        "author": "ModernRetro3dRenderer",
+        "license": "MIT",
+        "authored": true,
+        "redistributionAllowed": true
+      }
+    },
+    {
+      "id": "metal",
+      "file": "metal.rgba",
+      "width": 16,
+      "height": 16,
+      "heightMap": "metal-height.rgba",
+      "emissiveMap": "metal-height.rgba",
+      "texture": {
+        "scale": 4,
+        "resample": 0
+      },
+      "maps": {
+        "metallic": 1
+      },
+      "provenance": {
+        "source": "tools/generate_art_fixtures.py",
+        "author": "ModernRetro3dRenderer",
+        "license": "MIT",
+        "authored": true,
+        "redistributionAllowed": true
+      }
+    },
+    {
+      "id": "glass",
+      "file": "glass.rgba",
+      "width": 16,
+      "height": 16,
+      "heightMap": "glass-height.rgba",
+      "emissiveMap": "glass-height.rgba",
+      "texture": {
+        "scale": 4,
+        "resample": 0
+      },
+      "maps": {
+        "metallic": 0
+      },
+      "provenance": {
+        "source": "tools/generate_art_fixtures.py",
+        "author": "ModernRetro3dRenderer",
+        "license": "MIT",
+        "authored": true,
+        "redistributionAllowed": true
+      }
+    },
+    {
+      "id": "water",
+      "file": "water.rgba",
+      "width": 16,
+      "height": 16,
+      "heightMap": "water-height.rgba",
+      "emissiveMap": "water-height.rgba",
+      "texture": {
+        "scale": 4,
+        "resample": 0
+      },
+      "maps": {
+        "metallic": 0
+      },
+      "provenance": {
+        "source": "tools/generate_art_fixtures.py",
+        "author": "ModernRetro3dRenderer",
+        "license": "MIT",
+        "authored": true,
+        "redistributionAllowed": true
+      }
+    },
+    {
+      "id": "vegetation",
+      "file": "vegetation.rgba",
+      "width": 16,
+      "height": 16,
+      "heightMap": "vegetation-height.rgba",
+      "emissiveMap": "vegetation-height.rgba",
+      "texture": {
+        "scale": 4,
+        "resample": 0
+      },
+      "maps": {
+        "metallic": 0
+      },
+      "provenance": {
+        "source": "tools/generate_art_fixtures.py",
+        "author": "ModernRetro3dRenderer",
+        "license": "MIT",
+        "authored": true,
+        "redistributionAllowed": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,1098 @@
+{
+  "format": "mrr-milestone-acceptance",
+  "version": 1,
+  "milestone": "29",
+  "status": "IN_PROGRESS",
+  "releaseReadiness": "NOT_RELEASE_READY",
+  "baselineCommit": "bddace8792a9e1386b77d8fd4c9fc3acf229eb43",
+  "baselineEvidence": "test-results/milestone29/20261126-baseline-01/baseline-results.private.json",
+  "requirements": [
+    {
+      "id": 1,
+      "requirement": "Primary menus support keyboard navigation.",
+      "status": "PARTIAL",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/ui-manual-03-observation.private.json",
+        "test-results/regression-workflow/20261126T153748Z-Release-05d1fdc742c0/result.json",
+        "test-results/milestone29/20261126-phase5-01/escape-scan-correction-review.private.json",
+        "test-results/regression-workflow/20261126T201440Z-Release-27a03020ec88/result.json",
+        "test-results/regression-workflow/20261126T202148Z-Debug-97dcba18f9e0/result.json"
+      ],
+      "note": "Human original keyboard journey failed due accidental Escape exits, including after scan. Shared normal UI Escape route is corrected; new regression fails before/passes after, actual Release repeated Escape keeps app open. Current genuine Debug related selection passes11/11; whole human launch journey and final full current gates remain unqualified."
+    },
+    {
+      "id": 2,
+      "requirement": "Focus is visible.",
+      "status": "PARTIAL",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/ui-manual-03-observation.private.json"
+      ],
+      "note": "Model reports actual focus and desktop Settings focus is visible; all editors/GPU contrast are not qualified."
+    },
+    {
+      "id": 3,
+      "requirement": "Dialog navigation works.",
+      "status": "PARTIAL",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
+        "test-results/regression-workflow/20261126T153919Z-Release-0964d2eee7fd/result.json"
+      ],
+      "note": "Settings/setup/export model passes. Existing project acceptance now also verifies request-exit/Cancel preserves exact dirty editor data and the open project. Broader actual popup navigation remains pending."
+    },
+    {
+      "id": 4,
+      "requirement": "UI scale persists.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/ui-manual-03-observation.private.json",
+        "test-results/milestone29/20261126-phase2-01/interface-eight-configs-01/20261126T145922Z-6f5e7f1c/result.private.json",
+        "test-results/regression-workflow/20261126T161024Z-Release-c9d3317546a5/result.json",
+        "out/m29-port/20261126T175052Z-44d34385/manual-first-run/human-settings-confirmation.private.json",
+        "out/m29-port/20261126T175052Z-44d34385/manual-first-run/setup-finished.private.json",
+        "out/m29-port/20261126T175052Z-44d34385/ordinary-warm-20261126T182505Z-8d753bd8/human-observation.private.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+      ],
+      "note": "Actual primary-shell scale persistence passes16 edit/restart cases in both full configurations, with proportional300%DPI rendering and one bounded atlas; human additionally saved1.20x and confirmed ordinary restart. Other displays/legacy editors are not universally qualified."
+    },
+    {
+      "id": 5,
+      "requirement": "High-contrast themes work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
+        "test-results/milestone29/20261126-phase2-01/contrast-original-theme-1/gpu.private.json",
+        "test-results/milestone29/20261126-phase2-01/contrast-original-theme-2/gpu.private.json",
+        "test-results/milestone29/20261126-phase2-01/contrast-corrected-theme-1/gpu.private.json",
+        "test-results/milestone29/20261126-phase2-01/contrast-corrected-theme-2/gpu.private.json",
+        "out/m29-port/20261126T175052Z-44d34385/manual-first-run/human-settings-confirmation.private.json",
+        "out/m29-port/20261126T175052Z-44d34385/manual-first-run/setup-finished.private.json",
+        "out/m29-port/20261126T175052Z-44d34385/ordinary-warm-20261126T182505Z-8d753bd8/human-observation.private.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+      ],
+      "note": "Both high-contrast palettes pass actual Vulkan opaque-color comparisons at unchanged4.5/3 thresholds and edit/restart checks in Release/Debug; human confirmed saved dark theme after ordinary restart. No physical contrast certification or every-widget claim."
+    },
+    {
+      "id": 6,
+      "requirement": "Reduced-motion settings work.",
+      "status": "PARTIAL",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log"
+      ],
+      "note": "Reduced cursor blinking persists and is active in the model; broader decorative motion auditing remains."
+    },
+    {
+      "id": 7,
+      "requirement": "Primary input isolation is preserved.",
+      "status": "PARTIAL",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
+        "test-results/milestone29/20261126-phase2-01/native-menu-input-validation-01/20261126T151149Z-2f1acc10/result.private.json",
+        "test-results/regression-workflow/20261126T153748Z-Release-05d1fdc742c0/result.json",
+        "test-results/regression-workflow/20261126T161024Z-Release-c9d3317546a5/result.json",
+        "test-results/regression-workflow/20261126T165425Z-Release-d4ab7242f3c8/result.json",
+        "test-results/regression-workflow/20261126T172553Z-Debug-71ceb2fd70ee/result.json",
+        "test-results/milestone29/20261126-phase3-01/phase3-build-verification.private.json"
+      ],
+      "note": "Genuine current Debug native UI input case passes with actual focus and original owned NES observation. Earlier Release foreground-focus failure before source execution and untraced Debug failures remain retained; no comparison or input policy relaxed."
+    },
+    {
+      "id": 8,
+      "requirement": "Screen-reader capabilities are accurately classified.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/ui-manual-03-observation.private.json",
+        "docs/Accessibility.md"
+      ],
+      "note": "No native accessibility tree observed through desktop query; read-only semantic observations are explicitly not a native provider or screen-reader qualification."
+    },
+    {
+      "id": 9,
+      "requirement": "Gamepad menu navigation works.",
+      "status": "PARTIAL",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log"
+      ],
+      "note": "Owned virtual gamepad navigates and returns through release; physical gamepad and full native launch flow are not qualified."
+    },
+    {
+      "id": 10,
+      "requirement": "Confirmation/back works.",
+      "status": "PARTIAL",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log"
+      ],
+      "note": "Keyboard and virtual-pad confirmation/back pass for shell; broader dialogs pending."
+    },
+    {
+      "id": 11,
+      "requirement": "Focus switches appropriately.",
+      "status": "PARTIAL",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/ui-manual-03-observation.private.json"
+      ],
+      "note": "Primary focus and owned workspace handoff are implemented; full native workspaces require build/manual verification."
+    },
+    {
+      "id": 12,
+      "requirement": "Disconnect clears stale input.",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "evidence": [
+        "src/application/ApplicationUi.cpp"
+      ],
+      "note": "Shell removes stale tracked buttons on disconnect; dedicated shell hot-unplug qualification remains pending."
+    },
+    {
+      "id": 13,
+      "requirement": "Reconnect follows documented policy.",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "evidence": [
+        "src/application/ApplicationUi.cpp",
+        "docs/ApplicationExperience.md"
+      ],
+      "note": "UI backend enumerates devices; existing game assignment policy remains. Shell reconnect/held-axis acceptance is pending."
+    },
+    {
+      "id": 14,
+      "requirement": "Gameplay input remains isolated.",
+      "status": "PARTIAL",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
+        "docs/Milestone29ScopeReview.md",
+        "test-results/milestone29/20261126-phase2-01/native-menu-input-validation-01/20261126T151149Z-2f1acc10/result.private.json"
+      ],
+      "note": "Original owned NES source frames120 through165 verify menu/held-release blocking and fresh Right delivery through production update/public input-latch observations. Release Vulkan validation enabled; physical and other-system UI qualification pending."
+    },
+    {
+      "id": 15,
+      "requirement": "Physical controller qualification is reported separately.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "docs/Accessibility.md",
+        "docs/Milestone29Verification.md"
+      ],
+      "note": "Virtual-model results are explicitly separated from unexecuted physical-controller testing."
+    },
+    {
+      "id": 16,
+      "requirement": "Translation catalog exists.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log",
+        "assets/ui/locales/en.json",
+        "assets/ui/locales/es.json"
+      ],
+      "note": "Strict UTF-8 catalogs contain118 primary-shell keys each."
+    },
+    {
+      "id": 17,
+      "requirement": "English baseline works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/ui-manual-03-observation.private.json"
+      ],
+      "note": "English primary baseline loads, resolves actual shell labels and has atlas glyphs; legacy scope is separate."
+    },
+    {
+      "id": 18,
+      "requirement": "Second-language catalog loads.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log"
+      ],
+      "note": "Spanish draft loads with matching keys/placeholders and atlas glyphs. It has no human review and does not satisfy that separate mandatory qualification."
+    },
+    {
+      "id": 19,
+      "requirement": "Missing keys use safe fallback.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log"
+      ],
+      "note": "Missing translation uses validated English fallback with bounded missing-key tracking; unknown baseline keys fail explicitly."
+    },
+    {
+      "id": 20,
+      "requirement": "Unicode renders correctly.",
+      "status": "PARTIAL",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log"
+      ],
+      "note": "Bundled Latin-1 text has atlas glyphs without substitution; arbitrary Unicode/RTL/IME and rendered desktop language workflow are unverified."
+    },
+    {
+      "id": 21,
+      "requirement": "Locale preference persists.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+      ],
+      "note": "Supported primary-shell EN/provisional-ES locale preference persists in actual fresh-process Vulkan cases in both full configurations. This verifies persistence, not human linguistic review or complete legacy-workspace translation."
+    },
+    {
+      "id": 22,
+      "requirement": "Placeholder validation works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log"
+      ],
+      "note": "Duplicate/unknown/malformed catalog entries, UTF-8 and placeholder mismatches fail closed; plural/fallback substitution tests pass."
+    },
+    {
+      "id": 23,
+      "requirement": "Untranslated scope is disclosed.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "docs/Localization.md",
+        "assets/ui/locales/en.json"
+      ],
+      "note": "Spanish provisional review and untranslated specialist-workspace scope are disclosed."
+    },
+    {
+      "id": 24,
+      "requirement": "Setup workflow works.",
+      "status": "PARTIAL",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/ui-manual-03-observation.private.json"
+      ],
+      "note": "Ten-step equivalent setup, reopen/back/skip/progress/finish exist; hardware stages currently guide to existing controls, not new selectors."
+    },
+    {
+      "id": 25,
+      "requirement": "Setup may be cancelled safely.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/ui-manual-03-observation.private.json"
+      ],
+      "note": "Model and desktop cancellation preserve existing preference values; separately recorded stage progress is intentional."
+    },
+    {
+      "id": 26,
+      "requirement": "Graphics configuration works.",
+      "status": "PARTIAL",
+      "evidence": [
+        "src/rendering/VulkanAdvanced.cpp",
+        "docs/ApplicationExperience.md"
+      ],
+      "note": "Existing graphics controls retained; setup gives qualified guidance. Simplified GPU-selection/hardware-summary flow remains incomplete."
+    },
+    {
+      "id": 27,
+      "requirement": "Audio configuration works.",
+      "status": "PARTIAL",
+      "evidence": [
+        "src/application/ConsoleAudio.cpp",
+        "docs/ApplicationExperience.md"
+      ],
+      "note": "Existing audio panel is menu-connected for loaded media; rebuilt native flow and setup device configuration are pending."
+    },
+    {
+      "id": 28,
+      "requirement": "Controller configuration works.",
+      "status": "PARTIAL",
+      "evidence": [
+        "src/application/ConsoleSession.cpp",
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log"
+      ],
+      "note": "Existing controller editor is menu-connected and mapping priority is protected; native/physical qualification pending."
+    },
+    {
+      "id": 29,
+      "requirement": "Game library configuration works.",
+      "status": "PARTIAL",
+      "evidence": [
+        "src/application/CompatibilityWorkspace.hpp",
+        "src/application/ConsoleSession.cpp",
+        "test-results/milestone29/20261126-phase5-01/escape-scan-correction-review.private.json",
+        "test-results/regression-workflow/20261126T201440Z-Release-27a03020ec88/result.json",
+        "test-results/regression-workflow/20261126T202148Z-Debug-97dcba18f9e0/result.json",
+        "test-results/milestone29/20261126-phase5-01/human-current-scan-source-parent.private.json"
+      ],
+      "note": "Prior valid absolute owned-media path with wholly nonexistent relative sibling output was wrongly rejected and corrected without weakening source exclusion. Affected Release/Debug selections pass11/11 each. Current human retry selected the parent test folder instead of its media child; output inside that selected source is correctly rejected. User was given the exact media child; corrected scan and whole keyboard launch journey await confirmation. No guard relaxation."
+    },
+    {
+      "id": 30,
+      "requirement": "Setup preferences persist.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+      ],
+      "note": "Actual first-run progress, completed setup and typed empty test-library path persisted alongside human-applied1.20x/dark preferences through ordinary restart. Graphics/audio/controller guidance is not itself device configuration."
+    },
+    {
+      "id": 31,
+      "requirement": "Diagnostic schema exists.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log",
+        "include/ModernRetro3dRenderer/LocalDiagnostics.hpp"
+      ],
+      "note": "Bounded typed diagnostic schema, version/build/device enums and fixed dependency-pin fields validate; arbitrary attachments/text have no input slot."
+    },
+    {
+      "id": 32,
+      "requirement": "Local error reporting works.",
+      "status": "PARTIAL",
+      "evidence": [
+        "src/experience/LocalDiagnostics.cpp",
+        "src/application/ApplicationUi.cpp",
+        "test-results/milestone29/20261126-phase2-01/mrr_ui_navigation_tests-diagnostic-semantics-01.log",
+        "test-results/regression-workflow/20261126T170340Z-Release-62840aa9c12f/result.json",
+        "test-results/regression-workflow/20261126T172553Z-Debug-71ceb2fd70ee/result.json",
+        "test-results/milestone29/20261126-phase3-01/phase3-build-verification.private.json"
+      ],
+      "note": "Typed path-free recording error/stage survives renderer metadata refresh; current genuine Debug model/core/privacy/process tests pass. Broad persisted runtime logging and native crash diagnosis remain unavailable."
+    },
+    {
+      "id": 33,
+      "requirement": "Abnormal-exit indication works within verified limits.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/process-interruption-01/20261126T141351Z-3cba3dbc/result.private.json",
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/ui-manual-03-observation.private.json",
+        "test-results/milestone29/20261126-phase2-01/diagnostics-no-previous-01/20261126T151741Z-d2da03c5/result.private.json"
+      ],
+      "note": "Updated owned child campaign distinguishes no history from clean/unclean and preserves interrupted records; no native crash cause inferred."
+    },
+    {
+      "id": 34,
+      "requirement": "Diagnostic preview works.",
+      "status": "PARTIAL",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log"
+      ],
+      "note": "Exact JSON preview and explicit consent work in the actual owned ImGui model; rendered desktop export acceptance remains pending."
+    },
+    {
+      "id": 35,
+      "requirement": "Private data is excluded by default.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/release-privacy-m29-02.log"
+      ],
+      "note": "Typed allowlist omits private data; unknown categories fail even with recalculated hashes; both release paths reject private formats."
+    },
+    {
+      "id": 36,
+      "requirement": "Redaction tests pass.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/release-privacy-m29-02.log"
+      ],
+      "note": "Synthetic secret/path/BIOS/ROM/card/capture/recording/email negatives pass. Arbitrary binary-data redaction is not claimed."
+    },
+    {
+      "id": 37,
+      "requirement": "Local export works.",
+      "status": "PARTIAL",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log"
+      ],
+      "note": "Real local report is written from reviewed UI-model controls and validates exactly; broader desktop export/failure UX pending."
+    },
+    {
+      "id": 38,
+      "requirement": "No-replace publication works.",
+      "status": "PARTIAL",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log",
+        "src/experience/LocalDiagnostics.cpp"
+      ],
+      "note": "First export and existing-destination rejection pass using shared atomic publisher; diagnostic-specific competing-export campaign is pending."
+    },
+    {
+      "id": 39,
+      "requirement": "Diagnostic size limits work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log"
+      ],
+      "note": "16KiB preview/export cap, bounded structure/schema and32-session/64KiB logical journal cap stop collection while preserving evidence."
+    },
+    {
+      "id": 40,
+      "requirement": "No automatic upload occurs.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "src/experience/LocalDiagnostics.cpp",
+        "src/application/ApplicationUi.cpp",
+        "docs/LocalDiagnostics.md"
+      ],
+      "note": "New diagnostic code has only local IO/public UI calls and no uploader or network service. No claim about unrelated system network traffic."
+    },
+    {
+      "id": 41,
+      "requirement": "Simplified launch workflow works.",
+      "status": "PARTIAL",
+      "evidence": [
+        "src/application/Main.cpp",
+        "src/application/ConsoleSession.cpp",
+        "test-results/milestone29/20261126-phase5-01/escape-scan-correction-review.private.json",
+        "test-results/regression-workflow/20261126T201440Z-Release-27a03020ec88/result.json",
+        "test-results/regression-workflow/20261126T202148Z-Debug-97dcba18f9e0/result.json"
+      ],
+      "note": "Simplified human launch flow remains incomplete. Escape and wholly nonexistent relative sibling-output defects are corrected; current genuine Release/Debug related selections pass11/11 each. Current retry correctly rejects output inside the reported source parent; exact media-child guidance supplied. Whole human preflight/game launch and final full current gates remain pending."
+    },
+    {
+      "id": 42,
+      "requirement": "Unsupported capabilities are explained.",
+      "status": "PARTIAL",
+      "evidence": [
+        "assets/ui/locales/en.json",
+        "docs/ApplicationExperience.md"
+      ],
+      "note": "Existing N64/PS1 restrictions and unverified accessibility/language scope are explained; all native/user error flows not yet audited."
+    },
+    {
+      "id": 43,
+      "requirement": "Errors contain useful recovery information.",
+      "status": "PARTIAL",
+      "evidence": [
+        "src/application/ApplicationUi.cpp",
+        "docs/LocalDiagnostics.md"
+      ],
+      "note": "Settings reload/preservation, local export and unsupported scope messages exist; full contextual error/recovery audit pending."
+    },
+    {
+      "id": 44,
+      "requirement": "Existing remaster project management remains accessible.",
+      "status": "PARTIAL",
+      "evidence": [
+        "src/application/Main.cpp",
+        "src/application/ConsoleSession.cpp",
+        "src/application/ProjectWorkspace.cpp"
+      ],
+      "note": "Existing project workspace is menu-connected; rebuilt full workflow qualification pending."
+    },
+    {
+      "id": 45,
+      "requirement": "Compatibility statuses remain honest.",
+      "status": "PARTIAL",
+      "evidence": [
+        "docs/Milestone29Verification.md",
+        "docs/Milestone29ScopeReview.md"
+      ],
+      "note": "Capabilities keep existing restrictions and evidence-scoped wording; native M29 preflight/launch integration not yet qualified."
+    },
+    {
+      "id": 46,
+      "requirement": "Release build is verified.",
+      "status": "PARTIAL",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/phase1-independent-build-01.log",
+        "test-results/milestone29/20261126-baseline-01/release-ui-shell-build-01.log",
+        "test-results/milestone29/20261126-baseline-01/interactive-phase1-20261126T142218Z-2094fe75/result.private.json",
+        "test-results/milestone29/20261126-phase2-01/native-menu-app-incremental-release-build-01.log",
+        "test-results/regression-workflow/20261126T153919Z-Release-0964d2eee7fd/result.json",
+        "test-results/regression-workflow/20261126T165425Z-Release-d4ab7242f3c8/result.json",
+        "test-results/regression-workflow/20261126T170340Z-Release-62840aa9c12f/result.json",
+        "test-results/regression-workflow/20261126T172553Z-Debug-71ceb2fd70ee/result.json",
+        "test-results/milestone29/20261126-phase3-01/phase3-build-verification.private.json",
+        "out/m29-port/20261126T173834Z-bf028566/archive-verification.private.json",
+        "test-results/regression-workflow/20261126T174215Z-Release-8e40a11ae5ca/result.json",
+        "test-results/milestone29/20261126-phase4-01/host-parser-release-build.private.json",
+        "test-results/regression-workflow/20261126T175257Z-Release-dba060fd8595/result.json",
+        "out/m29-port/20261126T175052Z-44d34385/archive-verification.private.json",
+        "test-results/regression-workflow/20261126T175146Z-Release-746d07aa2578/result.json",
+        "test-results/milestone29/20261126-phase4-01/phase4-debug-build-verification.private.json",
+        "test-results/regression-workflow/20261126T184753Z-Debug-8b244e58e42d/result.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json",
+        "test-results/milestone29/20261126-phase5-01/escape-scan-correction-review.private.json",
+        "test-results/regression-workflow/20261126T201440Z-Release-27a03020ec88/result.json",
+        "test-results/regression-workflow/20261126T202148Z-Debug-97dcba18f9e0/result.json"
+      ],
+      "note": "Both current Release trees rebuild after phase5 Escape/path corrections;2/2 failed-only and11/11 related tests pass with actual Release Escape observation. Prior168/168 full gate is historical to phase4; final current complete gate still required. Phase5 current genuine Debug affected selection passes11/11; this is targeted scope, not final full qualification."
+    },
+    {
+      "id": 47,
+      "requirement": "Debug build is verified.",
+      "status": "PARTIAL",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/phase1-build-request.source.private.json",
+        "test-results/milestone29/20261126-baseline-01/interactive-phase1-20261126T142218Z-2094fe75/result.private.json",
+        "test-results/regression-workflow/20261126T144053Z-Debug-c45ccd619fda/result.json",
+        "test-results/regression-workflow/20261126T153748Z-Release-05d1fdc742c0/result.json",
+        "test-results/regression-workflow/20261126T155041Z-Debug-dbf9223692e6/result.json",
+        "test-results/regression-workflow/20261126T172553Z-Debug-71ceb2fd70ee/result.json",
+        "test-results/milestone29/20261126-phase3-01/phase3-build-verification.private.json",
+        "out/m29-port/20261126T173834Z-bf028566/archive-verification.private.json",
+        "test-results/regression-workflow/20261126T174215Z-Release-8e40a11ae5ca/result.json",
+        "test-results/milestone29/20261126-phase4-01/host-parser-release-build.private.json",
+        "test-results/milestone29/20261126-phase4-01/phase4-debug-build-verification.private.json",
+        "test-results/regression-workflow/20261126T184753Z-Debug-8b244e58e42d/result.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json",
+        "test-results/milestone29/20261126-phase5-01/escape-scan-correction-review.private.json",
+        "test-results/regression-workflow/20261126T201440Z-Release-27a03020ec88/result.json",
+        "test-results/regression-workflow/20261126T202148Z-Debug-97dcba18f9e0/result.json"
+      ],
+      "note": "Current genuine ordinary developer-shell Debug build succeeds with565 frozen compilation inputs and88 verified binary identities; affected selection passes11/11 with stable inputs. Prior168/168 full Debug remains historical to phase4. Final current complete Debug gate remains required; no compiler flag/security changes."
+    },
+    {
+      "id": 48,
+      "requirement": "Portable archive is produced.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "out/m29-port/20261126T173834Z-bf028566/archive-verification.private.json",
+        "test-results/regression-workflow/20261126T174215Z-Release-8e40a11ae5ca/result.json",
+        "test-results/milestone29/20261126-phase4-01/host-parser-release-build.private.json",
+        "out/m29-port/20261126T175052Z-44d34385/archive-verification.private.json",
+        "test-results/regression-workflow/20261126T175146Z-Release-746d07aa2578/result.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json",
+        "out/m29-port/20261126T194206Z-3bd700f8/archive-verification.private.json",
+        "test-results/regression-workflow/20261126T194323Z-Release-31393b687695/result.json"
+      ],
+      "note": "Third corrected-guide ROM-free production snapshot has399 payloads plus manifest (400 files),27,171,791 ZIP bytes; SHA256 d980f998e5381169bb0e2adcdf8764524b0631b3f4b5e97ba9268f568d4e0f86. All15 binaries identical to second candidate; independent extraction and private portable harness4/4 pass. Both older archives and extra inventory-guard false-positive failure retained. NOT_RELEASE_READY."
+    },
+    {
+      "id": 49,
+      "requirement": "Package hashes are validated.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tools/release_package.py",
+        "test-results/milestone29/20261126-baseline-01/release-privacy-m29-02.log",
+        "out/m29-port/20261126T173834Z-bf028566/archive-verification.private.json",
+        "test-results/regression-workflow/20261126T174215Z-Release-8e40a11ae5ca/result.json",
+        "test-results/milestone29/20261126-phase4-01/host-parser-release-build.private.json",
+        "out/m29-port/20261126T175052Z-44d34385/archive-verification.private.json",
+        "test-results/regression-workflow/20261126T175146Z-Release-746d07aa2578/result.json",
+        "out/m29-port/20261126T194206Z-3bd700f8/archive-verification.private.json",
+        "test-results/regression-workflow/20261126T194323Z-Release-31393b687695/result.json"
+      ],
+      "note": "All399 payloads and manifest are independently verified in third extraction, with15 unchanged production binary identities and exact allowed source/runtime inputs. Required LICENSE.N64 is a verified notice despite its filename suffix. Payload integrity does not establish authenticity, reproducible builds or release readiness."
+    },
+    {
+      "id": 50,
+      "requirement": "Required notices are included.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tools/release_package.py",
+        "test-results/milestone29/20261126-baseline-01/release-privacy-m29-02.log",
+        "out/m29-port/20261126T173834Z-bf028566/archive-verification.private.json",
+        "test-results/regression-workflow/20261126T174215Z-Release-8e40a11ae5ca/result.json",
+        "test-results/milestone29/20261126-phase4-01/host-parser-release-build.private.json",
+        "out/m29-port/20261126T175052Z-44d34385/archive-verification.private.json",
+        "test-results/regression-workflow/20261126T175146Z-Release-746d07aa2578/result.json",
+        "out/m29-port/20261126T194206Z-3bd700f8/archive-verification.private.json",
+        "test-results/regression-workflow/20261126T194323Z-Release-31393b687695/result.json"
+      ],
+      "note": "Both actual production candidates include matching root/core dependency notices plus pinned FFmpeg8.0.3 DLLs, LGPL terms, corresponding-source archive, configuration/build materials and change declaration. Dependency-source locations/versions/licenses unchanged."
+    },
+    {
+      "id": 51,
+      "requirement": "Private data is excluded.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/release-privacy-m29-02.log",
+        "test-results/regression-workflow/20261126T161024Z-Release-c9d3317546a5/result.json",
+        "out/m29-port/20261126T173834Z-bf028566/archive-verification.private.json",
+        "test-results/regression-workflow/20261126T174215Z-Release-8e40a11ae5ca/result.json",
+        "test-results/milestone29/20261126-phase4-01/host-parser-release-build.private.json",
+        "out/m29-port/20261126T175052Z-44d34385/archive-verification.private.json",
+        "test-results/regression-workflow/20261126T175146Z-Release-746d07aa2578/result.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json",
+        "out/m29-port/20261126T194206Z-3bd700f8/archive-verification.private.json",
+        "test-results/regression-workflow/20261126T194323Z-Release-31393b687695/result.json",
+        "test-results/regression-workflow/20261126T194636Z-Release-e3192b9232e5/result.json",
+        "test-results/milestone29/20261126-phase4-01/ordinary-packaging-alias-verification.private.json"
+      ],
+      "note": "Three exact allowlisted development payloads exclude ROM/BIOS/save/card/private project/generated data; current399-payload archive plus manifest independently verified. Unchanged registered packaging tests now pass in ordinary Windows with the formerly host-skipped alias rejection explicitly ok and no nested skips. Both original full-run skips remain preserved. Scope is these formats/payloads and intentional synthetic alias fixture, not universal arbitrary-data redaction."
+    },
+    {
+      "id": 52,
+      "requirement": "Clean install launches.",
+      "status": "PARTIAL",
+      "evidence": [
+        "out/m29-port/20261126T173834Z-bf028566/archive-verification.private.json",
+        "test-results/regression-workflow/20261126T174215Z-Release-8e40a11ae5ca/result.json",
+        "test-results/milestone29/20261126-phase4-01/host-parser-release-build.private.json",
+        "out/m29-port/20261126T175052Z-44d34385/archive-verification.private.json",
+        "test-results/regression-workflow/20261126T175146Z-Release-746d07aa2578/result.json",
+        "out/m29-port/20261126T175052Z-44d34385/manual-first-run/human-settings-confirmation.private.json",
+        "out/m29-port/20261126T175052Z-44d34385/manual-first-run/setup-finished.private.json",
+        "out/m29-port/20261126T175052Z-44d34385/ordinary-warm-20261126T182505Z-8d753bd8/human-observation.private.json",
+        "out/m29-port/20261126T194206Z-3bd700f8/archive-verification.private.json",
+        "test-results/regression-workflow/20261126T194323Z-Release-31393b687695/result.json"
+      ],
+      "note": "Fresh independent ROM-free extraction passes4/4 private portable harness with system-only child PATH. Normal setup/settings and ordinary-desktop restart observed; normal exit0. Windows/MSVC runtime prerequisites remain. Module enumeration inconclusive; full keyboard/gamepad journey and broader clean-machine coverage remain partial."
+    },
+    {
+      "id": 53,
+      "requirement": "Settings persist after restart.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/ui-manual-03-observation.private.json",
+        "test-results/regression-workflow/20261126T153748Z-Release-05d1fdc742c0/result.json",
+        "out/m29-port/20261126T175052Z-44d34385/manual-first-run/human-settings-confirmation.private.json",
+        "out/m29-port/20261126T175052Z-44d34385/manual-first-run/setup-finished.private.json",
+        "out/m29-port/20261126T175052Z-44d34385/ordinary-warm-20261126T182505Z-8d753bd8/human-observation.private.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+      ],
+      "note": "Primary UI preferences persist in16 actual edit/restart cases per full configuration and in a human ordinary-desktop restart (1.20x/high-contrast dark/test folder). Ordinary Game library Ctrl+V works; earlier different setup-field paste cause stays unconfirmed. No broad hardware-settings claim."
+    },
+    {
+      "id": 54,
+      "requirement": "Existing projects remain readable.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "src/project/RemasterProject.cpp",
+        "out/m29-upg/20261126T161032Z-ffedc5a9/result.private.json",
+        "test-results/regression-workflow/20261126T172553Z-Debug-71ceb2fd70ee/result.json",
+        "test-results/milestone29/20261126-phase3-01/phase3-build-verification.private.json",
+        "out/m29-port/20261126T175052Z-44d34385/archive-verification.private.json",
+        "test-results/regression-workflow/20261126T175146Z-Release-746d07aa2578/result.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json",
+        "out/m29-port/20261126T194206Z-3bd700f8/archive-verification.private.json",
+        "test-results/regression-workflow/20261126T194323Z-Release-31393b687695/result.json"
+      ],
+      "note": "Four exact owned historical M27/M28 offline project/revision copies reopen with independent old-PNG equality in Release, genuine Debug and packaged viewer; old originals/history/blobs/metadata unchanged. Other data families and arbitrary user archives remain separate qualification."
+    },
+    {
+      "id": 55,
+      "requirement": "Existing game-progress data is preserved.",
+      "status": "PARTIAL",
+      "evidence": [
+        "docs/Milestone29ScopeReview.md",
+        "test-results/milestone29/20261126-phase4-01/historical-owned-progress-baseline.private.json",
+        "test-results/milestone29/20261126-phase4-01/historical-owned-named-card-baseline.private.json",
+        "test-results/regression-workflow/20261126T183137Z-Release-163588ad0c77/result.json",
+        "test-results/regression-workflow/20261126T183519Z-Release-4a1ed408c5d1/result.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+      ],
+      "note": "Independent exact historical GB/CGB battery copies and named-card owned PS1 fixture restore progress3 through packaged production app; native video/counter checks pass, save-state calls0, raw saves/cards and originals unchanged. Older default-card PS1 fails unchanged named-selection prerequisite; full result unqualified. No retail/disc or all-save-family claim."
+    },
+    {
+      "id": 56,
+      "requirement": "Upgrade/migration checks pass.",
+      "status": "PARTIAL",
+      "evidence": [
+        "out/m29-upg/20261126T161032Z-ffedc5a9/result.private.json",
+        "test-results/regression-workflow/20261126T172553Z-Debug-71ceb2fd70ee/result.json",
+        "test-results/milestone29/20261126-phase3-01/phase3-build-verification.private.json",
+        "test-results/milestone29/20261126-phase4-01/historical-owned-progress-baseline.private.json",
+        "test-results/milestone29/20261126-phase4-01/historical-owned-named-card-baseline.private.json",
+        "test-results/regression-workflow/20261126T183137Z-Release-163588ad0c77/result.json",
+        "test-results/regression-workflow/20261126T183519Z-Release-4a1ed408c5d1/result.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json",
+        "test-results/regression-workflow/20261126T203039Z-Release-2e3661c6cd35/result.json",
+        "test-results/milestone29/20261126-phase4-01/historical-controller-migration-baseline.private.json"
+      ],
+      "note": "Four historical offline cases pass Release/phase3 Debug and packaged viewer. Historical owned GB/CGB and properly named PS1 normal-save copies pass with source/copy integrity receipts. Older default-card prerequisite mismatch remains failed. Installed packages, other profiles/presets and all-system progress migration remain unqualified; exact owned historical controller profile cases are covered below. Phase5 corrected production package reads exact copied historical M26 controller/card cases on/off2/2, retaining semantic assignments/calibration and both raw card hashes; native two-port input, hotplug and progress3 assertions pass with zero native state calls. Originals unchanged. Not physical controllers, retail/disc, menu journey, pixel-oracle equivalence or all families."
+    },
+    {
+      "id": 57,
+      "requirement": "No mandatory network service is introduced.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "CMakeLists.txt",
+        "src/experience/LocalDiagnostics.cpp"
+      ],
+      "note": "No dependency upgrade or mandatory account/network service introduced; catalogs embedded for offline use."
+    },
+    {
+      "id": 58,
+      "requirement": "Existing recording limits are tested.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "tests/RendererM28.py",
+        "tests/Recording.cpp",
+        "test-results/regression-workflow/20261126T163130Z-Release-00fb375b8587/result.json",
+        "test-results/regression-workflow/20261126T163327Z-Release-33b054c7f908/result.json",
+        "test-results/regression-workflow/20261126T163718Z-Release-34e30649e1c3/result.json",
+        "test-results/regression-workflow/20261126T172553Z-Debug-71ceb2fd70ee/result.json",
+        "test-results/milestone29/20261126-phase3-01/phase3-build-verification.private.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+      ],
+      "note": "Existing bounded recorder limits pass both full gates: real120-second30/60 cases, strict frame/PCM/A-V checks and actual2047-MiB1920x1080 cap. Scope is owned controlled producers/GPU fixtures, not universal long gameplay or physical audio."
+    },
+    {
+      "id": 59,
+      "requirement": "Recording errors are handled.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "src/presentation/Recording.cpp",
+        "tests/Recording.cpp",
+        "test-results/regression-workflow/20261126T162118Z-Release-ae3fcb652fa6/result.json",
+        "test-results/regression-workflow/20261126T163130Z-Release-00fb375b8587/result.json",
+        "test-results/regression-workflow/20261126T165425Z-Release-d4ab7242f3c8/result.json",
+        "test-results/milestone29/20261126-phase3-01/recording-ui-manual-20261126T170442Z-1f46526e/observation.private.json",
+        "test-results/regression-workflow/20261126T172553Z-Debug-71ceb2fd70ee/result.json",
+        "test-results/milestone29/20261126-phase3-01/phase3-build-verification.private.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+      ],
+      "note": "Both full gates pass simulated owned write/flush failures112/29, preserved closed partials, owned interruption and actual resize/start-limit handling. Normal UI4K rejection and subsequent bounded successful clip recorded. No OS fault injection or actual full-disk claim."
+    },
+    {
+      "id": 60,
+      "requirement": "Display fallback is tested.",
+      "status": "PARTIAL",
+      "evidence": [
+        "src/rendering/VulkanDisplayOutput.cpp",
+        "test-results/regression-workflow/20261126T172553Z-Debug-71ceb2fd70ee/result.json",
+        "test-results/milestone29/20261126-phase3-01/phase3-build-verification.private.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+      ],
+      "note": "Existing renderer_m28_hdr fallback/surface/preference case and HDR recording pass current genuine Debug with available validation; corresponding Release targeted evidence is retained. Physical HDR calibration, display change and multi-monitor qualification remain unverified."
+    },
+    {
+      "id": 61,
+      "requirement": "Available physical hardware is reported accurately.",
+      "status": "PARTIAL",
+      "evidence": [
+        "docs/Milestone29Verification.md",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+      ],
+      "note": "Selected Vulkan numeric observations supported; physical controller, mixed-DPI and physical HDR qualification explicitly unverified."
+    },
+    {
+      "id": 62,
+      "requirement": "Resource use remains bounded.",
+      "status": "PARTIAL",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log",
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
+        "test-results/regression-workflow/20261126T161024Z-Release-c9d3317546a5/result.json",
+        "test-results/regression-workflow/20261126T163718Z-Release-34e30649e1c3/result.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+      ],
+      "note": "One1024x1024 UI atlas and bounded diagnostics/recording queues are observed. Owned recorder process metrics and actual64-MiB menu-driven cap verified. Whole-app memory, all legacy workspaces and broader physical-hardware budgets remain unqualified."
+    },
+    {
+      "id": 63,
+      "requirement": "Performance measurements are recorded.",
+      "status": "PARTIAL",
+      "evidence": [
+        "out/m29-rec/campaign-20261126T163720Z-c47ebfad/result.private.json",
+        "out/m29-rec/campaign-20261126T163922Z-a52f0d54/result.private.json",
+        "out/m29-rec/campaign-20261126T163356Z-50d04c89/result.private.json",
+        "test-results/milestone29/20261126-phase4-01/portable-startup-pair.private.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json",
+        "test-results/milestone29/20261126-phase4-01/release-component-measurements.private.json",
+        "test-results/milestone29/20261126-phase4-01/performance-fourteen-domain-review.private.json"
+      ],
+      "note": "Existing bounded recorder CPU/memory evidence retained. Actual packaged first/warm project-cache pair reaches first present API return928.8666/568.4103ms; warm cache accepts361,843bytes.512-sample render means8.52662/8.52655ms on observed RTX5080. OS/driver caches and setup differ; no causal speedup/driver entry-hit/scanout/native-game claim.14-domain qualification remains incomplete."
+    },
+    {
+      "id": 64,
+      "requirement": "Existing SameBoy functionality remains available.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "src/application/ConsoleSession.cpp",
+        "test-results/milestone29/20261126-baseline-01/baseline-results.private.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+      ],
+      "note": "Existing registered SameBoy headless, GB/CGB persistence, extraction/capture and Vulkan fixtures pass both complete gates; historical battery copies also restore. SameBoy1.0.5 pin unchanged; no universal retail claim."
+    },
+    {
+      "id": 65,
+      "requirement": "Existing ares functionality remains available.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "src/application/ConsoleSession.cpp",
+        "test-results/milestone29/20261126-baseline-01/baseline-results.private.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+      ],
+      "note": "Existing registered ares headless/native/persistence/extraction/Vulkan fixtures pass both complete gates with v148 unchanged. Known N64/PS1 state and disc restrictions remain; these controlled results do not establish all-game compatibility."
+    },
+    {
+      "id": 66,
+      "requirement": "Existing renderer modes remain available.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "docs/RenderingModes.md",
+        "test-results/milestone29/20261126-baseline-01/baseline-results.private.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+      ],
+      "note": "Existing implemented renderer-mode/profile/graphics fixture tests pass both complete gates. Availability follows current extraction/profile support; no full N64 microcode, PS1 world, universal ray or retail remaster promotion."
+    },
+    {
+      "id": 67,
+      "requirement": "Offline capture remains functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "src/capture/OfflineViewer.cpp",
+        "test-results/milestone29/20261126-baseline-01/baseline-results.private.json",
+        "test-results/regression-workflow/20261126T172553Z-Debug-71ceb2fd70ee/result.json",
+        "test-results/milestone29/20261126-phase3-01/phase3-build-verification.private.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+      ],
+      "note": "Existing scene-capture/fresh NES/N64/PS1/GB/owned and offline-viewer workflows pass both full gates, with four exact historical owned-project images independently matched. Original capture/history retained; unsupported reconstruction is not promoted."
+    },
+    {
+      "id": 68,
+      "requirement": "CRT remains functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "src/rendering/VulkanDisplay.cpp",
+        "test-results/milestone29/20261126-baseline-01/baseline-results.private.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+      ],
+      "note": "Existing CRT neutral/static pixel and output cases pass both complete gates with actual requested validation in probes. No physical CRT emulation-accuracy or universal panel claim."
+    },
+    {
+      "id": 69,
+      "requirement": "Photo Mode remains functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "src/capture/OfflineViewer.cpp",
+        "test-results/milestone29/20261126-baseline-01/baseline-results.private.json",
+        "test-results/regression-workflow/20261126T165425Z-Release-d4ab7242f3c8/result.json",
+        "test-results/regression-workflow/20261126T172553Z-Debug-71ceb2fd70ee/result.json",
+        "test-results/milestone29/20261126-phase3-01/phase3-build-verification.private.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+      ],
+      "note": "Existing photo/viewpoint/actual1600x1200 screenshot and strict finalized offline AVI workflow passes both complete gates; immutable source capture hash preserved. Physical HDR/photo calibration remains unverified."
+    },
+    {
+      "id": 70,
+      "requirement": "Local recording remains functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "src/presentation/Recording.cpp",
+        "test-results/milestone29/20261126-baseline-01/baseline-results.private.json",
+        "test-results/milestone29/20261126-phase3-01/recording-ui-dpi-20261126T171026Z-806b1256/observation.private.json",
+        "test-results/regression-workflow/20261126T165425Z-Release-d4ab7242f3c8/result.json",
+        "test-results/regression-workflow/20261126T172553Z-Debug-71ceb2fd70ee/result.json",
+        "test-results/milestone29/20261126-phase3-01/phase3-build-verification.private.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+      ],
+      "note": "Current bounded AVI/raw-video/optional PCM functionality passes both complete gates, strict independent decode, GPU/native-observation and real-duration/cap/fault cases. Actual menu clip passes unchanged validator. Existing formats/limits unchanged; no general-purpose encoder claim."
+    },
+    {
+      "id": 71,
+      "requirement": "Existing package workflows remain functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "src/project/RemasterPackage.cpp",
+        "test-results/milestone29/20261126-baseline-01/baseline-results.private.json",
+        "test-results/regression-workflow/20261126T153919Z-Release-0964d2eee7fd/result.json",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+      ],
+      "note": "Existing project/registry/package integrity, stage/commit/conflict/recovery and native integration tests pass both complete gates; project performance98.31/141.13s within180s. Historical installed-package migration and complete primary navigation remain separate checks."
+    },
+    {
+      "id": 72,
+      "requirement": "N64 production save states remain disabled.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/emulator-scope-phase1-02.private.json",
+        "docs/Milestone29ScopeReview.md"
+      ],
+      "note": "Existing N64 production state gate unchanged in source; rebuilt native regression still required."
+    },
+    {
+      "id": 73,
+      "requirement": "Retail/disc PS1 production save states remain disabled.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/emulator-scope-phase1-02.private.json",
+        "docs/Milestone29ScopeReview.md"
+      ],
+      "note": "Existing retail/disc PS1 production state gate unchanged in source; no M27.5 investigation."
+    },
+    {
+      "id": 74,
+      "requirement": "PS1 multi-disc restrictions remain.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/emulator-scope-phase1-02.private.json",
+        "docs/Milestone29ScopeReview.md"
+      ],
+      "note": "Existing PS1 disc compatibility restrictions retained; no broader visual continuation claim."
+    },
+    {
+      "id": 75,
+      "requirement": "Emulator hardware code remains unchanged.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/emulator-scope-phase1-02.private.json",
+        "test-results/milestone29/20261126-baseline-01/unchanged-emulator-integration-phase1.private.json",
+        "test-results/regression-workflow/20261126T153919Z-Release-0964d2eee7fd/result.json"
+      ],
+      "note": "Five reviewed frontend/test-only integration deltas; current emulator_scope passes. No adapter/core/pin or native hardware algorithm changed; this does not assert runtime equivalence."
+    },
+    {
+      "id": 76,
+      "requirement": "Commercial content remains private.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "test-results/milestone29/20261126-baseline-01/release-privacy-m29-02.log",
+        "docs/LocalDiagnostics.md",
+        "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
+        "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json",
+        "test-results/regression-workflow/20261126T194636Z-Release-e3192b9232e5/result.json",
+        "test-results/milestone29/20261126-phase4-01/ordinary-packaging-alias-verification.private.json"
+      ],
+      "note": "Actual local production payload inspection and unchanged privacy/alias-negative tests pass, including unskipped ordinary Windows alias rejection. New UI/diagnostic/manual scenarios use original owned fixtures; no commercial content was uploaded or included in these archives. Existing private commercial media and saves remain outside public payloads; no universal arbitrary-binary privacy claim."
+    },
+    {
+      "id": 77,
+      "requirement": "README.md is updated.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "README.md"
+      ],
+      "note": "M29 in-progress/readiness/limits and guide links added; AI-agent attribution retained."
+    },
+    {
+      "id": 78,
+      "requirement": "DEVELOPMENT_STATUS.md is accurate.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "DEVELOPMENT_STATUS.md",
+        "docs/Milestone29Verification.md"
+      ],
+      "note": "Phase1 actual passing/failed/skipped and pending build scope recorded; older history retained."
+    },
+    {
+      "id": 79,
+      "requirement": "User documentation is available.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "docs/ApplicationExperience.md",
+        "docs/LocalDiagnostics.md"
+      ],
+      "note": "User guides document actual current workflows, controls, privacy and incomplete qualification."
+    },
+    {
+      "id": 80,
+      "requirement": "Developer documentation is available.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "docs/Milestone29Development.md",
+        "docs/Milestone29ScopeReview.md"
+      ],
+      "note": "Implementation/ownership/build/test and source-review contracts documented."
+    },
+    {
+      "id": 81,
+      "requirement": "Accessibility limitations are disclosed.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "docs/Accessibility.md"
+      ],
+      "note": "Native provider, screen-reader, hardware, desktop-scale and broad editor limits explicit."
+    },
+    {
+      "id": 82,
+      "requirement": "Localization limitations are disclosed.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "docs/Localization.md"
+      ],
+      "note": "118-key provisional Spanish/human-review, glyph/Unicode and untranslated workspace limits explicit."
+    },
+    {
+      "id": 83,
+      "requirement": "Release notes are generated.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "docs/Milestone29ReleaseNotes.md"
+      ],
+      "note": "Development notes generated and clearly not release-candidate notes or qualification."
+    },
+    {
+      "id": 84,
+      "requirement": "Machine-readable acceptance evidence is produced.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "evidence": [
+        "compatibility/experience-m29-acceptance.json"
+      ],
+      "note": "All84 criteria tracked individually with scoped actual evidence and pending/partial status; not a completed milestone."
+    }
+  ],
+  "restrictions": {
+    "n64ProductionStates": "disabled",
+    "retailDiscPs1States": "disabled",
+    "ps1DiscVisualContinuation": "unqualified",
+    "m275CrashInvestigation": "not resumed",
+    "emulatorPins": "unchanged"
+  },
+  "translationReview": "No human linguistic review yet; Spanish draft must be labeled provisional.",
+  "phase": "PHASE_2_IN_PROGRESS",
+  "blockingQualifications": [
+    "Phase1 ordinary builds and targeted checks pass; phase2 genuine Debug rebuild/full gates pending",
+    "Actual primary native launch-flow acceptance pending",
+    "Human Spanish review not completed",
+    "Native accessibility provider/real screen-reader qualification unavailable",
+    "Portable package/clean-install/copied-data compatibility and recording/display campaigns pending",
+    "Latest full gates failed; new complete rebuilt gates not executed",
+    "High-DPI effective scale capped4; proportional150/200% at observed300% display remains partial"
+  ],
+  "verificationReport": "docs/Milestone29Verification.md"
+}

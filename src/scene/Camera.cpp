@@ -29,6 +29,17 @@ Matrix multiply(const Matrix& a, const Matrix& b) {
     return result;
 }
 
+Matrix modelFromTransform(const Transform& t) {
+    const float cx=std::cos(t.rotation.x),sx=std::sin(t.rotation.x);
+    const float cy=std::cos(t.rotation.y),sy=std::sin(t.rotation.y);
+    const float cz=std::cos(t.rotation.z),sz=std::sin(t.rotation.z);
+    const Matrix x{1,0,0,0,0,cx,sx,0,0,-sx,cx,0,0,0,0,1};
+    const Matrix y{cy,0,-sy,0,0,1,0,0,sy,0,cy,0,0,0,0,1};
+    const Matrix z{cz,sz,0,0,-sz,cz,0,0,0,0,1,0,0,0,0,1};
+    auto r=multiply(multiply(y,x),z);
+    for(unsigned i=0;i<3;++i){r[i]*=t.scale.x;r[4+i]*=t.scale.y;r[8+i]*=t.scale.z;}
+    r[12]=t.position.x;r[13]=t.position.y;r[14]=t.position.z;return r;
+}
 Matrix clipFromWorld(const CameraState& camera, float aspect) {
     const auto [r, u, f] = cameraBasis(camera);
     const Matrix view{r.x, u.x, -f.x, 0, r.y, u.y, -f.y, 0, r.z, u.z, -f.z, 0,

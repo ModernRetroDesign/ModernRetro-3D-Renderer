@@ -44,7 +44,7 @@
     "localReplayQualification": "blocked",
     "originalGamePlayability": "not established or disproved by this short repeatability experiment",
     "rendererVerification": "unavailable after native divergence",
-    "furtherPs1Work": "deferred pending a separately authorized alternate emulator integration"
+    "furtherPs1Work": "2026-11-20: user restored experimental ares PS1 integration, renderer work and local qualification after replacement review; native replay failure remains unqualified and core repairs remain prohibited"
   },
   "upstreamReferences": [
     "https://ares-emu.net/compatibility/sony-playstation?search=Crash",

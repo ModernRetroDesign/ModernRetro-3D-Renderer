@@ -1,0 +1,2250 @@
+{
+  "format": "mrr-milestone-acceptance",
+  "version": 1,
+  "milestone": "28",
+  "date": "2026-11-25",
+  "status": "PARTIAL",
+  "stabilityQualified": false,
+  "qualificationScope": "Mandatory renderer scope and the current Windows configuration are verified: complete Release 154/154, zero skips, 753.56 s; complete freshly user-built Debug 154/154, zero skips, 1508.18 s. All eleven M28 and available GPU tests pass, with no VUID/SYNC hazard/Validation Error in captured JUnit output. Optional physical HDR/SDR-only fallback remain partial. Broad regression stability is not claimed: the preserved earlier 180-second project-performance timeout trigger remains unconfirmed; current Debug case passes141.76 s without changing workload or limit.",
+  "baseline": {
+    "Release": {
+      "tests": "140",
+      "failures": "12",
+      "skipped": "0",
+      "time": "693",
+      "failedTests": [
+        "vulkan_savestate_gameboy",
+        "vulkan_savestate_ui",
+        "vulkan_savestate_audio",
+        "vulkan_savestate_cinematic",
+        "vulkan_savestate_ps1",
+        "vulkan_audio",
+        "vulkan_cinematic",
+        "vulkan_cinematic_n64",
+        "compatibility_vulkan_acceptance",
+        "vulkan_art",
+        "vulkan_character_n64",
+        "vulkan_character_ps1"
+      ],
+      "path": "test-results/milestone28/baseline-release-tests-01.xml"
+    },
+    "Debug": {
+      "tests": "140",
+      "failures": "13",
+      "skipped": "0",
+      "time": "1833",
+      "failedTests": [
+        "remaster_project_performance",
+        "vulkan_savestate_gameboy",
+        "vulkan_savestate_ui",
+        "vulkan_savestate_audio",
+        "vulkan_savestate_cinematic",
+        "vulkan_savestate_ps1",
+        "vulkan_audio",
+        "vulkan_cinematic",
+        "vulkan_cinematic_n64",
+        "compatibility_vulkan_acceptance",
+        "vulkan_art",
+        "vulkan_character_n64",
+        "vulkan_character_ps1"
+      ],
+      "path": "test-results/milestone28/baseline-debug-tests-01.xml"
+    }
+  },
+  "regressions": {
+    "ReleaseFirst": {
+      "tests": "150",
+      "failures": "13",
+      "skipped": "0",
+      "time": "762",
+      "failedTests": [
+        "vulkan_project_native",
+        "vulkan_savestate_gameboy",
+        "vulkan_savestate_ui",
+        "vulkan_savestate_audio",
+        "vulkan_savestate_cinematic",
+        "vulkan_savestate_ps1",
+        "vulkan_audio",
+        "vulkan_cinematic",
+        "vulkan_cinematic_n64",
+        "compatibility_vulkan_acceptance",
+        "vulkan_art",
+        "vulkan_character_n64",
+        "vulkan_character_ps1"
+      ],
+      "path": "test-results/milestone28/final-release-01.private.xml"
+    },
+    "ReleaseBeforePauseFix": {
+      "tests": "150",
+      "failures": "12",
+      "skipped": "0",
+      "time": "767",
+      "failedTests": [
+        "vulkan_savestate_gameboy",
+        "vulkan_savestate_ui",
+        "vulkan_savestate_audio",
+        "vulkan_savestate_cinematic",
+        "vulkan_savestate_ps1",
+        "vulkan_audio",
+        "vulkan_cinematic",
+        "vulkan_cinematic_n64",
+        "compatibility_vulkan_acceptance",
+        "vulkan_art",
+        "vulkan_character_n64",
+        "vulkan_character_ps1"
+      ],
+      "path": "test-results/milestone28/final-release-02.private.xml"
+    },
+    "ReleaseFinal": {
+      "tests": "151",
+      "failures": "12",
+      "skipped": "0",
+      "time": "748",
+      "failedTests": [
+        "vulkan_savestate_gameboy",
+        "vulkan_savestate_ui",
+        "vulkan_savestate_audio",
+        "vulkan_savestate_cinematic",
+        "vulkan_savestate_ps1",
+        "vulkan_audio",
+        "vulkan_cinematic",
+        "vulkan_cinematic_n64",
+        "compatibility_vulkan_acceptance",
+        "vulkan_art",
+        "vulkan_character_n64",
+        "vulkan_character_ps1"
+      ],
+      "path": "test-results/milestone28/final-release-03.private.xml"
+    },
+    "Debug": {
+      "build": "BLOCKED_C1902",
+      "newSuite": "NOT_RUN_NO_CURRENT_DEBUG_BINARIES",
+      "evidence": "test-results/milestone28/continuation-debug-build-01.log",
+      "previousBuildEvidence": "test-results/milestone28/final-debug-build-01.log"
+    },
+    "ReleasePublicationRefactor": {
+      "tests": 153,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 961.37,
+      "evidence": "test-results/file-publication/release-complete-01.private.xml"
+    },
+    "ReleaseDebugCorrections": {
+      "tests": 154,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 718.66,
+      "evidence": "test-results/debug-regression-corrections-20261125-01/release-complete-01.private.xml"
+    },
+    "InteractiveDebugBeforeCorrections": {
+      "tests": 147,
+      "passed": 143,
+      "failures": 4,
+      "skipped": 0,
+      "evidence": "out/build/debug-interactive-20261125-01/debug-results.private.xml"
+    },
+    "InteractiveDebugAfterCorrections": {
+      "tests": 154,
+      "passed": 153,
+      "failures": 1,
+      "skipped": 0,
+      "seconds": 1583.05,
+      "failedTests": [
+        "renderer_m28_recording_hdr"
+      ],
+      "evidence": "test-results/debug-regression-corrections-20261125-01/interactive-run-01/full.private.xml",
+      "targetedTests": 4,
+      "targetedFailures": 0,
+      "buildEvidence": "test-results/debug-regression-corrections-20261125-01/interactive-run-01/build.log"
+    },
+    "ReleaseRecordingFixtureCorrection": {
+      "tests": 154,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 746.22,
+      "evidence": "test-results/m28-hdr-av-20261125-01/final-release-01.private.xml"
+    },
+    "DebugRecordingFixtureCorrection": {
+      "tests": 154,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 1494.88,
+      "evidence": "test-results/m28-hdr-av-20261125-01/final-debug-01.private.xml",
+      "candidate": "Fixture scheduling correction, before delayed-first-video production fix"
+    },
+    "ReleaseDelayedFirstVideoCorrection": {
+      "tests": 154,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 752.95,
+      "evidence": "test-results/m28-hdr-av-20261125-01/delayed-full-release-01.private.xml"
+    },
+    "DebugDelayedFirstVideoCorrection": {
+      "tests": 154,
+      "passed": 153,
+      "failures": 1,
+      "skipped": 0,
+      "seconds": 1755.29,
+      "failedTests": [
+        "remaster_project_performance"
+      ],
+      "evidence": "test-results/m28-hdr-av-20261125-01/delayed-full-debug-01.private.xml"
+    },
+    "ReleaseValidationOptimization": {
+      "tests": 154,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 753.56,
+      "evidence": "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml"
+    },
+    "DebugValidationOptimization": {
+      "tests": 154,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 1508.18,
+      "evidence": "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml"
+    }
+  },
+  "preservedRestrictions": [
+    "N64 production native states disabled",
+    "Retail/disc PS1 production native states disabled",
+    "Owned PS1 exception unchanged",
+    "PS1 disc visual continuation PARTIAL",
+    "M27.5 incomplete; investigation not resumed",
+    "Pinned emulator sources/overlays/dependencies unchanged"
+  ],
+  "requirements": [
+    {
+      "id": "M28-001",
+      "requirement": "Cache data is saved.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "cache",
+      "sourceFiles": [
+        "src/presentation/PipelineCache.cpp",
+        "src/rendering/VulkanCache.cpp",
+        "tests/PipelineCache.cpp",
+        "tests/RendererCacheGpu.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Release tested owned fixture/device/build only; OS/driver caches uncontrolled; acceptance is not a driver entry-hit count."
+    },
+    {
+      "id": "M28-002",
+      "requirement": "Compatible cache data loads.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "cache",
+      "sourceFiles": [
+        "src/presentation/PipelineCache.cpp",
+        "src/rendering/VulkanCache.cpp",
+        "tests/PipelineCache.cpp",
+        "tests/RendererCacheGpu.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Release tested owned fixture/device/build only; OS/driver caches uncontrolled; acceptance is not a driver entry-hit count."
+    },
+    {
+      "id": "M28-003",
+      "requirement": "Invalid identities are rejected.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "cache",
+      "sourceFiles": [
+        "src/presentation/PipelineCache.cpp",
+        "src/rendering/VulkanCache.cpp",
+        "tests/PipelineCache.cpp",
+        "tests/RendererCacheGpu.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Release tested owned fixture/device/build only; OS/driver caches uncontrolled; acceptance is not a driver entry-hit count."
+    },
+    {
+      "id": "M28-004",
+      "requirement": "Corrupt cache files fail safely.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "cache",
+      "sourceFiles": [
+        "src/presentation/PipelineCache.cpp",
+        "src/rendering/VulkanCache.cpp",
+        "tests/PipelineCache.cpp",
+        "tests/RendererCacheGpu.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Release tested owned fixture/device/build only; OS/driver caches uncontrolled; acceptance is not a driver entry-hit count."
+    },
+    {
+      "id": "M28-005",
+      "requirement": "Shader changes invalidate incompatible entries.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "cache",
+      "sourceFiles": [
+        "src/presentation/PipelineCache.cpp",
+        "src/rendering/VulkanCache.cpp",
+        "tests/PipelineCache.cpp",
+        "tests/RendererCacheGpu.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Release tested owned fixture/device/build only; OS/driver caches uncontrolled; acceptance is not a driver entry-hit count."
+    },
+    {
+      "id": "M28-006",
+      "requirement": "Renderer startup succeeds without a cache.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "cache",
+      "sourceFiles": [
+        "src/presentation/PipelineCache.cpp",
+        "src/rendering/VulkanCache.cpp",
+        "tests/PipelineCache.cpp",
+        "tests/RendererCacheGpu.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Release tested owned fixture/device/build only; OS/driver caches uncontrolled; acceptance is not a driver entry-hit count."
+    },
+    {
+      "id": "M28-007",
+      "requirement": "Cold/warm performance is measured.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "cache",
+      "sourceFiles": [
+        "src/presentation/PipelineCache.cpp",
+        "src/rendering/VulkanCache.cpp",
+        "tests/PipelineCache.cpp",
+        "tests/RendererCacheGpu.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Release tested owned fixture/device/build only; OS/driver caches uncontrolled; acceptance is not a driver entry-hit count."
+    },
+    {
+      "id": "M28-008",
+      "requirement": "Startup stages are measured.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "startup",
+      "sourceFiles": [
+        "src/presentation/Startup.cpp",
+        "src/application/Main.cpp",
+        "tests/Startup.cpp",
+        "tests/StartupCatalog.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Only observed host stages; loader, physical scanout and unopened game/audio are unobserved. General startup speedup unestablished."
+    },
+    {
+      "id": "M28-009",
+      "requirement": "Pipeline creation is measured.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "startup",
+      "sourceFiles": [
+        "src/presentation/Startup.cpp",
+        "src/application/Main.cpp",
+        "tests/Startup.cpp",
+        "tests/StartupCatalog.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Only observed host stages; loader, physical scanout and unopened game/audio are unobserved. General startup speedup unestablished."
+    },
+    {
+      "id": "M28-010",
+      "requirement": "Asset/profile initialization is measured.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "startup",
+      "sourceFiles": [
+        "src/presentation/Startup.cpp",
+        "src/application/Main.cpp",
+        "tests/Startup.cpp",
+        "tests/StartupCatalog.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Only observed host stages; loader, physical scanout and unopened game/audio are unobserved. General startup speedup unestablished."
+    },
+    {
+      "id": "M28-011",
+      "requirement": "Startup reports are generated.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "startup",
+      "sourceFiles": [
+        "src/presentation/Startup.cpp",
+        "src/application/Main.cpp",
+        "tests/Startup.cpp",
+        "tests/StartupCatalog.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Only observed host stages; loader, physical scanout and unopened game/audio are unobserved. General startup speedup unestablished."
+    },
+    {
+      "id": "M28-012",
+      "requirement": "Project-owned optimizations preserve correct behavior.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "startup",
+      "sourceFiles": [
+        "src/presentation/Startup.cpp",
+        "src/application/Main.cpp",
+        "tests/Startup.cpp",
+        "tests/StartupCatalog.cpp",
+        "src/project/ProjectIo.cpp",
+        "tests/RemasterProject.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json",
+        "docs/Milestone28ProjectPerformanceInvestigation.md"
+      ],
+      "scopeAndLimit": "Eight balanced fresh-process cache pairs verify local pipeline improvement: enabled median 2.01445ms vs disabled 17.87825ms, exact original pixels/shaders/count. General/OS-cold startup speedup remains unestablished."
+    },
+    {
+      "id": "M28-013",
+      "requirement": "CRT simulation works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "CRT",
+      "sourceFiles": [
+        "src/scene/Display.cpp",
+        "src/rendering/VulkanDisplay.cpp",
+        "shaders/crt.frag",
+        "tests/RendererDisplayGpu.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Owned Release fixtures, exact neutral/static/resize/editor tests; artistic/static simulation, native baked HUD inseparable."
+    },
+    {
+      "id": "M28-014",
+      "requirement": "Scanlines work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "CRT",
+      "sourceFiles": [
+        "src/scene/Display.cpp",
+        "src/rendering/VulkanDisplay.cpp",
+        "shaders/crt.frag",
+        "tests/RendererDisplayGpu.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Owned Release fixtures, exact neutral/static/resize/editor tests; artistic/static simulation, native baked HUD inseparable."
+    },
+    {
+      "id": "M28-015",
+      "requirement": "Mask effects work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "CRT",
+      "sourceFiles": [
+        "src/scene/Display.cpp",
+        "src/rendering/VulkanDisplay.cpp",
+        "shaders/crt.frag",
+        "tests/RendererDisplayGpu.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Owned Release fixtures, exact neutral/static/resize/editor tests; artistic/static simulation, native baked HUD inseparable."
+    },
+    {
+      "id": "M28-016",
+      "requirement": "Curvature works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "CRT",
+      "sourceFiles": [
+        "src/scene/Display.cpp",
+        "src/rendering/VulkanDisplay.cpp",
+        "shaders/crt.frag",
+        "tests/RendererDisplayGpu.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Owned Release fixtures, exact neutral/static/resize/editor tests; artistic/static simulation, native baked HUD inseparable."
+    },
+    {
+      "id": "M28-017",
+      "requirement": "Presets can be selected.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "CRT",
+      "sourceFiles": [
+        "src/scene/Display.cpp",
+        "src/rendering/VulkanDisplay.cpp",
+        "shaders/crt.frag",
+        "tests/RendererDisplayGpu.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Owned Release fixtures, exact neutral/static/resize/editor tests; artistic/static simulation, native baked HUD inseparable."
+    },
+    {
+      "id": "M28-018",
+      "requirement": "Settings persist.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "CRT",
+      "sourceFiles": [
+        "src/scene/Display.cpp",
+        "src/rendering/VulkanDisplay.cpp",
+        "shaders/crt.frag",
+        "tests/RendererDisplayGpu.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Owned Release fixtures, exact neutral/static/resize/editor tests; artistic/static simulation, native baked HUD inseparable."
+    },
+    {
+      "id": "M28-019",
+      "requirement": "Neutral bypass restores expected rendering.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "CRT",
+      "sourceFiles": [
+        "src/scene/Display.cpp",
+        "src/rendering/VulkanDisplay.cpp",
+        "shaders/crt.frag",
+        "tests/RendererDisplayGpu.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Owned Release fixtures, exact neutral/static/resize/editor tests; artistic/static simulation, native baked HUD inseparable."
+    },
+    {
+      "id": "M28-020",
+      "requirement": "Existing UI remains readable.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "CRT",
+      "sourceFiles": [
+        "src/scene/Display.cpp",
+        "src/rendering/VulkanDisplay.cpp",
+        "shaders/crt.frag",
+        "tests/RendererDisplayGpu.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Owned Release fixtures, exact neutral/static/resize/editor tests; artistic/static simulation, native baked HUD inseparable."
+    },
+    {
+      "id": "M28-021",
+      "requirement": "Offline Photo Mode works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "photo",
+      "sourceFiles": [
+        "src/capture/Photo.cpp",
+        "src/capture/OfflineViewer.cpp",
+        "tests/SceneCapture.cpp",
+        "tests/RendererM28.py"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Offline-only; actual 1600x1200 geometry photo and fresh named viewpoint workflow; no unseen geometry/DOF or universal aspect/size qualification."
+    },
+    {
+      "id": "M28-022",
+      "requirement": "Camera orbit/pan/zoom works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "photo",
+      "sourceFiles": [
+        "src/capture/Photo.cpp",
+        "src/capture/OfflineViewer.cpp",
+        "tests/SceneCapture.cpp",
+        "tests/RendererM28.py"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Offline-only; actual 1600x1200 geometry photo and fresh named viewpoint workflow; no unseen geometry/DOF or universal aspect/size qualification."
+    },
+    {
+      "id": "M28-023",
+      "requirement": "Camera bookmarks work.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "photo",
+      "sourceFiles": [
+        "src/capture/Photo.cpp",
+        "src/capture/OfflineViewer.cpp",
+        "tests/SceneCapture.cpp",
+        "tests/RendererM28.py"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Offline-only; actual 1600x1200 geometry photo and fresh named viewpoint workflow; no unseen geometry/DOF or universal aspect/size qualification."
+    },
+    {
+      "id": "M28-024",
+      "requirement": "Visual settings can be adjusted.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "photo",
+      "sourceFiles": [
+        "src/capture/Photo.cpp",
+        "src/capture/OfflineViewer.cpp",
+        "tests/SceneCapture.cpp",
+        "tests/RendererM28.py"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Offline-only; actual 1600x1200 geometry photo and fresh named viewpoint workflow; no unseen geometry/DOF or universal aspect/size qualification."
+    },
+    {
+      "id": "M28-025",
+      "requirement": "High-resolution output works where supported.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "photo",
+      "sourceFiles": [
+        "src/capture/Photo.cpp",
+        "src/capture/OfflineViewer.cpp",
+        "tests/SceneCapture.cpp",
+        "tests/RendererM28.py"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Offline-only; actual 1600x1200 geometry photo and fresh named viewpoint workflow; no unseen geometry/DOF or universal aspect/size qualification."
+    },
+    {
+      "id": "M28-026",
+      "requirement": "The offline capture remains immutable.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "photo",
+      "sourceFiles": [
+        "src/capture/Photo.cpp",
+        "src/capture/OfflineViewer.cpp",
+        "tests/SceneCapture.cpp",
+        "tests/RendererM28.py"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Offline-only; actual 1600x1200 geometry photo and fresh named viewpoint workflow; no unseen geometry/DOF or universal aspect/size qualification."
+    },
+    {
+      "id": "M28-027",
+      "requirement": "Camera controls do not modify original gameplay.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "photo",
+      "sourceFiles": [
+        "src/capture/Photo.cpp",
+        "src/capture/OfflineViewer.cpp",
+        "tests/SceneCapture.cpp",
+        "tests/RendererM28.py"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Offline-only; actual 1600x1200 geometry photo and fresh named viewpoint workflow; no unseen geometry/DOF or universal aspect/size qualification."
+    },
+    {
+      "id": "M28-028",
+      "requirement": "A supported encoder is implemented.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "recording",
+      "sourceFiles": [
+        "src/presentation/Recording.cpp",
+        "src/presentation/Avi.cpp",
+        "src/rendering/VulkanRecording.cpp",
+        "src/application/AudioOutput.cpp",
+        "tests/Recording.cpp",
+        "tests/RendererRecordingGpu.cpp",
+        "tests/RendererM28.py"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Raw AVI/BGR24/PCM16 short owned 30-FPS fixtures, exact decode and 50ms marker bound; no compression/HDR video/physical latency/long 60-FPS qualification."
+    },
+    {
+      "id": "M28-029",
+      "requirement": "Runtime recording works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "recording",
+      "sourceFiles": [
+        "src/presentation/Recording.cpp",
+        "src/presentation/Avi.cpp",
+        "src/rendering/VulkanRecording.cpp",
+        "src/application/AudioOutput.cpp",
+        "tests/Recording.cpp",
+        "tests/RendererRecordingGpu.cpp",
+        "tests/RendererM28.py"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Raw AVI/BGR24/PCM16 short owned 30-FPS fixtures, exact decode and 50ms marker bound; no compression/HDR video/physical latency/long 60-FPS qualification."
+    },
+    {
+      "id": "M28-030",
+      "requirement": "Offline scene recording works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "recording",
+      "sourceFiles": [
+        "src/presentation/Recording.cpp",
+        "src/presentation/Avi.cpp",
+        "src/rendering/VulkanRecording.cpp",
+        "src/application/AudioOutput.cpp",
+        "tests/Recording.cpp",
+        "tests/RendererRecordingGpu.cpp",
+        "tests/RendererM28.py"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Raw AVI/BGR24/PCM16 short owned 30-FPS fixtures, exact decode and 50ms marker bound; no compression/HDR video/physical latency/long 60-FPS qualification."
+    },
+    {
+      "id": "M28-031",
+      "requirement": "Video output is finalized.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "recording",
+      "sourceFiles": [
+        "src/presentation/Recording.cpp",
+        "src/presentation/Avi.cpp",
+        "src/rendering/VulkanRecording.cpp",
+        "src/application/AudioOutput.cpp",
+        "tests/Recording.cpp",
+        "tests/RendererRecordingGpu.cpp",
+        "tests/RendererM28.py"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Raw AVI/BGR24/PCM16 short owned 30-FPS fixtures, exact decode and 50ms marker bound; no compression/HDR video/physical latency/long 60-FPS qualification."
+    },
+    {
+      "id": "M28-032",
+      "requirement": "Recorded files can be reopened.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "recording",
+      "sourceFiles": [
+        "src/presentation/Recording.cpp",
+        "src/presentation/Avi.cpp",
+        "src/rendering/VulkanRecording.cpp",
+        "src/application/AudioOutput.cpp",
+        "tests/Recording.cpp",
+        "tests/RendererRecordingGpu.cpp",
+        "tests/RendererM28.py"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Raw AVI/BGR24/PCM16 short owned 30-FPS fixtures, exact decode and 50ms marker bound; no compression/HDR video/physical latency/long 60-FPS qualification."
+    },
+    {
+      "id": "M28-033",
+      "requirement": "Video timing is correct within documented tolerance.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "recording",
+      "sourceFiles": [
+        "src/presentation/Recording.cpp",
+        "src/presentation/Avi.cpp",
+        "src/rendering/VulkanRecording.cpp",
+        "src/application/AudioOutput.cpp",
+        "tests/Recording.cpp",
+        "tests/RendererRecordingGpu.cpp",
+        "tests/RendererM28.py"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/debug-regression-corrections-20261125-01/interactive-run-01/full.private.xml",
+        "docs/Milestone28RecordingTimingInvestigation.md",
+        "test-results/m28-hdr-av-20261125-01/final-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/oracle-negative-01.private.json",
+        "test-results/m28-hdr-av-20261125-01/delayed-first-frame/independent-decode.private.json",
+        "test-results/m28-hdr-av-20261125-01/delayed-target-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/delayed-first-frame/independent-decode-after.private.json",
+        "test-results/m28-hdr-av-20261125-01/delayed-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/delayed-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Current startup-corrected complete Release and Debug execute and pass all eleven M28 tests and all available GPU tests. Delayed-start 30/60-FPS, pause-before-first, duration and missing-video cases pass. Real short SDR/scRGB media are independently decoded with unchanged 50-ms A/V tolerance. Overall Debug stability remains unqualified due to the separate project-performance timeout. No physical playback/long 60-FPS stress claim."
+    },
+    {
+      "id": "M28-034",
+      "requirement": "Audio is synchronized within documented tolerance.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "recording",
+      "sourceFiles": [
+        "src/presentation/Recording.cpp",
+        "src/presentation/Avi.cpp",
+        "src/rendering/VulkanRecording.cpp",
+        "src/application/AudioOutput.cpp",
+        "tests/Recording.cpp",
+        "tests/RendererRecordingGpu.cpp",
+        "tests/RendererM28.py"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/debug-regression-corrections-20261125-01/interactive-run-01/full.private.xml",
+        "docs/Milestone28RecordingTimingInvestigation.md",
+        "test-results/m28-hdr-av-20261125-01/final-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/oracle-negative-01.private.json",
+        "test-results/m28-hdr-av-20261125-01/delayed-first-frame/independent-decode.private.json",
+        "test-results/m28-hdr-av-20261125-01/delayed-target-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/delayed-first-frame/independent-decode-after.private.json",
+        "test-results/m28-hdr-av-20261125-01/delayed-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/delayed-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Current startup-corrected complete Release and Debug execute and pass all eleven M28 tests and all available GPU tests. Delayed-start 30/60-FPS, pause-before-first, duration and missing-video cases pass. Real short SDR/scRGB media are independently decoded with unchanged 50-ms A/V tolerance. Overall Debug stability remains unqualified due to the separate project-performance timeout. No physical playback/long 60-FPS stress claim."
+    },
+    {
+      "id": "M28-035",
+      "requirement": "Pause/resume works.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "recording",
+      "sourceFiles": [
+        "src/presentation/Recording.cpp",
+        "src/presentation/Avi.cpp",
+        "src/rendering/VulkanRecording.cpp",
+        "src/application/AudioOutput.cpp",
+        "tests/Recording.cpp",
+        "tests/RendererRecordingGpu.cpp",
+        "tests/RendererM28.py"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/debug-regression-corrections-20261125-01/interactive-run-01/full.private.xml",
+        "docs/Milestone28RecordingTimingInvestigation.md",
+        "test-results/m28-hdr-av-20261125-01/final-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/oracle-negative-01.private.json",
+        "test-results/m28-hdr-av-20261125-01/delayed-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/delayed-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Current startup-corrected complete Release and Debug execute and pass all eleven M28 tests and all available GPU tests. Delayed-start 30/60-FPS, pause-before-first, duration and missing-video cases pass. Real short SDR/scRGB media are independently decoded with unchanged 50-ms A/V tolerance. Overall Debug stability remains unqualified due to the separate project-performance timeout. No physical playback/long 60-FPS stress claim."
+    },
+    {
+      "id": "M28-036",
+      "requirement": "Missing codec/output failures are handled.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "recording",
+      "sourceFiles": [
+        "src/presentation/Recording.cpp",
+        "src/presentation/Avi.cpp",
+        "src/rendering/VulkanRecording.cpp",
+        "src/application/AudioOutput.cpp",
+        "tests/Recording.cpp",
+        "tests/RendererRecordingGpu.cpp",
+        "tests/RendererM28.py"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Raw AVI/BGR24/PCM16 short owned 30-FPS fixtures, exact decode and 50ms marker bound; no compression/HDR video/physical latency/long 60-FPS qualification."
+    },
+    {
+      "id": "M28-037",
+      "requirement": "Recording memory and queue usage remain bounded.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "recording",
+      "sourceFiles": [
+        "src/presentation/Recording.cpp",
+        "src/presentation/Avi.cpp",
+        "src/rendering/VulkanRecording.cpp",
+        "src/application/AudioOutput.cpp",
+        "tests/Recording.cpp",
+        "tests/RendererRecordingGpu.cpp",
+        "tests/RendererM28.py"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Raw AVI/BGR24/PCM16 short owned 30-FPS fixtures, exact decode and 50ms marker bound; no compression/HDR video/physical latency/long 60-FPS qualification."
+    },
+    {
+      "id": "M28-038",
+      "requirement": "HDR capability detection is accurate.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "HDR",
+      "sourceFiles": [
+        "src/scene/DisplayColor.cpp",
+        "src/rendering/VulkanDisplayOutput.cpp",
+        "src/rendering/VulkanSprites.cpp",
+        "tests/RendererOutputGpu.cpp",
+        "tests/Display.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Actual scRGB format97/colorspace1000104002 and enabled OS HDR numerically tested; physical panel calibration/gamut and hotplug unverified. HDR10 unimplemented. SDR captures normalize/clip highlights."
+    },
+    {
+      "id": "M28-039",
+      "requirement": "SDR fallback works.",
+      "status": "PARTIAL",
+      "category": "HDR",
+      "sourceFiles": [
+        "src/scene/DisplayColor.cpp",
+        "src/rendering/VulkanDisplayOutput.cpp",
+        "src/rendering/VulkanSprites.cpp",
+        "tests/RendererOutputGpu.cpp",
+        "tests/Display.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Explicit fresh-process SDR restart on the actual HDR-capable desktop is verified. Unsupported-HDR fallback is implemented but a separate SDR-only physical configuration/hotplug is unavailable and unverified."
+    },
+    {
+      "id": "M28-040",
+      "requirement": "Supported HDR output is correctly implemented where available.",
+      "status": "PARTIAL",
+      "category": "HDR",
+      "sourceFiles": [
+        "src/scene/DisplayColor.cpp",
+        "src/rendering/VulkanDisplayOutput.cpp",
+        "src/rendering/VulkanSprites.cpp",
+        "tests/RendererOutputGpu.cpp",
+        "tests/Display.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Actual enabled-HDR scRGB format97/colorspace1000104002, numerical gray/primaries/UI/CRT, resize and SDR restart are verified. Physical luminance/gamut/calibration/hotplug remain unverified. HDR10 and HDR recording are unavailable; SDR captures clip highlights above paper white."
+    },
+    {
+      "id": "M28-041",
+      "requirement": "Color conversion is validated.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "HDR",
+      "sourceFiles": [
+        "src/scene/DisplayColor.cpp",
+        "src/rendering/VulkanDisplayOutput.cpp",
+        "src/rendering/VulkanSprites.cpp",
+        "tests/RendererOutputGpu.cpp",
+        "tests/Display.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Actual scRGB format97/colorspace1000104002 and enabled OS HDR numerically tested; physical panel calibration/gamut and hotplug unverified. HDR10 unimplemented. SDR captures normalize/clip highlights."
+    },
+    {
+      "id": "M28-042",
+      "requirement": "Unavailable physical HDR testing remains explicitly unverified.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "HDR",
+      "sourceFiles": [
+        "src/scene/DisplayColor.cpp",
+        "src/rendering/VulkanDisplayOutput.cpp",
+        "src/rendering/VulkanSprites.cpp",
+        "tests/RendererOutputGpu.cpp",
+        "tests/Display.cpp"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Actual scRGB format97/colorspace1000104002 and enabled OS HDR numerically tested; physical panel calibration/gamut and hotplug unverified. HDR10 unimplemented. SDR captures normalize/clip highlights."
+    },
+    {
+      "id": "M28-043",
+      "requirement": "Display settings can be saved.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "project",
+      "sourceFiles": [
+        "src/rendering/VulkanDisplay.cpp",
+        "src/capture/Photo.cpp",
+        "src/application/ProjectAcceptance.cpp",
+        "src/project/ProjectValidation.cpp",
+        "tests/RemasterProject.cpp",
+        "tools/release_package.py",
+        "cmake/CopyPublicRuntime.cmake"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Private authoring/preferences/video references only; media not automatically imported/revalidated; recognized private contents rejected from portable/release packages."
+    },
+    {
+      "id": "M28-044",
+      "requirement": "Photo bookmarks can be saved.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "project",
+      "sourceFiles": [
+        "src/rendering/VulkanDisplay.cpp",
+        "src/capture/Photo.cpp",
+        "src/application/ProjectAcceptance.cpp",
+        "src/project/ProjectValidation.cpp",
+        "tests/RemasterProject.cpp",
+        "tools/release_package.py",
+        "cmake/CopyPublicRuntime.cmake"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Private authoring/preferences/video references only; media not automatically imported/revalidated; recognized private contents rejected from portable/release packages."
+    },
+    {
+      "id": "M28-045",
+      "requirement": "Recording presets can be saved.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "project",
+      "sourceFiles": [
+        "src/rendering/VulkanDisplay.cpp",
+        "src/capture/Photo.cpp",
+        "src/application/ProjectAcceptance.cpp",
+        "src/project/ProjectValidation.cpp",
+        "tests/RemasterProject.cpp",
+        "tools/release_package.py",
+        "cmake/CopyPublicRuntime.cmake"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Private authoring/preferences/video references only; media not automatically imported/revalidated; recognized private contents rejected from portable/release packages."
+    },
+    {
+      "id": "M28-046",
+      "requirement": "Private recordings remain excluded from remaster packages.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "project",
+      "sourceFiles": [
+        "src/rendering/VulkanDisplay.cpp",
+        "src/capture/Photo.cpp",
+        "src/application/ProjectAcceptance.cpp",
+        "src/project/ProjectValidation.cpp",
+        "tests/RemasterProject.cpp",
+        "tools/release_package.py",
+        "cmake/CopyPublicRuntime.cmake"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Private authoring/preferences/video references only; media not automatically imported/revalidated; recognized private contents rejected from portable/release packages."
+    },
+    {
+      "id": "M28-047",
+      "requirement": "Machine-specific caches remain outside public packages.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "project",
+      "sourceFiles": [
+        "src/rendering/VulkanDisplay.cpp",
+        "src/capture/Photo.cpp",
+        "src/application/ProjectAcceptance.cpp",
+        "src/project/ProjectValidation.cpp",
+        "tests/RemasterProject.cpp",
+        "tools/release_package.py",
+        "cmake/CopyPublicRuntime.cmake"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Private authoring/preferences/video references only; media not automatically imported/revalidated; recognized private contents rejected from portable/release packages."
+    },
+    {
+      "id": "M28-048",
+      "requirement": "Existing emulator backends remain functional within their qualified scope.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "compatibility",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/SaveStateCapabilityMatrix.md",
+        "docs/GameProgressCapabilities.md",
+        "docs/Milestone28ScopeReview.md"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Existing evidence scope preserved; N64 and retail/disc PS1 production states disabled, disc visuals partial, M27.5 incomplete. No new commercial campaign."
+    },
+    {
+      "id": "M28-049",
+      "requirement": "Existing offline captures remain functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "compatibility",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/SaveStateCapabilityMatrix.md",
+        "docs/GameProgressCapabilities.md",
+        "docs/Milestone28ScopeReview.md"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Existing evidence scope preserved; N64 and retail/disc PS1 production states disabled, disc visuals partial, M27.5 incomplete. No new commercial campaign."
+    },
+    {
+      "id": "M28-050",
+      "requirement": "Existing screenshot tools remain functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "compatibility",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/SaveStateCapabilityMatrix.md",
+        "docs/GameProgressCapabilities.md",
+        "docs/Milestone28ScopeReview.md"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Existing evidence scope preserved; N64 and retail/disc PS1 production states disabled, disc visuals partial, M27.5 incomplete. No new commercial campaign."
+    },
+    {
+      "id": "M28-051",
+      "requirement": "Normal game-progress persistence remains functional.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "compatibility",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/SaveStateCapabilityMatrix.md",
+        "docs/GameProgressCapabilities.md",
+        "docs/Milestone28ScopeReview.md"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Existing evidence scope preserved; N64 and retail/disc PS1 production states disabled, disc visuals partial, M27.5 incomplete. No new commercial campaign."
+    },
+    {
+      "id": "M28-052",
+      "requirement": "N64 production save/load remains disabled.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "compatibility",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/SaveStateCapabilityMatrix.md",
+        "docs/GameProgressCapabilities.md",
+        "docs/Milestone28ScopeReview.md"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Existing evidence scope preserved; N64 and retail/disc PS1 production states disabled, disc visuals partial, M27.5 incomplete. No new commercial campaign."
+    },
+    {
+      "id": "M28-053",
+      "requirement": "Retail/disc PS1 production save/load remains disabled.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "compatibility",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/SaveStateCapabilityMatrix.md",
+        "docs/GameProgressCapabilities.md",
+        "docs/Milestone28ScopeReview.md"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Existing evidence scope preserved; N64 and retail/disc PS1 production states disabled, disc visuals partial, M27.5 incomplete. No new commercial campaign."
+    },
+    {
+      "id": "M28-054",
+      "requirement": "Existing PS1 disc visual restrictions remain.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "compatibility",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/SaveStateCapabilityMatrix.md",
+        "docs/GameProgressCapabilities.md",
+        "docs/Milestone28ScopeReview.md"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Existing evidence scope preserved; N64 and retail/disc PS1 production states disabled, disc visuals partial, M27.5 incomplete. No new commercial campaign."
+    },
+    {
+      "id": "M28-055",
+      "requirement": "Emulator hardware-emulation source remains unchanged.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "compatibility",
+      "sourceFiles": [
+        "compatibility/emulator-observation-policy.json",
+        "docs/SaveStateCapabilityMatrix.md",
+        "docs/GameProgressCapabilities.md",
+        "docs/Milestone28ScopeReview.md"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Existing evidence scope preserved; N64 and retail/disc PS1 production states disabled, disc visuals partial, M27.5 incomplete. No new commercial campaign."
+    },
+    {
+      "id": "M28-056",
+      "requirement": "Existing tests are executed.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "verification",
+      "sourceFiles": [
+        "CMakeLists.txt",
+        "tests/RendererM28.py",
+        "tests/RendererNativeM28.py",
+        "docs/Milestone28Verification.md",
+        "README.md",
+        "DEVELOPMENT_STATUS.md"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/file-publication/release-complete-01.private.xml",
+        "test-results/file-publication/build-debug-01.log",
+        "test-results/debug-regression-corrections-20261125-01/release-complete-01.private.xml",
+        "compatibility/debug-regression-corrections-acceptance.json",
+        "test-results/debug-regression-corrections-20261125-01/interactive-run-01/full.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Current Windows Release154/154 and real interactive-built Debug154/154, zero skips; all eleven M28 and available GPU cases pass. No captured VUID/SYNC hazard/Validation Error. Original failures remain preserved. Physical HDR/fallback/POSIX and long/60-FPS GPU recording are not newly qualified; historical benchmark timeout trigger remains unconfirmed."
+    },
+    {
+      "id": "M28-057",
+      "requirement": "New tests pass.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "verification",
+      "sourceFiles": [
+        "CMakeLists.txt",
+        "tests/RendererM28.py",
+        "tests/RendererNativeM28.py",
+        "docs/Milestone28Verification.md",
+        "README.md",
+        "DEVELOPMENT_STATUS.md"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/debug-regression-corrections-20261125-01/interactive-run-01/full.private.xml",
+        "docs/Milestone28RecordingTimingInvestigation.md",
+        "test-results/m28-hdr-av-20261125-01/final-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/oracle-negative-01.private.json",
+        "test-results/m28-hdr-av-20261125-01/delayed-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/delayed-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Current Windows Release154/154 and real interactive-built Debug154/154, zero skips; all eleven M28 and available GPU cases pass. No captured VUID/SYNC hazard/Validation Error. Original failures remain preserved. Physical HDR/fallback/POSIX and long/60-FPS GPU recording are not newly qualified; historical benchmark timeout trigger remains unconfirmed."
+    },
+    {
+      "id": "M28-058",
+      "requirement": "Available GPU tests pass.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "verification",
+      "sourceFiles": [
+        "CMakeLists.txt",
+        "tests/RendererM28.py",
+        "tests/RendererNativeM28.py",
+        "docs/Milestone28Verification.md",
+        "README.md",
+        "DEVELOPMENT_STATUS.md"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/file-publication/release-complete-01.private.xml",
+        "test-results/file-publication/build-debug-01.log",
+        "test-results/debug-regression-corrections-20261125-01/release-complete-01.private.xml",
+        "compatibility/debug-regression-corrections-acceptance.json",
+        "test-results/debug-regression-corrections-20261125-01/interactive-run-01/full.private.xml",
+        "docs/Milestone28RecordingTimingInvestigation.md",
+        "test-results/m28-hdr-av-20261125-01/final-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/oracle-negative-01.private.json",
+        "test-results/m28-hdr-av-20261125-01/delayed-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/delayed-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Current Windows Release154/154 and real interactive-built Debug154/154, zero skips; all eleven M28 and available GPU cases pass. No captured VUID/SYNC hazard/Validation Error. Original failures remain preserved. Physical HDR/fallback/POSIX and long/60-FPS GPU recording are not newly qualified; historical benchmark timeout trigger remains unconfirmed."
+    },
+    {
+      "id": "M28-059",
+      "requirement": "Vulkan validation is run where supported.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "verification",
+      "sourceFiles": [
+        "CMakeLists.txt",
+        "tests/RendererM28.py",
+        "tests/RendererNativeM28.py",
+        "docs/Milestone28Verification.md",
+        "README.md",
+        "DEVELOPMENT_STATUS.md"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/debug-regression-corrections-20261125-01/interactive-run-01/full.private.xml",
+        "docs/Milestone28RecordingTimingInvestigation.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Current Windows Release154/154 and real interactive-built Debug154/154, zero skips; all eleven M28 and available GPU cases pass. No captured VUID/SYNC hazard/Validation Error. Original failures remain preserved. Physical HDR/fallback/POSIX and long/60-FPS GPU recording are not newly qualified; historical benchmark timeout trigger remains unconfirmed."
+    },
+    {
+      "id": "M28-060",
+      "requirement": "Commercial content remains private.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "verification",
+      "sourceFiles": [
+        "CMakeLists.txt",
+        "tests/RendererM28.py",
+        "tests/RendererNativeM28.py",
+        "docs/Milestone28Verification.md",
+        "README.md",
+        "DEVELOPMENT_STATUS.md"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Current Windows Release154/154 and real interactive-built Debug154/154, zero skips; all eleven M28 and available GPU cases pass. No captured VUID/SYNC hazard/Validation Error. Original failures remain preserved. Physical HDR/fallback/POSIX and long/60-FPS GPU recording are not newly qualified; historical benchmark timeout trigger remains unconfirmed."
+    },
+    {
+      "id": "M28-061",
+      "requirement": "License requirements are satisfied.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "verification",
+      "sourceFiles": [
+        "CMakeLists.txt",
+        "tests/RendererM28.py",
+        "tests/RendererNativeM28.py",
+        "docs/Milestone28Verification.md",
+        "README.md",
+        "DEVELOPMENT_STATUS.md"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/debug-regression-corrections-20261125-01/interactive-run-01/full.private.xml",
+        "docs/Milestone28RecordingTimingInvestigation.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Current Windows Release154/154 and real interactive-built Debug154/154, zero skips; all eleven M28 and available GPU cases pass. No captured VUID/SYNC hazard/Validation Error. Original failures remain preserved. Physical HDR/fallback/POSIX and long/60-FPS GPU recording are not newly qualified; historical benchmark timeout trigger remains unconfirmed."
+    },
+    {
+      "id": "M28-062",
+      "requirement": "README.md is updated.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "verification",
+      "sourceFiles": [
+        "CMakeLists.txt",
+        "tests/RendererM28.py",
+        "tests/RendererNativeM28.py",
+        "docs/Milestone28Verification.md",
+        "README.md",
+        "DEVELOPMENT_STATUS.md"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/debug-regression-corrections-20261125-01/interactive-run-01/full.private.xml",
+        "docs/Milestone28RecordingTimingInvestigation.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Current Windows Release154/154 and real interactive-built Debug154/154, zero skips; all eleven M28 and available GPU cases pass. No captured VUID/SYNC hazard/Validation Error. Original failures remain preserved. Physical HDR/fallback/POSIX and long/60-FPS GPU recording are not newly qualified; historical benchmark timeout trigger remains unconfirmed."
+    },
+    {
+      "id": "M28-063",
+      "requirement": "DEVELOPMENT_STATUS.md is accurate.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "verification",
+      "sourceFiles": [
+        "CMakeLists.txt",
+        "tests/RendererM28.py",
+        "tests/RendererNativeM28.py",
+        "docs/Milestone28Verification.md",
+        "README.md",
+        "DEVELOPMENT_STATUS.md"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/debug-regression-corrections-20261125-01/interactive-run-01/full.private.xml",
+        "docs/Milestone28RecordingTimingInvestigation.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Current Windows Release154/154 and real interactive-built Debug154/154, zero skips; all eleven M28 and available GPU cases pass. No captured VUID/SYNC hazard/Validation Error. Original failures remain preserved. Physical HDR/fallback/POSIX and long/60-FPS GPU recording are not newly qualified; historical benchmark timeout trigger remains unconfirmed."
+    },
+    {
+      "id": "M28-064",
+      "requirement": "Machine-readable acceptance evidence is produced.",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "category": "verification",
+      "sourceFiles": [
+        "CMakeLists.txt",
+        "tests/RendererM28.py",
+        "tests/RendererNativeM28.py",
+        "docs/Milestone28Verification.md",
+        "README.md",
+        "DEVELOPMENT_STATUS.md"
+      ],
+      "evidenceArtifacts": [
+        "test-results/milestone28/final-release-03.private.xml",
+        "test-results/milestone28/buffered-pause-before-01.log",
+        "test-results/milestone28/buffered-pause-after-01.log",
+        "test-results/milestone28/cache-paired-01.private.json",
+        "test-results/milestone28/portable-private-outputs-release-01.private.xml",
+        "test-results/milestone28/continuation-debug-build-01.log",
+        "test-results/milestone28/scope-final-03.private.json",
+        "test-results/milestone28/blockers-continuation-01.private.json",
+        "docs/Milestone28Verification.md",
+        "test-results/debug-regression-corrections-20261125-01/interactive-run-01/full.private.xml",
+        "docs/Milestone28RecordingTimingInvestigation.md",
+        "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml",
+        "test-results/m28-hdr-av-20261125-01/validation-final-scope.private.json"
+      ],
+      "scopeAndLimit": "Current Windows Release154/154 and real interactive-built Debug154/154, zero skips; all eleven M28 and available GPU cases pass. No captured VUID/SYNC hazard/Validation Error. Original failures remain preserved. Physical HDR/fallback/POSIX and long/60-FPS GPU recording are not newly qualified; historical benchmark timeout trigger remains unconfirmed."
+    }
+  ],
+  "counts": {
+    "IMPLEMENTED_AND_VERIFIED": 62,
+    "PARTIAL": 2
+  },
+  "publicationFollowup": "compatibility/file-publication-acceptance.json",
+  "debugCorrectionsFollowup": "compatibility/debug-regression-corrections-acceptance.json",
+  "recordingTimingFollowup": "docs/Milestone28RecordingTimingInvestigation.md",
+  "recordingTiming": {
+    "classification": "TEST_FIXTURE_DEFECT_CONFIRMED",
+    "reproducedSourceSeparationMs": 53.23650033333327,
+    "decodedSeparationMs": 56.89583333333337,
+    "videoDecodedMinusSourceMs": 3.663466666666615,
+    "audioDecodedMinusSourceMs": 0.004133666666517044,
+    "unchangedToleranceMs": 50,
+    "correction": "Emit owned visual/tone change from one accepted source packet event; add independent source-audio fidelity check. No production recording or emulator changes.",
+    "targetedRelease": {
+      "runs": 3,
+      "failures": 0,
+      "HDR": 2,
+      "SDR": 1
+    },
+    "targetedInteractiveDebug": {
+      "runs": 4,
+      "failures": 0,
+      "HDR": 3,
+      "SDR": 1,
+      "evidence": "test-results/m28-hdr-av-20261125-01/interactive-trace-1795659226957366800/results.private.json"
+    },
+    "fullCandidateRegressions": {
+      "Release": {
+        "tests": 154,
+        "failures": 0,
+        "skipped": 0,
+        "seconds": 746.22,
+        "evidence": "test-results/m28-hdr-av-20261125-01/final-release-01.private.xml"
+      },
+      "Debug": {
+        "tests": 154,
+        "failures": 0,
+        "skipped": 0,
+        "seconds": 1494.88,
+        "evidence": "test-results/m28-hdr-av-20261125-01/final-debug-01.private.xml",
+        "candidate": "Fixture scheduling correction, before delayed-first-video production fix"
+      }
+    },
+    "evidence": "test-results/m28-hdr-av-20261125-01/reproduced-debug-markers.private.json",
+    "scopeGate": "test-results/m28-hdr-av-20261125-01/scope-01.private.json"
+  },
+  "delayedFirstVideo": {
+    "classification": "PROJECT_PRESENTATION_TIMING_DEFECT_CONFIRMED",
+    "sourceFirstVideoSeconds": 0.1,
+    "decodedFirstVideoSeconds": 0,
+    "sourceAndDecodedAudioTransitionSeconds": 0.1,
+    "unobservedEarlierVideoFramesEmitted": 3,
+    "rate": 30,
+    "cause": "Worker duplicates the first future image into leading CFR bins when no previous source image exists. AVI stream start remains zero.",
+    "reproducer": "test-results/m28-hdr-av-20261125-01/delayed-first-frame/independent-decode.private.json",
+    "status": "VERIFIED_CURRENT_COMPLETE_RELEASE_AND_DEBUG",
+    "plannedCorrection": "Omit unobserved leading CFR intervals and rebase both video and PCM to the same source-time bin; retain source clock offset and never backfill from a future image.",
+    "correction": "Start media at the first observed source CFR interval; trim earlier PCM on the same source grid. Do not backfill from a future image. Preserve source offset, active-time pause accounting, original PCM and source publication timestamps.",
+    "fields": [
+      "omittedLeadingVideoIntervals",
+      "timelineOffsetSeconds",
+      "firstVideoSourceActiveSeconds"
+    ],
+    "beforeRegression": {
+      "failedAssertions": 6,
+      "rates": [
+        30,
+        60
+      ],
+      "evidence": "test-results/m28-hdr-av-20261125-01/delayed-unit-before-01.log"
+    },
+    "afterCpu": {
+      "cases": 11,
+      "assertions": 20641,
+      "failures": 0,
+      "evidence": "test-results/m28-hdr-av-20261125-01/delayed-unit-after-02.log"
+    },
+    "afterIndependentDecode": "test-results/m28-hdr-av-20261125-01/delayed-first-frame/independent-decode-after.private.json",
+    "targetedRelease": {
+      "tests": 5,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 35.4,
+      "evidence": "test-results/m28-hdr-av-20261125-01/delayed-target-release-01.private.xml"
+    },
+    "Debug": {
+      "build": "SUCCEEDED_INTERACTIVE_NATIVE_TOOLS",
+      "targetedTests": 5,
+      "failures": 0,
+      "skipped": 0,
+      "evidence": "test-results/m28-hdr-av-20261125-01/interactive-start-fix-1795662270578157000/targeted.private.xml",
+      "diagnosticMacroRebuild": "test-results/m28-hdr-av-20261125-01/diagnostic-macro-debug-build-01.log",
+      "unitCases": 11,
+      "unitAssertions": 5624,
+      "unitFailures": 0,
+      "unitEvidence": "test-results/m28-hdr-av-20261125-01/delayed-unit-debug-01.log"
+    },
+    "scopeGate": "test-results/m28-hdr-av-20261125-01/delayed-scope-01.private.json",
+    "fullCurrentCandidateRelease": {
+      "tests": 154,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 752.95,
+      "evidence": "test-results/m28-hdr-av-20261125-01/delayed-full-release-01.private.xml"
+    },
+    "fullCurrentCandidateDebug": {
+      "tests": 154,
+      "passed": 153,
+      "failures": 1,
+      "skipped": 0,
+      "seconds": 1755.29,
+      "failedTests": [
+        "remaster_project_performance"
+      ],
+      "evidence": "test-results/m28-hdr-av-20261125-01/delayed-full-debug-01.private.xml"
+    },
+    "latestCompleteRelease": {
+      "tests": 154,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 753.56,
+      "evidence": "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml"
+    },
+    "latestCompleteDebug": {
+      "tests": 154,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 1508.18,
+      "evidence": "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml"
+    }
+  },
+  "performanceTimeoutInvestigation": {
+    "test": "remaster_project_performance",
+    "observedSeconds": 179.99,
+    "unchangedLimitSeconds": 180,
+    "priorCompleteDebugSeconds": [
+      158.239,
+      148.061
+    ],
+    "currentReleaseSeconds": 99.5816,
+    "classification": "UNCONFIRMED_PERFORMANCE_BUDGET_FAILURE",
+    "recordingImplementationLinked": false,
+    "sourceChangedDuringRun": false,
+    "evidence": "test-results/m28-hdr-av-20261125-01/delayed-full-debug-01.log",
+    "preservedFixture": "test-results/m28-hdr-av-20261125-01/project-validation-diagnostic/failed-owned-benchmark.private.zip",
+    "nextStep": "Retain the original 180-second limit and failed evidence. Monitor/reproduce the unchanged workload if the timeout recurs; no wall-time improvement or confirmed timeout fix is claimed.",
+    "status": "CURRENT_FULL_RELEASE_AND_DEBUG_PASS_HISTORICAL_TRIGGER_UNCONFIRMED",
+    "allocationBefore": 1330000,
+    "allocationAfter": 300000,
+    "corpusCasesExact": 134,
+    "concurrentRegressionAssertions": 130,
+    "isolatedDebugBeforeSeconds": 157.3997052,
+    "isolatedDebugAfterSeconds": 168.9255749,
+    "userCpuSavingSeconds": 9.90625,
+    "wallImprovementEstablished": false,
+    "acceptanceBudgetSeconds": 180,
+    "newFullRelease": {
+      "tests": 154,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 753.56,
+      "evidence": "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml"
+    },
+    "newFullDebug": {
+      "tests": 154,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 1508.18,
+      "evidence": "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml"
+    },
+    "currentFullDebugBenchmarkSeconds": 141.76,
+    "currentFullDebugBenchmarkResult": "PASS_WITHIN_UNCHANGED_180"
+  },
+  "projectPerformanceFollowup": "docs/Milestone28ProjectPerformanceInvestigation.md",
+  "mandatoryScopeQualified": true,
+  "debugQualification": "IMPLEMENTED_AND_VERIFIED"
+}

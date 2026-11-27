@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <numbers>
+#include <unordered_map>
 
 namespace mrr {
 namespace {
@@ -108,12 +109,12 @@ void SpriteAnimator::advance(const FrameState& frame, const CameraState& camera,
                              const std::function<SpriteSelection(const ObjectState&)>& select) {
     if (lastFrame_ && frame.number < *lastFrame_) { reset(); }
     lastFrame_ = frame.number;
-    // Bounds are small for the demo. Only unique IDs may keep timing or directional history.
+    // Build uniqueness once, including hidden duplicates. Pointers exist only
+    // for this immutable frame and are never retained in animation tracks.
+    std::unordered_map<ObjectId,const ObjectState*> unique;unique.reserve(frame.objects.size());
+    for(const auto &object:frame.objects)if(object.id){auto [entry,inserted]=unique.emplace(*object.id,&object);if(!inserted)entry->second=nullptr;}
     const auto boundObject = [&](ObjectId id) -> const ObjectState* {
-        const auto idMatches = [id](const ObjectState& object) { return object.id == id; };
-        const auto found = std::ranges::find_if(frame.objects, idMatches);
-        return found != frame.objects.end() && found->visible && std::ranges::count_if(frame.objects, idMatches) == 1
-            ? &*found : nullptr;
+        const auto found=unique.find(id);return found!=unique.end()&&found->second&&found->second->visible?found->second:nullptr;
     };
     std::erase_if(tracks_, [&](const auto& entry) { return !boundObject(entry.first); });
     for (const auto& object : frame.objects) {
@@ -134,7 +135,7 @@ void SpriteAnimator::advance(const FrameState& frame, const CameraState& camera,
             track.definition = &definition;
             track.poseRevision = object.poseRevision;
         }
-        const auto view = viewAngle(camera, object.transform.position, object.transform.rotation.y);
+        const auto view = viewAngle(camera, object.transform.position, object.transform.rotation.y+definition.directionOffsetRadians+choice.facingOffset);
         track.directionCount = count;
         track.direction = view ? selectDirection(*view, count,
                                                   definition.hysteresisRadians, previous) : previous.value_or(0);
@@ -149,7 +150,7 @@ SpriteInstance SpriteAnimator::sample(const ObjectState& object, const SpriteDef
         tracked->second.poseRevision == object.poseRevision;
     const auto count = object.animation && object.animation->directions ? object.animation->directions : choice.directions ? choice.directions : static_cast<unsigned>(clip.directions.size());
     const auto direction = matches ? tracked->second.direction :
-        selectDirection(viewAngle(camera, object.transform.position, object.transform.rotation.y).value_or(0), count, 0);
+        selectDirection(viewAngle(camera, object.transform.position, object.transform.rotation.y+definition.directionOffsetRadians+choice.facingOffset).value_or(0), count, 0);
     const auto authored = static_cast<unsigned>(clip.directions.size());
     const auto track = ((direction * authored + count / 2) / count) % authored;
     const auto& sequence = clip.directions[track];
@@ -178,6 +179,10 @@ SpriteInstance SpriteAnimator::sample(const ObjectState& object, const SpriteDef
     result.animationLoop=object.animation?object.animation->loop.value_or(clip.loop):clip.loop;
     result.animationTerminalFrame=sequence.frames.back().index;
     result.directionHysteresis=definition.hysteresisRadians;
+    const auto sized=definition.frameSizing.find(frame);
+    const auto* sizing=sized!=definition.frameSizing.end()?&sized->second:definition.sizing?&*definition.sizing:nullptr;
+    if(sizing){const auto& rect=atlas.frames.at(frame);sizeSprite(result,*sizing,rect.width,rect.height,sequence.flipX,sequence.flipY,clip.offset);}
+    else if(clip.offset!=Vec2{}){SpriteSizing fallback;fallback.logicalSize=fallback.visualSize=definition.size;fallback.pivot=definition.pivot;const auto& rect=atlas.frames.at(frame);sizeSprite(result,fallback,rect.width,rect.height,sequence.flipX,sequence.flipY,clip.offset);}
     return result;
 }
 

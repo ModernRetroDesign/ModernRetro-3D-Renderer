@@ -41,6 +41,17 @@ TEST_CASE("Grid and explicit rectangles provide bounded top-left UVs and indepen
     CHECK(clip.directions[3].frames.front().index == 4);
     CHECK_THROWS(atlas.uv(5));
 }
+TEST_CASE("sprite identity indexing preserves ambiguity, hidden duplicates and despawn history") {
+    std::istringstream input(fixture);auto atlas=readSpriteAtlas(input);const auto &definition=atlas.actors.at("test");
+    SpriteAnimator animator;FrameState frame;ObjectState actor;actor.id=7;actor.animation=AnimationState{"custom",0,false};frame.objects={actor};
+    const CameraState camera{{0,1,5},{},Projection::perspective};
+    const auto advance=[&](std::uint64_t number,double time){frame.number=number;frame.simulationSeconds=time;animator.advance(frame,camera,[&](const auto&){return SpriteSelection{&definition,"custom"};});};
+    advance(1,0);advance(2,.2);CHECK(animator.sample(actor,definition,atlas,1,camera,.2).animationSeconds==doctest::Approx(.2));
+    auto duplicate=actor;duplicate.visible=false;frame.objects.push_back(duplicate);advance(3,.3);
+    CHECK(animator.sample(actor,definition,atlas,1,camera,.3).animationSeconds==0);
+    frame.objects.pop_back();advance(4,.4);CHECK(animator.sample(actor,definition,atlas,1,camera,.5).animationSeconds==doctest::Approx(.1));
+    frame.objects.clear();advance(5,.6);frame.objects={actor};advance(6,.8);CHECK(animator.sample(actor,definition,atlas,1,camera,.9).animationSeconds==doctest::Approx(.1));
+}
 
 TEST_CASE("Animation time supports speed, nonuniform intervals, wrapping and hold-last") {
     std::istringstream stream(fixture);
@@ -57,7 +68,7 @@ TEST_CASE("Animation time supports speed, nonuniform intervals, wrapping and hol
 
 TEST_CASE("Sprite atlas loader rejects invalid UVs, durations, paths and mirror chains") {
     for (const auto [needle, replacement] : {std::pair{"\"x\":20", "\"x\":21"}, {"[100,200]", "[0,200]"},
-            {"test.png", "../test.png"}, {"test.png", "test.jpg"}, {"\"version\":1", "\"version\":2"},
+            {"test.png", "../test.png"}, {"test.png", "test.jpg"}, {"\"version\":1", "\"version\":3"},
             {"\"mirrorFrom\":1", "\"mirrorFrom\":3"}, {"\"index\":4", "\"index\":5"}}) {
         auto json = std::string(fixture);
         json.replace(json.find(needle), std::char_traits<char>::length(needle), replacement);

@@ -1,0 +1,5 @@
+file(SIZE "${ROM}" size)
+file(SHA256 "${ROM}" digest)
+if(NOT size EQUAL 40976 OR NOT digest STREQUAL "d7c2c2813c3a4f6f3dc60bfee017e9687d3df8d0e567736c419d13571ad7c24b")
+    message(FATAL_ERROR "Original UI20 program changed; requalify its source, protocol and exact content identity")
+endif()

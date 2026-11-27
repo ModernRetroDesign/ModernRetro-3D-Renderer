@@ -1,5 +1,7 @@
 # Milestone 15 scope audit and recovery
 
+The November 20, 2026 [PS1 backend decision](PS1CoreReview.md) supersedes this audit's historical PS1 deferral. The emulator-authority boundaries and retained evidence remain in force.
+
 Audit date: November 19, 2026. Scope recovery is complete with the executed results below. Subsequent active-goal completion evidence and its limits are in the [final audit](Milestone15CompletionAudit.md).
 
 ## Checkpoint, history and evidence

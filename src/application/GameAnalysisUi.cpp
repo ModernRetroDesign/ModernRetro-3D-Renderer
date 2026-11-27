@@ -1,4 +1,5 @@
 #include "GameAnalysisUi.hpp"
+#include "AuthoringUiScale.hpp"
 #include <imgui.h>
 #include <algorithm>
 #include <cstdio>
@@ -68,6 +69,8 @@ void mappingEditor(Mapping &m) {
         if (m.location.bank)
             uint("Bank", *m.location.bank, 0, 65535);
         ImGui::Checkbox("Indexed by object stride", &m.indexed);
+        uint("Prior memory observation (frames)", m.frameDelay, 0, 8);
+        ImGui::TextDisabled("Copied presentation evidence only. Missing prior frames retain native output.");
         encoding(m.encoding);
         if (ImGui::TreeNode("Pointer chain (bounded)")) {
             if (m.pointers.size() < 8 && ImGui::Button("Add pointer step"))
@@ -145,6 +148,13 @@ void GameAnalysisUi::checkpoint() {
         undo_.erase(undo_.begin());
     redo_.clear();
 }
+void GameAnalysisUi::discontinuity() {
+    trial_=trialRefine_=recordingActive_=replaying_=false;trialRemaining_=0;replayIndex_=0;
+    begin_=refine_=capture_=rank_=preview_=record_=replay_=cancel_=false;
+    snapshot_.reset();graphics_.clear();tracker_.clear();associations_.clear();previewObjects_.clear();transitions_.clear();
+    search=analysis::MemorySearch{};experiment.clear();lastInput_={};timelineChanged=false;
+    status="Native timeline restored: transient observations/playback cleared; authored drafts and saved evidence retained";
+}
 void GameAnalysisUi::captureObservation(ICartridgeBackend &core, const Graphics &graphics) {
     using namespace analysis;
     Selection selection{spec.region, spec.offset, spec.size, spec.bank};
@@ -169,6 +179,8 @@ void GameAnalysisUi::refineSearch(ICartridgeBackend &core, const Graphics &graph
 }
 void GameAnalysisUi::observed(ICartridgeBackend &core, const InputState &input, const Graphics &graphics) {
     lastInput_ = input;
+    if(core.controllerMask()!=1&&recordingActive_){recordingActive_=false;
+        status="INTEGRATION_LIMITATION: analysis recordings contain player one only; multiplayer recording is unavailable";}
     if (!recordingActive_)
         return;
     try {
@@ -199,7 +211,70 @@ void GameAnalysisUi::update(ICartridgeBackend &core, const std::filesystem::path
                             const std::function<void(InputState)> &step,
                             const std::function<std::shared_ptr<const Graphics3DFrame>()> &geometry) {
     using namespace analysis;
+    if(core.controllerMask()!=1&&(record_||replay_||trial_||trialRemaining_||recordingActive_||replaying_)){
+        record_=replay_=trial_=recordingActive_=replaying_=false;trialRemaining_=0;
+        status="INTEGRATION_LIMITATION: single-player analysis tapes/trials require only native port one; live multiplayer remains available";
+    }
     try {
+        if(std::exchange(packageImport_,false)) {
+            const auto package=authoring::parsePackage(readLocalJson(importPath_,16*1024*1024,2000000));
+            const std::filesystem::path relative(quarantine_);
+            if(relative.empty()||relative.is_absolute()||relative.has_root_path()||relative.string().find(':')!=std::string::npos)
+                throw std::runtime_error("Quarantine must be a new relative directory inside the profile root");
+            for(const auto& part:relative)if(part=="..")throw std::runtime_error("Quarantine directory escapes profile root");
+            authoring::quarantinePackage(root/relative,package);
+            status="Imported "+package.id+"; external quality claim: "+package.quality+". No local verification or activation. Inspect the isolated root and explicitly reopen with --profiles.";
+        }
+        if(packageExport_||revisionSave_) {
+            const bool exporting=std::exchange(packageExport_,false),saving=std::exchange(revisionSave_,false);
+            ProfileManager manager(root);const auto visual=exchangeVisual_.empty()?id_+"-visual":exchangeVisual_;
+            const auto profile=manager.prepare(visual);
+            authoring::Attribution provenance{exchangeAuthor_,exchangeLicense_,exchangeSource_,exchangeAttribution_,redistribution_,originalAssets_};
+            std::map<std::string,authoring::Attribution> assets;
+            for(const auto& [path,unused]:profile->dependencies) {
+                static_cast<void>(unused);const auto relative=path.lexically_relative(std::filesystem::canonical(root)).generic_string();
+                if(relative.starts_with("assets/"))assets.emplace(relative,provenance);
+            }
+            if(exporting) {
+                const auto package=authoring::collectPackage(manager,visual,provenance,assets);
+                if(std::filesystem::exists(root/exchangeFile_))throw std::runtime_error("Package file already exists; select a new filename");
+                writeLocalJson(root,exchangeFile_,authoring::serializePackage(package),2000000);status="Exported a local portable data package; no content uploaded";
+            }
+            if(saving) {
+                const auto package=authoring::collectSnapshot(manager,visual,exchangeAuthor_);
+                const auto directory=root/"analysis"/"revisions"/package.id;std::filesystem::create_directories(directory);
+                authoring::RevisionStore store(directory);const auto revision=store.save(package,exchangeAuthor_,revisionHeadBytes_);
+                revisionId_=revision.id;revisionHeadBytes_=store.head();status="Saved revision "+revision.id+" with "+std::to_string(revision.changed.size())+" changed paths; active presentation unchanged";
+            }
+        }
+        if(revisionHead_||revisionRestore_||revisionExport_||revisionCompare_) {
+            const bool refresh=std::exchange(revisionHead_,false),restore=std::exchange(revisionRestore_,false);
+            const bool exporting=std::exchange(revisionExport_,false),comparing=std::exchange(revisionCompare_,false);
+            ProfileManager manager(root);const auto profile=manager.prepare(exchangeVisual_.empty()?id_+"-visual":exchangeVisual_);
+            const auto directory=root/"analysis"/"revisions"/profile->game;std::filesystem::create_directories(directory);authoring::RevisionStore store(directory);
+            if(refresh){revisionHeadBytes_=store.head();status="Read current revision head; subsequent saves check for conflicting edits";}
+            if(comparing)revisionChanges_=store.compare(revisionId_,otherRevision_);
+            if(exporting) {
+                if(std::filesystem::exists(root/exchangeFile_))throw std::runtime_error("Package file already exists; choose a new export filename");
+                writeLocalJson(root,exchangeFile_,authoring::serializePackage(store.read(revisionId_).snapshot),2000000);
+                status="Exported immutable revision snapshot; import into a new isolated root for explicit activation";
+            }
+            if(restore) {
+                const auto restored=store.restore(revisionId_,exchangeAuthor_,revisionHeadBytes_);revisionHeadBytes_=store.head();revisionId_=restored.id;
+                status="Restored snapshot as new revision "+restored.id+". Use a private checkout for review and explicit activation; current presentation preserved.";
+            }
+        }
+        if(saveWizard_) {
+            saveWizard_=false;wizard_.context=context_;wizard_.program=draft;wizard_.assets=assets_;
+            wizard_.id=id_;wizard_.name=name_;wizard_.replacement=replacement_;
+            writeLocalJson(root,wizardFile_,authoring::serializeWizard(wizard_));
+            status="Saved wizard progress; no profile activated";
+        }
+        if(loadWizard_) {
+            loadWizard_=false;const auto loaded=authoring::parseWizard(readLocalJson(root/wizardFile_),context_);
+            checkpoint();wizard_=loaded;draft=loaded.program;assets_=loaded.assets;id_=loaded.id;name_=loaded.name;replacement_=loaded.replacement;
+            savedDraft_=serializeProgram(draft);status="Resumed wizard for the exact loaded content and observation configuration";
+        }
         if (cancel_) {
             cancel_ = false;
             search.cancel();
@@ -480,11 +555,15 @@ void GameAnalysisUi::update(ICartridgeBackend &core, const std::filesystem::path
                                                                                : "original",
                                                            native ? native->width : 320, native ? native->height : 240),
                                              assets_);
+            const auto gameFile=root/"games"/(bundle.gameId+".json"),visualFile=root/"visuals"/(bundle.gameId+"-visual.json");
+            if((std::filesystem::exists(gameFile)&&readLocalJson(gameFile)!=bundle.gameJson)||
+               (std::filesystem::exists(visualFile)&&readLocalJson(visualFile)!=bundle.visualJson))
+                throw std::runtime_error("This profile ID already contains different mappings. Choose a new Save-as ID; use immutable revisions for history and restoration.");
             exportProfile(root, bundle);
             savedDraft_ = serializeProgram(draft);
             if (use)
                 activate(bundle);
-            status = use ? "Exported, reloaded and activated without resetting gameplay"
+            status = use ? "Exported and reloaded; live activation requested. Copied-history profiles may remain staged; see console status. Gameplay was not reset."
                          : "Exported valid game and visual JSON profiles";
         }
     } catch (const std::exception &e) {
@@ -496,19 +575,92 @@ void GameAnalysisUi::draw(const ICartridgeBackend &core) {
     using namespace analysis;
     if (!visible)
         return;
-    ImGui::SetNextWindowPos({16, 16}, ImGuiCond_FirstUseEver);
-    ImGui::SetNextWindowSize({920, 670}, ImGuiCond_FirstUseEver);
+    const float uiScale=authoringUiScale();
+    ImGui::SetNextWindowPos({16*uiScale, 16*uiScale}, ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowSize({std::min(920*uiScale,ImGui::GetIO().DisplaySize.x*.94F),std::min(670*uiScale,ImGui::GetIO().DisplaySize.y*.92F)}, ImGuiCond_FirstUseEver);
     ImGui::SetNextWindowBgAlpha(.98F);
     if (!ImGui::Begin("Game analysis and profile authoring", &visible)) {
         ImGui::End();
         return;
     }
+    ImGui::SetWindowFontScale(authoringUiFontScale());
     ImGui::TextWrapped("%s / %s / ROM %s", context_.backend.c_str(), context_.console.c_str(),
                        context_.romHash.c_str());
     ImGui::TextWrapped("%s", status.c_str());
     if (ImGui::Button("Cancel scan / recording / replay"))
         cancel_ = true;
+    std::optional<unsigned> navigation;
     if (ImGui::BeginTabBar("Analysis tools")) {
+        if(ImGui::BeginTabItem("Profile wizard",nullptr,requestedTab_==8?ImGuiTabItemFlags_SetSelected:0)) {
+            static constexpr std::array stages{"A - Identify game","B - Gameplay interpretation","C - Graphics interpretation",
+                "D - Visual configuration","E - Validate scenarios","F - Save and export"};
+            int stage=int(wizard_.stage);
+            if(ImGui::Combo("Authoring stage",&stage,stages.data(),int(stages.size())))wizard_.stage=unsigned(stage);
+            ImGui::TextWrapped("Progress notes record work to do or review. They do not certify semantic mappings or mark a game compatible.");
+            switch(wizard_.stage) {
+            case 0:
+                ImGui::TextWrapped("Loaded cartridge hash: %s | system: %s | backend: %s | revision: %s",context_.romHash.c_str(),context_.console.c_str(),context_.backend.c_str(),context_.revision.c_str());
+                ImGui::TextWrapped("Use F11 to select a different local game and the readiness dashboard to inspect its compatible profile.");break;
+            case 1:
+                ImGui::TextWrapped("Use controlled memory experiments, bind reviewed player/enemy/projectile structures and compare independent frame-matched references. Missing semantics may remain absent.");
+                if(ImGui::Button("Open memory discovery"))navigation=0;
+                ImGui::SameLine();if(ImGui::Button("Open object structures"))navigation=1;
+                ImGui::SameLine();if(ImGui::Button("Open camera mappings"))navigation=2;break;
+            case 2:
+                ImGui::TextWrapped("Inspect copied sprites, groups, textures and geometry. Source slots and draw order remain source identities until independently associated with gameplay objects.");
+                if(ImGui::Button("Open graphics associations"))navigation=4;break;
+            case 3:
+                ImGui::TextWrapped("Choose sprite, mesh or original presentation; configure camera, animation, offsets and per-instance assets. F10 provides environment, material and reconstruction editing.");
+                if(ImGui::Button("Open assets and profile settings"))navigation=5;
+                ImGui::SameLine();if(ImGui::Button("Open animation conditions"))navigation=3;break;
+            case 4:
+                ImGui::TextWrapped("Run a controlled scenario and inspect alignment, tracking, animation, camera and suppression. A preview success alone is not verification. Use F11 for regression evidence and rendering-mode readiness.");
+                if(ImGui::Button("Preview current mappings"))preview_=true;
+                ImGui::SameLine();if(ImGui::Button("Open recording and replay"))navigation=7;
+                ImGui::Text("%u native replay outputs compared; %zu mapping candidates",verifiedOutputs_,candidates.size());break;
+            case 5:
+                ImGui::TextWrapped("Export validates the game and visual schemas and referenced assets. Activation is explicit; failed activation preserves the working profile. Save progress below to resume unfinished work.");
+                if(ImGui::Button("Open export and activation controls"))navigation=5;break;
+            }
+            if(wizard_.stage==0||wizard_.stage==4)if(ImGui::Button("Open game library / scenario validation (F11)"))requestCompatibility=true;
+            if(wizard_.stage==5&&ImGui::Button("Open package and revision controls"))navigation=9;
+            text("Stage evidence / next steps",wizard_.notes[wizard_.stage],1024);
+            ImGui::Checkbox("Stage unavailable / intentionally skipped",&wizard_.skipped[wizard_.stage]);
+            if(wizard_.stage>0) {
+                if(ImGui::Button("Previous stage"))--wizard_.stage;
+                if(wizard_.stage<5)ImGui::SameLine();
+            }
+            if(wizard_.stage<5&&ImGui::Button("Next stage"))++wizard_.stage;
+            text("Wizard project path inside profile root",wizardFile_,240);
+            if(ImGui::Button("Save wizard progress"))saveWizard_=true;
+            ImGui::SameLine();if(ImGui::Button("Resume wizard progress"))loadWizard_=true;
+            ImGui::EndTabItem();
+        }
+        if(ImGui::BeginTabItem("Community and revisions",nullptr,requestedTab_==9?ImGuiTabItemFlags_SetSelected:0)) {
+            text("Saved visual profile ID (blank uses authored ID)",exchangeVisual_,96);
+            text("Profile / asset author",exchangeAuthor_,256);text("License identifier or conditions",exchangeLicense_,256);
+            text("Original source and provenance",exchangeSource_,1024);text("Required attribution",exchangeAttribution_,1024);
+            ImGui::Checkbox("I have redistribution permission for the profile and every included asset",&redistribution_);
+            ImGui::Checkbox("Included assets are original replacements, not extracted commercial content",&originalAssets_);
+            ImGui::TextWrapped("This form applies the stated license/provenance to all referenced replacement assets. Use the exchange CLI for individual asset licenses. ROMs, firmware, recordings and save states are excluded.");
+            text("New package file inside profile root",exchangeFile_,240);
+            if(ImGui::Button("Export saved profile package"))packageExport_=true;
+            text("Package JSON to import",importPath_,1000);text("New isolated quarantine directory",quarantine_,240);
+            if(ImGui::Button("Validate and import into quarantine"))packageImport_=true;
+            ImGui::TextWrapped("Imported quality remains an external claim. The active catalog is preserved. Inspect the isolated root, then explicitly reopen the application with --profiles and select the matching game.");
+            ImGui::Separator();
+            if(ImGui::Button("Read revision head before editing"))revisionHead_=true;
+            ImGui::SameLine();if(ImGui::Button("Save validated immutable revision"))revisionSave_=true;
+            text("Revision ID to restore",revisionId_,96);
+            if(ImGui::Button("Restore snapshot as a new revision"))revisionRestore_=true;
+            ImGui::SameLine();if(ImGui::Button("Export this revision snapshot"))revisionExport_=true;
+            text("Other revision to compare",otherRevision_,96);
+            if(ImGui::Button("Compare revision mappings and metadata"))revisionCompare_=true;
+            for(const auto& change:revisionChanges_)ImGui::BulletText("%s",change.c_str());
+            ImGui::TextWrapped("Revision saves check the exact stored head for conflicts. Old revisions and the current presentation remain available. Restoring creates a new snapshot without silently activating or replacing mappings.");
+            ImGui::TextWrapped("Private revisions require an author and valid data, without redistribution declarations. Community export requires separate rights review. Use the exchange CLI checkout action to restore a private snapshot into a new isolated profile root.");
+            ImGui::EndTabItem();
+        }
         if (ImGui::BeginTabItem("Memory discovery", nullptr, requestedTab_ == 0 ? ImGuiTabItemFlags_SetSelected : 0)) {
             const auto descriptors = core.memoryRegions();
             if (const auto *list = std::get_if<std::span<const MemoryRegion>>(&descriptors)) {
@@ -600,7 +752,7 @@ void GameAnalysisUi::draw(const ICartridgeBackend &core) {
             }
             ImGui::Text("%zu observation snapshots / %zu bytes / %llu evictions", experiment.observations().size(),
                         experiment.bytes(), static_cast<unsigned long long>(experiment.evictions()));
-            ImGui::BeginChild("Candidates", {0, 150}, true);
+            ImGui::BeginChild("Candidates", {0, 150*uiScale}, true);
             ImGuiListClipper clipper;
             clipper.Begin(int(candidates.size()));
             while (clipper.Step())
@@ -683,22 +835,31 @@ void GameAnalysisUi::draw(const ICartridgeBackend &core) {
                     o.review = v ? Review::userVerified : Review::candidate;
                 text("Field role", selectedField_, 64);
                 ImGui::TextWrapped("Roles: id, x/y/z, yaw/pitch/roll, sx/sy/sz, vx/vy/vz, health, maxHealth, active, "
-                                   "action, grounded, sprite, collectibles");
+                                   "action, grounded, sprite, collectibles, type, count. Count is a non-indexed scalar bounded by Array count. Type requires an explicit conversion to the object-type enum.");
                 cameraMapping_ = false;
                 if (ImGui::Button("Load selected object field")) {
                     if (o.fields.contains(selectedField_))
                         fieldDraft_ = o.fields.at(selectedField_);
                 }
                 mappingEditor(fieldDraft_);
+                const auto existing=o.fields.find(selectedField_);
+                const bool protectedMapping=existing!=o.fields.end()&&(existing->second.review==Review::userVerified||existing->second.review==Review::automaticallyValidated);
+                if(protectedMapping)ImGui::Checkbox("Explicitly reconsider this verified mapping",&reconsiderVerified_);
+                ImGui::BeginDisabled(protectedMapping&&!reconsiderVerified_);
                 if (ImGui::Button("Apply mapping to object")) {
                     checkpoint();
                     o.fields[selectedField_] = fieldDraft_;
+                    reconsiderVerified_=false;
                 }
+                ImGui::EndDisabled();
                 ImGui::SameLine();
+                ImGui::BeginDisabled(protectedMapping&&!reconsiderVerified_);
                 if (ImGui::Button("Remove field")) {
                     checkpoint();
                     o.fields.erase(selectedField_);
+                    reconsiderVerified_=false;
                 }
+                ImGui::EndDisabled();
                 if (ImGui::TreeNode("Visibility / activity conditions")) {
                     conditions(o.conditions, o);
                     ImGui::TreePop();
@@ -713,10 +874,15 @@ void GameAnalysisUi::draw(const ICartridgeBackend &core) {
                         status = e.what();
                     }
                 }
+                const bool protectedObject=o.review==Review::userVerified||o.review==Review::automaticallyValidated;
+                if(protectedObject)ImGui::Checkbox("Explicitly reconsider deleting this verified object",&reconsiderVerified_);
+                ImGui::BeginDisabled(protectedObject&&!reconsiderVerified_);
                 if (ImGui::Button("Delete object")) {
                     checkpoint();
                     draft.objects.erase(draft.objects.begin() + object_);
+                    reconsiderVerified_=false;
                 }
+                ImGui::EndDisabled();
             }
             ImGui::EndTabItem();
         }
@@ -733,14 +899,38 @@ void GameAnalysisUi::draw(const ICartridgeBackend &core) {
             if (candidate_ < candidates.size() && ImGui::Button("Use selected memory candidate"))
                 fieldDraft_ = mapping(candidates[candidate_]);
             mappingEditor(fieldDraft_);
+            const auto existingCamera=draft.camera.fields.find(cameraField_);
+            const bool protectedCamera=existingCamera!=draft.camera.fields.end()&&
+                (existingCamera->second.review==Review::userVerified||existingCamera->second.review==Review::automaticallyValidated);
+            if(protectedCamera)ImGui::Checkbox("Explicitly reconsider this verified camera mapping",&reconsiderVerified_);
+            ImGui::BeginDisabled(protectedCamera&&!reconsiderVerified_);
             if (ImGui::Button("Apply camera mapping")) {
                 checkpoint();
                 draft.camera.fields[cameraField_] = fieldDraft_;
+                reconsiderVerified_=false;
             }
             if (ImGui::Button("Remove camera mapping")) {
                 checkpoint();
                 draft.camera.fields.erase(cameraField_);
+                reconsiderVerified_=false;
             }
+            ImGui::EndDisabled();
+            ImGui::Separator();
+            ImGui::TextUnformatted("Scene and presentation event selectors");
+            text("Global role (scene / event / eventObject)",globalRole_,64);
+            ImGui::TextWrapped("Scene is a numeric namespace under this profile's scene ID. Event 0 means none; 1..10 select the documented event enum + 1 on value changes. Event object must match a current mapped object. These selectors only drive presentation.");
+            if(ImGui::Button("Load global selector")&&draft.globals.contains(globalRole_))fieldDraft_=draft.globals.at(globalRole_);
+            const auto existingGlobal=draft.globals.find(globalRole_);
+            const bool protectedGlobal=existingGlobal!=draft.globals.end()&&(existingGlobal->second.review==Review::userVerified||existingGlobal->second.review==Review::automaticallyValidated);
+            if(protectedGlobal)ImGui::Checkbox("Explicitly reconsider this verified global selector",&reconsiderVerified_);
+            ImGui::BeginDisabled(protectedGlobal&&!reconsiderVerified_);
+            if(ImGui::Button("Apply non-indexed global selector")) {
+                if(globalRole_=="scene"||globalRole_=="event"||globalRole_=="eventObject") {
+                    checkpoint();auto m=fieldDraft_;m.indexed=false;draft.globals[globalRole_]=m;reconsiderVerified_=false;
+                }else status="Global role must be scene, event or eventObject";
+            }
+            if(ImGui::Button("Remove global selector")){checkpoint();draft.globals.erase(globalRole_);reconsiderVerified_=false;}
+            ImGui::EndDisabled();
             ImGui::EndTabItem();
         }
         if (ImGui::BeginTabItem("Animation", nullptr, requestedTab_ == 3 ? ImGuiTabItemFlags_SetSelected : 0)) {
@@ -854,7 +1044,7 @@ void GameAnalysisUi::draw(const ICartridgeBackend &core) {
                 }
             ImGui::TextUnformatted(
                 "Blue: raw sprite origins. Gold: mapped/projected object positions minus authored anchor.");
-            ImGui::BeginChild("Graphics references", {0, 200}, true);
+            ImGui::BeginChild("Graphics references", {0, 200*uiScale}, true);
             for (const auto &g : graphics_) {
                 bool selected = std::ranges::find(groupIds_, g.identity) != groupIds_.end();
                 if (ImGui::Checkbox(g.identity.c_str(), &selected)) {
@@ -906,6 +1096,7 @@ void GameAnalysisUi::draw(const ICartridgeBackend &core) {
                     text("Atlas actor", a.actor, 64);
                     ImGui::DragFloat("Asset scale", &a.scale, .01F, .01F, 1000);
                     ImGui::DragFloat3("Asset offset", &a.offset.x, .05F, -1000, 1000);
+                    ImGui::DragFloat3("Asset rotation (radians)",&a.rotation.x,.01F,-6.283185F,6.283185F);
                     ImGui::TreePop();
                 }
                 ImGui::PopID();
@@ -1031,7 +1222,7 @@ void GameAnalysisUi::draw(const ICartridgeBackend &core) {
                 replay_ = true;
             ImGui::EndTabItem();
         }
-        requestedTab_.reset();
+        requestedTab_=navigation;
         ImGui::EndTabBar();
     }
     ImGui::End();

@@ -27,6 +27,10 @@ const void *mrrGbMemory(MrrGb *core, MrrGbRegion region, size_t *size, uint16_t 
 size_t mrrGbBatterySize(MrrGb *core);
 bool mrrGbExportBattery(MrrGb *core, uint8_t *buffer, size_t size);
 void mrrGbImportBattery(MrrGb *core, const uint8_t *buffer, size_t size);
+/* Public upstream serialization only. Never call during GB_run_frame/callbacks. */
+size_t mrrGbStateSize(MrrGb *core);
+bool mrrGbSaveState(MrrGb *core, uint8_t *buffer, size_t size);
+bool mrrGbLoadState(MrrGb *core, const uint8_t *buffer, size_t size);
 
 #ifdef __cplusplus
 }

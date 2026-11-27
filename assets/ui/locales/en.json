@@ -1,0 +1,480 @@
+{
+  "format": "mrr-ui-catalog",
+  "version": 1,
+  "locale": "en",
+  "review": "authoritative",
+  "strings": [
+    {
+      "key": "app.title",
+      "value": "ModernRetro3dRenderer"
+    },
+    {
+      "key": "menu.home",
+      "value": "Home"
+    },
+    {
+      "key": "menu.settings",
+      "value": "Settings"
+    },
+    {
+      "key": "menu.library",
+      "value": "Game library"
+    },
+    {
+      "key": "menu.projects",
+      "value": "Projects and packages"
+    },
+    {
+      "key": "menu.capture",
+      "value": "Captured Scene Viewer"
+    },
+    {
+      "key": "menu.graphics",
+      "value": "Graphics"
+    },
+    {
+      "key": "menu.controllers",
+      "value": "Controllers"
+    },
+    {
+      "key": "menu.audio",
+      "value": "Audio"
+    },
+    {
+      "key": "menu.display",
+      "value": "Display and CRT"
+    },
+    {
+      "key": "menu.profiles",
+      "value": "Graphics profiles"
+    },
+    {
+      "key": "menu.analysis",
+      "value": "Game analysis"
+    },
+    {
+      "key": "menu.reconstruction",
+      "value": "Reconstruction"
+    },
+    {
+      "key": "menu.cinematics",
+      "value": "Cinematics"
+    },
+    {
+      "key": "menu.environment",
+      "value": "Environment"
+    },
+    {
+      "key": "menu.art",
+      "value": "Art direction"
+    },
+    {
+      "key": "menu.coverage",
+      "value": "Remaster coverage"
+    },
+    {
+      "key": "menu.comparison",
+      "value": "Original and remastered"
+    },
+    {
+      "key": "menu.photo",
+      "value": "Photo Mode"
+    },
+    {
+      "key": "menu.recording",
+      "value": "Local recording"
+    },
+    {
+      "key": "menu.compatibility",
+      "value": "Compatibility"
+    },
+    {
+      "key": "menu.help",
+      "value": "Help"
+    },
+    {
+      "key": "menu.diagnostics",
+      "value": "Local diagnostics"
+    },
+    {
+      "key": "action.back",
+      "value": "Back"
+    },
+    {
+      "key": "action.next",
+      "value": "Next"
+    },
+    {
+      "key": "action.skip",
+      "value": "Skip optional step"
+    },
+    {
+      "key": "action.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "action.apply",
+      "value": "Apply settings"
+    },
+    {
+      "key": "action.reload",
+      "value": "Reload saved settings"
+    },
+    {
+      "key": "action.close",
+      "value": "Close"
+    },
+    {
+      "key": "action.finish",
+      "value": "Finish setup"
+    },
+    {
+      "key": "action.reopen",
+      "value": "Reopen setup"
+    },
+    {
+      "key": "action.return",
+      "value": "Return to gameplay"
+    },
+    {
+      "key": "action.launch",
+      "value": "Launch reviewed configuration"
+    },
+    {
+      "key": "action.review",
+      "value": "Review launch configuration"
+    },
+    {
+      "key": "action.export",
+      "value": "Export reviewed report locally"
+    },
+    {
+      "key": "action.dismiss",
+      "value": "Dismiss notice"
+    },
+    {
+      "key": "action.exit",
+      "value": "Exit application"
+    },
+    {
+      "key": "settings.title",
+      "value": "Application settings"
+    },
+    {
+      "key": "settings.scale",
+      "value": "UI scale"
+    },
+    {
+      "key": "settings.theme",
+      "value": "Theme"
+    },
+    {
+      "key": "settings.theme.default",
+      "value": "Default"
+    },
+    {
+      "key": "settings.theme.dark",
+      "value": "High-contrast dark"
+    },
+    {
+      "key": "settings.theme.light",
+      "value": "High-contrast light"
+    },
+    {
+      "key": "settings.targets",
+      "value": "Larger controls"
+    },
+    {
+      "key": "settings.motion",
+      "value": "Reduce decorative motion"
+    },
+    {
+      "key": "settings.motion.scope",
+      "value": "Reduces application text-cursor blinking. Original gameplay and intentionally animated content remain unchanged."
+    },
+    {
+      "key": "settings.language",
+      "value": "Application language"
+    },
+    {
+      "key": "language.en",
+      "value": "English"
+    },
+    {
+      "key": "language.es",
+      "value": "Spanish (provisional draft)"
+    },
+    {
+      "key": "language.review",
+      "value": "Spanish is a provisional draft without human linguistic review. Some workspaces remain in English."
+    },
+    {
+      "key": "settings.saved",
+      "value": "Settings saved."
+    },
+    {
+      "key": "settings.changed",
+      "value": "Settings changed in another window. Your previous valid file is preserved. Reload, then apply your changes again."
+    },
+    {
+      "key": "settings.invalid",
+      "value": "Settings could not be loaded. Safe defaults are active; the existing file is preserved."
+    },
+    {
+      "key": "settings.failed",
+      "value": "Settings save could not be confirmed. Reload to inspect the current valid settings before retrying."
+    },
+    {
+      "key": "setup.title",
+      "value": "First-run setup"
+    },
+    {
+      "key": "setup.welcome",
+      "value": "Welcome. You can use original demo fixtures without accounts, internet access, BIOS or commercial games."
+    },
+    {
+      "key": "setup.graphics",
+      "value": "Graphics device and renderer capabilities"
+    },
+    {
+      "key": "setup.display",
+      "value": "Choose display and readability settings"
+    },
+    {
+      "key": "setup.audio",
+      "value": "Review audio output"
+    },
+    {
+      "key": "setup.input",
+      "value": "Review controllers and input ownership"
+    },
+    {
+      "key": "setup.library",
+      "value": "Choose an optional local game library"
+    },
+    {
+      "key": "setup.projects",
+      "value": "Choose an optional project directory"
+    },
+    {
+      "key": "setup.privacy",
+      "value": "Privacy and local diagnostics"
+    },
+    {
+      "key": "setup.presentation",
+      "value": "Choose a presentation preference"
+    },
+    {
+      "key": "setup.summary",
+      "value": "Review and save"
+    },
+    {
+      "key": "setup.cancelled",
+      "value": "Setup cancelled. Existing settings have not been replaced."
+    },
+    {
+      "key": "path.library",
+      "value": "Game library directory"
+    },
+    {
+      "key": "path.projects",
+      "value": "Remaster project directory"
+    },
+    {
+      "key": "privacy.local",
+      "value": "Keep bounded application diagnostics locally"
+    },
+    {
+      "key": "privacy.offline",
+      "value": "Local-only application. No accounts, network services, automatic uploads, update checks or remote downloads."
+    },
+    {
+      "key": "diagnostics.title",
+      "value": "Review diagnostic report"
+    },
+    {
+      "key": "diagnostics.excluded",
+      "value": "Game media, firmware, RAM, saves, cards, captures, recordings, personal paths and arbitrary logs are excluded."
+    },
+    {
+      "key": "diagnostics.consent",
+      "value": "I reviewed these categories and consent to writing this report locally."
+    },
+    {
+      "key": "diagnostics.destination",
+      "value": "New local report destination"
+    },
+    {
+      "key": "diagnostics.exported",
+      "value": "Report written locally. You decide whether and where to share it."
+    },
+    {
+      "key": "diagnostics.failed",
+      "value": "Export did not complete. Existing reports and user data have not been replaced."
+    },
+    {
+      "key": "diagnostics.abnormal",
+      "value": "A previous application session did not record a clean exit. This does not identify the cause. Project recovery remains separate."
+    },
+    {
+      "key": "help.navigation",
+      "value": "Tab and Shift+Tab move focus; Enter activates buttons. Tab enters slider text editing; Escape then Space switches to arrow adjustment. Escape goes back. Ctrl+F1 opens the application menu. Guide can be enabled in Settings; Start stays with the game."
+    },
+    {
+      "key": "help.isolation",
+      "value": "Application navigation owns input while the menu is open. Release held controls before returning to gameplay."
+    },
+    {
+      "key": "help.screenreader",
+      "value": "Native screen-reader semantics are not qualified. Keyboard navigation does not establish full accessibility or WCAG conformance."
+    },
+    {
+      "key": "capabilities.title",
+      "value": "Capabilities and restrictions"
+    },
+    {
+      "key": "capabilities.preflight",
+      "value": "Launch preflight checks configuration, not complete game compatibility."
+    },
+    {
+      "key": "capabilities.n64",
+      "value": "N64 production emulator save states are disabled. Normal cartridge saves are separate. Reconstruction depends on verified observed microcodes."
+    },
+    {
+      "key": "capabilities.ps1",
+      "value": "Retail/disc PS1 emulator save states are disabled. Memory cards are separate. Complete multi-disc visual continuation remains unqualified."
+    },
+    {
+      "key": "capabilities.hdr",
+      "value": "Numerical scRGB tests do not establish physical HDR calibration. HDR10 output is not implemented."
+    },
+    {
+      "key": "capabilities.physical",
+      "value": "Physical controller qualification is separate from virtual-device tests."
+    },
+    {
+      "key": "status.detected",
+      "value": "Detected"
+    },
+    {
+      "key": "status.initialized",
+      "value": "Initialized"
+    },
+    {
+      "key": "status.enabled",
+      "value": "Enabled"
+    },
+    {
+      "key": "status.disabled",
+      "value": "Disabled"
+    },
+    {
+      "key": "status.partial",
+      "value": "Partial"
+    },
+    {
+      "key": "status.unverified",
+      "value": "Unverified"
+    },
+    {
+      "key": "status.unavailable",
+      "value": "Unavailable"
+    },
+    {
+      "key": "status.experimental",
+      "value": "Experimental"
+    },
+    {
+      "key": "items.one",
+      "value": "{count} item"
+    },
+    {
+      "key": "items.other",
+      "value": "{count} items"
+    },
+    {
+      "key": "setup.progress",
+      "value": "Step {current} of {total}"
+    },
+    {
+      "key": "mode.enhanced2d",
+      "value": "Enhanced 2D"
+    },
+    {
+      "key": "mode.hybrid",
+      "value": "2D to 2.5D"
+    },
+    {
+      "key": "mode.reconstruction",
+      "value": "2D to 3D"
+    },
+    {
+      "key": "mode.directional",
+      "value": "3D characters as directional sprites"
+    },
+    {
+      "key": "mode.retro",
+      "value": "3D to retro 2D"
+    },
+    {
+      "key": "mode.enhanced3d",
+      "value": "Enhanced 3D"
+    },
+    {
+      "key": "settings.gamepad_menu",
+      "value": "Use Guide to open the application menu"
+    },
+    {
+      "key": "menu.preflight",
+      "value": "Launch compatibility report"
+    },
+    {
+      "key": "setup.graphics.scope",
+      "value": "The renderer already initialized the selected Vulkan device. Device and HDR qualification are separate from setup; advertised features are not test results."
+    },
+    {
+      "key": "setup.display.scope",
+      "value": "Readability and language can be changed in Settings. SDR is the safe baseline; use existing display controls for qualified HDR."
+    },
+    {
+      "key": "setup.audio.scope",
+      "value": "Use the existing audio workspace after loading a supported fixture or game. Setup does not change native audio timing or require media."
+    },
+    {
+      "key": "setup.paths.scope",
+      "value": "Optional. Stored privately as a starting location. No files are scanned, created, moved or migrated by this step."
+    },
+    {
+      "key": "setup.presentation.scope",
+      "value": "Presentation modes require a compatible profile and source data. Choose one in the existing game workspace; original output remains available."
+    },
+    {
+      "key": "setup.summary.scope",
+      "value": "Finish saves these interface preferences and optional starting locations. Game saves, cards, projects and packages are unchanged."
+    },
+    {
+      "key": "diagnostics.preview",
+      "value": "Prepare a fresh preview"
+    },
+    {
+      "key": "diagnostics.export",
+      "value": "Write reviewed report"
+    },
+    {
+      "key": "diagnostics.dismiss",
+      "value": "Dismiss notice"
+    },
+    {
+      "key": "diagnostics.capacity",
+      "value": "Local session history reached its limit. Existing records are preserved; automatic collection has stopped."
+    },
+    {
+      "key": "diagnostics.unavailable",
+      "value": "Local session diagnostics are unavailable. No crash cause is inferred. User data and existing records are preserved."
+    },
+    {
+      "key": "diagnostics.retention",
+      "value": "Session history is limited to 32 sessions (at most 64 KiB). Nothing is uploaded or automatically deleted. Exports are separate local files under your control. This report is a JSON bundle, not a crash dump."
+    }
+  ]
+}

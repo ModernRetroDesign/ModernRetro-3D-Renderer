@@ -3,6 +3,8 @@
 #include <ModernRetro3dRenderer/ArenaPresentation.hpp>
 #include <ModernRetro3dRenderer/GameStateDecoder.hpp>
 #include <ModernRetro3dRenderer/Renderer.hpp>
+#include <ModernRetro3dRenderer/Character.hpp>
+#include <ModernRetro3dRenderer/ArtDirection.hpp>
 
 namespace mrr {
 namespace reconstruction {struct RulePack;}
@@ -39,6 +41,8 @@ struct Appearance {
     std::string fallbackClip;
     unsigned directions{};
     std::array<unsigned, 2> repeat{1, 1};
+    std::optional<character::Settings> character;
+    std::optional<SpriteSizing> sizing;
 };
 struct ReplacementRule {
     std::string id;
@@ -61,12 +65,16 @@ public:
 };
 
 struct ProfileAsset {
+    std::map<std::filesystem::path,std::uint64_t> dependencies; // Immutable decoded-resource identity, including external buffers.
     std::string kind, builtin;
     std::optional<SpriteAtlas> atlas;
     RgbaImage image;
     MeshData mesh;
     std::optional<Material> meshMaterial;
     bool linear{};
+    std::shared_ptr<const character::SkeletalModel> skeleton;
+    std::string processingIdentity;
+    unsigned textureScale=1;
 };
 struct MaterialProfile {
     Material value{{1, 1, 1}};
@@ -105,6 +113,7 @@ struct PreparedProfile final : IAssetReplacementRegistry {
     float coordinateScale = 1;
     float lighting = 1;
     GraphicsSettings graphics;
+    DisplaySettings display;
     std::vector<Light> lights;
     std::string environment;
     Fallback fallback = Fallback::original;
@@ -120,6 +129,8 @@ struct PreparedProfile final : IAssetReplacementRegistry {
     std::map<std::string, MaterialProfile, std::less<>> materials;
     std::vector<ReplacementRule> rules;
     std::optional<Appearance> defaults;
+    std::shared_ptr<const UIProfile> ui;
+    std::shared_ptr<const art::Profile> artDirection;
 
     bool appliesTo(std::string_view backendId, std::string_view contentId, std::string_view romSha256 = {}) const;
     SourceKeys identify(const FrameState& frame, const ObjectState& object) const;
@@ -149,11 +160,13 @@ struct InstanceAppearanceEdit {
     float scale = 1;
     std::string material, classification;
     std::optional<bool> nativeFeet;
+    std::optional<SpriteSizing> sizing;
 };
 class ProfileManager {
 public:
     explicit ProfileManager(std::filesystem::path root);
     ~ProfileManager();
+    void swap(ProfileManager&) noexcept;
     ProfileManager(const ProfileManager&) = delete;
     ProfileManager& operator=(const ProfileManager&) = delete;
     const std::filesystem::path& root() const noexcept;
@@ -164,7 +177,8 @@ public:
     void validate(const std::filesystem::path& file, std::ostream& report);
     bool changed(const PreparedProfile& profile) const;
     std::filesystem::path saveCopy(const PreparedProfile& profile, std::string_view id,
-                                   std::optional<Vec3> background = {}, std::optional<InstanceAppearanceEdit> edit = {});
+                                   std::optional<Vec3> background = {}, std::optional<InstanceAppearanceEdit> edit = {},
+                                   std::optional<UIProfile> ui = {});
 private:
     struct State;
     std::unique_ptr<State> state_;

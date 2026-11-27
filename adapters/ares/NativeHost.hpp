@@ -5,20 +5,45 @@
 #include <array>
 #include <functional>
 #include <span>
+#include <thread>
 
 struct MrrRaster {
     unsigned left{}, top{}, width{}, height{}, strideX = 1, strideY = 1;
 };
 
 struct MrrAres final : ares::Platform {
+    const std::thread::id owner = std::this_thread::get_id();
+    unsigned system{};
+    bool running{};
+    bool n64GpuAcceleration=true;
+    std::vector<uint8_t> nativeState;
     ares::Node::System root;
     ares::VFS::Pak systemPak, cartridgePak;
+    std::array<ares::VFS::Pak,2> cardPaks;
+    MrrAresSessionOptions options{1,1,0};
+    struct Pad {unsigned buttons{};int x{},y{};};
+    std::array<Pad,4> pads{};
+    std::array<ares::Node::Port,4> controllerPorts;
+    std::array<const char*,4> controllerPeripherals{};
+    std::function<unsigned()> ps1CardBusy;
+    std::function<unsigned()> ps1CardMask;
+    std::function<bool(unsigned,bool,std::span<const uint8_t>)> ps1CardMount;
+    std::function<bool()> ps1Eject;
+    std::function<bool(const char*)> ps1Insert;
     std::vector<uint8_t> firmware;
+    struct SaveMedia {std::string name;std::vector<uint8_t> data;};
+    std::vector<SaveMedia> initialSaves;
+    std::vector<std::pair<std::string,size_t>> saveDevices;
+    bool provisionSave(const char* name,size_t size);
     std::string discPath;
     const char* loadFailure = "Native loader rejected the supplied configuration";
     std::function<MrrRaster(unsigned, unsigned)> raster;
     std::function<void(bool)> captureControl;
     bool captureEnabled = true;
+    bool observePresentation{};
+    MrrAresPresentationInfo presentation{};
+    std::vector<uint32_t> upstreamPixels;
+    std::function<void(unsigned*)> presentationDevice;
     std::function<void()> resetCapture;
     std::function<void(uint32_t, uint32_t, uint32_t, bool)> n64Dma;
     std::function<void(const uint32_t*, uint32_t)> n64Rdp;
@@ -29,7 +54,6 @@ struct MrrAres final : ares::Platform {
     std::function<void()> ps1Seal;
     std::function<void()> ps1Blank;
     std::array<std::pair<const char*, unsigned>, 16> controller{};
-    int analogX{}, analogY{};
     double rate{};
 
     ~MrrAres();
@@ -40,11 +64,15 @@ struct MrrAres final : ares::Platform {
     void audio(ares::Node::Audio::Stream) override;
     void event(ares::Event) override;
     bool connect(ares::Node::Port, const char* peripheral = nullptr);
+    bool connectController(ares::Node::Port, unsigned index, const char* peripheral);
     void region(MrrAresRegion, std::function<void(std::span<uint8_t>)>);
     void bytes(MrrAresRegion, ares::Node::Debugger::Memory);
     void begin();
     void reset();
+    void restored();
+    void beginStateAudio();
     int step(unsigned input);
+    unsigned boundaryFlags() const {return (captured_?1U:0U)|(presented_?2U:0U); }
     struct Region {
         MrrAresRegion spec{};
         std::vector<uint8_t> data;
@@ -67,7 +95,6 @@ private:
         unsigned count{};
     };
     std::array<AudioChannel, 8> audioChannels_{};
-    unsigned buttons_{};
     bool presented_{}, captured_{};
 };
 

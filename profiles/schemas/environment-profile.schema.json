@@ -1,0 +1,1031 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "mrr-environment"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "binding": {
+      "$ref": "#/$defs/binding"
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "allowInferred": {
+      "type": "boolean"
+    },
+    "frameDecoder": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "worldEvidence": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "safeState": {
+      "$ref": "#/$defs/id"
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/field"
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "guard": {
+      "$ref": "#/$defs/guard"
+    },
+    "states": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/state"
+      },
+      "maxProperties": 64,
+      "minProperties": 1
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rule"
+      },
+      "minItems": 0,
+      "maxItems": 256
+    },
+    "assets": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/asset"
+      },
+      "maxProperties": 128
+    }
+  },
+  "required": [
+    "type",
+    "version",
+    "id",
+    "name",
+    "binding",
+    "enabled",
+    "safeState",
+    "states",
+    "rules",
+    "assets"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://modernretro3drenderer.org/schemas/environment-profile-v1",
+  "title": "Contextual presentation environment profile",
+  "$comment": "Structural validation only. Runtime also checks references, positive region extents, confidence, source identity, resource budgets and confined assets. No emulation behavior is authorized.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^(?![A-Za-z]:)(?![/\\\\])(?!.*(?:^|[/\\\\])\\.\\.(?:[/\\\\]|$))[^\\u0000]+$"
+    },
+    "vector": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1000000,
+        "maximum": 1000000
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "color": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 8
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "direction": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1,
+        "maximum": 1
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "$ref": "#/$defs/vector"
+        },
+        "max": {
+          "$ref": "#/$defs/vector"
+        },
+        "target": {
+          "enum": [
+            "player",
+            "camera"
+          ]
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ]
+    },
+    "surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "standard",
+            "water",
+            "glass",
+            "foliage",
+            "mirror",
+            "ice"
+          ]
+        },
+        "waveAmplitude": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "waveFrequency": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 20
+        },
+        "waveSpeed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "refraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.1
+        },
+        "reflection": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "wind": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "wetness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "phase": {
+          "type": "number",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "shoreline": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "atmosphere": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sky": {
+          "type": "boolean"
+        },
+        "mode": {
+          "enum": [
+            "procedural",
+            "panorama",
+            "cubemap"
+          ]
+        },
+        "zenith": {
+          "$ref": "#/$defs/color"
+        },
+        "horizon": {
+          "$ref": "#/$defs/color"
+        },
+        "sunDirection": {
+          "$ref": "#/$defs/direction"
+        },
+        "moonDirection": {
+          "$ref": "#/$defs/direction"
+        },
+        "sunIntensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "moonIntensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "stars": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "clouds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "cloudScale": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 20
+        },
+        "haze": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "underwater": {
+          "type": "boolean"
+        },
+        "underwaterColor": {
+          "$ref": "#/$defs/color"
+        },
+        "underwaterDensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "distortion": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.05
+        },
+        "caustics": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "heightFog": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "fogHeight": {
+          "type": "number",
+          "minimum": -10000,
+          "maximum": 10000
+        }
+      },
+      "required": []
+    },
+    "wind": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "$ref": "#/$defs/direction"
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 50
+        },
+        "gust": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "turbulence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      },
+      "required": []
+    },
+    "water": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "region": {
+          "$ref": "#/$defs/region"
+        },
+        "height": {
+          "type": "number",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "amplitude": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "frequency": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 20
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "refraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.1
+        },
+        "reflection": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "shoreline": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "region",
+        "height"
+      ]
+    },
+    "foliage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "region": {
+          "$ref": "#/$defs/region"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 100
+        },
+        "wind": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "visibilityRadius": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "region"
+      ]
+    },
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "minItems": 1,
+          "maxItems": 256
+        },
+        "surface": {
+          "$ref": "#/$defs/surface"
+        },
+        "roughness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "metallic": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "emission": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "scroll": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -10,
+            "maximum": 10
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "tint": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "sources",
+        "surface"
+      ]
+    },
+    "decal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event": {
+          "enum": [
+            "collectible",
+            "health",
+            "melee",
+            "projectile",
+            "damage",
+            "death",
+            "switch",
+            "gate",
+            "checkpoint",
+            "respawn"
+          ]
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "size": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 10
+        },
+        "lifetime": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 60
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "bias": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.1
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "event",
+        "evidence",
+        "verified"
+      ]
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ambience": {
+          "$ref": "#/$defs/id"
+        },
+        "thunder": {
+          "$ref": "#/$defs/id"
+        },
+        "gain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "lowpass": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1
+        },
+        "reverb": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.6
+        },
+        "thunderDelay": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "policy": {
+          "enum": [
+            "original",
+            "overlay"
+          ]
+        }
+      },
+      "required": []
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "space": {
+          "enum": [
+            "world",
+            "enhanced2d"
+          ]
+        },
+        "atmosphere": {
+          "$ref": "#/$defs/atmosphere"
+        },
+        "weather": {
+          "enum": [
+            "clear",
+            "rain",
+            "snow",
+            "storm",
+            "dust"
+          ]
+        },
+        "intensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "wetness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "snowCover": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "wind": {
+          "$ref": "#/$defs/wind"
+        },
+        "emission": {
+          "$ref": "#/$defs/region"
+        },
+        "shelters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/region"
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "waters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/water"
+          },
+          "minItems": 0,
+          "maxItems": 32
+        },
+        "foliage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/foliage"
+          },
+          "minItems": 0,
+          "maxItems": 32
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/material"
+          },
+          "minItems": 0,
+          "maxItems": 128
+        },
+        "decals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/decal"
+          },
+          "minItems": 0,
+          "maxItems": 32
+        },
+        "skyAsset": {
+          "$ref": "#/$defs/id"
+        },
+        "exposure": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 10
+        },
+        "fogDensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "fogStart": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "fogColor": {
+          "$ref": "#/$defs/color"
+        },
+        "lightColor": {
+          "$ref": "#/$defs/color"
+        },
+        "lightIntensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "ambient": {
+          "$ref": "#/$defs/color"
+        },
+        "audio": {
+          "$ref": "#/$defs/audio"
+        },
+        "particleBudget": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "foliageBudget": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "decalBudget": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 256
+        },
+        "lightning": {
+          "type": "boolean"
+        },
+        "reducedFlashes": {
+          "type": "boolean"
+        },
+        "lightningPeriod": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 3600
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16777216
+        },
+        "width": {
+          "enum": [
+            1,
+            2,
+            4
+          ]
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "byteOrder": {
+          "enum": [
+            "little",
+            "big"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "region",
+        "offset",
+        "width",
+        "verified",
+        "evidence"
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "$ref": "#/$defs/id"
+        },
+        "minimum": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "maximum": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "confidence": {
+          "enum": [
+            "verified",
+            "derived",
+            "authored",
+            "inferred"
+          ]
+        }
+      },
+      "required": [
+        "field",
+        "minimum",
+        "maximum"
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "state": {
+          "$ref": "#/$defs/id"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "tier": {
+          "enum": [
+            "verified-game",
+            "user",
+            "pack",
+            "inferred",
+            "safe"
+          ]
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          },
+          "minItems": 0,
+          "maxItems": 32
+        },
+        "region": {
+          "$ref": "#/$defs/region"
+        },
+        "confirmationFrames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "curve": {
+          "enum": [
+            "immediate",
+            "linear",
+            "smooth"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "state",
+        "evidence",
+        "tier"
+      ]
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "faces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path"
+          },
+          "minItems": 6,
+          "maxItems": 6
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "author",
+        "license"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "path"
+          ],
+          "not": {
+            "required": [
+              "faces"
+            ]
+          }
+        },
+        {
+          "required": [
+            "faces"
+          ],
+          "not": {
+            "required": [
+              "path"
+            ]
+          }
+        }
+      ]
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "backend": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "system",
+        "backend",
+        "revision",
+        "sha256"
+      ]
+    },
+    "guard": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "region": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16777216
+        },
+        "bytes": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "minItems": 1,
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "region",
+        "offset",
+        "bytes"
+      ]
+    }
+  }
+}

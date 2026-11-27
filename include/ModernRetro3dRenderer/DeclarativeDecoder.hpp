@@ -1,6 +1,9 @@
 #pragma once
 #include <ModernRetro3dRenderer/AnalysisStorage.hpp>
 #include <ModernRetro3dRenderer/GameStateDecoder.hpp>
+#include <ModernRetro3dRenderer/ProjectionModel.hpp>
+#include <deque>
+#include <set>
 
 namespace mrr::analysis {
 inline constexpr std::string_view declarativeDecoderId = "mrr-declarative";
@@ -12,6 +15,7 @@ struct Mapping {
     bool indexed = true;
     Review review = Review::candidate;
     std::string evidence;
+    unsigned frameDelay{}; // Presentation association only; copied memory observations, never native timing.
 };
 enum class ConditionOp { equal, notEqual, less, lessEqual, greater, greaterEqual };
 struct Condition {
@@ -52,6 +56,10 @@ struct DecoderProgram {
     bool complete{}, existingGeometry{}, volume{};
     std::vector<ObjectRule> objects;
     CameraRule camera;
+    std::optional<ProjectionModelRule> projectionModel;
+    // Optional reviewed scalar selectors. Scene codes namespace scene IDs;
+    // event codes 1..10 map to GameplayEventType + 1 (0 means no event).
+    std::map<std::string,Mapping,std::less<>> globals;
 };
 Mapping constant(double);
 Mapping mapping(const Candidate &);
@@ -83,6 +91,8 @@ class DeclarativeDecoder final : public IGameStateDecoder {
     const DecoderProgram &program() const {
         return program_;
     }
+    std::span<const std::uint64_t> memorySourceFrames() const { return memorySourceFrames_; }
+    bool observedIdentity(ObjectId id) const { return observedIdentities_.contains(id); }
 
   private:
     const ICartridgeBackend &backend_;
@@ -99,18 +109,26 @@ class DeclarativeDecoder final : public IGameStateDecoder {
     mutable std::map<ObjectId, AnimationClock> animationClocks_;
     mutable std::optional<std::uint64_t> frame_;
     mutable std::optional<FrameState> cached_;
+    unsigned maximumFrameDelay_{};
+    mutable std::deque<Snapshot> memoryHistory_;
+    mutable std::size_t memoryHistoryBytes_{};
+    mutable std::vector<std::uint64_t> memorySourceFrames_;
+    mutable std::set<ObjectId> observedIdentities_;
+    mutable std::optional<std::uint64_t> lastEventCode_;
+    mutable std::string lastScene_;
 };
 struct AuthoringBundle {
     std::string gameJson, visualJson, gameId;
 };
 AuthoringBundle authorProfile(const DecoderProgram &, const Context &, std::string id, std::string name,
                               std::string replacement = "sprite", unsigned nativeWidth = 320,
-                              unsigned nativeHeight = 240);
+                              unsigned nativeHeight = 240,std::string_view draftRegionDescriptor={});
 struct AssetAssignment {
     ObjectId object = 1;
     std::string kind = "sprite", file, actor = "arenaPlayer";
     float scale = 1;
     Vec3 offset;
+    Vec3 rotation; // Presentation radians; never native object transforms.
 };
 AuthoringBundle assignAssets(AuthoringBundle, std::span<const AssetAssignment>);
 // Validates a bounded staging copy with the existing ProfileManager, then

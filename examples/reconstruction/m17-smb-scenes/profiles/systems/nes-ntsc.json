@@ -1,0 +1,118 @@
+{
+  "type": "system",
+  "version": 1,
+  "id": "nes-ntsc",
+  "name": "NES NTSC - experimental selected-player display reference",
+  "backend": "ares",
+  "coordinates": {
+    "up": "y",
+    "handedness": "right",
+    "units": 1
+  },
+  "nativeResolution": [
+    256,
+    240
+  ],
+  "nativeHz": 60.0984776,
+  "capabilities": [
+    {
+      "key": "scene",
+      "status": "inferred",
+      "evidence": "Experimental reference fields only. No verified sprite ownership, animation, world, or native camera."
+    },
+    {
+      "key": "objectType",
+      "status": "inferred",
+      "evidence": "Experimental reference fields only. No verified sprite ownership, animation, world, or native camera."
+    },
+    {
+      "key": "actorKind",
+      "status": "inferred",
+      "evidence": "Experimental reference fields only. No verified sprite ownership, animation, world, or native camera."
+    },
+    {
+      "key": "instance",
+      "status": "inferred",
+      "evidence": "Experimental reference fields only. No verified sprite ownership, animation, world, or native camera."
+    },
+    {
+      "key": "sprite",
+      "status": "unsupported",
+      "evidence": "Experimental reference fields only. No verified sprite ownership, animation, world, or native camera."
+    },
+    {
+      "key": "texture",
+      "status": "unsupported",
+      "evidence": "Experimental reference fields only. No verified sprite ownership, animation, world, or native camera."
+    },
+    {
+      "key": "tile",
+      "status": "unsupported",
+      "evidence": "Experimental reference fields only. No verified sprite ownership, animation, world, or native camera."
+    },
+    {
+      "key": "group",
+      "status": "unsupported",
+      "evidence": "Experimental reference fields only. No verified sprite ownership, animation, world, or native camera."
+    },
+    {
+      "key": "layer",
+      "status": "unsupported",
+      "evidence": "Experimental reference fields only. No verified sprite ownership, animation, world, or native camera."
+    },
+    {
+      "key": "animation",
+      "status": "unsupported",
+      "evidence": "Experimental reference fields only. No verified sprite ownership, animation, world, or native camera."
+    },
+    {
+      "key": "geometry",
+      "status": "unsupported",
+      "evidence": "Experimental reference fields only. No verified sprite ownership, animation, world, or native camera."
+    }
+  ],
+  "memoryRegions": [
+    {
+      "id": "cpu-ram",
+      "start": 0,
+      "size": 2048,
+      "access": "read"
+    },
+    {
+      "id": "ciram",
+      "start": 8192,
+      "size": 2048,
+      "access": "read"
+    },
+    {
+      "id": "chr-rom",
+      "start": 0,
+      "size": 8192,
+      "access": "read"
+    },
+    {
+      "id": "palette",
+      "start": 16128,
+      "size": 32,
+      "access": "read"
+    },
+    {
+      "id": "oam",
+      "start": 0,
+      "size": 256,
+      "access": "read"
+    },
+    {
+      "id": "ppu-state",
+      "start": 0,
+      "size": 8,
+      "access": "read"
+    },
+    {
+      "id": "cartridge-wiring",
+      "start": 0,
+      "size": 1,
+      "access": "read"
+    }
+  ]
+}

@@ -1,9 +1,12 @@
 #include "NativeHost.hpp"
 #include <gba/gba.hpp>
+#include "CartridgeProgress.hpp"
 
 namespace gba = ares::GameBoyAdvance;
 
 bool openGba(MrrAres& host, unsigned, std::span<const uint8_t> image) {
+    const auto storage=gbaProgress(image);
+    if(!storage){host.loadFailure="INTEGRATION_LIMITATION: unsupported GBA storage metadata";return false;}
     // Original ARM reset stub: load the cartridge address and branch in ARM state.
     // The bare-metal cartridge initializes its own stack and uses no BIOS services.
     constexpr std::array<uint8_t, 16384> boot{0x00,0x00,0x9f,0xe5, 0x10,0xff,0x2f,0xe1, 0x00,0x00,0x00,0x08};
@@ -13,15 +16,13 @@ bool openGba(MrrAres& host, unsigned, std::span<const uint8_t> image) {
     } else host.systemPak->append("bios.rom", {boot.data(), boot.size()});
     auto& pak = host.cartridgePak;
     pak->setAttribute("title", "Game Boy Advance cartridge");
-    pak->setAttribute("mirror", false);
+    pak->setAttribute("mirror", storage->mirror);
     pak->append("program.rom", {image.data(), image.size()});
-    const std::string_view text(reinterpret_cast<const char*>(image.data()),image.size());
-    // Volatile blank save devices, chosen from the cartridge's SDK signature.
-    // Never load/write the user's persistent saves or the original ROM.
-    if(text.find("FLASH1M_V")!=text.npos)pak->append("save.flash",128*1024);
-    else if(text.find("FLASH_V")!=text.npos||text.find("FLASH512_V")!=text.npos)pak->append("save.flash",64*1024);
-    else if(text.find("EEPROM_V")!=text.npos)pak->append("save.eeprom",0);
-    else if(text.find("SRAM_V")!=text.npos||text.find("SRAM_F_V")!=text.npos)pak->append("save.ram",32*1024);
+    if(storage->dynamicEeprom)pak->append("save.eeprom",0); // Keep upstream size detection; persistence not guessed.
+    else if(storage->size){
+        if(!host.provisionSave(storage->name.c_str(),storage->size))return false;
+        if(storage->name=="save.flash")pak->write("save.flash")->setAttribute("manufacturer",storage->manufacturer.c_str());
+    }
     if (!gba::load(host.root, "[Nintendo] Game Boy Advance") || !host.connect(gba::cartridgeSlot.port)) { return false; }
     gba::ppu.setAccurate(true);
     host.controller = {{{"Right", MRR_RIGHT}, {"Left", MRR_LEFT}, {"Up", MRR_UP}, {"Down", MRR_DOWN},

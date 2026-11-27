@@ -5,6 +5,7 @@
 #include <utility>
 
 namespace mrr {
+class IGraphics3DExtractor;
 class ConsoleDebugUi {
 public:
     bool memory{}, graphics{}, alignment{};
@@ -25,5 +26,7 @@ private:
     std::size_t visibleBytes_{};
     std::vector<Watch> watches_;
     bool live_ = true, compare_{};
+    std::shared_ptr<IGraphics3DExtractor> geometryInspector_;
+    std::string geometrySystem_;
 };
 } // namespace mrr

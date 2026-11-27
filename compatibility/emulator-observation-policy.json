@@ -25,49 +25,142 @@
     {
       "path": "adapters/ares/AresAdapter.cpp",
       "classification": "B",
-      "sha256Lf": "beb3ebf6e28e69a1978a19a6b58b75fc20157cd2b51a341a277d328eb9d0ed34",
-      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
-      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "sha256Lf": "9ddc5615a1b75c93750545b063c420e8c508e1d89f6da338118ab7236ce743b9",
+      "reason": "Retail N64 class B integration: pinned MIA cartridge analysis, local regional PIF and upstream VFS save devices/options; original demo boot retained. No CPU/RSP/RDP/CIC implementation, state forcing or new source hook. See docs/N64RetailLoading.md. SNES class B media integration: unmodified pinned MIA analysis/board database, local SPC IPL and normal VFS SRAM provisioning. Exact lab boot preserved. No core patch, hardware bus override, forced state, seed or new source hook. See docs/SnesRetailLoading.md. Save-file class B extension: boot-time VFS loading and upstream node save export, followed by private host IO. No new source hook, live memory injection, seed, timing or hardware-emulation change. See docs/SaveFilePersistence.md. Milestone 23.5 class B: explicitly authorized native serialization integration, owner-boundary guards, opaque payload transport and frontend publication/quarantine bookkeeping. No new upstream patch or serializer/hardware change. See docs/SaveStateCapabilityAudit.md. Milestone 23.6 class B review: read-only host snapshot/video boundary flags, preservation of actual publication cache, explicit existing N64 renderer option at ordinary load, configuration binding and evidence-scoped capability reporting. Bridge ABI 2 at the identical pin; no upstream source, serializer, hardware behavior or observation-overlay changes. See docs/Milestone23-6Investigation.md. Recovery review preserves the existing internal genuine-backup load path while UI/execution remain quarantined; a cross-model genuine native rejection/recovery regression uses unedited owned-state payloads. M26 increment 1: common private host storage/metadata/explicit backup recovery and normal SameBoy battery-file lifecycle; no core/overlay/dependency change. See docs/Milestone26ScopeReview.md. M26 increment 3: production backend/session card-file lifecycle and explicit native port routing, exact owned progress fixtures without state exceptions, per-device private transactions and explicit offline damaged-file recovery/host-only diagnostic boundaries. No emulator, overlay or dependency change. See docs/Milestone26ScopeReview.md. M26 increment 5: explicit owner-thread normal hot peripherals, private named card profiles and same-store backup operations; shared structural card input validation. No emulator/protocol/serializer/overlay/dependency revision change. See docs/Milestone26ScopeReview.md. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md. M26 increment 10: normal fixed cartridge save VFS resources and verbatim pinned MD/GBA storage metadata only; MD ROM patch routines excluded, native dynamic EEPROM/RTC limits explicit. Integration SDK marker 3, emulator v148/state API/pins/hardware/24 overlays unchanged. See docs/Milestone26ScopeReview.md. M26 increment 12: exact backend version/commit presentation target and existing installed registry preflight, explicit private project-root diagnostics, durable named-card selection callback, precise loader limits. No native execution, source instrumentation or dependency change. See docs/Milestone26ScopeReview.md. M26 increment 12: exact backend version/commit presentation target and existing installed registry preflight, explicit private project-root diagnostics, durable named-card selection callback, precise loader limits and pre-execution per-family progress qualification/variant warnings. No native execution, source instrumentation or dependency change. See docs/Milestone26ScopeReview.md. M26.5 increment 1: optional default-off host publication copies/counters/timestamps and read-only PS1 display fields; no upstream/hardware/timing/serializer/overlay change. See docs/Milestone26-5ScopeReview.md.",
+      "publicInterface": "Upstream system/cartridge VFS, board attribute, controller and debugger read APIs; hardware mapping/execution stays inside the pinned core.",
       "validation": [
-        "ares_headless",
         "n64_native",
-        "ps1_native"
+        "compatibility_ares_2d",
+        "ps1_native",
+        "retail N64 on/off and normal-boot qualification",
+        "ares_headless",
+        "controlled LoROM/HiROM SRAM mapping tests",
+        "Super Metroid original input replay and capture on/off",
+        "affected native and Vulkan regression suites",
+        "private_save_storage",
+        "three local retail save/reload probes in both capture modes",
+        "savestate_sameboy",
+        "per-model savestate_ares tests",
+        "savestate_n64_limitation",
+        "savestate_storage",
+        "five Vulkan state restoration scenarios",
+        "local retail native save/load plus PS1 graphics observation on/off",
+        "savestate_n64_software_investigation",
+        "M23.6 native private same/fresh-process comparison matrix",
+        "M23.6 affected native and Vulkan regressions",
+        "savestate_ares_native_recovery",
+        "gameboy_progress_process",
+        "sameboy_headless",
+        "ps1_adapter_progress_process",
+        "ps1_adapter_progress_port2_process",
+        "progress_storage_crash",
+        "launch_preflight",
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation (partial visual qualification)",
+        "application-progress-01 (12 application processes)",
+        "game_progress_workflow",
+        "cartridge_progress_metadata",
+        "cartridge_progress_process",
+        "application_launch_process",
+        "application_progress_process",
+        "remaster_project"
       ]
     },
     {
       "path": "adapters/ares/AresAdapter.hpp",
       "classification": "B",
-      "sha256Lf": "25ec878db84403826ed61e99d0a58de5cb9ab385506a741483609c2dcf8a685d",
-      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
+      "sha256Lf": "c2046021fc2d91ca76fd7fa0be8cd1bf952b2ea0ade227a4c4777ed619203318",
+      "reason": "Retail N64 class B integration: pinned MIA cartridge analysis, local regional PIF and upstream VFS save devices/options; original demo boot retained. No CPU/RSP/RDP/CIC implementation, state forcing or new source hook. See docs/N64RetailLoading.md. Save-file class B extension: boot-time VFS loading and upstream node save export, followed by private host IO. No new source hook, live memory injection, seed, timing or hardware-emulation change. See docs/SaveFilePersistence.md. Milestone 23.5 class B: explicitly authorized native serialization integration, owner-boundary guards, opaque payload transport and frontend publication/quarantine bookkeeping. No new upstream patch or serializer/hardware change. See docs/SaveStateCapabilityAudit.md. M26 increment 1: common private host storage/metadata/explicit backup recovery and normal SameBoy battery-file lifecycle; no core/overlay/dependency change. See docs/Milestone26ScopeReview.md. M26 increment 3: production backend/session card-file lifecycle and explicit native port routing, exact owned progress fixtures without state exceptions, per-device private transactions and explicit offline damaged-file recovery/host-only diagnostic boundaries. No emulator, overlay or dependency change. See docs/Milestone26ScopeReview.md. M26 increment 5: explicit owner-thread normal hot peripherals, private named card profiles and same-store backup operations; shared structural card input validation. No emulator/protocol/serializer/overlay/dependency revision change. See docs/Milestone26ScopeReview.md. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md. M26.5 increment 1: optional default-off host publication copies/counters/timestamps and read-only PS1 display fields; no upstream/hardware/timing/serializer/overlay change. See docs/Milestone26-5ScopeReview.md.",
       "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
       "validation": [
-        "ares_headless",
         "n64_native",
-        "ps1_native"
+        "compatibility_ares_2d",
+        "ps1_native",
+        "retail N64 on/off and normal-boot qualification",
+        "private_save_storage",
+        "three local retail save/reload probes in both capture modes",
+        "affected native and Vulkan regression suites",
+        "savestate_sameboy",
+        "per-model savestate_ares tests",
+        "savestate_n64_limitation",
+        "savestate_storage",
+        "five Vulkan state restoration scenarios",
+        "local retail native save/load plus PS1 graphics observation on/off",
+        "gameboy_progress_process",
+        "sameboy_headless",
+        "ps1_adapter_progress_process",
+        "ps1_adapter_progress_port2_process",
+        "progress_storage_crash",
+        "ares_headless",
+        "launch_preflight",
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation (partial visual qualification)",
+        "application-progress-01 (12 application processes)",
+        "game_progress_workflow"
       ]
     },
     {
       "path": "adapters/ares/AresBridge.cpp",
       "classification": "B",
-      "sha256Lf": "59935e7186b0140ace3871ac94964a35024779e3b57dc61895d638d2bba29335",
-      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
-      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "sha256Lf": "24859e3422e4eed0f6c08687d923abbb08bb5d36ba6532e3f49201780d2511c9",
+      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair. Save-file class B extension: boot-time VFS loading and upstream node save export, followed by private host IO. No new source hook, live memory injection, seed, timing or hardware-emulation change. See docs/SaveFilePersistence.md. Milestone 23.5 class B: explicitly authorized native serialization integration, owner-boundary guards, opaque payload transport and frontend publication/quarantine bookkeeping. No new upstream patch or serializer/hardware change. See docs/SaveStateCapabilityAudit.md. Milestone 23.6 class B review: read-only host snapshot/video boundary flags, preservation of actual publication cache, explicit existing N64 renderer option at ordinary load, configuration binding and evidence-scoped capability reporting. Bridge ABI 2 at the identical pin; no upstream source, serializer, hardware behavior or observation-overlay changes. See docs/Milestone23-6Investigation.md. M26 increment 2: additive C ABI for normal upstream per-port input, PS1 card VFS peripherals and hot-swappable tray; previous open defaults preserved, no emulator/serializer/overlay/dependency change. See docs/Milestone26ScopeReview.md. M26 increment 5: explicit owner-thread normal hot peripherals, private named card profiles and same-store backup operations; shared structural card input validation. No emulator/protocol/serializer/overlay/dependency revision change. See docs/Milestone26ScopeReview.md. M26 increment 10: normal fixed cartridge save VFS resources and verbatim pinned MD/GBA storage metadata only; MD ROM patch routines excluded, native dynamic EEPROM/RTC limits explicit. Integration SDK marker 3, emulator v148/state API/pins/hardware/24 overlays unchanged. See docs/Milestone26ScopeReview.md. M26.5 increment 1: optional default-off host publication copies/counters/timestamps and read-only PS1 display fields; no upstream/hardware/timing/serializer/overlay change. See docs/Milestone26-5ScopeReview.md.",
+      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks. Existing Node::Port allocation/connect/disconnect/hotSwappable, node input ancestry/values, native MemoryCard normal VFS loaded/save contract, public read-only peripheral active query; no new source hooks.",
       "validation": [
         "ares_headless",
         "n64_native",
-        "ps1_native"
+        "ps1_native",
+        "private_save_storage",
+        "three local retail save/reload probes in both capture modes",
+        "affected native and Vulkan regression suites",
+        "savestate_sameboy",
+        "per-model savestate_ares tests",
+        "savestate_n64_limitation",
+        "savestate_storage",
+        "five Vulkan state restoration scenarios",
+        "local retail native save/load plus PS1 graphics observation on/off",
+        "savestate_n64_software_investigation",
+        "M23.6 native private same/fresh-process comparison matrix",
+        "M23.6 affected native and Vulkan regressions",
+        "ps1_progress_process",
+        "ps1_adapter_progress_process",
+        "ps1_adapter_progress_port2_process",
+        "gameboy_progress_process",
+        "cartridge_progress_metadata",
+        "cartridge_progress_process",
+        "game_progress_workflow"
       ]
     },
     {
       "path": "adapters/ares/AresBridge.h",
       "classification": "B",
-      "sha256Lf": "4b6e981c1d85e26d7ee85caa9057d5d8c541de4323af5eb61d79c29a55aef7f0",
-      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
-      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "sha256Lf": "63de1541d6037d8ab28af12f1363272e30337cc5daccdfc42ebac42b717adc5f",
+      "reason": "M16 classB: bounded host-only PS1 GPU/GTE/DMA observation capacity, same callbacks and execution. New SDK requires separate native/retail on-off qualification; see docs/Milestone16Ps1SourceReview.md. Save-file class B extension: boot-time VFS loading and upstream node save export, followed by private host IO. No new source hook, live memory injection, seed, timing or hardware-emulation change. See docs/SaveFilePersistence.md. Milestone 23.5 class B: explicitly authorized native serialization integration, owner-boundary guards, opaque payload transport and frontend publication/quarantine bookkeeping. No new upstream patch or serializer/hardware change. See docs/SaveStateCapabilityAudit.md. Milestone 23.6 class B review: read-only host snapshot/video boundary flags, preservation of actual publication cache, explicit existing N64 renderer option at ordinary load, configuration binding and evidence-scoped capability reporting. Bridge ABI 2 at the identical pin; no upstream source, serializer, hardware behavior or observation-overlay changes. See docs/Milestone23-6Investigation.md. M26 increment 2: additive C ABI for normal upstream per-port input, PS1 card VFS peripherals and hot-swappable tray; previous open defaults preserved, no emulator/serializer/overlay/dependency change. See docs/Milestone26ScopeReview.md. M26 increment 5: explicit owner-thread normal hot peripherals, private named card profiles and same-store backup operations; shared structural card input validation. No emulator/protocol/serializer/overlay/dependency revision change. See docs/Milestone26ScopeReview.md. M26 increment 10: normal fixed cartridge save VFS resources and verbatim pinned MD/GBA storage metadata only; MD ROM patch routines excluded, native dynamic EEPROM/RTC limits explicit. Integration SDK marker 3, emulator v148/state API/pins/hardware/24 overlays unchanged. See docs/Milestone26ScopeReview.md. M26.5 increment 1: optional default-off host publication copies/counters/timestamps and read-only PS1 display fields; no upstream/hardware/timing/serializer/overlay change. See docs/Milestone26-5ScopeReview.md.",
+      "publicInterface": "Existing callbacks expose source data, but the512-record collector truncates the selected title geometry; only host observation storage increases. No emulator-source hook or hardware-state write is added. Existing Node::Port allocation/connect/disconnect/hotSwappable, node input ancestry/values, native MemoryCard normal VFS loaded/save contract, public read-only peripheral active query; no new source hooks.",
       "validation": [
         "ares_headless",
         "n64_native",
-        "ps1_native"
+        "ps1_native",
+        "private_save_storage",
+        "three local retail save/reload probes in both capture modes",
+        "affected native and Vulkan regression suites",
+        "savestate_sameboy",
+        "per-model savestate_ares tests",
+        "savestate_n64_limitation",
+        "savestate_storage",
+        "five Vulkan state restoration scenarios",
+        "local retail native save/load plus PS1 graphics observation on/off",
+        "savestate_n64_software_investigation",
+        "M23.6 native private same/fresh-process comparison matrix",
+        "M23.6 affected native and Vulkan regressions",
+        "ps1_progress_process",
+        "ps1_adapter_progress_process",
+        "ps1_adapter_progress_port2_process",
+        "gameboy_progress_process",
+        "cartridge_progress_metadata",
+        "cartridge_progress_process",
+        "game_progress_workflow"
       ]
     },
     {
@@ -97,97 +190,152 @@
     {
       "path": "adapters/ares/NativeGba.cpp",
       "classification": "B",
-      "sha256Lf": "46796e96b1df8a4cb8696a0aa016022915f38b6e1a54a0cba7749592acbc14b0",
-      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
+      "sha256Lf": "042cf68b66ab7ad3890b397de0608f8fd86494a9266b02f10345c4a697014235",
+      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair. M26 increment 10: normal fixed cartridge save VFS resources and verbatim pinned MD/GBA storage metadata only; MD ROM patch routines excluded, native dynamic EEPROM/RTC limits explicit. Integration SDK marker 3, emulator v148/state API/pins/hardware/24 overlays unchanged. See docs/Milestone26ScopeReview.md.",
       "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
       "validation": [
         "ares_headless",
         "n64_native",
-        "ps1_native"
+        "ps1_native",
+        "cartridge_progress_metadata",
+        "cartridge_progress_process",
+        "private_save_storage",
+        "game_progress_workflow"
       ]
     },
     {
       "path": "adapters/ares/NativeGenesis.cpp",
       "classification": "B",
-      "sha256Lf": "8b1f977c8d98c9f0e9626fc8dd74e95d3a1f8911177a6ef0114f2bdaf19e5c21",
-      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
-      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "sha256Lf": "046b43d7c07d657514c9c39f04d3ec3cc136c7707a7d278ef2872dd39b60c2a4",
+      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair. M26 increment 2: additive C ABI for normal upstream per-port input, PS1 card VFS peripherals and hot-swappable tray; previous open defaults preserved, no emulator/serializer/overlay/dependency change. See docs/Milestone26ScopeReview.md. M26 increment 10: normal fixed cartridge save VFS resources and verbatim pinned MD/GBA storage metadata only; MD ROM patch routines excluded, native dynamic EEPROM/RTC limits explicit. Integration SDK marker 3, emulator v148/state API/pins/hardware/24 overlays unchanged. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks. Existing Node::Port allocation/connect/disconnect/hotSwappable, node input ancestry/values, native MemoryCard normal VFS loaded/save contract, public read-only peripheral active query; no new source hooks.",
       "validation": [
         "ares_headless",
         "n64_native",
-        "ps1_native"
+        "ps1_native",
+        "ps1_progress_process",
+        "private_save_storage",
+        "cartridge_progress_metadata",
+        "cartridge_progress_process",
+        "game_progress_workflow"
       ]
     },
     {
       "path": "adapters/ares/NativeHost.hpp",
       "classification": "B",
-      "sha256Lf": "f7a989871891770fd0f389ced29f76f2eacba4aa805f1ff157cf53ae1b95a84f",
-      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
-      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "sha256Lf": "1fcf06f62750cbe2594ee284fab229b8121ddf74dd6787104e055388aa3d1ab4",
+      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair. Save-file class B extension: boot-time VFS loading and upstream node save export, followed by private host IO. No new source hook, live memory injection, seed, timing or hardware-emulation change. See docs/SaveFilePersistence.md. Milestone 23.5 class B: explicitly authorized native serialization integration, owner-boundary guards, opaque payload transport and frontend publication/quarantine bookkeeping. No new upstream patch or serializer/hardware change. See docs/SaveStateCapabilityAudit.md. Milestone 23.6 class B review: read-only host snapshot/video boundary flags, preservation of actual publication cache, explicit existing N64 renderer option at ordinary load, configuration binding and evidence-scoped capability reporting. Bridge ABI 2 at the identical pin; no upstream source, serializer, hardware behavior or observation-overlay changes. See docs/Milestone23-6Investigation.md. M26 increment 2: additive C ABI for normal upstream per-port input, PS1 card VFS peripherals and hot-swappable tray; previous open defaults preserved, no emulator/serializer/overlay/dependency change. See docs/Milestone26ScopeReview.md. M26 increment 5: explicit owner-thread normal hot peripherals, private named card profiles and same-store backup operations; shared structural card input validation. No emulator/protocol/serializer/overlay/dependency revision change. See docs/Milestone26ScopeReview.md. M26.5 increment 1: optional default-off host publication copies/counters/timestamps and read-only PS1 display fields; no upstream/hardware/timing/serializer/overlay change. See docs/Milestone26-5ScopeReview.md.",
+      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks. Existing Node::Port allocation/connect/disconnect/hotSwappable, node input ancestry/values, native MemoryCard normal VFS loaded/save contract, public read-only peripheral active query; no new source hooks.",
       "validation": [
         "ares_headless",
         "n64_native",
-        "ps1_native"
+        "ps1_native",
+        "private_save_storage",
+        "three local retail save/reload probes in both capture modes",
+        "affected native and Vulkan regression suites",
+        "savestate_sameboy",
+        "per-model savestate_ares tests",
+        "savestate_n64_limitation",
+        "savestate_storage",
+        "five Vulkan state restoration scenarios",
+        "local retail native save/load plus PS1 graphics observation on/off",
+        "savestate_n64_software_investigation",
+        "M23.6 native private same/fresh-process comparison matrix",
+        "M23.6 affected native and Vulkan regressions",
+        "ps1_progress_process",
+        "ps1_adapter_progress_process",
+        "ps1_adapter_progress_port2_process",
+        "gameboy_progress_process"
       ]
     },
     {
       "path": "adapters/ares/NativeMasterSystem.cpp",
       "classification": "B",
-      "sha256Lf": "3f1cfe055977abd5bbd321f8c5226fcbc48b093ed208c9363c645272aa2fdcf8",
-      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
-      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "sha256Lf": "0496cee4c4b82ed0cd6310102dc630c99b8efbd0abefc04a9ecbb57adcdb437f",
+      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair. M26 increment 2: additive C ABI for normal upstream per-port input, PS1 card VFS peripherals and hot-swappable tray; previous open defaults preserved, no emulator/serializer/overlay/dependency change. See docs/Milestone26ScopeReview.md. M26 increment 10: normal fixed cartridge save VFS resources and verbatim pinned MD/GBA storage metadata only; MD ROM patch routines excluded, native dynamic EEPROM/RTC limits explicit. Integration SDK marker 3, emulator v148/state API/pins/hardware/24 overlays unchanged. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks. Existing Node::Port allocation/connect/disconnect/hotSwappable, node input ancestry/values, native MemoryCard normal VFS loaded/save contract, public read-only peripheral active query; no new source hooks.",
       "validation": [
         "ares_headless",
         "n64_native",
-        "ps1_native"
+        "ps1_native",
+        "ps1_progress_process",
+        "private_save_storage",
+        "cartridge_progress_metadata",
+        "cartridge_progress_process",
+        "game_progress_workflow"
       ]
     },
     {
       "path": "adapters/ares/NativeN64.cpp",
       "classification": "B",
-      "sha256Lf": "8250e193c19d61b6508db4998d2eee06c6454d0ee9ee463b073f55eafb8307fb",
-      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
-      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "sha256Lf": "fa4bbde3c8437d6b999088f05abfde68f945c06b063ff3de7e9bbf1348f80dc0",
+      "reason": "Retail N64 class B integration: pinned MIA cartridge analysis, local regional PIF and upstream VFS save devices/options; original demo boot retained. No CPU/RSP/RDP/CIC implementation, state forcing or new source hook. See docs/N64RetailLoading.md. Save-file class B extension: boot-time VFS loading and upstream node save export, followed by private host IO. No new source hook, live memory injection, seed, timing or hardware-emulation change. See docs/SaveFilePersistence.md. Milestone 23.6 class B review: read-only host snapshot/video boundary flags, preservation of actual publication cache, explicit existing N64 renderer option at ordinary load, configuration binding and evidence-scoped capability reporting. Bridge ABI 2 at the identical pin; no upstream source, serializer, hardware behavior or observation-overlay changes. See docs/Milestone23-6Investigation.md. M26 increment 2: additive C ABI for normal upstream per-port input, PS1 card VFS peripherals and hot-swappable tray; previous open defaults preserved, no emulator/serializer/overlay/dependency change. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks. Existing Node::Port allocation/connect/disconnect/hotSwappable, node input ancestry/values, native MemoryCard normal VFS loaded/save contract, public read-only peripheral active query; no new source hooks.",
       "validation": [
-        "ares_headless",
         "n64_native",
-        "ps1_native"
+        "compatibility_ares_2d",
+        "ps1_native",
+        "retail N64 on/off and normal-boot qualification",
+        "private_save_storage",
+        "three local retail save/reload probes in both capture modes",
+        "affected native and Vulkan regression suites",
+        "savestate_n64_software_investigation",
+        "M23.6 native private same/fresh-process comparison matrix",
+        "M23.6 affected native and Vulkan regressions",
+        "ps1_progress_process",
+        "ares_headless"
       ]
     },
     {
       "path": "adapters/ares/NativeNes.cpp",
       "classification": "B",
-      "sha256Lf": "a95dacc119359bcfeb1f1e43726fa2dda36e58904ec4be0989b29cc308037d09",
-      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
-      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "sha256Lf": "1cf4282496a2e4dfc8302708b15bec0182cc80a1060f44655f99f33f1cb6b437",
+      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair. M26 increment 2: additive C ABI for normal upstream per-port input, PS1 card VFS peripherals and hot-swappable tray; previous open defaults preserved, no emulator/serializer/overlay/dependency change. See docs/Milestone26ScopeReview.md. M26 increment 10: normal fixed cartridge save VFS resources and verbatim pinned MD/GBA storage metadata only; MD ROM patch routines excluded, native dynamic EEPROM/RTC limits explicit. Integration SDK marker 3, emulator v148/state API/pins/hardware/24 overlays unchanged. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks. Existing Node::Port allocation/connect/disconnect/hotSwappable, node input ancestry/values, native MemoryCard normal VFS loaded/save contract, public read-only peripheral active query; no new source hooks.",
       "validation": [
         "ares_headless",
         "n64_native",
-        "ps1_native"
+        "ps1_native",
+        "ps1_progress_process",
+        "private_save_storage",
+        "cartridge_progress_metadata",
+        "cartridge_progress_process",
+        "game_progress_workflow"
       ]
     },
     {
       "path": "adapters/ares/NativePs1.cpp",
       "classification": "B",
-      "sha256Lf": "c40037a73966094a89126709fe27f7250cc62ccf59053bb558887b7684e89b80",
-      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
-      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "sha256Lf": "20223db745e17e021f6e04507920f637e374f2c7c7ddb00e352a9bf7c145da73",
+      "reason": "M16 classB: bounded host-only PS1 GPU/GTE/DMA observation capacity, same callbacks and execution. New SDK requires separate native/retail on-off qualification; see docs/Milestone16Ps1SourceReview.md. M26 increment 2: additive C ABI for normal upstream per-port input, PS1 card VFS peripherals and hot-swappable tray; previous open defaults preserved, no emulator/serializer/overlay/dependency change. See docs/Milestone26ScopeReview.md. M26 increment 5: explicit owner-thread normal hot peripherals, private named card profiles and same-store backup operations; shared structural card input validation. No emulator/protocol/serializer/overlay/dependency revision change. See docs/Milestone26ScopeReview.md. M26.5 increment 1: optional default-off host publication copies/counters/timestamps and read-only PS1 display fields; no upstream/hardware/timing/serializer/overlay change. See docs/Milestone26-5ScopeReview.md.",
+      "publicInterface": "Existing callbacks expose source data, but the512-record collector truncates the selected title geometry; only host observation storage increases. No emulator-source hook or hardware-state write is added. Existing Node::Port allocation/connect/disconnect/hotSwappable, node input ancestry/values, native MemoryCard normal VFS loaded/save contract, public read-only peripheral active query; no new source hooks.",
       "validation": [
         "ares_headless",
         "n64_native",
-        "ps1_native"
+        "ps1_native",
+        "ps1_progress_process",
+        "private_save_storage",
+        "ps1_adapter_progress_process",
+        "ps1_adapter_progress_port2_process",
+        "gameboy_progress_process"
       ]
     },
     {
       "path": "adapters/ares/NativeSnes.cpp",
       "classification": "B",
-      "sha256Lf": "f0ece9dc9a0bef800b12d963ea8b1c63d130905aeae7dcd00f8f1318012550bf",
-      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair.",
-      "publicInterface": "Platform/debugger APIs used; exact graphics command and boundary metadata requires the separately inventoried observation callbacks.",
+      "sha256Lf": "3078e02825f24bba5b218ff31579b6fd16975ee8b175b5839517ee23e30e04b9",
+      "reason": "Existing upstream execution through the owner-thread bridge; private copies/graphics capture only. No emulation repair. SNES class B media integration: unmodified pinned MIA analysis/board database, local SPC IPL and normal VFS SRAM provisioning. Exact lab boot preserved. No core patch, hardware bus override, forced state, seed or new source hook. See docs/SnesRetailLoading.md. Save-file class B extension: boot-time VFS loading and upstream node save export, followed by private host IO. No new source hook, live memory injection, seed, timing or hardware-emulation change. See docs/SaveFilePersistence.md. M26 increment 2: additive C ABI for normal upstream per-port input, PS1 card VFS peripherals and hot-swappable tray; previous open defaults preserved, no emulator/serializer/overlay/dependency change. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Upstream system/cartridge VFS, board attribute, controller and debugger read APIs; hardware mapping/execution stays inside the pinned core. Existing Node::Port allocation/connect/disconnect/hotSwappable, node input ancestry/values, native MemoryCard normal VFS loaded/save contract, public read-only peripheral active query; no new source hooks.",
       "validation": [
         "ares_headless",
         "n64_native",
-        "ps1_native"
+        "ps1_native",
+        "controlled LoROM/HiROM SRAM mapping tests",
+        "Super Metroid original input replay and capture on/off",
+        "affected native and Vulkan regression suites",
+        "private_save_storage",
+        "three local retail save/reload probes in both capture modes",
+        "ps1_progress_process"
       ]
     },
     {
@@ -203,89 +351,182 @@
     {
       "path": "adapters/sameboy/SameBoyAdapter.cpp",
       "classification": "B",
-      "sha256Lf": "ccdb4c1c687e3e16252277821844e0ee2bfea51a27220fe4b07d0a5f71490abc",
-      "reason": "Existing public SameBoy APIs only. Graphics-mode snapshot uses GB_is_cgb_in_cgb_mode; reads the native mode and writes only one adapter-owned byte/copy. No core modification or native-state write. Disabled graphics observation skips this query.",
-      "publicInterface": "GB_is_cgb_in_cgb_mode is the sufficient public getter. Physical VRAM size and palette availability do not identify active CGB mode versus DMG compatibility mode; no private-core access or upstream instrumentation is needed.",
+      "sha256Lf": "590f4b2f3160acb953a1ab9bd4182131519a74dd2166806517c42c88bc96fae7",
+      "reason": "Existing public SameBoy APIs only. Graphics-mode snapshot uses GB_is_cgb_in_cgb_mode; reads the native mode and writes only one adapter-owned byte/copy. No core modification or native-state write. Disabled graphics observation skips this query. Milestone 23.5 class B: explicitly authorized native serialization integration, owner-boundary guards, opaque payload transport and frontend publication/quarantine bookkeeping. No new upstream patch or serializer/hardware change. See docs/SaveStateCapabilityAudit.md. Milestone 23.6 class B review: read-only host snapshot/video boundary flags, preservation of actual publication cache, explicit existing N64 renderer option at ordinary load, configuration binding and evidence-scoped capability reporting. Bridge ABI 2 at the identical pin; no upstream source, serializer, hardware behavior or observation-overlay changes. See docs/Milestone23-6Investigation.md. M26 increment 1: common private host storage/metadata/explicit backup recovery and normal SameBoy battery-file lifecycle; no core/overlay/dependency change. See docs/Milestone26ScopeReview.md. M26 increment 5: explicit owner-thread normal hot peripherals, private named card profiles and same-store backup operations; shared structural card input validation. No emulator/protocol/serializer/overlay/dependency revision change. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "GB_is_cgb_in_cgb_mode is the sufficient public getter. Physical VRAM size and palette availability do not identify active CGB mode versus DMG compatibility mode; no private-core access or upstream instrumentation is needed. Existing public GB battery-size/export/import buffer APIs before native execution; no new upstream instrumentation.",
       "validation": [
         "sameboy_headless: DMG and CGB-hardware/DMG-program 96-frame observation-on/off comparisons; actual CGB-program mode assertion",
         "shared Game Boy OBJ interpretation: independent synthetic pixel oracle for heights, odd tile IDs, both banks, flips, palette and disabled display",
-        "compatibility_gameboy and Vulkan Game Boy/reconstruction regressions"
+        "compatibility_gameboy and Vulkan Game Boy/reconstruction regressions",
+        "savestate_sameboy",
+        "per-model savestate_ares tests",
+        "savestate_n64_limitation",
+        "savestate_storage",
+        "five Vulkan state restoration scenarios",
+        "local retail native save/load plus PS1 graphics observation on/off",
+        "savestate_n64_software_investigation",
+        "M23.6 native private same/fresh-process comparison matrix",
+        "M23.6 affected native and Vulkan regressions",
+        "private_save_storage",
+        "gameboy_progress_process",
+        "sameboy_headless",
+        "ps1_adapter_progress_process",
+        "ps1_adapter_progress_port2_process",
+        "ps1_native",
+        "ares_headless"
       ]
     },
     {
       "path": "adapters/sameboy/SameBoyAdapter.hpp",
       "classification": "B",
-      "sha256Lf": "1129ed5f6701965d94b259ebe86fb2d1793fc7f59b229e52706c8d8dd9bbeeb6",
-      "reason": "Native public API adapter, controller/audio/video callbacks and copied memory; no upstream source patches.",
-      "publicInterface": "GB_get_direct_access and existing lifecycle/callback APIs; graphics toggle only skips private diagnostic copies.",
+      "sha256Lf": "38f80d22965c22aba1da84922ad034967323b2a772693539c8bf25865191076c",
+      "reason": "Native public API adapter, controller/audio/video callbacks and copied memory; no upstream source patches. Milestone 23.5 class B: explicitly authorized native serialization integration, owner-boundary guards, opaque payload transport and frontend publication/quarantine bookkeeping. No new upstream patch or serializer/hardware change. See docs/SaveStateCapabilityAudit.md. M26 increment 1: common private host storage/metadata/explicit backup recovery and normal SameBoy battery-file lifecycle; no core/overlay/dependency change. See docs/Milestone26ScopeReview.md. M26 increment 5: explicit owner-thread normal hot peripherals, private named card profiles and same-store backup operations; shared structural card input validation. No emulator/protocol/serializer/overlay/dependency revision change. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "GB_get_direct_access and existing lifecycle/callback APIs; graphics toggle only skips private diagnostic copies. Existing public GB battery-size/export/import buffer APIs before native execution; no new upstream instrumentation.",
       "validation": [
-        "sameboy_headless"
+        "sameboy_headless",
+        "savestate_sameboy",
+        "per-model savestate_ares tests",
+        "savestate_n64_limitation",
+        "savestate_storage",
+        "five Vulkan state restoration scenarios",
+        "local retail native save/load plus PS1 graphics observation on/off",
+        "private_save_storage",
+        "gameboy_progress_process",
+        "ps1_adapter_progress_process",
+        "ps1_adapter_progress_port2_process",
+        "ps1_native",
+        "ares_headless"
       ]
     },
     {
       "path": "adapters/sameboy/SameBoyBridge.c",
       "classification": "B",
-      "sha256Lf": "52cf08f262cafc8f14da12635fc4104da4d52cb99b71aa87f720a02d93d47891",
-      "reason": "Existing public SameBoy APIs only. Graphics-mode snapshot uses GB_is_cgb_in_cgb_mode; reads the native mode and writes only one adapter-owned byte/copy. No core modification or native-state write. Disabled graphics observation skips this query.",
+      "sha256Lf": "dc66d872c4a7781b81e34b44b0e3e6584e37f57851f75cc12a52a8f1146aaed1",
+      "reason": "Existing public SameBoy APIs only. Graphics-mode snapshot uses GB_is_cgb_in_cgb_mode; reads the native mode and writes only one adapter-owned byte/copy. No core modification or native-state write. Disabled graphics observation skips this query. Milestone 23.5 class B: explicitly authorized native serialization integration, owner-boundary guards, opaque payload transport and frontend publication/quarantine bookkeeping. No new upstream patch or serializer/hardware change. See docs/SaveStateCapabilityAudit.md.",
       "publicInterface": "GB_is_cgb_in_cgb_mode is the sufficient public getter. Physical VRAM size and palette availability do not identify active CGB mode versus DMG compatibility mode; no private-core access or upstream instrumentation is needed.",
       "validation": [
         "sameboy_headless: DMG and CGB-hardware/DMG-program 96-frame observation-on/off comparisons; actual CGB-program mode assertion",
         "shared Game Boy OBJ interpretation: independent synthetic pixel oracle for heights, odd tile IDs, both banks, flips, palette and disabled display",
-        "compatibility_gameboy and Vulkan Game Boy/reconstruction regressions"
+        "compatibility_gameboy and Vulkan Game Boy/reconstruction regressions",
+        "savestate_sameboy",
+        "per-model savestate_ares tests",
+        "savestate_n64_limitation",
+        "savestate_storage",
+        "five Vulkan state restoration scenarios",
+        "local retail native save/load plus PS1 graphics observation on/off"
       ]
     },
     {
       "path": "adapters/sameboy/SameBoyBridge.h",
       "classification": "B",
-      "sha256Lf": "9e0171a3415864625338ef3c2a13d4d80dcf3546714a7f03359c40641cbb512a",
-      "reason": "Existing public SameBoy APIs only. Graphics-mode snapshot uses GB_is_cgb_in_cgb_mode; reads the native mode and writes only one adapter-owned byte/copy. No core modification or native-state write. Disabled graphics observation skips this query.",
+      "sha256Lf": "a286dd5a250cca90aa31bb66a1809605566394bd2b32a48a7ccfa1c7fab6464b",
+      "reason": "Existing public SameBoy APIs only. Graphics-mode snapshot uses GB_is_cgb_in_cgb_mode; reads the native mode and writes only one adapter-owned byte/copy. No core modification or native-state write. Disabled graphics observation skips this query. Milestone 23.5 class B: explicitly authorized native serialization integration, owner-boundary guards, opaque payload transport and frontend publication/quarantine bookkeeping. No new upstream patch or serializer/hardware change. See docs/SaveStateCapabilityAudit.md.",
       "publicInterface": "GB_is_cgb_in_cgb_mode is the sufficient public getter. Physical VRAM size and palette availability do not identify active CGB mode versus DMG compatibility mode; no private-core access or upstream instrumentation is needed.",
       "validation": [
         "sameboy_headless: DMG and CGB-hardware/DMG-program 96-frame observation-on/off comparisons; actual CGB-program mode assertion",
         "shared Game Boy OBJ interpretation: independent synthetic pixel oracle for heights, odd tile IDs, both banks, flips, palette and disabled display",
-        "compatibility_gameboy and Vulkan Game Boy/reconstruction regressions"
+        "compatibility_gameboy and Vulkan Game Boy/reconstruction regressions",
+        "savestate_sameboy",
+        "per-model savestate_ares tests",
+        "savestate_n64_limitation",
+        "savestate_storage",
+        "five Vulkan state restoration scenarios",
+        "local retail native save/load plus PS1 graphics observation on/off"
       ]
     },
     {
       "path": "cmake/AresNative/CMakeLists.txt",
       "classification": "B",
-      "sha256Lf": "047985859162fe33bb49880697a1afd3122e06535988be69bb5c74df60dc4a69",
-      "reason": "Pinned dependency build, independently reviewed observation overlays, original fixture build and runtime packaging.",
-      "publicInterface": "No CPU/mapper/timing/audio/GPU algorithms replaced. Source hooks are limited to the audited callback/getter inventory.",
+      "sha256Lf": "921527f9779a2d57d144c33b49de1839f94f620a87afe07ed50a3f19f7b4faa8",
+      "reason": "Retail N64 class B integration: pinned MIA cartridge analysis, local regional PIF and upstream VFS save devices/options; original demo boot retained. No CPU/RSP/RDP/CIC implementation, state forcing or new source hook. See docs/N64RetailLoading.md. SNES class B media integration: unmodified pinned MIA analysis/board database, local SPC IPL and normal VFS SRAM provisioning. Exact lab boot preserved. No core patch, hardware bus override, forced state, seed or new source hook. See docs/SnesRetailLoading.md. Milestone 23.5 class B: explicitly authorized native serialization integration, owner-boundary guards, opaque payload transport and frontend publication/quarantine bookkeeping. No new upstream patch or serializer/hardware change. See docs/SaveStateCapabilityAudit.md. Milestone 23.6 class B review: read-only host snapshot/video boundary flags, preservation of actual publication cache, explicit existing N64 renderer option at ordinary load, configuration binding and evidence-scoped capability reporting. Bridge ABI 2 at the identical pin; no upstream source, serializer, hardware behavior or observation-overlay changes. See docs/Milestone23-6Investigation.md. M26 increment 2: additive C ABI for normal upstream per-port input, PS1 card VFS peripherals and hot-swappable tray; previous open defaults preserved, no emulator/serializer/overlay/dependency change. See docs/Milestone26ScopeReview.md. M26 increment 5: explicit owner-thread normal hot peripherals, private named card profiles and same-store backup operations; shared structural card input validation. No emulator/protocol/serializer/overlay/dependency revision change. See docs/Milestone26ScopeReview.md. M26 increment 10: normal fixed cartridge save VFS resources and verbatim pinned MD/GBA storage metadata only; MD ROM patch routines excluded, native dynamic EEPROM/RTC limits explicit. Integration SDK marker 3, emulator v148/state API/pins/hardware/24 overlays unchanged. See docs/Milestone26ScopeReview.md. M26.5 increment 1: optional default-off host publication copies/counters/timestamps and read-only PS1 display fields; no upstream/hardware/timing/serializer/overlay change. See docs/Milestone26-5ScopeReview.md.",
+      "publicInterface": "Upstream system/cartridge VFS, board attribute, controller and debugger read APIs; hardware mapping/execution stays inside the pinned core. Existing Node::Port allocation/connect/disconnect/hotSwappable, node input ancestry/values, native MemoryCard normal VFS loaded/save contract, public read-only peripheral active query; no new source hooks.",
       "validation": [
-        "emulator_scope",
-        "ares_headless",
-        "sameboy_headless",
         "n64_native",
-        "ps1_native"
+        "compatibility_ares_2d",
+        "ps1_native",
+        "retail N64 on/off and normal-boot qualification",
+        "ares_headless",
+        "controlled LoROM/HiROM SRAM mapping tests",
+        "Super Metroid original input replay and capture on/off",
+        "affected native and Vulkan regression suites",
+        "savestate_sameboy",
+        "per-model savestate_ares tests",
+        "savestate_n64_limitation",
+        "savestate_storage",
+        "five Vulkan state restoration scenarios",
+        "local retail native save/load plus PS1 graphics observation on/off",
+        "savestate_n64_software_investigation",
+        "M23.6 native private same/fresh-process comparison matrix",
+        "M23.6 affected native and Vulkan regressions",
+        "ps1_progress_process",
+        "private_save_storage",
+        "ps1_adapter_progress_process",
+        "ps1_adapter_progress_port2_process",
+        "gameboy_progress_process",
+        "cartridge_progress_metadata",
+        "cartridge_progress_process",
+        "game_progress_workflow"
       ]
     },
     {
       "path": "cmake/Ares.cmake",
       "classification": "B",
-      "sha256Lf": "c8df11fac791a9160390c90d98a3faf61c3868a86552aa453349e7f3ab390f4c",
-      "reason": "Pinned dependency build, independently reviewed observation overlays, original fixture build and runtime packaging.",
-      "publicInterface": "No CPU/mapper/timing/audio/GPU algorithms replaced. Source hooks are limited to the audited callback/getter inventory.",
+      "sha256Lf": "bac32c933cce3e97b5ea3c095a395da57e863ce8d6c2c09fe6ced81b94396189",
+      "reason": "Pinned dependency integration and original fixture packaging; M16 additionally links the renderer-side Ps1Projection.cpp interpreter of copied GPU/GTE observations. No emulator algorithms are changed. Save-file class B extension: boot-time VFS loading and upstream node save export, followed by private host IO. No new source hook, live memory injection, seed, timing or hardware-emulation change. See docs/SaveFilePersistence.md. Milestone 23.5 class B: explicitly authorized native serialization integration, owner-boundary guards, opaque payload transport and frontend publication/quarantine bookkeeping. No new upstream patch or serializer/hardware change. See docs/SaveStateCapabilityAudit.md. Milestone 23.6 class B review: read-only host snapshot/video boundary flags, preservation of actual publication cache, explicit existing N64 renderer option at ordinary load, configuration binding and evidence-scoped capability reporting. Bridge ABI 2 at the identical pin; no upstream source, serializer, hardware behavior or observation-overlay changes. See docs/Milestone23-6Investigation.md. M26 increment 1: common private host storage/metadata/explicit backup recovery and normal SameBoy battery-file lifecycle; no core/overlay/dependency change. See docs/Milestone26ScopeReview.md. M26 increment 2: additive C ABI for normal upstream per-port input, PS1 card VFS peripherals and hot-swappable tray; previous open defaults preserved, no emulator/serializer/overlay/dependency change. See docs/Milestone26ScopeReview.md. M26 increment 3: production backend/session card-file lifecycle and explicit native port routing, exact owned progress fixtures without state exceptions, per-device private transactions and explicit offline damaged-file recovery/host-only diagnostic boundaries. No emulator, overlay or dependency change. See docs/Milestone26ScopeReview.md. M26 increment 5: explicit owner-thread normal hot peripherals, private named card profiles and same-store backup operations; shared structural card input validation. No emulator/protocol/serializer/overlay/dependency revision change. See docs/Milestone26ScopeReview.md. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md. M26 increment 10: normal fixed cartridge save VFS resources and verbatim pinned MD/GBA storage metadata only; MD ROM patch routines excluded, native dynamic EEPROM/RTC limits explicit. Integration SDK marker 3, emulator v148/state API/pins/hardware/24 overlays unchanged. See docs/Milestone26ScopeReview.md. M26 increment 11: full-application two-controller routing/queued-save observations, exact library/reviewed media identity gates and explicit native loader diagnostics; no emulator execution semantics changed. See docs/Milestone26ScopeReview.md. M26 increment 12: exact backend version/commit presentation target and existing installed registry preflight, explicit private project-root diagnostics, durable named-card selection callback, precise loader limits. No native execution, source instrumentation or dependency change. See docs/Milestone26ScopeReview.md. M26 increment 12: exact backend version/commit presentation target and existing installed registry preflight, explicit private project-root diagnostics, durable named-card selection callback, precise loader limits and pre-execution per-family progress qualification/variant warnings. No native execution, source instrumentation or dependency change. See docs/Milestone26ScopeReview.md. M26.5 increment 1: optional default-off host publication copies/counters/timestamps and read-only PS1 display fields; no upstream/hardware/timing/serializer/overlay change. See docs/Milestone26-5ScopeReview.md.",
+      "publicInterface": "No CPU/mapper/timing/audio/GPU algorithms replaced. Source hooks are limited to the audited callback/getter inventory. Existing Node::Port allocation/connect/disconnect/hotSwappable, node input ancestry/values, native MemoryCard normal VFS loaded/save contract, public read-only peripheral active query; no new source hooks.",
       "validation": [
         "emulator_scope",
         "ares_headless",
         "sameboy_headless",
         "n64_native",
-        "ps1_native"
+        "ps1_native",
+        "private_save_storage",
+        "three local retail save/reload probes in both capture modes",
+        "affected native and Vulkan regression suites",
+        "savestate_sameboy",
+        "per-model savestate_ares tests",
+        "savestate_n64_limitation",
+        "savestate_storage",
+        "five Vulkan state restoration scenarios",
+        "local retail native save/load plus PS1 graphics observation on/off",
+        "savestate_n64_software_investigation",
+        "M23.6 native private same/fresh-process comparison matrix",
+        "M23.6 affected native and Vulkan regressions",
+        "gameboy_progress_process",
+        "ps1_progress_process",
+        "ps1_adapter_progress_process",
+        "ps1_adapter_progress_port2_process",
+        "progress_storage_crash",
+        "launch_preflight",
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation (partial visual qualification)",
+        "application-progress-01 (12 application processes)",
+        "game_progress_workflow",
+        "cartridge_progress_metadata",
+        "cartridge_progress_process",
+        "application_controller_process",
+        "n64_native_controllers",
+        "application_launch_process",
+        "application_progress_process",
+        "remaster_project"
       ]
     },
     {
       "path": "cmake/SameBoy.cmake",
       "classification": "B",
-      "sha256Lf": "a5b0fb587669148978b0eab434da05825b0edcba0c09f1a5fcbb918880284647",
-      "reason": "Pinned dependency build, independently reviewed observation overlays, original fixture build and runtime packaging.",
-      "publicInterface": "No CPU/mapper/timing/audio/GPU algorithms replaced. Source hooks are limited to the audited callback/getter inventory.",
+      "sha256Lf": "28f67b3af12356b84e827a867ad5e57be3e0dabe9d03d4cc0f46d18a8ecc1f25",
+      "reason": "Pinned dependency build, independently reviewed observation overlays, original fixture build and runtime packaging. M26 increment 1: common private host storage/metadata/explicit backup recovery and normal SameBoy battery-file lifecycle; no core/overlay/dependency change. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "No CPU/mapper/timing/audio/GPU algorithms replaced. Source hooks are limited to the audited callback/getter inventory. Existing public GB battery-size/export/import buffer APIs before native execution; no new upstream instrumentation.",
       "validation": [
         "emulator_scope",
         "ares_headless",
         "sameboy_headless",
         "n64_native",
-        "ps1_native"
+        "ps1_native",
+        "private_save_storage",
+        "gameboy_progress_process",
+        "savestate_sameboy"
       ]
     },
     {
@@ -314,6 +555,1045 @@
         "sameboy_headless",
         "n64_native",
         "ps1_native"
+      ]
+    },
+    {
+      "path": "adapters/ares/N64Media.cpp",
+      "classification": "B",
+      "sha256Lf": "1474ee8b63dee133a3ec4ef59ef26e83916eafc7afc9acdb895bc7d09c7d56b7",
+      "reason": "Explicit retail N64 loading/data representation and integration-failure reporting only. No hardware emulation writes or repairs. See docs/N64RetailLoading.md.",
+      "publicInterface": "Existing public backend/VFS/normal power APIs and unchanged pinned MIA metadata functions; diagnostic result propagation is host-side.",
+      "validation": [
+        "n64_native",
+        "compatibility_schemas",
+        "compatibility_vulkan_acceptance",
+        "retail N64 normal boot/capture on-off"
+      ]
+    },
+    {
+      "path": "adapters/ares/N64Media.hpp",
+      "classification": "B",
+      "sha256Lf": "d55b065796cf1f088957b047a5d1eb6fc0ac692674bca43b91e039d4280a272a",
+      "reason": "Explicit retail N64 loading/data representation and integration-failure reporting only. No hardware emulation writes or repairs. See docs/N64RetailLoading.md.",
+      "publicInterface": "Existing public backend/VFS/normal power APIs and unchanged pinned MIA metadata functions; diagnostic result propagation is host-side.",
+      "validation": [
+        "n64_native",
+        "compatibility_schemas",
+        "compatibility_vulkan_acceptance",
+        "retail N64 normal boot/capture on-off"
+      ]
+    },
+    {
+      "path": "include/ModernRetro3dRenderer/CartridgeBackend.hpp",
+      "classification": "B",
+      "sha256Lf": "4f225f06c91f60cbac6395e837cc1101f547e0e7656177a587833571e9744e57",
+      "reason": "Explicit retail N64 loading/data representation and integration-failure reporting only. No hardware emulation writes or repairs. See docs/N64RetailLoading.md. Save-file class B extension: boot-time VFS loading and upstream node save export, followed by private host IO. No new source hook, live memory injection, seed, timing or hardware-emulation change. See docs/SaveFilePersistence.md. M26 increment 1: common private host storage/metadata/explicit backup recovery and normal SameBoy battery-file lifecycle; no core/overlay/dependency change. See docs/Milestone26ScopeReview.md. M26 increment 3: production backend/session card-file lifecycle and explicit native port routing, exact owned progress fixtures without state exceptions, per-device private transactions and explicit offline damaged-file recovery/host-only diagnostic boundaries. No emulator, overlay or dependency change. See docs/Milestone26ScopeReview.md. M26 increment 5: explicit owner-thread normal hot peripherals, private named card profiles and same-store backup operations; shared structural card input validation. No emulator/protocol/serializer/overlay/dependency revision change. See docs/Milestone26ScopeReview.md. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Existing public backend/VFS/normal power APIs and unchanged pinned MIA metadata functions; diagnostic result propagation is host-side.",
+      "validation": [
+        "n64_native",
+        "compatibility_schemas",
+        "compatibility_vulkan_acceptance",
+        "retail N64 normal boot/capture on-off",
+        "private_save_storage",
+        "three local retail save/reload probes in both capture modes",
+        "affected native and Vulkan regression suites",
+        "gameboy_progress_process",
+        "sameboy_headless",
+        "savestate_sameboy",
+        "ps1_adapter_progress_process",
+        "ps1_adapter_progress_port2_process",
+        "progress_storage_crash",
+        "ps1_native",
+        "ares_headless",
+        "launch_preflight",
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation (partial visual qualification)",
+        "application-progress-01 (12 application processes)",
+        "game_progress_workflow"
+      ]
+    },
+    {
+      "path": "include/ModernRetro3dRenderer/CartridgeSession.hpp",
+      "classification": "B",
+      "sha256Lf": "58e13176818696fde659759787c5170b1d64c4e9a8538284e12fa900c11ea9ca",
+      "reason": "Explicit retail N64 loading/data representation and integration-failure reporting only. No hardware emulation writes or repairs. See docs/N64RetailLoading.md. Save-file class B extension: boot-time VFS loading and upstream node save export, followed by private host IO. No new source hook, live memory injection, seed, timing or hardware-emulation change. See docs/SaveFilePersistence.md. M26 increment 3: production backend/session card-file lifecycle and explicit native port routing, exact owned progress fixtures without state exceptions, per-device private transactions and explicit offline damaged-file recovery/host-only diagnostic boundaries. No emulator, overlay or dependency change. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Existing public backend/VFS/normal power APIs and unchanged pinned MIA metadata functions; diagnostic result propagation is host-side.",
+      "validation": [
+        "n64_native",
+        "compatibility_schemas",
+        "compatibility_vulkan_acceptance",
+        "retail N64 normal boot/capture on-off",
+        "private_save_storage",
+        "three local retail save/reload probes in both capture modes",
+        "affected native and Vulkan regression suites",
+        "ps1_adapter_progress_process",
+        "ps1_adapter_progress_port2_process",
+        "progress_storage_crash"
+      ]
+    },
+    {
+      "path": "src/emulation/CartridgeSession.cpp",
+      "classification": "B",
+      "sha256Lf": "d87189119129809867224f76e2cc54f69405829faa7196b06b2549069ca3686f",
+      "reason": "Explicit retail N64 loading/data representation and integration-failure reporting only. No hardware emulation writes or repairs. See docs/N64RetailLoading.md. SNES class B media integration: unmodified pinned MIA analysis/board database, local SPC IPL and normal VFS SRAM provisioning. Exact lab boot preserved. No core patch, hardware bus override, forced state, seed or new source hook. See docs/SnesRetailLoading.md. Save-file class B extension: boot-time VFS loading and upstream node save export, followed by private host IO. No new source hook, live memory injection, seed, timing or hardware-emulation change. See docs/SaveFilePersistence.md. M26 increment 3: production backend/session card-file lifecycle and explicit native port routing, exact owned progress fixtures without state exceptions, per-device private transactions and explicit offline damaged-file recovery/host-only diagnostic boundaries. No emulator, overlay or dependency change. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Upstream system/cartridge VFS, board attribute, controller and debugger read APIs; hardware mapping/execution stays inside the pinned core.",
+      "validation": [
+        "n64_native",
+        "compatibility_schemas",
+        "compatibility_vulkan_acceptance",
+        "retail N64 normal boot/capture on-off",
+        "ares_headless",
+        "controlled LoROM/HiROM SRAM mapping tests",
+        "Super Metroid original input replay and capture on/off",
+        "affected native and Vulkan regression suites",
+        "private_save_storage",
+        "three local retail save/reload probes in both capture modes",
+        "ps1_adapter_progress_process",
+        "ps1_adapter_progress_port2_process",
+        "progress_storage_crash"
+      ]
+    },
+    {
+      "path": "src/compatibility/NativeHost.cpp",
+      "classification": "B",
+      "sha256Lf": "5cb7c7f5b8158df0437aa6b550aef79a70ac5b5029da7bb49734801cc95f8b43",
+      "reason": "Explicit retail N64 loading/data representation and integration-failure reporting only. No hardware emulation writes or repairs. See docs/N64RetailLoading.md. Save-file class B extension: boot-time VFS loading and upstream node save export, followed by private host IO. No new source hook, live memory injection, seed, timing or hardware-emulation change. See docs/SaveFilePersistence.md.",
+      "publicInterface": "Existing public backend/VFS/normal power APIs and unchanged pinned MIA metadata functions; diagnostic result propagation is host-side.",
+      "validation": [
+        "n64_native",
+        "compatibility_schemas",
+        "compatibility_vulkan_acceptance",
+        "retail N64 normal boot/capture on-off",
+        "private_save_storage",
+        "three local retail save/reload probes in both capture modes",
+        "affected native and Vulkan regression suites"
+      ]
+    },
+    {
+      "path": "src/compatibility/Runner.cpp",
+      "classification": "B",
+      "sha256Lf": "6ab8672b8812e214deeaebe71f9ac1b5259cca5b016e850f5b20f2f1e619b064",
+      "reason": "Explicit retail N64 loading/data representation and integration-failure reporting only. No hardware emulation writes or repairs. See docs/N64RetailLoading.md. Save-file class B extension: boot-time VFS loading and upstream node save export, followed by private host IO. No new source hook, live memory injection, seed, timing or hardware-emulation change. See docs/SaveFilePersistence.md.",
+      "publicInterface": "Existing public backend/VFS/normal power APIs and unchanged pinned MIA metadata functions; diagnostic result propagation is host-side.",
+      "validation": [
+        "n64_native",
+        "compatibility_schemas",
+        "compatibility_vulkan_acceptance",
+        "retail N64 normal boot/capture on-off",
+        "private_save_storage",
+        "three local retail save/reload probes in both capture modes",
+        "affected native and Vulkan regression suites"
+      ]
+    },
+    {
+      "path": "include/ModernRetro3dRenderer/Compatibility.hpp",
+      "classification": "B",
+      "sha256Lf": "95d2dc8f061920130bff0879c6dff00dc816caab12e9941e8f2ae19611c81524",
+      "reason": "Explicit retail N64 loading/data representation and integration-failure reporting only. No hardware emulation writes or repairs. See docs/N64RetailLoading.md.",
+      "publicInterface": "Existing public backend/VFS/normal power APIs and unchanged pinned MIA metadata functions; diagnostic result propagation is host-side.",
+      "validation": [
+        "n64_native",
+        "compatibility_schemas",
+        "compatibility_vulkan_acceptance",
+        "retail N64 normal boot/capture on-off"
+      ]
+    },
+    {
+      "path": "include/ModernRetro3dRenderer/CartridgeLayout.hpp",
+      "classification": "B",
+      "sha256Lf": "87583c17dcb3f689e7b2fa6b1001526e789951ccc7c810486d2c72b5f81c57dc",
+      "reason": "SNES class B media integration: unmodified pinned MIA analysis/board database, local SPC IPL and normal VFS SRAM provisioning. Exact lab boot preserved. No core patch, hardware bus override, forced state, seed or new source hook. See docs/SnesRetailLoading.md.",
+      "publicInterface": "Upstream system/cartridge VFS, board attribute, controller and debugger read APIs; hardware mapping/execution stays inside the pinned core.",
+      "validation": [
+        "ares_headless",
+        "controlled LoROM/HiROM SRAM mapping tests",
+        "Super Metroid original input replay and capture on/off",
+        "affected native and Vulkan regression suites"
+      ]
+    },
+    {
+      "path": "adapters/ares/SnesMedia.cpp",
+      "classification": "B",
+      "sha256Lf": "8394004245bd9e34eabc29380ed8789ec0b4b2f6c955df25c91f1e03bd4eb6da",
+      "reason": "SNES class B media integration: unmodified pinned MIA analysis/board database, local SPC IPL and normal VFS SRAM provisioning. Exact lab boot preserved. No core patch, hardware bus override, forced state, seed or new source hook. See docs/SnesRetailLoading.md.",
+      "publicInterface": "Upstream system/cartridge VFS, board attribute, controller and debugger read APIs; hardware mapping/execution stays inside the pinned core.",
+      "validation": [
+        "ares_headless",
+        "controlled LoROM/HiROM SRAM mapping tests",
+        "Super Metroid original input replay and capture on/off",
+        "affected native and Vulkan regression suites"
+      ]
+    },
+    {
+      "path": "adapters/ares/SnesMedia.hpp",
+      "classification": "B",
+      "sha256Lf": "a7fdd873c0927ca101b201fc9a456bc06c1712b2f06b06a5c0987fcc581bb36a",
+      "reason": "SNES class B media integration: unmodified pinned MIA analysis/board database, local SPC IPL and normal VFS SRAM provisioning. Exact lab boot preserved. No core patch, hardware bus override, forced state, seed or new source hook. See docs/SnesRetailLoading.md.",
+      "publicInterface": "Upstream system/cartridge VFS, board attribute, controller and debugger read APIs; hardware mapping/execution stays inside the pinned core.",
+      "validation": [
+        "ares_headless",
+        "controlled LoROM/HiROM SRAM mapping tests",
+        "Super Metroid original input replay and capture on/off",
+        "affected native and Vulkan regression suites"
+      ]
+    },
+    {
+      "path": "adapters/ares/PrivateSaveStore.hpp",
+      "classification": "B",
+      "reason": "Host adapter interface/file integration. Save-file class B extension: boot-time VFS loading and upstream node save export, followed by private host IO. No new source hook, live memory injection, seed, timing or hardware-emulation change. See docs/SaveFilePersistence.md. M26 increment 1: common private host storage/metadata/explicit backup recovery and normal SameBoy battery-file lifecycle; no core/overlay/dependency change. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Ordinary cartridge VFS and public node system save callback.",
+      "validation": [
+        "private_save_storage",
+        "three local retail save/reload probes in both capture modes",
+        "affected native and Vulkan regression suites",
+        "gameboy_progress_process",
+        "sameboy_headless",
+        "savestate_sameboy"
+      ],
+      "sha256Lf": "852c95c346834b39ff9c451e8d66c79ee34c5dd7f264ec43aa88d542880e16ed"
+    },
+    {
+      "path": "adapters/ares/PrivateSaveStore.cpp",
+      "classification": "B",
+      "reason": "Host adapter interface/file integration. Save-file class B extension: boot-time VFS loading and upstream node save export, followed by private host IO. No new source hook, live memory injection, seed, timing or hardware-emulation change. See docs/SaveFilePersistence.md. M26 increment 1: common private host storage/metadata/explicit backup recovery and normal SameBoy battery-file lifecycle; no core/overlay/dependency change. See docs/Milestone26ScopeReview.md. M26 increment 3: production backend/session card-file lifecycle and explicit native port routing, exact owned progress fixtures without state exceptions, per-device private transactions and explicit offline damaged-file recovery/host-only diagnostic boundaries. No emulator, overlay or dependency change. See docs/Milestone26ScopeReview.md. M26 increment 5: explicit owner-thread normal hot peripherals, private named card profiles and same-store backup operations; shared structural card input validation. No emulator/protocol/serializer/overlay/dependency revision change. See docs/Milestone26ScopeReview.md. M26 increment 7: common private device identity metadata, offline recovery discovery, native raw-file transfers, cached checkpoint diagnostics and owner-queued progress/card controls. Host files and ordinary progress APIs only; no emulator/serializer/overlay/pin changes. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Ordinary cartridge VFS and public node system save callback.",
+      "validation": [
+        "private_save_storage",
+        "three local retail save/reload probes in both capture modes",
+        "affected native and Vulkan regression suites",
+        "gameboy_progress_process",
+        "sameboy_headless",
+        "savestate_sameboy",
+        "ps1_adapter_progress_process",
+        "ps1_adapter_progress_port2_process",
+        "progress_storage_crash",
+        "ps1_native",
+        "ares_headless",
+        "game_progress_files",
+        "game_progress_workflow"
+      ],
+      "sha256Lf": "620fbbff6a07e533d3e16af68fa63862416b84c3bd82525fc90dfac81843d846"
+    },
+    {
+      "path": "include/ModernRetro3dRenderer/NativeCompatibility.hpp",
+      "classification": "B",
+      "reason": "Host adapter interface/file integration. Save-file class B extension: boot-time VFS loading and upstream node save export, followed by private host IO. No new source hook, live memory injection, seed, timing or hardware-emulation change. See docs/SaveFilePersistence.md.",
+      "publicInterface": "Ordinary cartridge VFS and public node system save callback.",
+      "validation": [
+        "private_save_storage",
+        "three local retail save/reload probes in both capture modes",
+        "affected native and Vulkan regression suites"
+      ],
+      "sha256Lf": "d596b9db85427859a28f325ba48858743a8dc70de9a151f4e8dcbc7c48ea3dd0"
+    },
+    {
+      "path": "src/compatibility/Command.cpp",
+      "classification": "B",
+      "reason": "Host adapter interface/file integration. Save-file class B extension: boot-time VFS loading and upstream node save export, followed by private host IO. No new source hook, live memory injection, seed, timing or hardware-emulation change. See docs/SaveFilePersistence.md.",
+      "publicInterface": "Ordinary cartridge VFS and public node system save callback.",
+      "validation": [
+        "private_save_storage",
+        "three local retail save/reload probes in both capture modes",
+        "affected native and Vulkan regression suites"
+      ],
+      "sha256Lf": "c4ed87da98482cec70749e7db6a96739e10b1573fb6175b4906b0ebe5c667903"
+    },
+    {
+      "path": "adapters/ares/NativeState.cpp",
+      "classification": "B",
+      "sha256Lf": "cbad1b648c6cbb12adc41185fd1fe365b11030429dd059fca67a6e029985a746",
+      "reason": "Milestone 23.5 class B public native save/load bridge. Reads/writes only owned host bookkeeping plus existing upstream-authorized serializer calls. Root serialize(true) and unserialize perform all native hardware restoration unchanged. No source hook or native serializer algorithm added. See docs/SaveStateCapabilityAudit.md.",
+      "publicInterface": "Node::System::serialize(true), Node::System::unserialize, nall::serializer. Public interface suffices; no upstream instrumentation added. Owner/running/model guards, native byte copy, frontend capture/PCM reset and read-only RAM snapshot publication.",
+      "validation": [
+        "per-model savestate_ares tests",
+        "savestate_n64_limitation capture enabled/disabled",
+        "five Vulkan state restoration scenarios",
+        "local PS1 retail continuation capture enabled/disabled",
+        "full native and graphics observation regressions"
+      ]
+    },
+    {
+      "path": "include/ModernRetro3dRenderer/PersistentMedia.hpp",
+      "classification": "B",
+      "reason": "Private persistent-media host contract. M26 increment 1: common private host storage/metadata/explicit backup recovery and normal SameBoy battery-file lifecycle; no core/overlay/dependency change. See docs/Milestone26ScopeReview.md. M26 increment 3: production backend/session card-file lifecycle and explicit native port routing, exact owned progress fixtures without state exceptions, per-device private transactions and explicit offline damaged-file recovery/host-only diagnostic boundaries. No emulator, overlay or dependency change. See docs/Milestone26ScopeReview.md. M26 increment 5: explicit owner-thread normal hot peripherals, private named card profiles and same-store backup operations; shared structural card input validation. No emulator/protocol/serializer/overlay/dependency revision change. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Existing native battery/VFS buffers and host filesystem only.",
+      "validation": [
+        "private_save_storage",
+        "gameboy_progress_process",
+        "sameboy_headless",
+        "savestate_sameboy",
+        "ps1_adapter_progress_process",
+        "ps1_adapter_progress_port2_process",
+        "progress_storage_crash",
+        "ps1_native",
+        "ares_headless"
+      ],
+      "sha256Lf": "0323809f84a31df4cd0d74988d4705d86452babf5b0f6b839b381e80bc69025c"
+    },
+    {
+      "path": "include/ModernRetro3dRenderer/DiscGameSet.hpp",
+      "classification": "B",
+      "reason": "M26 increment 4: bounded explicitly authored ordered disc metadata, private path projection and read-only media identity verification. No native calls, emulator or media writes. See docs/Milestone26ScopeReview.md. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Existing read-only CUE/member inspector and host SHA-256; no upstream instrumentation.",
+      "validation": [
+        "game_disc_sets",
+        "launch_preflight",
+        "disc_fixture_sectors",
+        "disc_native_observation (partial visual qualification)",
+        "application-progress-01 (12 application processes)",
+        "game_progress_workflow"
+      ],
+      "sha256Lf": "45aa252f90e2b7e87c1ddf2c0309e9be45845453444ea309253652e4ccf6400f"
+    },
+    {
+      "path": "src/compatibility/DiscGameSet.cpp",
+      "classification": "B",
+      "reason": "M26 increment 4: bounded explicitly authored ordered disc metadata, private path projection and read-only media identity verification. No native calls, emulator or media writes. See docs/Milestone26ScopeReview.md. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Existing read-only CUE/member inspector and host SHA-256; no upstream instrumentation.",
+      "validation": [
+        "game_disc_sets",
+        "launch_preflight",
+        "disc_fixture_sectors",
+        "disc_native_observation (partial visual qualification)",
+        "application-progress-01 (12 application processes)",
+        "game_progress_workflow"
+      ],
+      "sha256Lf": "3abc4e08bde01c5038f6d533e1a40c3c46654c0aff649d5c556d57ed8d718365"
+    },
+    {
+      "path": "include/ModernRetro3dRenderer/Ps1MemoryCard.hpp",
+      "classification": "B",
+      "reason": "Host native-media input validation. M26 increment 5: explicit owner-thread normal hot peripherals, private named card profiles and same-store backup operations; shared structural card input validation. No emulator/protocol/serializer/overlay/dependency revision change. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Ordinary raw media structural checks; no upstream instrumentation.",
+      "validation": [
+        "ps1_adapter_progress_process",
+        "ps1_adapter_progress_port2_process",
+        "private_save_storage",
+        "ps1_native",
+        "ares_headless",
+        "gameboy_progress_process"
+      ],
+      "sha256Lf": "e9cb794ec30a02948637aae3fed0c39b458e8683a55272b1455bdce4fd2dbc7c"
+    },
+    {
+      "path": "include/ModernRetro3dRenderer/ControllerProfiles.hpp",
+      "classification": "B",
+      "reason": "M26 increment 6: host-only durable input preferences and explicit independent player routing. Normal public backend port/input calls are queued on the owner boundary; no hardware/serializer/overlay/pin changes. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "SDL host device/event APIs, existing confined host IO and normal frontend input/native port integration. No new upstream instrumentation.",
+      "validation": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "eight existing native console Vulkan smokes"
+      ],
+      "sha256Lf": "aafe4ce000dd9fcd6fbd919c1b7289265e4eee3fefb0561bc9101634a1682494"
+    },
+    {
+      "path": "src/input/ControllerProfiles.cpp",
+      "classification": "B",
+      "reason": "M26 increment 6: host-only durable input preferences and explicit independent player routing. Normal public backend port/input calls are queued on the owner boundary; no hardware/serializer/overlay/pin changes. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "SDL host device/event APIs, existing confined host IO and normal frontend input/native port integration. No new upstream instrumentation.",
+      "validation": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "eight existing native console Vulkan smokes"
+      ],
+      "sha256Lf": "f018f5e91657b8ef4d220d09c73da0ca017c91009e700ad49df2703b822597ab"
+    },
+    {
+      "path": "src/application/ControllerRouter.hpp",
+      "classification": "B",
+      "reason": "M26 increment 6: host-only durable input preferences and explicit independent player routing. Normal public backend port/input calls are queued on the owner boundary; no hardware/serializer/overlay/pin changes. See docs/Milestone26ScopeReview.md. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "SDL host device/event APIs, existing confined host IO and normal frontend input/native port integration. No new upstream instrumentation.",
+      "validation": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "eight existing native console Vulkan smokes",
+        "launch_preflight",
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation (partial visual qualification)",
+        "application-progress-01 (12 application processes)",
+        "game_progress_workflow"
+      ],
+      "sha256Lf": "475b51f7b1cca5ba0fcd962b99068ac83895b7c7f164bbab169cc77bd47115a4"
+    },
+    {
+      "path": "src/application/ControllerRouter.cpp",
+      "classification": "B",
+      "reason": "M26 increment 6: host-only durable input preferences and explicit independent player routing. Normal public backend port/input calls are queued on the owner boundary; no hardware/serializer/overlay/pin changes. See docs/Milestone26ScopeReview.md. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "SDL host device/event APIs, existing confined host IO and normal frontend input/native port integration. No new upstream instrumentation.",
+      "validation": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "eight existing native console Vulkan smokes",
+        "launch_preflight",
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation (partial visual qualification)",
+        "application-progress-01 (12 application processes)",
+        "game_progress_workflow"
+      ],
+      "sha256Lf": "b669f533d0b3ca779de48a8854153d70107c7c1ab170b16c9b2403bd32fc413a"
+    },
+    {
+      "path": "src/application/ConsoleControllers.hpp",
+      "classification": "B",
+      "reason": "M26 increment 6: host-only durable input preferences and explicit independent player routing. Normal public backend port/input calls are queued on the owner boundary; no hardware/serializer/overlay/pin changes. See docs/Milestone26ScopeReview.md. M29 phase 1: application UI ownership, workspace entry/scale and menu-only library integration; no upstream/core/serializer/timing/source-observation change. See docs/Milestone29ScopeReview.md.",
+      "publicInterface": "SDL host device/event APIs, existing confined host IO and normal frontend input/native port integration. No new upstream instrumentation.",
+      "validation": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "eight existing native console Vulkan smokes"
+      ],
+      "sha256Lf": "60931b5f443bb7d59b8e887bc6dc97982ca5575c7cf3f401ffed22e297328e0b"
+    },
+    {
+      "path": "src/application/ConsoleControllers.cpp",
+      "classification": "B",
+      "reason": "M26 increment 6: host-only durable input preferences and explicit independent player routing. Normal public backend port/input calls are queued on the owner boundary; no hardware/serializer/overlay/pin changes. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "SDL host device/event APIs, existing confined host IO and normal frontend input/native port integration. No new upstream instrumentation.",
+      "validation": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "eight existing native console Vulkan smokes"
+      ],
+      "sha256Lf": "f2edf9cb24719b02e5f48a97e44ca075a0676862d0a9c2891ea2eea87c8cf977"
+    },
+    {
+      "path": "src/application/ConsoleSession.hpp",
+      "classification": "B",
+      "reason": "M26 increment 6: host-only durable input preferences and explicit independent player routing. Normal public backend port/input calls are queued on the owner boundary; no hardware/serializer/overlay/pin changes. See docs/Milestone26ScopeReview.md. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md. M26 increment 11: full-application two-controller routing/queued-save observations, exact library/reviewed media identity gates and explicit native loader diagnostics; no emulator execution semantics changed. See docs/Milestone26ScopeReview.md. M26 increment 12: exact backend version/commit presentation target and existing installed registry preflight, explicit private project-root diagnostics, durable named-card selection callback, precise loader limits. No native execution, source instrumentation or dependency change. See docs/Milestone26ScopeReview.md. M26 increment 12: exact backend version/commit presentation target and existing installed registry preflight, explicit private project-root diagnostics, durable named-card selection callback, precise loader limits and pre-execution per-family progress qualification/variant warnings. No native execution, source instrumentation or dependency change. See docs/Milestone26ScopeReview.md. M27: owner-boundary read-only presentation capture metadata/controls and frozen public-observation diagnostics; private capture attachment reuses project Session/Vault. No hardware, serializer, native timing, media or dependency change. See docs/Milestone27ScopeReview.md. M29 phase 1: application UI ownership, workspace entry/scale and menu-only library integration; no upstream/core/serializer/timing/source-observation change. See docs/Milestone29ScopeReview.md. M29 phase 2 reviewed host/test-only integration: original NES public readMemory/frameNumber input-isolation observation, owned SDL keyboard routing, same-root Home/library owner lifetime, existing dirty-project close/cancel and renderer-only texture cleanup. No emulator source, native execution algorithm, state restrictions, disc restrictions or pin change. See docs/Milestone29ScopeReview.md.",
+      "publicInterface": "SDL host device/event APIs, existing confined host IO and normal frontend input/native port integration. No new upstream instrumentation.",
+      "validation": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "eight existing native console Vulkan smokes",
+        "launch_preflight",
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation (partial visual qualification)",
+        "application-progress-01 (12 application processes)",
+        "game_progress_workflow",
+        "application_controller_process",
+        "n64_native_controllers",
+        "application_launch_process",
+        "application_progress_process",
+        "remaster_project",
+        "scene_capture",
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned",
+        "renderer_m29_native_input",
+        "renderer_m29_library_transition",
+        "ui_navigation",
+        "vulkan_project_native",
+        "vulkan_smoke",
+        "vulkan_arena",
+        "vulkan_profiles",
+        "complete rebuilt Release and Debug gates pending"
+      ],
+      "sha256Lf": "e08e980f07264c03ebbcc9cd79bf70fbccb54cd4279775eb31efee24f04d8973"
+    },
+    {
+      "path": "src/application/ConsoleSession.cpp",
+      "classification": "B",
+      "reason": "M26 increment 6: host-only durable input preferences and explicit independent player routing. Normal public backend port/input calls are queued on the owner boundary; no hardware/serializer/overlay/pin changes. See docs/Milestone26ScopeReview.md. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md. M26 increment 10: normal fixed cartridge save VFS resources and verbatim pinned MD/GBA storage metadata only; MD ROM patch routines excluded, native dynamic EEPROM/RTC limits explicit. Integration SDK marker 3, emulator v148/state API/pins/hardware/24 overlays unchanged. See docs/Milestone26ScopeReview.md. M26 increment 11: full-application two-controller routing/queued-save observations, exact library/reviewed media identity gates and explicit native loader diagnostics; no emulator execution semantics changed. See docs/Milestone26ScopeReview.md. M26 increment 12: exact backend version/commit presentation target and existing installed registry preflight, explicit private project-root diagnostics, durable named-card selection callback, precise loader limits. No native execution, source instrumentation or dependency change. See docs/Milestone26ScopeReview.md. M26 increment 12: exact backend version/commit presentation target and existing installed registry preflight, explicit private project-root diagnostics, durable named-card selection callback, precise loader limits and pre-execution per-family progress qualification/variant warnings. No native execution, source instrumentation or dependency change. See docs/Milestone26ScopeReview.md. M26.5 explicit diagnostic: original callback/frame metadata and borrowed production scene/Vulkan readback; ordinary private card/tray/input recipes. Writes only host evidence and normal save files. No upstream hardware, serializer, timing, media or dependency change. See docs/Milestone26-5ScopeReview.md. M27: owner-boundary read-only presentation capture metadata/controls and frozen public-observation diagnostics; private capture attachment reuses project Session/Vault. No hardware, serializer, native timing, media or dependency change. See docs/Milestone27ScopeReview.md. M28: bounded host startup observations, renderer-only project preference binding and SDL display-change handling; no native execution/state, source or dependency changes. See docs/Milestone28ScopeReview.md. M29 phase 1: application UI ownership, workspace entry/scale and menu-only library integration; no upstream/core/serializer/timing/source-observation change. See docs/Milestone29ScopeReview.md. M29 phase 2 reviewed host/test-only integration: original NES public readMemory/frameNumber input-isolation observation, owned SDL keyboard routing, same-root Home/library owner lifetime, existing dirty-project close/cancel and renderer-only texture cleanup. No emulator source, native execution algorithm, state restrictions, disc restrictions or pin change. See docs/Milestone29ScopeReview.md. M29 phase3 separately reviewed testing-only frontend focus/readiness: observe existing focus/ImGui ownership flags, route the same SDL events, request ordinary SDL window raising and render current presentation before the unchanged source-frame campaign. No core stepping during readiness, synthetic focus, native initialization change, source-memory writes or state APIs. Original assertions remain. See docs/Milestone29ScopeReview.md. M29 phase3 reviewed presentation-only Local recording menu queue and explicit private host roots before/after media selection, propagated to the existing library handoff. Default roots unchanged; duplicate/conflicting root rejection retained. Main review base matches the frozen phase2 source SHA exactly. No native core, hardware, timing, serializer, peripheral or save-state-gate change. See docs/Milestone29ScopeReview.md. Local-only terminology correction: user-facing captured-scene launch errors or unmounted progress labels only; no execution, input, timing or state-gate changes. See docs/LocalOnly.md.",
+      "publicInterface": "SDL host device/event APIs, existing confined host IO and normal frontend input/native port integration. No new upstream instrumentation.",
+      "validation": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "eight existing native console Vulkan smokes",
+        "launch_preflight",
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation (partial visual qualification)",
+        "application-progress-01 (12 application processes)",
+        "game_progress_workflow",
+        "cartridge_progress_metadata",
+        "cartridge_progress_process",
+        "ares_headless",
+        "private_save_storage",
+        "application_controller_process",
+        "n64_native_controllers",
+        "application_launch_process",
+        "application_progress_process",
+        "remaster_project",
+        "scene_capture",
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned",
+        "renderer_m29_native_input",
+        "renderer_m29_library_transition",
+        "ui_navigation",
+        "vulkan_project_native",
+        "vulkan_smoke",
+        "vulkan_arena",
+        "vulkan_profiles",
+        "complete rebuilt Release and Debug gates pending",
+        "renderer_m29_recording_resize",
+        "recording_m29_boundaries",
+        "recording_io_failure"
+      ],
+      "sha256Lf": "5e81322d174e0d4b9cfa28a66ab959b6202d361def08672cdd651bebc6c97280"
+    },
+    {
+      "path": "src/application/GameAnalysisUi.cpp",
+      "classification": "B",
+      "reason": "M26 increment 6: host-only durable input preferences and explicit independent player routing. Normal public backend port/input calls are queued on the owner boundary; no hardware/serializer/overlay/pin changes. See docs/Milestone26ScopeReview.md. M29 phase 1: application UI ownership, workspace entry/scale and menu-only library integration; no upstream/core/serializer/timing/source-observation change. See docs/Milestone29ScopeReview.md.",
+      "publicInterface": "SDL host device/event APIs, existing confined host IO and normal frontend input/native port integration. No new upstream instrumentation.",
+      "validation": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "eight existing native console Vulkan smokes"
+      ],
+      "sha256Lf": "bb707dfa50b2c7a033b94302ef08fec42ee294c9bac8de66fae2c278cd49ecfe"
+    },
+    {
+      "path": "src/application/Main.cpp",
+      "classification": "B",
+      "reason": "M26 increment 6: host-only durable input preferences and explicit independent player routing. Normal public backend port/input calls are queued on the owner boundary; no hardware/serializer/overlay/pin changes. See docs/Milestone26ScopeReview.md. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md. M26 increment 11: full-application two-controller routing/queued-save observations, exact library/reviewed media identity gates and explicit native loader diagnostics; no emulator execution semantics changed. See docs/Milestone26ScopeReview.md. M26 increment 12: exact backend version/commit presentation target and existing installed registry preflight, explicit private project-root diagnostics, durable named-card selection callback, precise loader limits. No native execution, source instrumentation or dependency change. See docs/Milestone26ScopeReview.md. M26 increment 12: exact backend version/commit presentation target and existing installed registry preflight, explicit private project-root diagnostics, durable named-card selection callback, precise loader limits and pre-execution per-family progress qualification/variant warnings. No native execution, source instrumentation or dependency change. See docs/Milestone26ScopeReview.md. M27: owner-boundary read-only presentation capture metadata/controls and frozen public-observation diagnostics; private capture attachment reuses project Session/Vault. No hardware, serializer, native timing, media or dependency change. See docs/Milestone27ScopeReview.md. M28: bounded host startup observations, renderer-only project preference binding and SDL display-change handling; no native execution/state, source or dependency changes. See docs/Milestone28ScopeReview.md. M28 final review: explicit renderer-only display arguments and owned NES/GB read-only recording diagnostic dispatch under BUILD_TESTING; ordinary native initialization/input/step calls and restrictions unchanged. See docs/Milestone28ScopeReview.md. M29 phase 1: application UI ownership, workspace entry/scale and menu-only library integration; no upstream/core/serializer/timing/source-observation change. See docs/Milestone29ScopeReview.md. M29 phase 2 reviewed host/test-only integration: original NES public readMemory/frameNumber input-isolation observation, owned SDL keyboard routing, same-root Home/library owner lifetime, existing dirty-project close/cancel and renderer-only texture cleanup. No emulator source, native execution algorithm, state restrictions, disc restrictions or pin change. See docs/Milestone29ScopeReview.md. M29 phase3 reviewed presentation-only Local recording menu queue and explicit private host roots before/after media selection, propagated to the existing library handoff. Default roots unchanged; duplicate/conflicting root rejection retained. Main review base matches the frozen phase2 source SHA exactly. No native core, hardware, timing, serializer, peripheral or save-state-gate change. See docs/Milestone29ScopeReview.md. M29 phase4: compose the existing Mock smoke command with explicit private storage roots; reject duplicate smoke flags and mixed native-session selection before startup. Original smoke assertions and native behavior remain unchanged. M29 phase6: ordinary interactive host windows request supported SDL maximization before renderer creation; fixed smoke/acceptance surfaces retain their existing flags/dimensions. Renderer options are computed earlier without changing values. No native source, initialization, stepping, input, memory, serializer, timing, media or dependency changes. See docs/Milestone29ScopeReview.md. Local-only terminology correction: user-facing captured-scene launch errors or unmounted progress labels only; no execution, input, timing or state-gate changes. See docs/LocalOnly.md. Confirmed integration correction: the existing Enhanced 2D smoke route now receives the same isolated preferences/no application-shell classification as other bounded smoke routes. Normal UI maximization is preserved; this branch runs only static renderer fixtures and never changes native execution. See docs/LocalOnlyVerification.md.",
+      "publicInterface": "SDL host device/event APIs, existing confined host IO and normal frontend input/native port integration. No new upstream instrumentation.",
+      "validation": [
+        "controller_profiles",
+        "controller_sdl_routing",
+        "controller_native_process",
+        "eight existing native console Vulkan smokes",
+        "launch_preflight",
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation (partial visual qualification)",
+        "application-progress-01 (12 application processes)",
+        "game_progress_workflow",
+        "application_controller_process",
+        "n64_native_controllers",
+        "application_launch_process",
+        "application_progress_process",
+        "remaster_project",
+        "scene_capture",
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned",
+        "renderer_m29_native_input",
+        "renderer_m29_library_transition",
+        "ui_navigation",
+        "vulkan_project_native",
+        "vulkan_smoke",
+        "vulkan_arena",
+        "vulkan_profiles",
+        "complete rebuilt Release and Debug gates pending",
+        "renderer_m29_recording_resize",
+        "recording_m29_boundaries",
+        "recording_io_failure",
+        "portable ordinary Mock smoke with explicit private roots (pending rebuilt qualification)"
+      ],
+      "sha256Lf": "3767be096c73062657e3d7b26e7ae3f2921d906af235aa50ab9aa237cb3adc4e"
+    },
+    {
+      "path": "include/ModernRetro3dRenderer/GameProgressFiles.hpp",
+      "classification": "B",
+      "reason": "Private game-progress host integration. M26 increment 7: common private device identity metadata, offline recovery discovery, native raw-file transfers, cached checkpoint diagnostics and owner-queued progress/card controls. Host files and ordinary progress APIs only; no emulator/serializer/overlay/pin changes. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Existing shared host save store and optional normal backend persistent-media lifecycle. No upstream source instrumentation.",
+      "validation": [
+        "game_progress_files",
+        "game_progress_workflow",
+        "private_save_storage",
+        "progress_storage_crash",
+        "gameboy_progress_process",
+        "ps1_adapter_progress_process",
+        "ps1_adapter_progress_port2_process"
+      ],
+      "sha256Lf": "c7a3c5ce22877c540e1be269a400cd8ed58b8f550e40084386dd4f3ae826e0d7"
+    },
+    {
+      "path": "src/emulation/GameProgressFiles.cpp",
+      "classification": "B",
+      "reason": "Private game-progress host integration. M26 increment 7: common private device identity metadata, offline recovery discovery, native raw-file transfers, cached checkpoint diagnostics and owner-queued progress/card controls. Host files and ordinary progress APIs only; no emulator/serializer/overlay/pin changes. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Existing shared host save store and optional normal backend persistent-media lifecycle. No upstream source instrumentation.",
+      "validation": [
+        "game_progress_files",
+        "game_progress_workflow",
+        "private_save_storage",
+        "progress_storage_crash",
+        "gameboy_progress_process",
+        "ps1_adapter_progress_process",
+        "ps1_adapter_progress_port2_process"
+      ],
+      "sha256Lf": "b47f9f4fdd7366ef8393f8ca4527edcf34225577d7e8cfcada6893eccbad0dca"
+    },
+    {
+      "path": "src/application/GameProgressWorkspace.hpp",
+      "classification": "B",
+      "reason": "Private game-progress host integration. M26 increment 7: common private device identity metadata, offline recovery discovery, native raw-file transfers, cached checkpoint diagnostics and owner-queued progress/card controls. Host files and ordinary progress APIs only; no emulator/serializer/overlay/pin changes. See docs/Milestone26ScopeReview.md. M26 increment 9: owner callback persists explicit private card selection; no emulator execution or source instrumentation.",
+      "publicInterface": "Existing shared host save store and optional normal backend persistent-media lifecycle. No upstream source instrumentation.",
+      "validation": [
+        "game_progress_files",
+        "game_progress_workflow",
+        "private_save_storage",
+        "progress_storage_crash",
+        "gameboy_progress_process",
+        "ps1_adapter_progress_process",
+        "ps1_adapter_progress_port2_process"
+      ],
+      "sha256Lf": "360a62912d2ba761982f5f41eb8870f5291e584fa2dc87aa8484bae8c210a0a1"
+    },
+    {
+      "path": "src/application/GameProgressWorkspace.cpp",
+      "classification": "B",
+      "reason": "Private game-progress host integration. M26 increment 7: common private device identity metadata, offline recovery discovery, native raw-file transfers, cached checkpoint diagnostics and owner-queued progress/card controls. Host files and ordinary progress APIs only; no emulator/serializer/overlay/pin changes. See docs/Milestone26ScopeReview.md. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md. Local-only terminology correction: user-facing captured-scene launch errors or unmounted progress labels only; no execution, input, timing or state-gate changes. See docs/LocalOnly.md.",
+      "publicInterface": "Existing shared host save store and optional normal backend persistent-media lifecycle. No upstream source instrumentation.",
+      "validation": [
+        "game_progress_files",
+        "game_progress_workflow",
+        "private_save_storage",
+        "progress_storage_crash",
+        "gameboy_progress_process",
+        "ps1_adapter_progress_process",
+        "ps1_adapter_progress_port2_process",
+        "launch_preflight",
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation (partial visual qualification)",
+        "application-progress-01 (12 application processes)"
+      ],
+      "sha256Lf": "f9699f74ffba9e140c6a06841e2ef0a94e9ca10be1f08029b1c770550e5a858c"
+    },
+    {
+      "path": "src/application/DiscWorkspace.hpp",
+      "classification": "B",
+      "reason": "Frontend media/configuration integration. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Existing public backend and native tray/input/progress interfaces; bounded host file reads/writes and existing published observations. No new emulator source instrumentation.",
+      "validation": [
+        "launch_preflight",
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation (partial visual qualification)",
+        "application-progress-01 (12 application processes)",
+        "game_progress_workflow"
+      ],
+      "sha256Lf": "da2e68d5ecafc49d9986bb84a071fb0946e788953747752c837266da13c1caad"
+    },
+    {
+      "path": "src/application/DiscWorkspace.cpp",
+      "classification": "B",
+      "reason": "Frontend media/configuration integration. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Existing public backend and native tray/input/progress interfaces; bounded host file reads/writes and existing published observations. No new emulator source instrumentation.",
+      "validation": [
+        "launch_preflight",
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation (partial visual qualification)",
+        "application-progress-01 (12 application processes)",
+        "game_progress_workflow"
+      ],
+      "sha256Lf": "9034ae42b891c2836f17b00dfb1d65b2fdc3ce2122ea240624c7ad6a7d2fd15f"
+    },
+    {
+      "path": "src/application/CompatibilityWorkspace.hpp",
+      "classification": "B",
+      "reason": "Frontend media/configuration integration. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md. M26 increment 11: full-application two-controller routing/queued-save observations, exact library/reviewed media identity gates and explicit native loader diagnostics; no emulator execution semantics changed. See docs/Milestone26ScopeReview.md. M29 phase 1: application UI ownership, workspace entry/scale and menu-only library integration; no upstream/core/serializer/timing/source-observation change. See docs/Milestone29ScopeReview.md.",
+      "publicInterface": "Existing public backend and native tray/input/progress interfaces; bounded host file reads/writes and existing published observations. No new emulator source instrumentation.",
+      "validation": [
+        "launch_preflight",
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation (partial visual qualification)",
+        "application-progress-01 (12 application processes)",
+        "game_progress_workflow",
+        "application_controller_process",
+        "n64_native_controllers"
+      ],
+      "sha256Lf": "40ee415b593fa4e850b5b04e355ffb2bfed374ab07cb7d6cbde58c934c0740e7"
+    },
+    {
+      "path": "src/application/CompatibilityWorkspace.cpp",
+      "classification": "B",
+      "reason": "Frontend media/configuration integration. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md. M26 increment 11: full-application two-controller routing/queued-save observations, exact library/reviewed media identity gates and explicit native loader diagnostics; no emulator execution semantics changed. See docs/Milestone26ScopeReview.md. M29 phase 1: application UI ownership, workspace entry/scale and menu-only library integration; no upstream/core/serializer/timing/source-observation change. See docs/Milestone29ScopeReview.md. Separately reviewed inherited M29 phase6 frontend help/absolute-output display and relocation of unchanged bounded-selection/launch controls; no native behavior change. See docs/LocalOnlyVerification.md.",
+      "publicInterface": "Existing public backend and native tray/input/progress interfaces; bounded host file reads/writes and existing published observations. No new emulator source instrumentation.",
+      "validation": [
+        "launch_preflight",
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation (partial visual qualification)",
+        "application-progress-01 (12 application processes)",
+        "game_progress_workflow",
+        "application_controller_process",
+        "n64_native_controllers"
+      ],
+      "sha256Lf": "a8916d63bf4953f0f3fd4aa2617e5ebb4f83bc9b88456e2f8c7be7869047f99d"
+    },
+    {
+      "path": "include/ModernRetro3dRenderer/LaunchPreflight.hpp",
+      "classification": "B",
+      "reason": "Frontend media/configuration integration. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Existing public backend and native tray/input/progress interfaces; bounded host file reads/writes and existing published observations. No new emulator source instrumentation.",
+      "validation": [
+        "launch_preflight",
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation (partial visual qualification)",
+        "application-progress-01 (12 application processes)",
+        "game_progress_workflow"
+      ],
+      "sha256Lf": "2b2b633430996d86e42d58794999c5273d1810d4a3579dc5bebaa62a6861fce3"
+    },
+    {
+      "path": "src/compatibility/LaunchPreflight.cpp",
+      "classification": "B",
+      "reason": "Frontend media/configuration integration. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md. M26 increment 10: normal fixed cartridge save VFS resources and verbatim pinned MD/GBA storage metadata only; MD ROM patch routines excluded, native dynamic EEPROM/RTC limits explicit. Integration SDK marker 3, emulator v148/state API/pins/hardware/24 overlays unchanged. See docs/Milestone26ScopeReview.md. M26 increment 11: full-application two-controller routing/queued-save observations, exact library/reviewed media identity gates and explicit native loader diagnostics; no emulator execution semantics changed. See docs/Milestone26ScopeReview.md. M26 increment 12: exact backend version/commit presentation target and existing installed registry preflight, explicit private project-root diagnostics, durable named-card selection callback, precise loader limits and pre-execution per-family progress qualification/variant warnings. No native execution, source instrumentation or dependency change. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Existing public backend and native tray/input/progress interfaces; bounded host file reads/writes and existing published observations. No new emulator source instrumentation.",
+      "validation": [
+        "launch_preflight",
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation (partial visual qualification)",
+        "application-progress-01 (12 application processes)",
+        "game_progress_workflow",
+        "cartridge_progress_metadata",
+        "cartridge_progress_process",
+        "ares_headless",
+        "private_save_storage",
+        "application_controller_process",
+        "n64_native_controllers",
+        "application_launch_process",
+        "application_progress_process",
+        "remaster_project"
+      ],
+      "sha256Lf": "7b0f4a3dbaa55fdb9e8e2ebd026dd9d257d65df0d6f0973c2c7d504dd65cdbbb"
+    },
+    {
+      "path": "src/application/ProgressAcceptance.hpp",
+      "classification": "B",
+      "reason": "Frontend media/configuration integration. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md. M26.5 explicit diagnostic: original callback/frame metadata and borrowed production scene/Vulkan readback; ordinary private card/tray/input recipes. Writes only host evidence and normal save files. No upstream hardware, serializer, timing, media or dependency change. See docs/Milestone26-5ScopeReview.md.",
+      "publicInterface": "Existing public backend and native tray/input/progress interfaces; bounded host file reads/writes and existing published observations. No new emulator source instrumentation.",
+      "validation": [
+        "launch_preflight",
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation (partial visual qualification)",
+        "application-progress-01 (12 application processes)",
+        "game_progress_workflow"
+      ],
+      "sha256Lf": "7df5862c124b1c7d01c18a5e8c35902e125a84aca3d24c0c1b164a4e7c76b93f"
+    },
+    {
+      "path": "src/application/ProgressAcceptance.cpp",
+      "classification": "B",
+      "reason": "Frontend media/configuration integration. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md. M26 increment 10: normal fixed cartridge save VFS resources and verbatim pinned MD/GBA storage metadata only; MD ROM patch routines excluded, native dynamic EEPROM/RTC limits explicit. Integration SDK marker 3, emulator v148/state API/pins/hardware/24 overlays unchanged. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Existing public backend and native tray/input/progress interfaces; bounded host file reads/writes and existing published observations. No new emulator source instrumentation.",
+      "validation": [
+        "launch_preflight",
+        "game_disc_sets",
+        "disc_fixture_sectors",
+        "disc_native_observation (partial visual qualification)",
+        "application-progress-01 (12 application processes)",
+        "game_progress_workflow",
+        "cartridge_progress_metadata",
+        "cartridge_progress_process",
+        "ares_headless",
+        "private_save_storage"
+      ],
+      "sha256Lf": "e63b6abd10201e5853eff6432dcb62991268ea11413f3064ebb9a30d27dfabf7"
+    },
+    {
+      "path": "src/compatibility/LaunchSelections.cpp",
+      "classification": "B",
+      "reason": "M26 increment 9: exact private card profile selection, bounded read-only host configuration and leased atomic compare-and-swap writes; no emulator/device writes. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Existing confined project host IO only. Normal backend attachment remains unchanged.",
+      "validation": [
+        "launch_preflight",
+        "application-progress-02 (12 full application processes)"
+      ],
+      "sha256Lf": "49f893d202d18d5f54dc0b905e1725d010f5c4438b4a622a30b86ccbe7681a1c"
+    },
+    {
+      "path": "adapters/ares/CartridgeProgress.hpp",
+      "classification": "B",
+      "reason": "Cartridge resource metadata and host progress integration. M26 increment 10: normal fixed cartridge save VFS resources and verbatim pinned MD/GBA storage metadata only; MD ROM patch routines excluded, native dynamic EEPROM/RTC limits explicit. Integration SDK marker 3, emulator v148/state API/pins/hardware/24 overlays unchanged. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Unchanged pinned MIA metadata functions and existing ordinary native VFS resource/save interfaces. No new upstream instrumentation.",
+      "validation": [
+        "cartridge_progress_metadata",
+        "cartridge_progress_process",
+        "ares_headless",
+        "private_save_storage",
+        "game_progress_workflow"
+      ],
+      "sha256Lf": "37e6af5dc82d8d3265f5b1e7c4a5e2086858ab3475096e43ec59092dfee17cab"
+    },
+    {
+      "path": "adapters/ares/CartridgeProgress.cpp",
+      "classification": "B",
+      "reason": "Cartridge resource metadata and host progress integration. M26 increment 10: normal fixed cartridge save VFS resources and verbatim pinned MD/GBA storage metadata only; MD ROM patch routines excluded, native dynamic EEPROM/RTC limits explicit. Integration SDK marker 3, emulator v148/state API/pins/hardware/24 overlays unchanged. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Unchanged pinned MIA metadata functions and existing ordinary native VFS resource/save interfaces. No new upstream instrumentation.",
+      "validation": [
+        "cartridge_progress_metadata",
+        "cartridge_progress_process",
+        "ares_headless",
+        "private_save_storage",
+        "game_progress_workflow"
+      ],
+      "sha256Lf": "56f1f8ed4aafe54efd0b97fc9bae60bd20bd8ef6d6d712cf6f19ea9174fdb284"
+    },
+    {
+      "path": "src/application/ControllerAcceptance.hpp",
+      "classification": "B",
+      "reason": "Application host input and published observation acceptance. M26 increment 11: full-application two-controller routing/queued-save observations, exact library/reviewed media identity gates and explicit native loader diagnostics; no emulator execution semantics changed. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Existing SDL and public backend input/progress/observation APIs; no upstream hooks or emulator writes.",
+      "validation": [
+        "application_controller_process",
+        "n64_native_controllers",
+        "launch_preflight"
+      ],
+      "sha256Lf": "5f1368670bcd7af3900350036bfe1b93b82386c02428ca3be36b68e9f71fc8df"
+    },
+    {
+      "path": "src/application/ControllerAcceptance.cpp",
+      "classification": "B",
+      "reason": "Application host input and published observation acceptance. M26 increment 11: full-application two-controller routing/queued-save observations, exact library/reviewed media identity gates and explicit native loader diagnostics; no emulator execution semantics changed. See docs/Milestone26ScopeReview.md.",
+      "publicInterface": "Existing SDL and public backend input/progress/observation APIs; no upstream hooks or emulator writes.",
+      "validation": [
+        "application_controller_process",
+        "n64_native_controllers",
+        "launch_preflight"
+      ],
+      "sha256Lf": "b2838d4e802c3f1087bd71fccef09365d814feaf3bba09a90b124f507ed82277"
+    },
+    {
+      "path": "src/application/ProjectWorkspace.hpp",
+      "classification": "B",
+      "reason": "Presentation project and launch metadata integration. M26 increment 12: exact backend version/commit presentation target and existing installed registry preflight, explicit private project-root diagnostics, durable named-card selection callback, precise loader limits. No native execution, source instrumentation or dependency change. See docs/Milestone26ScopeReview.md. M26 increment 12: exact backend version/commit presentation target and existing installed registry preflight, explicit private project-root diagnostics, durable named-card selection callback, precise loader limits and pre-execution per-family progress qualification/variant warnings. No native execution, source instrumentation or dependency change. See docs/Milestone26ScopeReview.md. M27: owner-boundary read-only presentation capture metadata/controls and frozen public-observation diagnostics; private capture attachment reuses project Session/Vault. No hardware, serializer, native timing, media or dependency change. See docs/Milestone27ScopeReview.md. M29 phase 1: application UI ownership, workspace entry/scale and menu-only library integration; no upstream/core/serializer/timing/source-observation change. See docs/Milestone29ScopeReview.md. M29 phase 2 reviewed host/test-only integration: original NES public readMemory/frameNumber input-isolation observation, owned SDL keyboard routing, same-root Home/library owner lifetime, existing dirty-project close/cancel and renderer-only texture cleanup. No emulator source, native execution algorithm, state restrictions, disc restrictions or pin change. See docs/Milestone29ScopeReview.md.",
+      "publicInterface": "Existing M25 project Registry validation/composition and public backend identity/progress metadata only.",
+      "validation": [
+        "application_launch_process",
+        "application_progress_process",
+        "remaster_project",
+        "launch_preflight",
+        "scene_capture",
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned",
+        "renderer_m29_native_input",
+        "renderer_m29_library_transition",
+        "ui_navigation",
+        "vulkan_project_native",
+        "vulkan_smoke",
+        "vulkan_arena",
+        "vulkan_profiles",
+        "complete rebuilt Release and Debug gates pending"
+      ],
+      "sha256Lf": "aee4094825fc8c107f29152ff22ccb1d2442665d3f43a84830d0f0dee2430a94"
+    },
+    {
+      "path": "src/application/ProjectWorkspace.cpp",
+      "classification": "B",
+      "reason": "Presentation project and launch metadata integration. M26 increment 12: exact backend version/commit presentation target and existing installed registry preflight, explicit private project-root diagnostics, durable named-card selection callback, precise loader limits. No native execution, source instrumentation or dependency change. See docs/Milestone26ScopeReview.md. M26 increment 12: exact backend version/commit presentation target and existing installed registry preflight, explicit private project-root diagnostics, durable named-card selection callback, precise loader limits and pre-execution per-family progress qualification/variant warnings. No native execution, source instrumentation or dependency change. See docs/Milestone26ScopeReview.md. M27: owner-boundary read-only presentation capture metadata/controls and frozen public-observation diagnostics; private capture attachment reuses project Session/Vault. No hardware, serializer, native timing, media or dependency change. See docs/Milestone27ScopeReview.md. M29 phase 1: application UI ownership, workspace entry/scale and menu-only library integration; no upstream/core/serializer/timing/source-observation change. See docs/Milestone29ScopeReview.md.",
+      "publicInterface": "Existing M25 project Registry validation/composition and public backend identity/progress metadata only.",
+      "validation": [
+        "application_launch_process",
+        "application_progress_process",
+        "remaster_project",
+        "launch_preflight",
+        "scene_capture",
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned"
+      ],
+      "sha256Lf": "002e789714e6acda1880f1f2a5970cdb8d6d9570fe0856f25d6b08116619ec8e"
+    },
+    {
+      "path": "src/application/PresentationAcceptance.cpp",
+      "classification": "B",
+      "reason": "M26.5 explicit diagnostic: original callback/frame metadata and borrowed production scene/Vulkan readback; ordinary private card/tray/input recipes. Writes only host evidence and normal save files. No upstream hardware, serializer, timing, media or dependency change. See docs/Milestone26-5ScopeReview.md.",
+      "publicInterface": "Existing native Platform video, debugger observation and normal controller/card/tray lifecycle; ordinary renderer readback. No emulator synchronization added.",
+      "validation": [
+        "M26.5 retained matched independent/integrated owned-disc traces",
+        "M26.5 original framebuffer versus Vulkan comparison",
+        "M26.5 observation on/off controls and full Release/Debug regressions"
+      ],
+      "sha256Lf": "8c61d400666de8b24b7c8606f8cf09f63063903cffe87367787d45e3a9e1a69a"
+    },
+    {
+      "path": "tests/Ps1PresentationTrace.hpp",
+      "classification": "B",
+      "reason": "M26.5 explicit diagnostic: original callback/frame metadata and borrowed production scene/Vulkan readback; ordinary private card/tray/input recipes. Writes only host evidence and normal save files. No upstream hardware, serializer, timing, media or dependency change. See docs/Milestone26-5ScopeReview.md.",
+      "publicInterface": "Existing native Platform video, debugger observation and normal controller/card/tray lifecycle; ordinary renderer readback. No emulator synchronization added.",
+      "validation": [
+        "M26.5 retained matched independent/integrated owned-disc traces",
+        "M26.5 original framebuffer versus Vulkan comparison",
+        "M26.5 observation on/off controls and full Release/Debug regressions"
+      ],
+      "sha256Lf": "c1d84f31ac4c95f81d5b51261b2fb4e320558b1179f92916e833ad53e3208add"
+    },
+    {
+      "path": "tests/Ps1PresentationInvestigation.py",
+      "classification": "B",
+      "reason": "M26.5 explicit diagnostic: original callback/frame metadata and borrowed production scene/Vulkan readback; ordinary private card/tray/input recipes. Writes only host evidence and normal save files. No upstream hardware, serializer, timing, media or dependency change. See docs/Milestone26-5ScopeReview.md.",
+      "publicInterface": "Existing native Platform video, debugger observation and normal controller/card/tray lifecycle; ordinary renderer readback. No emulator synchronization added.",
+      "validation": [
+        "M26.5 retained matched independent/integrated owned-disc traces",
+        "M26.5 original framebuffer versus Vulkan comparison",
+        "M26.5 observation on/off controls and full Release/Debug regressions"
+      ],
+      "sha256Lf": "0ffda4bd1b6ccc6ea0e092787ee728db7d714836365a72e9e0bff9735737e50d"
+    },
+    {
+      "path": "tests/Ps1RetailCards.cpp",
+      "classification": "B",
+      "reason": "M26.5 explicit diagnostic: original callback/frame metadata and borrowed production scene/Vulkan readback; ordinary private card/tray/input recipes. Writes only host evidence and normal save files. No upstream hardware, serializer, timing, media or dependency change. See docs/Milestone26-5ScopeReview.md.",
+      "publicInterface": "Existing native Platform video, debugger observation and normal controller/card/tray lifecycle; ordinary renderer readback. No emulator synchronization added.",
+      "validation": [
+        "M26.5 retained matched independent/integrated owned-disc traces",
+        "M26.5 original framebuffer versus Vulkan comparison",
+        "M26.5 observation on/off controls and full Release/Debug regressions"
+      ],
+      "sha256Lf": "7ca961bd9a8875315991c7d695c05b1ca4606d5899c339ff8fdabeb3799e0f19"
+    },
+    {
+      "path": "tests/DiscNativeChild.cpp",
+      "classification": "B",
+      "reason": "M26.5 explicit diagnostic: original callback/frame metadata and borrowed production scene/Vulkan readback; ordinary private card/tray/input recipes. Writes only host evidence and normal save files. No upstream hardware, serializer, timing, media or dependency change. See docs/Milestone26-5ScopeReview.md.",
+      "publicInterface": "Existing native Platform video, debugger observation and normal controller/card/tray lifecycle; ordinary renderer readback. No emulator synchronization added.",
+      "validation": [
+        "M26.5 retained matched independent/integrated owned-disc traces",
+        "M26.5 original framebuffer versus Vulkan comparison",
+        "M26.5 observation on/off controls and full Release/Debug regressions"
+      ],
+      "sha256Lf": "736d70c859fa168368ef8ce7d94019fe5b31beb4dfef44b3f1930c92f958de74"
+    },
+    {
+      "path": "tools/ps1_presentation_probe/Probe.cpp",
+      "classification": "B",
+      "reason": "M26.5 explicit diagnostic: original callback/frame metadata and borrowed production scene/Vulkan readback; ordinary private card/tray/input recipes. Writes only host evidence and normal save files. No upstream hardware, serializer, timing, media or dependency change. See docs/Milestone26-5ScopeReview.md.",
+      "publicInterface": "Existing native Platform video, debugger observation and normal controller/card/tray lifecycle; ordinary renderer readback. No emulator synchronization added.",
+      "validation": [
+        "M26.5 retained matched independent/integrated owned-disc traces",
+        "M26.5 original framebuffer versus Vulkan comparison",
+        "M26.5 observation on/off controls and full Release/Debug regressions"
+      ],
+      "sha256Lf": "a2a10357e6ae5500b52b2589dce9ef09f1bcfa5f26c3e8c53e1505c545987cf9"
+    },
+    {
+      "path": "tools/ps1_presentation_probe/CMakeLists.txt",
+      "classification": "B",
+      "reason": "M26.5 explicit diagnostic: original callback/frame metadata and borrowed production scene/Vulkan readback; ordinary private card/tray/input recipes. Writes only host evidence and normal save files. No upstream hardware, serializer, timing, media or dependency change. See docs/Milestone26-5ScopeReview.md.",
+      "publicInterface": "Existing native Platform video, debugger observation and normal controller/card/tray lifecycle; ordinary renderer readback. No emulator synchronization added.",
+      "validation": [
+        "M26.5 retained matched independent/integrated owned-disc traces",
+        "M26.5 original framebuffer versus Vulkan comparison",
+        "M26.5 observation on/off controls and full Release/Debug regressions"
+      ],
+      "sha256Lf": "ad2328e0420166adf1ff22c317d476d615014e6c08b0a925aa582764bfaed011"
+    },
+    {
+      "path": "tools/ps1_presentation_probe/Replay.py",
+      "classification": "B",
+      "reason": "M26.5 explicit diagnostic: original callback/frame metadata and borrowed production scene/Vulkan readback; ordinary private card/tray/input recipes. Writes only host evidence and normal save files. No upstream hardware, serializer, timing, media or dependency change. See docs/Milestone26-5ScopeReview.md.",
+      "publicInterface": "Existing native Platform video, debugger observation and normal controller/card/tray lifecycle; ordinary renderer readback. No emulator synchronization added.",
+      "validation": [
+        "M26.5 retained matched independent/integrated owned-disc traces",
+        "M26.5 original framebuffer versus Vulkan comparison",
+        "M26.5 observation on/off controls and full Release/Debug regressions"
+      ],
+      "sha256Lf": "2e5a014a431c69cb6a3094cf13e33dd945995a074568128a1050f3b122589c2b"
+    },
+    {
+      "path": "tests/SceneCaptureFreshProcess.py",
+      "classification": "B",
+      "reason": "M27 original-fixture/explicit existing private-case application orchestration and isolated fresh-process presentation qualification. Normal startup/input, no native state or memory write; no commercial data embedded. See docs/Milestone27ScopeReview.md.",
+      "publicInterface": "Existing application CLI, normal frontend steps and original native observations; renderer-only viewer executable.",
+      "validation": [
+        "scene_capture_fresh_nes",
+        "scene_capture_fresh_n64",
+        "scene_capture_fresh_ps1",
+        "scene_capture_fresh_gb",
+        "scene_capture_fresh_owned"
+      ],
+      "sha256Lf": "b2c8571ac6e28ef07d7d20cf9babf239916ed0d31078a2c9b547656302cfa632"
+    },
+    {
+      "path": "src/application/ConsoleAudio.cpp",
+      "classification": "B",
+      "reason": "M28 read-only observation of already accepted final mixed PCM; source samples, audio delivery and emulator authority unchanged. See docs/Milestone28ScopeReview.md.",
+      "publicInterface": "Project-owned const PCM and SDL queued-byte/host output APIs; no upstream instrumentation.",
+      "validation": [
+        "audio_output",
+        "local_recording",
+        "owned recording GPU fixture with synchronization validation",
+        "independent AVI video/audio decode"
+      ],
+      "sha256Lf": "b678b28db75967823c1c459a506b844999e5dbc4bce417a69f90685243aa0a96"
+    },
+    {
+      "path": "src/application/AudioOutput.cpp",
+      "classification": "B",
+      "reason": "M28 read-only observation of already accepted final mixed PCM; source samples, audio delivery and emulator authority unchanged. See docs/Milestone28ScopeReview.md.",
+      "publicInterface": "Project-owned const PCM and SDL queued-byte/host output APIs; no upstream instrumentation.",
+      "validation": [
+        "audio_output",
+        "local_recording",
+        "owned recording GPU fixture with synchronization validation",
+        "independent AVI video/audio decode"
+      ],
+      "sha256Lf": "c02f93027dd81a26748344dee0253115ba849552353fbe5c1da9759c5996c725"
+    },
+    {
+      "path": "src/application/AudioOutput.hpp",
+      "classification": "B",
+      "reason": "M28 read-only observation of already accepted final mixed PCM; source samples, audio delivery and emulator authority unchanged. See docs/Milestone28ScopeReview.md.",
+      "publicInterface": "Project-owned const PCM and SDL queued-byte/host output APIs; no upstream instrumentation.",
+      "validation": [
+        "audio_output",
+        "local_recording",
+        "owned recording GPU fixture with synchronization validation",
+        "independent AVI video/audio decode"
+      ],
+      "sha256Lf": "c904355cd6a478549ac58783a6d4dbb683f385c95ce02a24e8c1d9d43514c209"
+    },
+    {
+      "path": "tests/RendererNativeRecording.cpp",
+      "classification": "B",
+      "sha256Lf": "032c010a1cb54ac83a2eac730d6055cd989ccc2c3abd92a39db969a0abe2fa80",
+      "reason": "M28 owned NES/GB fixture diagnostic: 180 ordinary public input/step calls; read-only RAM, complete published video and PCM before/after renderer recording. No forced initialization, core modifications, state APIs, extra steps or private hardware access.",
+      "publicInterface": "Existing cartridge backend initialize/select/load/setInput/stepFrame/readMemory/videoFrame/audioSamples; copied renderer resources and const final mixed PCM observation.",
+      "validation": [
+        "renderer_m28_native_observation",
+        "native-recording-authority-02.private.json"
+      ]
+    },
+    {
+      "path": "src/application/ProjectAcceptance.cpp",
+      "classification": "B",
+      "sha256Lf": "3eedc6041c02b1c2b8f5a27a1f91ac5e0a43df552b7921bf91745919bcb28c39",
+      "reason": "M28 existing original project acceptance diagnostic now requires eight unique production editor bindings and actual display/recording preference edits through shared history. Existing native freeze checks, input/step sequence and comparisons are preserved; no new native state access or execution. M29 phase 2 reviewed host/test-only integration: original NES public readMemory/frameNumber input-isolation observation, owned SDL keyboard routing, same-root Home/library owner lifetime, existing dirty-project close/cancel and renderer-only texture cleanup. No emulator source, native execution algorithm, state restrictions, disc restrictions or pin change. See docs/Milestone29ScopeReview.md.",
+      "publicInterface": "Existing project editor snapshot/restore and original read-only backend freeze checks.",
+      "validation": [
+        "vulkan_project_native",
+        "renderer_m29_native_input",
+        "renderer_m29_library_transition",
+        "ui_navigation",
+        "vulkan_smoke",
+        "vulkan_arena",
+        "vulkan_profiles",
+        "complete rebuilt Release and Debug gates pending"
       ]
     }
   ],
@@ -414,5 +1694,21 @@
       "path": "sfc/ppu/ppu.cpp",
       "sha256Lf": "64b75b6ab1dd5169bc89f0b3358b2fe84bc2a72be7ff2573cfa0ffebe00cf95f"
     }
-  ]
+  ],
+  "n64MediaDerivation": {
+    "source": "mia/medium/nintendo-64.cpp",
+    "functions": [
+      "Nintendo64::ipl2checksum",
+      "Nintendo64::cic_detect",
+      "Nintendo64::analyze"
+    ],
+    "reason": "Unmodified cartridge metadata parser only. General MIA loading is not linked because it implicitly applies adjacent IPS/BPS patches and bundles firmware. No core code changes."
+  },
+  "snesMediaDerivation": {
+    "source": "mia/medium/super-famicom.cpp",
+    "functions": "analyze and all following metadata helpers, unchanged",
+    "boardDatabase": "mia/Database/Super Famicom Boards.bml",
+    "reason": "Metadata only; excludes general file/patch/database overrides, automatic chip firmware loading and save-file writes."
+  },
+  "cartridgeMediaDerivation": true
 }

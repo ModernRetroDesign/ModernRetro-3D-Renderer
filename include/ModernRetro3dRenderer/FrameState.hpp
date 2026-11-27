@@ -8,6 +8,8 @@
 
 namespace mrr {
 struct Graphics3DFrame;
+struct UIFrameState;
+struct ObservedSpriteFrame;
 
 struct Vec3 {
     float x{}, y{}, z{};
@@ -104,6 +106,9 @@ struct FrameState {
     std::optional<std::uint64_t> sourceFrame{};
     std::optional<std::string> sceneId{};
     std::shared_ptr<const Graphics3DFrame> geometry;
+    std::shared_ptr<const UIFrameState> ui;
+    std::shared_ptr<const ObservedSpriteFrame> observedSprites;
+    std::uint64_t timelineGeneration{}; // Frontend publication epoch; never a native core field.
 };
 
 class IStateDecoder {

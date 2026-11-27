@@ -1,0 +1,21 @@
+{
+  "format": "mrr-compatibility-suite",
+  "version": 1,
+  "id": "milestone16-local-campaign",
+  "tests": [
+    "local/scenarios/m16-nes-ntsc-0b3d9e1f01ed.json",
+    "local/scenarios/m16-nes-ntsc-1ddc4b429490.json",
+    "local/scenarios/m16-gba-4dd4bd22441f.json",
+    "local/scenarios/m16-gba-910f88d3701e.json",
+    "local/scenarios/m16-ps1-7708ae170f1c.json",
+    "local/scenarios/m16-ps1-5329eafe1d94.json",
+    "local/scenarios/m16-n64-17ce077343c6.json",
+    "local/scenarios/m16-snes-12b77c4bc9c1.json",
+    "local/scenarios/m16-genesis-1b7f6635bd71.json",
+    "local/scenarios/m16-genesis-568e5e9557c4.json",
+    "local/scenarios/m16-n64-49acd3885f13.json",
+    "local/scenarios/m16-snes-628147468c35.json",
+    "local/scenarios/m16-heldout-smb.json",
+    "local/scenarios/m16-heldout-smb3.json"
+  ]
+}

@@ -1,17 +1,28 @@
 #include "NativeHost.hpp"
 #include <md/md.hpp>
+#include "CartridgeProgress.hpp"
 
 namespace md = ares::MegaDrive;
 
 bool openGenesis(MrrAres& host, unsigned system, std::span<const uint8_t> image) {
+    const auto storage=genesisProgress(image);
+    if(!storage){host.loadFailure="INTEGRATION_LIMITATION: unsupported Mega Drive storage/board metadata";return false;}
     auto& pak = host.cartridgePak;
     pak->setAttribute("title", "Mega Drive cartridge");
     pak->setAttribute("region", system == MRR_MEGA_DRIVE ? "NTSC-J" : "NTSC-U");
     pak->setAttribute("bootable", true);
     pak->append("program.rom", {image.data(), image.size()});
+    if(storage->size){
+        if(!host.provisionSave(storage->name.c_str(),storage->size))return false;
+        auto fp=pak->write(storage->name.c_str());
+        fp->setAttribute("address",storage->address);fp->setAttribute("mode",storage->mode.c_str());
+        if(storage->name=="save.ram")fp->setAttribute("enable",storage->enabled);
+        else{fp->setAttribute("rsda",storage->rsda);fp->setAttribute("wsda",storage->wsda);fp->setAttribute("wscl",storage->wscl);}
+    }
     const char* model = system == MRR_MEGA_DRIVE ? "[Sega] Mega Drive (NTSC-J)" : "[Sega] Mega Drive (NTSC-U)";
     if (!md::load(host.root, model) || !host.connect(md::cartridgeSlot.port) ||
-        !host.connect(md::controllerPort1.port, "Control Pad")) { return false; }
+        !host.connectController(md::controllerPort1.port,0,"Control Pad") ||
+        !host.connectController(md::controllerPort2.port,1,"Control Pad")) { return false; }
     md::vdp.screen->setOverscan(false);
     host.raster = [](unsigned width, unsigned height) {
         const unsigned stride = md::vdp.h40() ? 4 : 5;

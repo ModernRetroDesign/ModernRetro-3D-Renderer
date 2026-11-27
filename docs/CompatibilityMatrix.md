@@ -10,7 +10,7 @@ RGB555, 4/8-bit CLUT conversion and texture windows are supported within checked
 
 Nintendo 64 uses ares v148 plus its pinned private paraLLEl-RDP renderer. Level 2 covers the 128 KiB big-endian `MRRN64` direct-boot family, physical RDRAM/IMEM inspection and bounded RSP/RDP observations. Level 5 applies only to **ModernRetro3dRenderer N64 Demo**, whose exact digest and four presentation modes are in the machine-readable registry. It has original native video, source geometry through Vulkan, modern meshes, directional sprites and hybrid presentation with the same emulated gameplay.
 
-Retail boot, Nintendo firmware, `.v64`/`.n64` byte orders, F3D/F3DEX and arbitrary custom microcode are unsupported. Only the controlled RGBA16 8Ã—8 texture path is verified. Unknown or incomplete graphics preserve original video. Native N64 rendering requires a Vulkan driver supported by paraLLEl-RDP; its pinned software RDP does not render these primitives. Audio routing is connected, the fixture is silent, and saves/save states are unavailable. PS1 now has the separate Milestone 10 scope above. [N64 details](N64Integration.md) Â· [Microcode matrix](N64MicrocodeSupport.md)
+Retail cartridges now use normal regional PIF boot with pinned upstream media analysis, including `.v64`/`.n64` byte orders. [Retail loading evidence and restrictions](N64RetailLoading.md) cover Mario 64 and Ocarina of Time; this does not qualify retail F3D/F3DEX or arbitrary custom microcode reconstruction. Only the controlled RGBA16 8x8 texture path is verified. Unknown or incomplete graphics preserve original video. Native N64 rendering requires a Vulkan driver supported by paraLLEl-RDP; its pinned software RDP does not render these primitives. Audio routing is connected, the fixture is silent, and private cartridge save files are now available; save states remain unavailable. [N64 details](N64Integration.md) / [Microcode matrix](N64MicrocodeSupport.md)
 
 The earlier console rows and their content scopes below are retained. N64's four 3D presentation modes are distinct from those consoles' enhanced-2D/hybrid/full-3D themes.
 
@@ -30,10 +30,10 @@ The versioned [machine-readable registry](../profiles/compatibility.json) record
 | NES / Famicom | ares v148 | Legacy iNES NROM, CHR ROM and regional clocks | Signal Yard on NTSC-U NES |
 | Master System / Mark III | ares v148 | Raw Master System cartridge, VDP Mode 4 | Signal Relay on Master System |
 | Genesis / Mega Drive | ares v148 | Raw ROM-only cartridge, Mode 5 VDP planes and objects | Signal Relay on Genesis |
-| SNES / Super Famicom | ares v148 | ROM-only LoROM, Mode 1 and controlled Mode 7 metadata | Signal Relay on SNES |
+| SNES / Super Famicom | ares v148 | Ordinary LoROM/HiROM and volatile SRAM; Mode 1 and controlled Mode 7 metadata | Signal Relay on SNES |
 | Game Boy Advance | ares v148 | `MRRPORT` no-firmware-call ROMs, Mode 1 text and affine, Mode 3 bitmap | Signal Relay on Game Boy Advance |
 
-All Level 5 entries have enhanced 2D, hybrid 2.5D and full 3D themes. Regional aliases start in original output. ares game audio samples are captured for these consoles, and the SNES demo's SPC stays idle. ares cartridge save storage and save-state import/export are outside the adapter. SameBoy's game-owned battery buffer APIs are exposed for supported cartridge types. The application currently has no save-file UI. [Graphics support states](GraphicsExtraction.md) Â· [Test procedure](HomebrewTesting.md)
+All Level 5 entries have enhanced 2D, hybrid 2.5D and full 3D themes. Regional aliases start in original output. ares game audio samples are captured for these consoles, and the SNES demo's SPC stays idle. SNES/N64 now support private raw cartridge save files, with volatile compatibility-test defaults; save-state import/export remains outside the adapter. SameBoy's game-owned battery buffer APIs are exposed for supported cartridge types. The console panel reports private save status and provides Save progress now for supported media. [Graphics support states](GraphicsExtraction.md) Â· [Test procedure](HomebrewTesting.md)
 
 
 ## Milestone 11 analysis scope
@@ -56,3 +56,7 @@ The primary discovery-to-Vulkan authoring proof uses Signal Yard on NES. Native 
 | PS1 | Original-homebrew metadata-assisted world/camera; screen primitives remain screen-only; roaming sprite/depth acceptance |
 
 Prior modes/backends remain. Unsupported assets/tiles/camera retain diagnostics/native fallback. No arbitrary retail or PS2 compatibility is added. [Verification](Milestone12Verification.md).
+
+The [SNES retail loader](SnesRetailLoading.md) removes the former ROM-only block for Super Metroid. Its bounded native boot/menu and replay measurements do not raise retail semantic/replacement compatibility levels.
+
+[Private save-file behavior and tests](SaveFilePersistence.md) / [Other emulator integration limitations](EmulatorIntegrationLimitations.md).

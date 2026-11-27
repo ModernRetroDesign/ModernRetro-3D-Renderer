@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "texture": "panels.rgba",
+  "width": 96,
+  "height": 32,
+  "frames": [
+    {
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "x": 32,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "x": 64,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    }
+  ],
+  "actors": {}
+}

@@ -174,6 +174,20 @@ RulePack parseRulePack(std::string_view source) {
     }
     return pack;
 }
+std::vector<std::string> ruleConflicts(const RulePack& input) {
+    const auto pack=parseRulePack(serializeRulePack(input));std::vector<std::string> conflicts;
+    std::vector<std::vector<std::uint32_t>> tiles;tiles.reserve(pack.rules.size());
+    for(const auto& rule:pack.rules){auto sorted=rule.tiles;std::ranges::sort(sorted);tiles.push_back(std::move(sorted));}
+    for(std::size_t a=0;a<pack.rules.size()&&conflicts.size()<128;++a)for(std::size_t b=a+1;b<pack.rules.size()&&conflicts.size()<128;++b) {
+        const auto& first=pack.rules[a];const auto& second=pack.rules[b];
+        if(!accepted(first.evidence.status)||!accepted(second.evidence.status)||(first.layer&&second.layer&&first.layer!=second.layer))continue;
+        auto x=tiles[a].begin(),y=tiles[b].begin();bool overlap{};
+        while(x!=tiles[a].end()&&y!=tiles[b].end()){if(*x==*y){overlap=true;break;}if(*x<*y)++x;else ++y;}
+        if(overlap)
+            conflicts.push_back("Overlapping environment rules "+first.id+" and "+second.id+"; the first accepted matching rule retains precedence. Review category, module, depth and collision requirements.");
+    }
+    return conflicts;
+}
 const ReconstructedScene &SceneReconstructor::update(const Observation &observation, const RulePack &input,
                                                      std::stop_token stop) {
     const auto start = std::chrono::steady_clock::now();
@@ -186,6 +200,8 @@ const ReconstructedScene &SceneReconstructor::update(const Observation &observat
         if (result_.issues.size() < 128)
             result_.issues.push_back(std::move(message));
     };
+    if(diagnosedPack_!=packText){conflicts_=ruleConflicts(pack);diagnosedPack_=packText;}
+    for(const auto& conflict:conflicts_)issue(conflict);
     if (pack.requireCamera && !observation.camera) {
         issue("Camera unavailable: preserve original framebuffer; no world reconstruction published");
         return result_;

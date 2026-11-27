@@ -1,0 +1,9 @@
+{
+  "format": "mrr-compatibility-suite",
+  "version": 1,
+  "id": "m16-ridge-selected-title-model",
+  "tests": [
+    "local/scenarios/m16-ridge-title-model-source.json",
+    "local/scenarios/m16-ridge-title-model-material.json"
+  ]
+}

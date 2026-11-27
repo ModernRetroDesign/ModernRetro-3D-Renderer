@@ -1,0 +1,455 @@
+{
+  "format": "mrr-reconstruction-defect-backlog",
+  "version": 1,
+  "milestone": 16,
+  "records": [
+    {
+      "id": "M16-001",
+      "console": "Shared presentation/analysis",
+      "game": "SMB World, SMB3 USA Rev1, Advance Wars USA Rev1, Aria of Sorrow USA, Sonic JE Korea, Sonic2 World RevB",
+      "profile": "Existing reviewed profiles; raw commercial observations remain unbound",
+      "reproductionScenario": "tests/Analysis.cpp: M16 association is independent of observation iteration order",
+      "severity": "high",
+      "subsystem": "OBJECT_TRACKING",
+      "evidence": [
+        "tests/Analysis.cpp: M16 association is independent of observation iteration order",
+        "docs/Milestone16Campaign.md"
+      ],
+      "suspectedCause": "Per-observation greedy matching consumes tracks in iteration order; numeric births are also order-dependent",
+      "verificationStatus": "Reproduced before the correction; original execution unchanged",
+      "baseline": "8127 numeric differences; 4681 birth-normalized continuity differences in six actual-game scenarios",
+      "after": "0 numeric and continuity differences across the same 10167 group observations",
+      "estimatedImpact": "Avoid arbitrary continuity changes; this is not a semantic precision/recall claim",
+      "potentialReusableBenefit": "Capability-independent shared correction; preserve uncertainty and source fallback",
+      "correctionStatus": "implemented; focused reproductions pass",
+      "regressionTestReference": "tests/Analysis.cpp: M16 association is independent of observation iteration order"
+    },
+    {
+      "id": "M16-002",
+      "console": "Shared presentation/analysis",
+      "game": "Shared original controlled fixtures",
+      "profile": "Existing reviewed profiles; raw commercial observations remain unbound",
+      "reproductionScenario": "tests/Analysis.cpp: M16 association protects verified identity from an unlabelled nearby observation",
+      "severity": "high",
+      "subsystem": "OBJECT_IDENTIFICATION",
+      "evidence": [
+        "tests/Analysis.cpp: M16 association protects verified identity from an unlabelled nearby observation",
+        "docs/Milestone16Campaign.md"
+      ],
+      "suspectedCause": "An unlabelled nearby observation can consume a verified-ID track before its labelled observation",
+      "verificationStatus": "Reproduced before the correction; original execution unchanged",
+      "baseline": "Verified track changes to nearby-effect and loses reviewed identity",
+      "after": "Verified identity retains its track; unknown effect remains separate",
+      "estimatedImpact": "Protect explicit identity evidence from weaker spatial cues",
+      "potentialReusableBenefit": "Capability-independent shared correction; preserve uncertainty and source fallback",
+      "correctionStatus": "implemented; focused reproductions pass",
+      "regressionTestReference": "tests/Analysis.cpp: M16 association protects verified identity from an unlabelled nearby observation"
+    },
+    {
+      "id": "M16-003",
+      "console": "Shared presentation/analysis",
+      "game": "Shared original controlled fixtures",
+      "profile": "Existing reviewed profiles; raw commercial observations remain unbound",
+      "reproductionScenario": "tests/Reconstruction.cpp: M16 grouping cannot bridge distinct verified objects through unlabelled parts",
+      "severity": "high",
+      "subsystem": "OBJECT_IDENTIFICATION",
+      "evidence": [
+        "tests/Reconstruction.cpp: M16 grouping cannot bridge distinct verified objects through unlabelled parts",
+        "docs/Milestone16Campaign.md"
+      ],
+      "suspectedCause": "Pairwise grouping checks fail to carry verified ownership across union-find components",
+      "verificationStatus": "Reproduced before the correction; original execution unchanged",
+      "baseline": "Three adjacent parts bridge verified actor1 to actor2 through an unlabelled part",
+      "after": "At least two groups; neither contains both verified actors",
+      "estimatedImpact": "Prevent destructive distinct-instance merges",
+      "potentialReusableBenefit": "Capability-independent shared correction; preserve uncertainty and source fallback",
+      "correctionStatus": "implemented; focused reproductions pass",
+      "regressionTestReference": "tests/Reconstruction.cpp: M16 grouping cannot bridge distinct verified objects through unlabelled parts"
+    },
+    {
+      "id": "M16-004",
+      "console": "Shared presentation/analysis",
+      "game": "Shared original controlled fixtures",
+      "profile": "Existing reviewed profiles; raw commercial observations remain unbound",
+      "reproductionScenario": "tests/Reconstruction.cpp: M16 retired verified visual tracks are untracked rather than verified",
+      "severity": "high",
+      "subsystem": "OBJECT_TRACKING",
+      "evidence": [
+        "tests/Reconstruction.cpp: M16 retired verified visual tracks are untracked rather than verified",
+        "docs/Milestone16Campaign.md"
+      ],
+      "suspectedCause": "Verified-ID classification precedes the retired-track check",
+      "verificationStatus": "Reproduced before the correction; original execution unchanged",
+      "baseline": "A removed track is still classified verified",
+      "after": "Removed tracks are untracked",
+      "estimatedImpact": "Avoid presenting dead visual identities as verified live actors",
+      "potentialReusableBenefit": "Capability-independent shared correction; preserve uncertainty and source fallback",
+      "correctionStatus": "implemented; focused reproductions pass",
+      "regressionTestReference": "tests/Reconstruction.cpp: M16 retired verified visual tracks are untracked rather than verified"
+    },
+    {
+      "id": "M16-005",
+      "console": "Shared presentation/analysis",
+      "game": "Shared original controlled fixtures",
+      "profile": "Existing reviewed profiles; raw commercial observations remain unbound",
+      "reproductionScenario": "tests/Reconstruction.cpp: M16 visual continuity does not cross content or explicit scene boundaries",
+      "severity": "high",
+      "subsystem": "OBJECT_TRACKING",
+      "evidence": [
+        "tests/Reconstruction.cpp: M16 visual continuity does not cross content or explicit scene boundaries",
+        "docs/Milestone16Campaign.md"
+      ],
+      "suspectedCause": "VisualTracker does not scope continuity to source context and explicit scene boundaries",
+      "verificationStatus": "Reproduced before the correction; original execution unchanged",
+      "baseline": "A new room/content inherits track.first=1",
+      "after": "New rooms/content begin new continuity epochs at observed frame2/frame3",
+      "estimatedImpact": "Prevent cross-content/room associations; unknown scenes remain unknown",
+      "potentialReusableBenefit": "Capability-independent shared correction; preserve uncertainty and source fallback",
+      "correctionStatus": "implemented; focused reproductions pass",
+      "regressionTestReference": "tests/Reconstruction.cpp: M16 visual continuity does not cross content or explicit scene boundaries"
+    },
+    {
+      "id": "M16-006",
+      "console": "Shared presentation/analysis",
+      "game": "Shared original controlled fixtures",
+      "profile": "Existing reviewed profiles; raw commercial observations remain unbound",
+      "reproductionScenario": "tests/Reconstruction.cpp: M16 suppression never treats absent source identity as a replacement instance",
+      "severity": "high",
+      "subsystem": "SOURCE_GEOMETRY_SUPPRESSION",
+      "evidence": [
+        "tests/Reconstruction.cpp: M16 suppression never treats absent source identity as a replacement instance",
+        "docs/Milestone16Campaign.md"
+      ],
+      "suspectedCause": "Zero in the caller replacement list matches every absent source identity",
+      "verificationStatus": "Reproduced before the correction; original execution unchanged",
+      "baseline": "Unknown geometry is suppressed; only one unrelated draw remains",
+      "after": "Unknown draw and unrelated instance2 remain; only instance1 is suppressed",
+      "estimatedImpact": "Retain unrelated draws even with shared mesh/texture identities",
+      "potentialReusableBenefit": "Capability-independent shared correction; preserve uncertainty and source fallback",
+      "correctionStatus": "implemented; focused reproductions pass",
+      "regressionTestReference": "tests/Reconstruction.cpp: M16 suppression never treats absent source identity as a replacement instance"
+    },
+    {
+      "id": "M16-007",
+      "console": "Shared presentation/analysis",
+      "game": "Shared original controlled fixtures",
+      "profile": "Existing reviewed profiles; raw commercial observations remain unbound",
+      "reproductionScenario": "tests/Reconstruction.cpp: M16 duplicate decoded identities preserve source without duplicate replacements",
+      "severity": "high",
+      "subsystem": "ASSET_REPLACEMENT",
+      "evidence": [
+        "tests/Reconstruction.cpp: M16 duplicate decoded identities preserve source without duplicate replacements",
+        "docs/Milestone16Campaign.md"
+      ],
+      "suspectedCause": "Duplicate-ID objects skip suppression decisions but still emit replacements",
+      "verificationStatus": "Reproduced before the correction; original execution unchanged",
+      "baseline": "Three actors: one original plus two replacements",
+      "after": "One retained original; automatic replacement resumes when the ID becomes unique",
+      "estimatedImpact": "Avoid duplicate actors and support reversible safe fallback",
+      "potentialReusableBenefit": "Capability-independent shared correction; preserve uncertainty and source fallback",
+      "correctionStatus": "implemented; focused reproductions pass",
+      "regressionTestReference": "tests/Reconstruction.cpp: M16 duplicate decoded identities preserve source without duplicate replacements"
+    },
+    {
+      "id": "M16-008",
+      "console": "Shared presentation/analysis",
+      "game": "Super Mario Bros. World / exact0b3d9e1f01ed revision",
+      "profile": "Existing reviewed profiles; raw commercial observations remain unbound",
+      "reproductionScenario": "tests/Analysis.cpp: M16 declared memory ages; test-results/milestone16/profile-reference-metrics.private.json",
+      "severity": "high",
+      "subsystem": "MEMORY_MAPPING",
+      "evidence": [
+        "tests/Analysis.cpp: M16 declared memory ages; test-results/milestone16/profile-reference-metrics.private.json",
+        "docs/Milestone16Campaign.md"
+      ],
+      "suspectedCause": "Live RAM is ahead of the selected committed player display anchor; immediate-only mappings cannot express the presentation association",
+      "verificationStatus": "Reproduced before the correction; original execution unchanged",
+      "baseline": "Frozen six-point calibration: maximum 3.605551 pixels, 4/6 within pre-existing two-pixel uncertainty",
+      "after": "Exact prior copied observation: maximum1pixel,6/6; separate frozen sequence maximum1.414214pixels,6/6",
+      "estimatedImpact": "Bounded screen-coordinate correction only; no recovered world/camera or hardware-sprite ownership",
+      "potentialReusableBenefit": "Capability-independent shared correction; preserve uncertainty and source fallback",
+      "correctionStatus": "Native before/after and independent profile-coordinate checks pass",
+      "regressionTestReference": "tests/Analysis.cpp: M16 declared memory ages; test-results/milestone16/profile-reference-metrics.private.json"
+    },
+    {
+      "id": "M16-009",
+      "console": "Shared presentation/analysis",
+      "game": "Original PS1 homebrew fixture; no claim of commercialPS1semantic recovery",
+      "profile": "Existing reviewed profiles; raw commercial observations remain unbound",
+      "reproductionScenario": "out/m16-acceptance-release-tests.log; compatibility/scenarios/ps1-movement.json",
+      "severity": "high",
+      "subsystem": "OBJECT_TRACKING",
+      "evidence": [
+        "out/m16-acceptance-release-tests.log; compatibility/scenarios/ps1-movement.json",
+        "docs/Milestone16Campaign.md"
+      ],
+      "suspectedCause": "NativeScenarioHost advances removal evidence when the entire decoder observation is unavailable, treating missing evidence as an empty scene",
+      "verificationStatus": "Reproduced before the correction; original execution unchanged",
+      "baseline": "Release compatibility_ps1 executes288frames but fails verified-source identity comparisons after ambiguous-source fallback",
+      "after": "Preserve qualified tracks across unavailable observations; a decoded empty scene still ages/removes normally",
+      "estimatedImpact": "Source-fallback gaps no longer invent despawn evidence; exact comparison retained",
+      "potentialReusableBenefit": "Capability-independent shared correction; preserve uncertainty and source fallback",
+      "correctionStatus": "Implemented; final native/full suite verification recorded in completion audit",
+      "regressionTestReference": "out/m16-acceptance-release-tests.log; compatibility/scenarios/ps1-movement.json"
+    },
+    {
+      "id": "M16-L01",
+      "console": "See exact campaign identity",
+      "game": "Donkey Kong Country USA Rev2",
+      "profile": "Unqualified commercial mapping or original fixture",
+      "reproductionScenario": [
+        "out/m16-baseline-campaign.log",
+        "out/m16-dkc-native-off.log",
+        "out/m16-dkc-capture-rerun.log"
+      ],
+      "severity": "high",
+      "subsystem": "UNKNOWN",
+      "evidence": [
+        "out/m16-baseline-campaign.log",
+        "out/m16-dkc-native-off.log",
+        "out/m16-dkc-capture-rerun.log"
+      ],
+      "suspectedCause": "Initial native-video/graphics divergence at1801; one capture-off and one captured two-repeat rerun pass. Cause unresolved, no upstream defect claimed.",
+      "verificationStatus": "Explicit limit; uncertain causes remain uncertain",
+      "estimatedImpact": "Blocks stronger acceptance claims",
+      "potentialReusableBenefit": "Keep native/integration/renderer failures separate",
+      "correctionStatus": "No emulator repair; evidence retained",
+      "regressionTestReference": [
+        "out/m16-baseline-campaign.log",
+        "out/m16-dkc-native-off.log",
+        "out/m16-dkc-capture-rerun.log"
+      ]
+    },
+    {
+      "id": "M16-L02",
+      "console": "See exact campaign identity",
+      "game": "Original PS1 demo",
+      "profile": "Unqualified commercial mapping or original fixture",
+      "reproductionScenario": [
+        "out/m16-final-debug-tests.log",
+        "out/m16-ps1-isolated-1.log",
+        "out/m16-ps1-isolated-2.log",
+        "out/m16-ps1-isolated-3.log"
+      ],
+      "severity": "high",
+      "subsystem": "UNKNOWN",
+      "evidence": [
+        "out/m16-final-debug-tests.log",
+        "out/m16-ps1-isolated-1.log",
+        "out/m16-ps1-isolated-2.log",
+        "out/m16-ps1-isolated-3.log"
+      ],
+      "suspectedCause": "One Debug full-suite native on/off Snapshot mismatch at77; three isolated84-step on/off reruns pass unchanged. The first failed log cannot distinguish RAM/video/audio; later failures will print all three digests.",
+      "verificationStatus": "Explicit limit; uncertain causes remain uncertain",
+      "estimatedImpact": "Blocks stronger acceptance claims",
+      "potentialReusableBenefit": "Keep native/integration/renderer failures separate",
+      "correctionStatus": "No emulator repair; evidence retained",
+      "regressionTestReference": [
+        "out/m16-final-debug-tests.log",
+        "out/m16-ps1-isolated-1.log",
+        "out/m16-ps1-isolated-2.log",
+        "out/m16-ps1-isolated-3.log"
+      ]
+    },
+    {
+      "id": "M16-L03",
+      "console": "See exact campaign identity",
+      "game": "Super Mario64 USA; Ocarina of Time USA Rev2; Super Metroid JP USA",
+      "profile": "Unqualified commercial mapping or original fixture",
+      "reproductionScenario": [
+        "test-results/milestone16/baseline/batch-summary.json"
+      ],
+      "severity": "high",
+      "subsystem": "ADAPTER_INTEGRATION",
+      "evidence": [
+        "test-results/milestone16/baseline/batch-summary.json"
+      ],
+      "suspectedCause": "Existing retail boot/media boundaries prevent these scenarios from starting; no core/hardware repair authorized.",
+      "verificationStatus": "Explicit limit; uncertain causes remain uncertain",
+      "estimatedImpact": "Blocks stronger acceptance claims",
+      "potentialReusableBenefit": "Keep native/integration/renderer failures separate",
+      "correctionStatus": "No emulator repair; evidence retained",
+      "regressionTestReference": [
+        "test-results/milestone16/baseline/batch-summary.json"
+      ]
+    },
+    {
+      "id": "M16-L04",
+      "console": "See exact campaign identity",
+      "game": "Final FantasyVII USA Disc1; Ridge Racer USA",
+      "profile": "General retail world/entity mapping remains unavailable; selected Ridge title model is separately qualified",
+      "reproductionScenario": [
+        "docs/PS1Integration.md",
+        "docs/Milestone16Campaign.md"
+      ],
+      "severity": "high",
+      "subsystem": "GEOMETRY_RECONSTRUCTION",
+      "evidence": [
+        "docs/PS1Integration.md",
+        "docs/Milestone16Campaign.md"
+      ],
+      "suspectedCause": "Native scenario passes do not supply independently reviewed commercial world/camera/entity mappings. Preserve partial screen observations and original framebuffer.",
+      "verificationStatus": "Explicit remaining gameplay-world/entity limit; selected model-frame camera/material results documented in Milestone16Ps1ModelResults.md",
+      "estimatedImpact": "Blocks stronger acceptance claims",
+      "potentialReusableBenefit": "Keep native/integration/renderer failures separate",
+      "correctionStatus": "No emulator repair; evidence retained",
+      "regressionTestReference": [
+        "docs/PS1Integration.md",
+        "docs/Milestone16Campaign.md"
+      ]
+    },
+    {
+      "id": "M16-010",
+      "classification": "A: renderer interpretation; new measured source-association capability",
+      "console": "PS1",
+      "game": "Ridge Racer USA exact5329eafe1d94",
+      "profile": "Exact-title selected-model source/material pack; native entity/world scope unavailable",
+      "reproductionScenario": "Cold-load title scene, existing M16 input prefix,2160..2164checkpoints",
+      "severity": "medium",
+      "subsystem": "GRAPHICS_TO_OBJECT_ASSOCIATION",
+      "evidence": [
+        "docs/Milestone16Ps1SourceReview.md",
+        "tests/Ps1.cpp",
+        "test-results/milestone16/ridge-projection-followup.private.json"
+      ],
+      "suspectedCause": "Current-interval-only GTE interpretation misses GPU submissions using previously captured transforms. This extends unsupported retail diagnostics rather than claiming a previously verified retail world decoder was fixed.",
+      "verificationStatus": "Causal candidates, complete selected model, projection and material replacement qualified; no native gameplay ownership claim",
+      "baseline": "Current-interval candidates0; previous collector retains438..443coherent title polygons via prior interval",
+      "after": "Bounded causal history and expanded collector expose all560flagquads as coordinate candidates",
+      "estimatedImpact": "Actual selected retail model and replacement evidence, while retaining broader world/entity limits",
+      "potentialReusableBenefit": "Version-independent copied-observation history with causality, ambiguity, reset/rewind and stale-seal protection",
+      "correctionStatus": "Implemented and qualified for complete selected title model; gameplay world/entity scope remains unavailable",
+      "regressionTestReference": "tests/Ps1.cpp; tests/Analysis.cpp; strict4328frame repeat; actual retail Vulkan source/material and independent silhouette checks"
+    },
+    {
+      "id": "M16-011",
+      "classification": "B: read-only host observation capacity",
+      "console": "PS1",
+      "game": "Ridge Racer USA title; existing original native fixtures",
+      "profile": "Qualified expanded observation SDK; former SDK and primary binaries/cache preserved",
+      "reproductionScenario": "Same title checkpoints with exact old/new native identities",
+      "severity": "medium",
+      "subsystem": "GRAPHICS_EXTRACTION",
+      "evidence": [
+        "docs/Milestone16Ps1SourceReview.md",
+        "out/m16-expanded-native-tests.log",
+        "out/m16-expanded-sdk-scope.json",
+        "test-results/milestone16/ridge-title-expanded-repeat"
+      ],
+      "suspectedCause": "512-record GPU/GTE and512link DMA bounds truncate the complete title source",
+      "verificationStatus": "Full Release/Debug43/43; original native on/off assertions preserved; retail video/publication equality passes; broad RAM inequality retained",
+      "baseline": "512GPU/512GTE/512DMA and966dropped entries at2162",
+      "after": "607GPU/580GTE/1315DMA and0drops; full560quad candidate coverage",
+      "estimatedImpact": "Makes the selected full native geometry observable without changing emulator execution or inferring missing depth",
+      "potentialReusableBenefit": "Same callbacks and bounded record format, broader read-only capacity; no hardware algorithm changes",
+      "correctionStatus": "Qualified and promoted to primary Debug/Release builds after isolated native/app/GPU gates",
+      "regressionTestReference": "Full isolated43/43 Debug/Release; primary Release44/44; primary Debug6/6; app-free24/24 plus added profile1/1; original native on/off assertions unchanged"
+    },
+    {
+      "id": "M16-L05",
+      "category": "UPSTREAM_EMULATOR_LIMITATION",
+      "scopeClassification": "D: suspected native replay limitation, not confirmed upstream defect",
+      "system": "ps1",
+      "game": "Ridge Racer (USA)",
+      "sha256": "5329eafe1d9456b95609cc134678e16173fb85538bab89a35ca58d1f7cdfe537",
+      "firstObservedFrame": 2704,
+      "scenario": "Initial M16 input prefix plus840neutralframes; cold load3002frames repeated twice; comparison1801onward",
+      "expected": "Identical selected native repeat observations",
+      "observed": "Native framebuffer differs at2704;5706of6004frames execute before later comparison stops.",
+      "captureDisabledCheck": "The same2704native framebuffer divergence occurs with graphics observation disabled on the preservedc09495c5SDK.",
+      "stockFrontendTested": false,
+      "upstreamConfirmation": "None. Official Ridge Racer USA row remains Unknown/v125. Replay difference is not proof that normal gameplay is broken.",
+      "uncertainty": "Native initialization, legitimate attract variation and emulator/integration causes remain unproved. No core repair, forced state, seed or relaxed equality is used.",
+      "reconstructionImpact": "Do not qualify extended race reconstruction. The separate2164frame title scenario passes both repeats.",
+      "evidence": [
+        "out/m16-ridge-source-projection-qualified.log",
+        "out/m16-ridge-extended-native-off.log",
+        "test-results/milestone16/ridge-projection-followup.private.json"
+      ],
+      "upstreamReference": "https://ares-emu.net/compatibility/sony-playstation?search=Ridge"
+    },
+    {
+      "id": "M16-L06",
+      "category": "INITIALIZATION_LIMITATION",
+      "scopeClassification": "D: cold-load RAM equality unavailable; intentional upstream random initialization preserved",
+      "system": "ps1",
+      "game": "Ridge Racer (USA)",
+      "sha256": "5329eafe1d9456b95609cc134678e16173fb85538bab89a35ca58d1f7cdfe537",
+      "expected": "Do not claim equality of arbitrary retail RAM across separately initialized cold loads",
+      "observed": "cpu-ram0..2047differs in1935published frames230..2164, including all364frames1801..2164. Native video and publication/input timelines match.",
+      "captureDisabledCheck": "Capture-off/off, off/on and second-off/on pairs show this RAM difference in both preservedc09495c5and expandedacea0571SDKs. No native-video or publication mismatch occurs in those pairs.",
+      "sourceEvidence": "Pinned ares PS1 CPU::power randomizes RAM/scratchpad. No seed or memory initialization change is permitted or made. These measurements do not prove which differing bytes are unused.",
+      "stockFrontendTested": false,
+      "upstreamConfirmation": "Not reported as an emulator error. The broad RAM equality check remains failed, not normalized or relabelled passed.",
+      "reconstructionImpact": "Limit retail authority claims to the actual observed input/publication/video scope; complete-state and this broad RAM-window equivalence remain unavailable. Original homebrew native on/off tests retain their RAM/video/audio assertions.",
+      "evidence": [
+        "out/m16-ridge-authority-preserved.log",
+        "out/m16-ridge-authority-expanded.log",
+        "test-results/milestone16/ridge-title-expanded-authority/input-diagnostics.json"
+      ]
+    },
+    {
+      "id": "M16-012",
+      "console": "PS1 / shared authoring and diagnostics",
+      "game": "Ridge Racer USA title / original native fixtures",
+      "profile": "Exact-title standalone source-model contract / generated authoring fixture",
+      "reproductionScenario": "tests/Analysis.cpp: M16 reviewed source model; local-m16-ridge-model.json",
+      "severity": "high",
+      "subsystem": "GEOMETRY_RECONSTRUCTION",
+      "evidence": [
+        "docs/Milestone16Ps1ModelResults.md",
+        "tests/Analysis.cpp: M16 reviewed source model; local-m16-ridge-model.json"
+      ],
+      "suspectedCause": "No qualified live retail draw/camera/replacement despite captured projected polygons",
+      "verificationStatus": "Reproduced and verified in renderer/interpretation or profile/report integration; no native hardware repair",
+      "baseline": "No qualified live retail draw/camera/replacement despite captured projected polygons",
+      "after": "One complete560quad model,609nodes; every vertex passes2pixel GP0projection;12heldout nativevideo silhouette edges within2pixels in source/material Vulkan; common GPU drawing origin enforced and visual-only groups emit no fabricated actor/health/AI/clip defaults",
+      "estimatedImpact": "Bounded reconstruction correctness and honest failure isolation",
+      "potentialReusableBenefit": "Strict explicit applicability, fallback and original-fixture regression coverage",
+      "correctionStatus": "Implemented and qualified at documented scope",
+      "regressionTestReference": "tests/Analysis.cpp: M16 reviewed source model; local-m16-ridge-model.json"
+    },
+    {
+      "id": "M16-013",
+      "console": "PS1 / shared authoring and diagnostics",
+      "game": "Ridge Racer USA title / original native fixtures",
+      "profile": "Exact-title standalone source-model contract / generated authoring fixture",
+      "reproductionScenario": "vulkan_analysis: realNES/Vulkan delayed activation and cancellation",
+      "severity": "medium",
+      "subsystem": "PROFILE_CONFIGURATION",
+      "evidence": [
+        "docs/Milestone16Ps1ModelResults.md",
+        "vulkan_analysis: realNES/Vulkan delayed activation and cancellation"
+      ],
+      "suspectedCause": "Fresh delayed-memory decoder cannot immediately supply prior observations and activation throws",
+      "verificationStatus": "Reproduced and verified in renderer/interpretation or profile/report integration; no native hardware repair",
+      "baseline": "Fresh delayed-memory decoder cannot immediately supply prior observations and activation throws",
+      "after": "Staged activation retains current scene; exactlyone normal frame provides history; cancellation/reset/selection and changed-contract guard preserve native execution",
+      "estimatedImpact": "Bounded reconstruction correctness and honest failure isolation",
+      "potentialReusableBenefit": "Strict explicit applicability, fallback and original-fixture regression coverage",
+      "correctionStatus": "Implemented and qualified at documented scope",
+      "regressionTestReference": "vulkan_analysis: realNES/Vulkan delayed activation and cancellation"
+    },
+    {
+      "id": "M16-014",
+      "console": "PS1 / shared authoring and diagnostics",
+      "game": "Ridge Racer USA title / original native fixtures",
+      "profile": "Exact-title standalone source-model contract / generated authoring fixture",
+      "reproductionScenario": "tests/Compatibility.cpp: M16 fallback observations cannot displace a later critical replay failure",
+      "severity": "medium",
+      "subsystem": "UNKNOWN",
+      "evidence": [
+        "docs/Milestone16Ps1ModelResults.md",
+        "tests/Compatibility.cpp: M16 fallback observations cannot displace a later critical replay failure"
+      ],
+      "suspectedCause": "1024repeated fallback notices displace a later actual divergence at report truncation",
+      "verificationStatus": "Reproduced and verified in renderer/interpretation or profile/report integration; no native hardware repair",
+      "baseline": "1024repeated fallback notices displace a later actual divergence at report truncation",
+      "after": "Duplicate notices coalesced; critical failures retained in bounded reports; initial bad page-fingerprint divergence preserved",
+      "estimatedImpact": "Bounded reconstruction correctness and honest failure isolation",
+      "potentialReusableBenefit": "Strict explicit applicability, fallback and original-fixture regression coverage",
+      "correctionStatus": "Implemented and qualified at documented scope",
+      "regressionTestReference": "tests/Compatibility.cpp: M16 fallback observations cannot displace a later critical replay failure"
+    }
+  ]
+}

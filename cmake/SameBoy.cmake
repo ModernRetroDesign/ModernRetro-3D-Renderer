@@ -51,7 +51,7 @@ add_custom_command(OUTPUT "${sameboy_bridge}"
 set_source_files_properties("${sameboy_bridge}" PROPERTIES EXTERNAL_OBJECT TRUE GENERATED TRUE)
 add_library(mrr_sameboy STATIC adapters/sameboy/SameBoyAdapter.cpp src/emulation/HomebrewDecoder.cpp "${sameboy_bridge}")
 target_include_directories(mrr_sameboy PUBLIC adapters/sameboy PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
-target_link_libraries(mrr_sameboy PUBLIC mrr_cartridge PRIVATE mrr_sameboy_native)
+target_link_libraries(mrr_sameboy PUBLIC mrr_cartridge mrr_progress_store PRIVATE mrr_sameboy_native)
 target_compile_definitions(mrr_sameboy PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
 mrr_warnings(mrr_sameboy)
 
@@ -77,6 +77,16 @@ add_custom_command(OUTPUT "${homebrew_rom}"
     COMMAND "${CMAKE_COMMAND}" -E rename "${homebrew_rom}.tmp" "${homebrew_rom}"
     DEPENDS "${homebrew_source}" cmake/VerifyHomebrew.cmake VERBATIM)
 add_custom_target(mrr_homebrew_rom DEPENDS "${homebrew_rom}")
+
+set(gb_progress_rom "${homebrew_output}/progress.gb")
+add_custom_command(OUTPUT "${gb_progress_rom}"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${homebrew_output}"
+    COMMAND "${rgbasm}" -Wall -Werror -o "${homebrew_output}/progress.o"
+        "${CMAKE_CURRENT_SOURCE_DIR}/homebrew/gb-progress/progress.asm"
+    COMMAND "${rgblink}" -p 0 -o "${gb_progress_rom}" "${homebrew_output}/progress.o"
+    COMMAND "${rgbfix}" -f hg -p 0 -t MRR26-PROGRESS -m 3 -r 2 "${gb_progress_rom}"
+    DEPENDS homebrew/gb-progress/progress.asm VERBATIM)
+add_custom_target(mrr_gb_progress_rom DEPENDS "${gb_progress_rom}")
 
 function(mrr_copy_sameboy target)
     add_custom_target(${target}_sameboy_data

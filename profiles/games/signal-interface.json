@@ -1,0 +1,60 @@
+{
+  "type": "game",
+  "version": 1,
+  "id": "signal-interface",
+  "name": "Signal Interface \u00b7 original UI20 demonstration",
+  "system": "nes-ntsc",
+  "backends": [
+    "ares"
+  ],
+  "content": [
+    "homebrew:signal-interface"
+  ],
+  "romHashes": [
+    "d7c2c2813c3a4f6f3dc60bfee017e9687d3df8d0e567736c419d13571ad7c24b"
+  ],
+  "scene": "signal-interface",
+  "coordinates": {
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1
+  },
+  "dimension": "plane",
+  "camera": "decoded",
+  "compatibility": {
+    "systemVersion": 1
+  },
+  "decoder": {
+    "id": "mrr-ui20",
+    "region": "cpu-ram",
+    "offset": 1024,
+    "size": 64,
+    "version": 1
+  },
+  "defaultVisual": "interface-enhanced",
+  "objects": [
+    {
+      "type": "player",
+      "key": "pilot"
+    },
+    {
+      "type": "enemy",
+      "key": "boss"
+    },
+    {
+      "type": "other",
+      "key": "spark"
+    }
+  ],
+  "tiles": [
+    {
+      "source": 1,
+      "id": "floor",
+      "group": "solid",
+      "layer": "foreground"
+    }
+  ]
+}

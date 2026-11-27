@@ -1,0 +1,5 @@
+// Generated from the unchanged project LICENSE; no runtime file lookup.
+#pragma once
+namespace mrr::project::detail {
+inline constexpr const char* projectLicense[] = {@project_license_text@};
+}

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #pragma once
+#include <stdexcept>
 #include <ModernRetro3dRenderer/AnalysisStorage.hpp>
 #include <ModernRetro3dRenderer/Profiles.hpp>
 #include <functional>
@@ -7,6 +8,7 @@
 #include <stop_token>
 
 namespace mrr::compatibility {
+class IntegrationLoadLimitation:public std::runtime_error {public:using std::runtime_error::runtime_error;};
 enum class Status { notTested, unsupported, partial, experimental, verified, regression, blocked };
 enum class Outcome { running, passed, failed, skipped, blocked, cancelled, diverged };
 enum class Severity { information, suspicious, invalid, blocking };
@@ -118,6 +120,10 @@ struct Checkpoint {
     std::optional<std::uint64_t> videoDigest;
     std::string referenceImage;
     bool comparePresentation = true;
+    // Explicit independent decoder references, separate from rendered objects.
+    // IDs may be authored aliases; this comparison does not verify native ownership.
+    std::vector<ReferenceObject> decodedObjects;
+    std::string scene;
 };
 struct PerformanceThreshold {
     std::string stage;

@@ -1,0 +1,190 @@
+{
+  "format": "mrr-private-save-integration-evidence",
+  "version": 1,
+  "checkedLocalDate": "2026-11-21",
+  "classification": "B: ordinary VFS media import before connect/power and upstream node save export; private host file IO only",
+  "backend": {
+    "id": "ares",
+    "version": "v148",
+    "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+    "integrationBinarySha256": "5cb2f8669a59fdd21c4df27f634cae49a34329a0d5a9128874e132bab86a393f"
+  },
+  "tests": [
+    {
+      "title": "Super Metroid (Japan, USA) (En,Ja)",
+      "romSha256": "12b77c4bc9c1832cee8881244659065ee1d84c70c3d29e6eaf92e6798cc2ca72",
+      "system": "snes",
+      "device": "save.ram",
+      "bytes": 8192,
+      "scope": "Ordinary firmware boot with fresh empty cartridge media; normal menu/new-game inputs; device bytes written by the game; exact private-file and pre-execution reload comparisons. No state or memory injection.",
+      "runs": [
+        {
+          "capture": true,
+          "steps": 3122,
+          "saveBytes": 8192,
+          "gameChangedSave": true,
+          "nonBlankBytes": 4898,
+          "sameProcessReopenExact": true,
+          "independentProcessLoadedBeforeAnyCpuFrame": true,
+          "flushPreservedTestedRamFrameVideoAudio": true
+        },
+        {
+          "capture": false,
+          "steps": 3122,
+          "saveBytes": 8192,
+          "gameChangedSave": true,
+          "nonBlankBytes": 4898,
+          "sameProcessReopenExact": true,
+          "independentProcessLoadedBeforeAnyCpuFrame": true,
+          "flushPreservedTestedRamFrameVideoAudio": true
+        }
+      ],
+      "nativeSceneObserved": "Opening Super Metroid story after file selection",
+      "notClaimed": [
+        "Full-game completion",
+        "Portable save states or CPU/RNG initialization equality",
+        "Retail semantic/reconstruction qualification"
+      ],
+      "sameFinalDeviceBytesAcrossTheTwoCaptureModes": true
+    },
+    {
+      "title": "Super Mario 64 (USA)",
+      "romSha256": "17ce077343c6133f8c9f2d6d6d9a4ab62c8cd2aa57c40aea1f490b4c8bb21d91",
+      "system": "n64",
+      "device": "save.eeprom",
+      "bytes": 512,
+      "scope": "Ordinary firmware boot with fresh empty cartridge media; normal menu/new-game inputs; device bytes written by the game; exact private-file and pre-execution reload comparisons. No state or memory injection.",
+      "runs": [
+        {
+          "capture": true,
+          "steps": 3482,
+          "saveBytes": 512,
+          "gameChangedSave": true,
+          "nonBlankBytes": 506,
+          "sameProcessReopenExact": true,
+          "independentProcessLoadedBeforeAnyCpuFrame": true,
+          "flushPreservedTestedRamFrameVideoAudio": true
+        },
+        {
+          "capture": false,
+          "steps": 3482,
+          "saveBytes": 512,
+          "gameChangedSave": true,
+          "nonBlankBytes": 506,
+          "sameProcessReopenExact": true,
+          "independentProcessLoadedBeforeAnyCpuFrame": true,
+          "flushPreservedTestedRamFrameVideoAudio": true
+        }
+      ],
+      "nativeSceneObserved": "Mario 64 opening Lakitu/castle scene",
+      "notClaimed": [
+        "Full-game completion",
+        "Portable save states or CPU/RNG initialization equality",
+        "Retail semantic/reconstruction qualification"
+      ],
+      "sameFinalDeviceBytesAcrossTheTwoCaptureModes": true
+    },
+    {
+      "title": "Legend of Zelda, The - Ocarina of Time (USA) (Rev 2)",
+      "romSha256": "49acd3885f13b0730119b78fb970911cc8aba614fe383368015c21565983368d",
+      "system": "n64",
+      "device": "save.ram",
+      "bytes": 32768,
+      "scope": "Ordinary firmware boot with fresh empty cartridge media; normal menu/new-game inputs; device bytes written by the game; exact private-file and pre-execution reload comparisons. No state or memory injection.",
+      "runs": [
+        {
+          "capture": true,
+          "steps": 3094,
+          "saveBytes": 32768,
+          "gameChangedSave": true,
+          "nonBlankBytes": 30778,
+          "sameProcessReopenExact": true,
+          "independentProcessLoadedBeforeAnyCpuFrame": true,
+          "flushPreservedTestedRamFrameVideoAudio": true
+        },
+        {
+          "capture": false,
+          "steps": 3094,
+          "saveBytes": 32768,
+          "gameChangedSave": true,
+          "nonBlankBytes": 30778,
+          "sameProcessReopenExact": true,
+          "independentProcessLoadedBeforeAnyCpuFrame": true,
+          "flushPreservedTestedRamFrameVideoAudio": true
+        }
+      ],
+      "nativeSceneObserved": "Ocarina of Time opening guardian-spirit dialogue",
+      "notClaimed": [
+        "Full-game completion",
+        "Portable save states or CPU/RNG initialization equality",
+        "Retail semantic/reconstruction qualification"
+      ],
+      "sameFinalDeviceBytesAcrossTheTwoCaptureModes": true
+    }
+  ],
+  "storageSafety": {
+    "controlledTestsPassed": 3,
+    "assertionsPassed": 35,
+    "coverage": [
+      "Exact load/reload and unchanged-file skip",
+      "Exclusive writer lease and independent cartridge namespaces",
+      "Previous-version backup retention",
+      "Wrong-size/traversal/device rejection",
+      "External-edit conflict refusal without overwrite",
+      "Failed atomic replacement preserves current file, removes temporary and permits retry"
+    ]
+  },
+  "malformedRetailSave": {
+    "bytes": 12,
+    "expectedBytes": 8192,
+    "executedFrames": 0,
+    "plannedFrames": 3122,
+    "outcome": "blocked as expected",
+    "issueCode": "integration.load-limitation",
+    "subsystem": "integration",
+    "malformedFileUnchanged": true
+  },
+  "persistence": "One declared device per cartridge; normal desktop per-user folder, explicit private-root override, volatile compatibility defaults; 300-step/manual/pause/switch/unload/clean-close checkpoints",
+  "privacy": "All saves, backups, staging data, captures and save fingerprints remain private. Public evidence includes game identity, device sizes and outcome counts only. Release allowlists reject save payloads explicitly. No upload.",
+  "limitations": [
+    "No save states or live ares battery-memory import",
+    "No automatic foreign-format/byte-order/checksum conversion",
+    "No multi-device atomic transaction, controller-pak/RTC/64DD save integration",
+    "N64 Flash file handling is controlled-tested but no retail Flash game is qualified",
+    "Ordinary loader/firmware/region restrictions remain; known replay failures are not fixed"
+  ],
+  "otherIntegrationAudit": "docs/EmulatorIntegrationLimitations.md",
+  "regressionValidation": {
+    "release": {
+      "passed": 64,
+      "total": 64,
+      "gpuTests": 30,
+      "seconds": 232.94
+    },
+    "debugAffected": {
+      "passed": 23,
+      "total": 23,
+      "gpuTests": 14,
+      "seconds": 183.86,
+      "configuration": "Khronos and synchronization validation enabled; no recorded VUID/synchronization validation errors"
+    },
+    "headlessDebug": {
+      "passed": 18,
+      "total": 18,
+      "seconds": 149.02
+    },
+    "sourceScope": {
+      "reviewedIntegrationFiles": 39,
+      "reviewGateOnly": true,
+      "rejectedNegativeCases": 4,
+      "reviewedAresOverlays": 24,
+      "unchangedN64MediaFunctions": 3,
+      "unchangedSnesMediaFunctions": 21,
+      "unchangedSnesBoardDatabase": true,
+      "aresUnchangedUpstreamFiles": 3633,
+      "sameboyUnchangedUpstreamFiles": 637
+    },
+    "notices": "Exact pinned notice texts verified; dependency revisions and existing licenses unchanged.",
+    "packaging": "Explicit allowlist and save-payload rejection; saved data/backups/staging and private captures excluded."
+  }
+}

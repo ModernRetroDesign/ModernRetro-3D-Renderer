@@ -1,0 +1,26 @@
+{
+  "version": "8.0.3",
+  "revision": "8ae0b34901ba60a802f183ee75a250a9fc3e09a5",
+  "repository": "https://github.com/FFmpeg/FFmpeg",
+  "sourceUrl": "https://ffmpeg.org/releases/ffmpeg-8.0.3.tar.xz",
+  "sourceSha256": "6136812ea6d4e68bdba27e33c2a94382711cdf4f8602ffef056ff792bd6f9818",
+  "license": "LGPL-2.1-or-later",
+  "linkage": "shared",
+  "decoders": [
+    "vp8",
+    "vp9",
+    "vorbis",
+    "flac",
+    "pcm_s16le"
+  ],
+  "demuxers": [
+    "matroska"
+  ],
+  "externalCodecLibraries": [],
+  "gpl": false,
+  "nonfree": false,
+  "files": {
+    "LICENSE.md": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af",
+    "COPYING.LGPLv2.1": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30"
+  }
+}

@@ -3,9 +3,11 @@
 #include <ModernRetro3dRenderer/ProfileRuntime.hpp>
 #include <ModernRetro3dRenderer/DeclarativeDecoder.hpp>
 #include <ModernRetro3dRenderer/NesGraphics.hpp>
+#include <ModernRetro3dRenderer/ObservedSprites.hpp>
 #ifdef MRR_HAS_ARES
 #include "AresAdapter.hpp"
 #include <ModernRetro3dRenderer/NesDemoDecoder.hpp>
+#include <ModernRetro3dRenderer/UIDemoDecoder.hpp>
 #include <ModernRetro3dRenderer/RelayDecoder.hpp>
 #include <ModernRetro3dRenderer/N64Graphics.hpp>
 #include <ModernRetro3dRenderer/Ps1Graphics.hpp>
@@ -185,6 +187,7 @@ std::unique_ptr<IGameStateDecoder> nativeDecoder(const ICartridgeBackend &core, 
 #ifdef MRR_HAS_ARES
     if (game.decoder.id == signalYardDecoderId)
         return std::make_unique<NesDemoDecoder>(core, game.decoder);
+    if(game.decoder.id==uiDemoDecoderId)return std::make_unique<UIDemoDecoder>(core,game.decoder);
     if (game.decoder.id == relayDecoderId)
         return std::make_unique<RelayDecoder>(core, game.decoder);
     if (game.decoder.id == n64DecoderId)
@@ -225,6 +228,7 @@ struct NativeScenarioHost::State {
     CartridgeSession consoles{nativeBackends()};
     std::unique_ptr<ProfileRuntime> profiles;
     std::unique_ptr<GeometryPresentation> geometry;
+    std::unique_ptr<ObservedSpritePresentation> observed;
     std::unique_ptr<IGameStateDecoder> decoder;
     std::unique_ptr<IGraphics3DExtractor> graphics3D;
     std::optional<SpriteAtlas> atlas;
@@ -246,6 +250,7 @@ struct NativeScenarioHost::State {
     ~State() {
         profiles.reset();
         geometry.reset();
+        observed.reset();
         if (originalTexture)
             renderer.releaseSpriteTexture(originalTexture);
         if (placeholder)
@@ -284,6 +289,7 @@ HostInfo NativeScenarioHost::open(const Manifest &manifest, const std::filesyste
     s.checkThread();
     s.profiles.reset();
     s.geometry.reset();
+    s.observed.reset();
     s.decoder.reset();
     s.graphics3D.reset();
     s.decoded.reset();
@@ -305,8 +311,9 @@ HostInfo NativeScenarioHost::open(const Manifest &manifest, const std::filesyste
     const auto content = selected.empty() ? confinedFile(s.options.contentRoot, manifest.content) : selected;
     demand(std::filesystem::is_regular_file(content),
            "Required locally supplied game content is missing; not executed");
-    check(s.consoles.load(content, manifest.backend, manifest.system,
-                          manifest.backend == "ares" ? s.options.firmwareRoot : std::filesystem::path{}), "Loading scenario content");
+    const auto loaded=s.consoles.load(content, manifest.backend, manifest.system,
+                            manifest.backend == "ares" ? s.options.firmwareRoot : std::filesystem::path{},s.options.saveRoot);
+    if(const auto* error=std::get_if<EmulatorError>(&loaded))throw IntegrationLoadLimitation("INTEGRATION_LIMITATION: Loading scenario content: "+std::string(emulatorErrorName(*error))+(s.consoles.loadDiagnostic().empty()?"":"; "+s.consoles.loadDiagnostic()));
     auto &core = *s.consoles.active();
     demand(core.graphicsCapture(manifest.extraction), "Requested graphics-observation policy is unavailable");
     demand(core.cartridge() && core.cartridge()->sha256 == manifest.sha256,
@@ -361,6 +368,7 @@ HostInfo NativeScenarioHost::open(const Manifest &manifest, const std::filesyste
     }
     s.profiles = std::make_unique<ProfileRuntime>(s.options.profiles, s.renderer, atlas, texture);
     s.geometry = std::make_unique<GeometryPresentation>(s.renderer);
+    s.observed=std::make_unique<ObservedSpritePresentation>(s.renderer);
     s.game = s.profiles->manager().matchRom(manifest.system, manifest.backend, manifest.sha256, manifest.gameProfile);
     if (s.game) {
         s.info.gameProfile = s.game->id;
@@ -395,8 +403,7 @@ HostInfo NativeScenarioHost::open(const Manifest &manifest, const std::filesyste
     s.info.limitations.push_back(
         "Report hardware fields are unavailable where the renderer/platform does not expose them");
     if (manifest.system == "ps1")
-        s.info.limitations.push_back("PS1 world association is metadata-assisted; raw GPU screen primitives do not "
-                                     "establish arbitrary world geometry");
+        s.info.limitations.push_back("PS1 verified world association requires the original fixture contract. A reviewed retail model rule only qualifies its selected input frame and projection; native entity/world semantics remain unavailable.");
     if (manifest.system == "n64")
         s.info.limitations.push_back("N64 verified world interpretation is limited to recognized graphics protocols; "
                                      "unknown microcode retains native output");
@@ -414,6 +421,9 @@ Frame NativeScenarioHost::advance(InputState input, bool images) {
     auto start = Clock::now();
     check(core.setInput(input), "Injecting recorded input");
     check(core.stepFrame(core.paused() ? StepMode::singleFrame : StepMode::running), "Advancing native emulator");
+    if(core.saveFilesActive()&&(s.sequence%300==0||s.sequence==s.manifest.frameCount())){
+        const auto saved=core.flushSaveData();if(!std::holds_alternative<std::monostate>(saved))throw IntegrationLoadLimitation(core.saveDiagnostic());
+    }
     output.timings["emulation"] = elapsed(start);
     output.backendFrame = std::get<std::uint64_t>(core.frameNumber());
     output.emulated = true;
@@ -467,6 +477,17 @@ Frame NativeScenarioHost::advance(InputState input, bool images) {
         output.unsupportedPrimitives = graphics->unsupportedCommands + graphics->dropped;
         output.graphicsReason = graphics->reason;
         output.graphics = analysis::references(*graphics);
+        if(graphics->sourceProjection) {
+            const auto& evidence=*graphics->sourceProjection;
+            output.timings["source-projection"]=evidence.milliseconds;
+            for(const auto& age:evidence.ages) {
+                const auto prefix="source-projection.age-"+std::to_string(age.age)+".";
+                output.measurements.push_back({prefix+"matched-vertices","count","Captured GPU/GTE coordinate evidence; not world or entity ownership","",double(age.matchedVertices)});
+                output.measurements.push_back({prefix+"ambiguous-vertices","count","Distinct native-coordinate candidates retained","",double(age.ambiguousVertices)});
+                output.measurements.push_back({prefix+"coherent-primitives","count","Unique coordinates and consistent captured transform within this age; not semantic truth","",double(age.coherentPrimitives)});
+            }
+            output.measurements.push_back({"source-projection.incomplete-intervals","count","Dropped observations make coverage partial","",double(evidence.incompleteCaptures)});
+        }
     } else if (s.manifest.extraction) {
         if (const auto raw = hardwareGraphics(core)) {
             output.extracted = true;
@@ -480,6 +501,23 @@ Frame NativeScenarioHost::advance(InputState input, bool images) {
         declarative->graphics(graphics);
     s.decoded = s.decoder ? s.decoder->decode() : std::nullopt;
     output.decoded = s.decoded;
+    if(const auto* declarative=dynamic_cast<const analysis::DeclarativeDecoder*>(s.decoder.get());
+       declarative && !declarative->memorySourceFrames().empty()) {
+        const auto frames=declarative->memorySourceFrames();
+        demand(frames.back()<=output.backendFrame,"Mapped memory observation is from a future frame");
+        output.measurements.push_back({"decoder.memory-age-min","frames","Profile-declared copied observation; no native timing change","",double(output.backendFrame-frames.back())});
+        output.measurements.push_back({"decoder.memory-age-max","frames","Profile-declared copied observation; no native timing change","",double(output.backendFrame-frames.front())});
+    }
+    if(s.decoded&&s.decoded->geometry&&s.decoded->geometry->modelQualification) {
+        const auto& q=*s.decoded->geometry->modelQualification;
+        const auto modelReferences=analysis::references(*s.decoded->geometry);
+        demand(output.graphics.size()+modelReferences.size()<=1024,"Model/source reference budget exceeded");
+        output.graphics.insert(output.graphics.end(),modelReferences.begin(),modelReferences.end());
+        output.measurements.push_back({"model.primitives","count","Complete reviewed selected model; game-world/entity scope unavailable","",double(q.primitives)});
+        output.measurements.push_back({"model.grid-vertices","count","Unique observed selected-grid nodes","",double(q.gridVertices)});
+        output.measurements.push_back({"model.projection-error-max","pixels","Derived model-frame camera against captured GP0 positions","",double(q.maximumProjectionError)});
+        output.measurements.push_back({"model.observation-age","frames","Copied GTE observations; no emulator timing change","",double(output.backendFrame-q.observationFrame)});
+    }
     output.timings["decoding"] = elapsed(start);
     RenderScene scene;
     scene.camera = s.decoded && s.decoded->camera ? *s.decoded->camera : CameraState{{0, 2, 12}, {}};
@@ -490,22 +528,31 @@ Frame NativeScenarioHost::advance(InputState input, bool images) {
     std::vector<analysis::ObjectObservation> objects;
     if (s.decoded)
         for (const auto &object : s.decoded->objects)
-            if (object.id)
-                objects.push_back({object.id, "object/" + std::to_string(*object.id),
+            if (object.id) {
+                const auto* declared=dynamic_cast<const analysis::DeclarativeDecoder*>(s.decoder.get());
+                const bool observedId=*object.id && (!declared || declared->observedIdentity(*object.id));
+                objects.push_back({observedId?object.id:std::nullopt, "object/" + std::to_string(*object.id),
                                    object.mesh     ? object.mesh->asset
                                    : object.sprite ? object.sprite->atlas
                                                    : "decoded",
-                                   "verified exact-ROM source", object.transform.position, CoordinateSpace::world,
-                                   analysis::Review::userVerified, object.visible});
-    s.tracker.update(output.backendFrame, objects, 32, 3, true);
+                                   observedId?"reviewed exact-ROM source identity":"authored instance alias; identity inferred",
+                                   object.transform.position, CoordinateSpace::world,
+                                   observedId?analysis::Review::userVerified:analysis::Review::inferred, object.visible});
+            }
+    // An unavailable observation is not evidence of despawn. Preserve the
+    // last qualified association through native/source fallback. A successfully
+    // decoded empty scene still advances removal/lifetime evidence normally.
+    if (s.decoded)
+        s.tracker.update(output.backendFrame, objects, 32, 3, true);
     output.timings["tracking"] = elapsed(start);
     start = Clock::now();
     std::set<MeshId> nativeHandles;
     auto *active = s.profiles->active();
     const bool validWorld = s.decoded &&
                             (!s.decoded->geometry || !pixels || s.decoded->geometry->sourceFrame == pixels->frame) &&
-                            (!s.decoded->geometry || s.decoded->geometry->confidence == GraphicsConfidence::verified);
+                            (!s.decoded->geometry || usableGeometry(*s.decoded->geometry));
     if (validWorld && s.manifest.mode != "original" && s.manifest.mode != "extraction") {
+        if(s.decoded->observedSprites&&!s.observed->append(scene,*s.decoded))output.fallback=true;
         if (s.decoded->geometry) {
             s.geometry->append(scene, *s.decoded->geometry);
             for (const auto &mesh : scene.meshes)
@@ -531,8 +578,10 @@ Frame NativeScenarioHost::advance(InputState input, bool images) {
         const auto source = std::ranges::find(s.decoded->objects, object.source, &ObjectState::id);
         if (source == s.decoded->objects.end())
             return;
-        const auto track =
-            std::ranges::find(s.tracker.tracks(), object.source, [](const auto &t) { return t.object.verifiedId; });
+        const auto track = std::ranges::find_if(s.tracker.tracks(),[&](const auto& t) {
+            return !t.removed && t.last==output.backendFrame &&
+                (t.object.verifiedId==object.source || t.object.source=="object/"+std::to_string(*object.source));
+        });
         if (track != s.tracker.tracks().end()) {
             object.track = track->id;
             object.ambiguous = track->ambiguous;
@@ -627,7 +676,7 @@ Frame NativeScenarioHost::advance(InputState input, bool images) {
                           pixels->height,
                           {reinterpret_cast<const std::uint8_t *>(pixels->rgba8.data()),
                            reinterpret_cast<const std::uint8_t *>(pixels->rgba8.data() + pixels->rgba8.size())}};
-        if (s.manifest.mode == "original" || output.fallback) {
+        if (s.manifest.mode == "original" || output.fallback || scene.ui) {
             if (!s.originalTexture || s.originalWidth != pixels->width || s.originalHeight != pixels->height) {
                 if (s.originalTexture)
                     s.renderer.releaseSpriteTexture(s.originalTexture);
@@ -641,15 +690,20 @@ Frame NativeScenarioHost::advance(InputState input, bool images) {
             } else if (s.info.environment.hardwareRendering)
                 demand(s.renderer.updateSpriteTexture(s.originalTexture, pixels->rgba8),
                        "Native framebuffer texture update unavailable");
-            scene.sourceView = SourceView{s.originalTexture, pixels->width, pixels->height, SourceViewMode::original};
+            scene.originalFrame=SourceView{s.originalTexture,pixels->width,pixels->height,SourceViewMode::original};
+            if(s.manifest.mode=="original"||output.fallback)scene.sourceView=scene.originalFrame;
         }
     }
-    if (s.info.environment.hardwareRendering && (output.scene || scene.sourceView)) {
+    if (s.info.environment.hardwareRendering && (output.scene || scene.sourceView||scene.ui)) {
         start = Clock::now();
         RgbaImage readback;
         output.rendered = s.renderer.render(scene, s.options.overlay, images ? &readback : nullptr);
         output.timings["render-wall"] = elapsed(start);
         const auto timings = s.renderer.renderTimings();
+        if(scene.ui){output.timings["ui-preparation"]=timings.uiPreparation;output.timings["ui-text-layout"]=timings.textLayout;
+            output.measurements.push_back({"ui.original-fallback","bool","Verified same-frame UI or full native preservation","",timings.uiFallback?1.:0.});
+            output.fallback|=timings.uiFallback;}
+        if(timings.uiFallback){output.scene=false;output.presented.clear();output.originalMeshes=0;output.graphicsReason=timings.uiDiagnostic;}
         output.timings["vulkan-preparation"] = timings.preparation;
         output.gpuBytes = timings.targetBytes;
         if (const auto time = s.renderer.gpuFrameMilliseconds())
@@ -674,6 +728,10 @@ Frame NativeScenarioHost::advance(InputState input, bool images) {
 #endif
     output.accountedBytes = output.snapshot->byteSize() + output.presented.size() * sizeof(PresentedObject) +
                             output.graphics.size() * sizeof(analysis::GraphicsReference);
+    if(graphics && graphics->sourceProjection)
+        output.accountedBytes+=sizeof(SourceProjectionEvidence)+
+            graphics->sourceProjection->candidates.size()*sizeof(SourceProjectionCandidate)+
+            graphics->sourceProjection->ages.size()*sizeof(SourceProjectionAge);
     output.timings["total-wall"] = elapsed(total);
     return output;
 }

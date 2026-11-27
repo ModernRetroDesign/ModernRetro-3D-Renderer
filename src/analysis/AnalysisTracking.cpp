@@ -510,25 +510,44 @@ void ObjectTracker::update(std::uint64_t frame, std::span<const ObjectObservatio
     std::vector<bool> used(tracks_.size());
     std::vector<Track> added;
     std::map<std::uint64_t, unsigned> counts;
+    std::vector<const ObjectObservation*> ordered;
     for (const auto &object : observations)
-        if (object.active && object.verifiedId)
-            ++counts[*object.verifiedId];
-    for (const auto &object : observations) {
-        if (!object.active)
+        if (object.active) {
+            require(std::isfinite(object.position.x) && std::isfinite(object.position.y) &&
+                        std::isfinite(object.position.z), "Nonfinite track position");
+            ordered.push_back(&object);
+            if (object.verifiedId) ++counts[*object.verifiedId];
+        }
+    // Canonical births and a single frame-wide set of candidate edges keep
+    // association independent of draw/OAM iteration order. Source slots remain
+    // a small supporting cue, never an authoritative object identity.
+    std::ranges::sort(ordered, [](const auto* a, const auto* b) {
+        return std::tie(a->verifiedId,a->source,a->appearance,a->classification,a->space,
+                        a->position.x,a->position.y,a->position.z,a->review) <
+               std::tie(b->verifiedId,b->source,b->appearance,b->classification,b->space,
+                        b->position.x,b->position.y,b->position.z,b->review);
+    });
+    struct Edge { double cost; std::size_t object, track; };
+    std::vector<Edge> edges;
+    std::vector<bool> contested(tracks_.size());
+    std::vector<bool> ambiguous(ordered.size());
+    std::vector<std::vector<std::uint64_t>> alternatives(ordered.size());
+    std::vector<std::optional<std::size_t>> matches(ordered.size());
+    for (std::size_t oi=0; oi<ordered.size(); ++oi) {
+        const auto& object=*ordered[oi];
+        if (object.verifiedId && counts[*object.verifiedId] > 1) {
+            ambiguous[oi]=true;
             continue;
-        require(std::isfinite(object.position.x) && std::isfinite(object.position.y) &&
-                    std::isfinite(object.position.z),
-                "Nonfinite track position");
-        double best = 1e30;
-        std::vector<std::size_t> matches;
-        const bool duplicate = object.verifiedId && counts[*object.verifiedId] > 1;
+        }
         for (std::size_t i = 0; i < tracks_.size(); ++i) {
             const auto &track = tracks_[i];
-            if (used[i] || track.removed || track.object.space != object.space)
+            if (track.removed || track.object.space != object.space)
                 continue;
             double cost = distance(track.object.position+(predictMotion?track.velocity*float(frame-track.last):Vec3{}), object.position);
-            if (object.verifiedId && track.object.verifiedId) {
-                if (object.verifiedId != track.object.verifiedId)
+            if (object.verifiedId || track.object.verifiedId) {
+                // Unlabelled effects cannot steal a reviewed semantic track,
+                // even when they precede the labelled observation in a frame.
+                if (!object.verifiedId || object.verifiedId != track.object.verifiedId)
                     continue;
                 cost = 0;
             } else {
@@ -539,15 +558,49 @@ void ObjectTracker::update(std::uint64_t frame, std::span<const ObjectObservatio
                 if (track.object.source == object.source)
                     cost *= .9;
             }
-            if (cost < best - 1e-5) {
-                best = cost;
-                matches = {i};
-            } else if (std::abs(cost - best) < 1e-5)
-                matches.push_back(i);
+            edges.push_back({cost,oi,i});
         }
-        if (matches.size() == 1 && !duplicate) {
-            auto &track = tracks_[matches[0]];
-            used[matches[0]] = true;
+    }
+    std::ranges::sort(edges, [](const Edge& a,const Edge& b) {
+        return std::tie(a.cost,a.object,a.track)<std::tie(b.cost,b.object,b.track);
+    });
+    // Resolve the strongest available edges first. Equally supported competing
+    // instances remain ambiguous; iteration order must not break those ties.
+    std::vector<unsigned> objectDegree(ordered.size()), trackDegree(tracks_.size());
+    std::vector<std::size_t> eligible;
+    for (std::size_t begin=0; begin<edges.size();) {
+        std::size_t end=begin+1;
+        while (end<edges.size() && edges[end].cost-edges[begin].cost<=1e-5) ++end;
+        const auto available=[&](const Edge& e) {
+            return !matches[e.object] && !ambiguous[e.object] && !used[e.track] && !contested[e.track];
+        };
+        eligible.clear();
+        for (std::size_t e=begin;e<end;++e)
+            if (available(edges[e])) {
+                eligible.push_back(e);
+                ++objectDegree[edges[e].object]; ++trackDegree[edges[e].track];
+            }
+        for (const auto e : eligible) {
+            const auto& edge=edges[e];
+            if (objectDegree[edge.object]>1 || trackDegree[edge.track]>1) {
+                ambiguous[edge.object]=true;
+                contested[edge.track]=true;
+                alternatives[edge.object].push_back(tracks_[edge.track].id);
+            } else {
+                matches[edge.object]=edge.track;
+                used[edge.track]=true;
+            }
+        }
+        for (std::size_t e=begin;e<end;++e) {
+            objectDegree[edges[e].object]=0;
+            trackDegree[edges[e].track]=0;
+        }
+        begin=end;
+    }
+    for (std::size_t oi=0;oi<ordered.size();++oi) {
+        const auto& object=*ordered[oi];
+        if (matches[oi]) {
+            auto &track = tracks_[*matches[oi]];
             track.velocity=(object.position-track.object.position)*(1.F/float(frame-track.last));
             track.object = object;
             track.last = frame;
@@ -559,9 +612,8 @@ void ObjectTracker::update(std::uint64_t frame, std::span<const ObjectObservatio
             track.id = next_++;
             track.first = track.last = frame;
             track.object = object;
-            track.ambiguous = duplicate || matches.size() > 1;
-            for (auto i : matches)
-                track.alternatives.push_back(tracks_[i].id);
+            track.ambiguous = ambiguous[oi];
+            track.alternatives=std::move(alternatives[oi]);
             added.push_back(std::move(track));
         }
     }
@@ -665,8 +717,8 @@ std::vector<GraphicsReference> references(const Graphics3DFrame &frame, float qu
         ref.identity = draw.geometry;
         ref.source = draw.texture;
         ref.position = draw.model.position;
-        ref.space = CoordinateSpace::world;
-        ref.semanticId = draw.source;
+        ref.space = frame.modelQualification ? CoordinateSpace::model : CoordinateSpace::world;
+        if(!frame.modelQualification)ref.semanticId = draw.source;
         ref.shapeSignature = signature(shape);
         ref.appearanceSignature = contentDigest(std::as_bytes(std::span(draw.texture)));
         result.push_back(std::move(ref));

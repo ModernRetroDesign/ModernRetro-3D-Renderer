@@ -116,6 +116,35 @@ def main():
         result['rejectedNegativeCases'] = negative_checks()
     if options.ares_sdk:
         result['reviewedAresOverlays'] = verify_overlay(options.ares_sdk, policy)
+        if options.ares_source and policy.get('n64MediaDerivation'):
+            source=(options.ares_source/'mia/medium/nintendo-64.cpp').read_text(encoding='utf-8')
+            expected=source[source.index('auto Nintendo64::ipl2checksum('):source.index('auto Nintendo64::load(')]+source[source.index('auto Nintendo64::cic_detect('):]
+            generated=(options.ares_sdk/'retail-media/MrrN64Media.inc').read_text(encoding='utf-8')
+            require(generated==expected,'Pinned MIA cartridge analysis was changed')
+            result['unchangedN64MediaFunctions']=3
+        if options.ares_source and policy.get('snesMediaDerivation'):
+            source=(options.ares_source/'mia/medium/super-famicom.cpp').read_text(encoding='utf-8')
+            generated=(options.ares_sdk/'retail-media/MrrSnesMedia.inc').read_text(encoding='utf-8')
+            require(generated==source[source.index('auto SuperFamicom::analyze('):], 'Pinned SNES media analysis was changed')
+            declarations=source[source.index('protected:')+10:source.index('\n};')]
+            require((options.ares_sdk/'retail-media/MrrSnesMediaDecl.inc').read_text(encoding='utf-8')==declarations,'Pinned SNES metadata declarations were changed')
+            boards=(options.ares_source/'mia/Database/Super Famicom Boards.bml').read_text(encoding='utf-8')
+            expected='constexpr std::string_view mrrSnesBoards=R"MRRSNES('+boards+')MRRSNES";'
+            require((options.ares_sdk/'retail-media/MrrSnesBoards.inc').read_text(encoding='utf-8')==expected,'Pinned SNES board database was changed')
+            result['unchangedSnesMediaFunctions']=generated.count('auto SuperFamicom::')
+            result['unchangedSnesBoardDatabase']=True
+        if options.ares_source and policy.get('cartridgeMediaDerivation'):
+            md=(options.ares_source/'mia/medium/mega-drive.cpp').read_text(encoding='utf-8')
+            expected=md[md.index('auto MegaDrive::analyzeStorage('):md.index('auto MegaDrive::analyzePeripherals(')]
+            generated=(options.ares_sdk/'retail-media/MrrMegaDriveStorage.inc').read_text(encoding='utf-8')
+            require(generated==expected,'Pinned MD storage metadata was changed')
+            require('analyzeCopyProtection' not in generated,'ROM patch routine was included')
+            declarations=md[md.index('  string board;'):md.index('\n};')]
+            require((options.ares_sdk/'retail-media/MrrMegaDriveStorageDecl.inc').read_text(encoding='utf-8')==declarations,'Pinned MD storage declarations were changed')
+            gba=(options.ares_source/'mia/medium/game-boy-advance.cpp').read_text(encoding='utf-8')
+            require((options.ares_sdk/'retail-media/MrrGbaMedia.inc').read_text(encoding='utf-8')==gba[gba.index('auto GameBoyAdvance::analyze('):],'Pinned GBA metadata was changed')
+            result['unchangedMdStorageFunctions']=1
+            result['unchangedGbaMetadataFunctions']=1
     for name in ('ares', 'sameboy'):
         archive, source = getattr(options, name + '_archive'), getattr(options, name + '_source')
         require(bool(archive) == bool(source), f'{name}: supply both archive and source')

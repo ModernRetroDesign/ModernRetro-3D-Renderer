@@ -14,7 +14,7 @@ EmulatorResult<CartridgeFormat> detectFormat(const std::filesystem::path& path) 
     if (ec) { return EmulatorError::unreadableFile; }
     std::ifstream file(path, std::ios::binary);
     if (!file) { return EmulatorError::unreadableFile; }
-    std::array<unsigned char, 0x10000> header{};
+    std::array<unsigned char, 0x10200> header{}; // Include an optional SNES copier prefix.
     file.read(reinterpret_cast<char*>(header.data()), header.size());
     const auto bytes = file.gcount();
     if (file.bad()) { return EmulatorError::unreadableFile; }
@@ -29,7 +29,10 @@ EmulatorResult<CartridgeFormat> classifyCartridge(std::span<const std::uint8_t> 
             std::ranges::equal(rom.subspan(offset, text.size()), text);
     };
     const bool nes = contains(0, "NES\x1a");
-    const bool n64 = bytes >= 0x1000 && rom.size() >= 4 && rom[0] == 0x80 && rom[1] == 0x37 && rom[2] == 0x12 && rom[3] == 0x40;
+    const bool n64 = bytes >= 0x1000 && bytes<=64*1024*1024 && !(bytes%4) && rom.size() >= 4 &&
+        ((rom[0]==0x80&&rom[1]==0x37&&rom[2]==0x12&&rom[3]==0x40)||
+         (rom[0]==0x37&&rom[1]==0x80&&rom[2]==0x40&&rom[3]==0x12)||
+         (rom[0]==0x40&&rom[1]==0x12&&rom[2]==0x37&&rom[3]==0x80));
     const bool gameBoy = gameBoyDeclaredRomSize(rom) == bytes;
     bool sms{};
     for (const auto offset : {0x1ff0U, 0x3ff0U, 0x7ff0U}) {
@@ -65,7 +68,9 @@ EmulatorResult<CartridgeFormat> classifyCartridge(std::span<const std::uint8_t> 
 CartridgeSession::~CartridgeSession() { if (active_) { active_->shutdown(); } }
 
 EmulatorResult<> CartridgeSession::load(const std::filesystem::path& path, std::string_view backend, std::string_view system,
-                                      const std::filesystem::path& firmwareRoot) {
+                                      const std::filesystem::path& firmwareRoot,const std::filesystem::path& saveRoot,
+                                      const PeripheralConfiguration& peripherals) {
+    loadFailure_.clear();
     const CartridgeBackend* selected{};
     if (!backend.empty() || !system.empty()) {
         const auto match = std::ranges::find_if(available_, [&](const CartridgeBackend& entry) {
@@ -83,21 +88,26 @@ EmulatorResult<> CartridgeSession::load(const std::filesystem::path& path, std::
     }
     if (!selected) { return EmulatorError::unsupported; }
     if (selected == descriptor_) {
+        active_->configureSaveRoot(saveRoot);
         if (!active_->configureFirmware(firmwareRoot)) { return EmulatorError::unsupported; }
         if (!active_->selectSystem(system)) { return EmulatorError::unsupported; }
-        return active_->loadRom(path);
+        if (!active_->configurePeripherals(peripherals)) { loadFailure_="Requested peripheral configuration is not integrated for this backend";return EmulatorError::unsupported; }
+        const auto result=active_->loadRom(path);loadFailure_=active_->loadDiagnostic();return result;
     }
 
     auto candidate = selected->create();
     if (!candidate || !candidate->selectSystem(system)) { return EmulatorError::unsupported; }
+    if (!candidate->configurePeripherals(peripherals)) { loadFailure_="Requested peripheral configuration is not integrated for this backend";return EmulatorError::unsupported; }
+    candidate->configureSaveRoot(saveRoot);
     if (!candidate->configureFirmware(firmwareRoot)) { return EmulatorError::unsupported; }
     if (const auto initialized = candidate->initialize(); !std::holds_alternative<std::monostate>(initialized)) { return initialized; }
     const auto loaded = candidate->loadRom(path);
     if (!std::holds_alternative<std::monostate>(loaded)) {
+        loadFailure_=candidate->loadDiagnostic();
         candidate->shutdown();
         return loaded;
     }
-    if (active_) { active_->shutdown(); }
+    if (active_) {if(!std::holds_alternative<std::monostate>(active_->flushSaveData())){loadFailure_=active_->saveDiagnostic();return EmulatorError::backendFailure;}active_->shutdown(); }
     active_ = std::move(candidate);
     descriptor_ = selected;
     return {};

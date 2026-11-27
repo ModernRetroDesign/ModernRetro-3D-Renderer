@@ -1,0 +1,164 @@
+{
+  "format": "mrr-debug-regression-corrections-acceptance",
+  "version": 1,
+  "date": "2026-11-25",
+  "status": "IMPLEMENTED_AND_VERIFIED",
+  "milestone28DebugQualified": true,
+  "scope": "All four original corrections pass in the current complete Release154/154 and real user-built Debug154/154, zero skips. All eleven M28 and available GPU tests pass. Optional physical HDR remains partial in the M28 matrix; the historical benchmark timeout trigger remains unconfirmed and full universal stability is not claimed.",
+  "corrections": [
+    {
+      "test": "file_publication",
+      "classification": "TEST_DEFECT_CONFIRMED",
+      "rootCause": "Reproduced reader open failed with Win32 sharing violation 32; the old helper silently treated it as empty data.",
+      "correction": "Rename-compatible read-only sharing, explicit error reporting, unchanged byte equality, deterministic DELETE-handle regression. Production publisher unchanged.",
+      "evidence": "publication-diagnostic-03.log"
+    },
+    {
+      "test": "renderer_m28_photo",
+      "classification": "TEST_FIXTURE_DEFECT_CONFIRMED",
+      "rootCause": "Valid finalized 145465666-byte/58-frame AVI exceeded fixed 134217728-byte test budget under host-clock Debug performance.",
+      "correction": "Expose existing recorder duration bound to offline CLI; fixture sets 1 second, retains 65 iterations, 1600x1200 photo, all camera/bookmark/integrity checks and 128 MiB bound.",
+      "observedCorrectedFrames": 30,
+      "observedCorrectedBytes": 75240994
+    },
+    {
+      "test": "release_notices",
+      "classification": "PROJECT_CONFIGURATION_DEFECT_CONFIRMED",
+      "rootCause": "Build-local _deps assumption conflicts with supported FetchContent source overrides.",
+      "correction": "CTest and release target pass five effective source paths; legacy root remains supported, missing/ambiguous sources still fail and full notices must match unchanged bytes.",
+      "newRegression": "release_notice_sources"
+    },
+    {
+      "test": "vulkan_reconstruction_reuse",
+      "classification": "PROJECT_PATH_HANDLING_DEFECT_CONFIRMED",
+      "rootCause": "Nested copy, subsequent bounded rule-pack read and cleanup did not consistently support extended Windows paths. Original staged destination length 265.",
+      "correction": "Reuse native local path encoding; preserve native canonical confinement, exclusive stage ownership, exact asset bytes and rollback; test beyond 260 characters without shortening paths.",
+      "evidence": "release-original-long-cwd-01.log"
+    }
+  ],
+  "verification": {
+    "targetedRelease": {
+      "tests": 10,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 24.27,
+      "evidence": "test-results/debug-regression-corrections-20261125-01/targeted-release-04.private.xml"
+    },
+    "fullRelease": {
+      "tests": 154,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 718.66,
+      "evidence": "test-results/debug-regression-corrections-20261125-01/release-complete-01.private.xml"
+    },
+    "publicationRepeats": 20,
+    "publicationCasesPerRun": 9,
+    "publicationAssertionsPerRun": 316,
+    "m28ReleaseTargetsPassed": [
+      "local_recording",
+      "display_settings",
+      "renderer_pipeline_cache",
+      "renderer_startup",
+      "renderer_m28_cache",
+      "renderer_m28_crt",
+      "renderer_m28_photo",
+      "renderer_m28_recording",
+      "renderer_m28_recording_hdr",
+      "renderer_m28_hdr",
+      "renderer_m28_native_observation"
+    ],
+    "vulkanValidationDiagnosticCases": [],
+    "originalInteractiveDebug": {
+      "tests": 147,
+      "passed": 143,
+      "failed": 4,
+      "skipped": 0,
+      "candidate": "Historical pre-correction source only"
+    },
+    "correctedDebug": {
+      "build": "SUCCEEDED_INTERACTIVE_NATIVE_TOOLS",
+      "C1902Occurrences": 0,
+      "targetedTests": 4,
+      "targetedFailures": 0,
+      "tests": 154,
+      "passed": 153,
+      "failures": 1,
+      "skipped": 0,
+      "seconds": 1583.05,
+      "failedTests": [
+        "renderer_m28_recording_hdr"
+      ],
+      "evidence": "test-results/debug-regression-corrections-20261125-01/interactive-run-01/full.private.xml",
+      "targetedEvidence": "test-results/debug-regression-corrections-20261125-01/interactive-run-01/targeted.private.xml",
+      "buildEvidence": "test-results/debug-regression-corrections-20261125-01/interactive-run-01/build.log",
+      "candidate": "Frozen four-correction source, before subsequent read-only recording traces"
+    },
+    "scopeGate": "test-results/debug-regression-corrections-20261125-01/scope-01.private.json",
+    "packagingAfterDocumentation": {
+      "tests": 3,
+      "failures": 0,
+      "skipped": 0,
+      "evidence": "test-results/debug-regression-corrections-20261125-01/packaging-followup-01.private.xml"
+    },
+    "fullDebugAfterFixtureCorrection": {
+      "build": "SUCCEEDED_INTERACTIVE_NATIVE_TOOLS",
+      "tests": 154,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 1494.88,
+      "evidence": "test-results/m28-hdr-av-20261125-01/final-debug-01.private.xml",
+      "candidate": "Before the later recording-start production correction"
+    },
+    "latestCompleteRelease": {
+      "tests": 154,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 753.56,
+      "evidence": "test-results/m28-hdr-av-20261125-01/validation-full-release-01.private.xml"
+    },
+    "latestCompleteDebug": {
+      "tests": 154,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 1508.18,
+      "evidence": "test-results/m28-hdr-av-20261125-01/validation-full-debug-01.private.xml"
+    }
+  },
+  "remainingLimits": [
+    "Current complete Release and actual user-built Debug each pass154/154, zero skips. The historical project-performance timeout trigger remains unconfirmed; universal stability is not claimed.",
+    "Windows symlink negative fixture creation remains unavailable (1314); no privileges changed.",
+    "POSIX execution and other untested deep asset formats remain unqualified.",
+    "Existing physical HDR/device and other milestone limitations remain.",
+    "No physical power-loss durability or general performance improvement is claimed."
+  ],
+  "preserved": [
+    "Original interactive Debug XML/configuration/CTest logs byte-identical",
+    "All failed diagnostics and intermediate runs retained",
+    "Production no-replace publisher unchanged",
+    "Emulator versions, upstream sources and state/disc restrictions unchanged",
+    "No M27.5 crash investigation",
+    "Original licenses/notices and README AI-agent attribution unchanged"
+  ],
+  "filesChanged": [
+    "CMakeLists.txt",
+    "DEVELOPMENT_STATUS.md",
+    "cmake/Dependencies.cmake",
+    "cmake/Release.cmake",
+    "compatibility/debug-regression-corrections-acceptance.json",
+    "compatibility/renderer-m28-acceptance.json",
+    "docs/DebugRegressionCorrections.md",
+    "docs/Milestone28ImplementationReport.md",
+    "docs/RendererPresentation.md",
+    "src/analysis/AnalysisStorage.cpp",
+    "src/analysis/LocalPath.hpp",
+    "src/analysis/ProfileAuthoring.cpp",
+    "src/capture/OfflineViewer.cpp",
+    "src/profiles/ProfileManager.cpp",
+    "tests/FilePublication.cpp",
+    "tests/ProfileWorkbench.cpp",
+    "tests/ReleaseNoticeSources.py",
+    "tests/RendererM28.py",
+    "tools/release_package.py"
+  ],
+  "hdrTimingFollowup": "docs/Milestone28RecordingTimingInvestigation.md"
+}

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <ModernRetro3dRenderer/Camera.hpp>
+#include <ModernRetro3dRenderer/ColorGrade.hpp>
 #include <filesystem>
 
 namespace mrr {
@@ -12,7 +13,6 @@ struct Light {
     bool shadow = false;
 };
 enum class Quality { low, medium, high, ultra };
-enum class ToneMap { none, reinhard, filmic };
 enum class DebugView { shaded, normal, roughness, metallic, albedo, depth, shadow, lightInfluence, hdr };
 struct GraphicsSettings {
     bool enabled = false, pbr = true, shadows = true, bloom = true, fog = true, reflections = true,
@@ -28,6 +28,8 @@ struct GraphicsSettings {
     float shadowBias = .002F, normalBias = .02F, shadowDistance = 40;
     float fogDensity = .025F, fogStart = 5, reflectionIntensity = .5F;
     Vec3 tint{1, 1, 1}, fogColor{.10F, .15F, .21F}, ambient{.08F, .09F, .12F};
+    Vec3 gradeLift{}, gradeGamma{1,1,1}, gradeGain{1,1,1};
+    std::vector<Vec3> gradePalette; // Optional scene-linear approved output colors, at most 256.
     bool operator==(const GraphicsSettings &) const = default;
 };
 struct GraphicsCapabilities {
@@ -38,12 +40,25 @@ struct GraphicsCapabilities {
     bool hdr{}, sampledDepth{}, timestamps{}, accelerationStructure{}, rayQuery{}, rayPipeline{},
         bufferAddress{};
     bool deferredHostOperations{}, rayTracingEnabled = false;
+    bool independentBlend{};
 };
 struct RenderTimings {
     std::optional<double> frame, shadow, opaque, transparent, post;
     double preparation{};
     std::uint64_t targetBytes{};
     unsigned draws{}, lights{};
+    double fenceWait{}, acquire{}, recording{}, submission{}, presentation{};
+    unsigned submittedDraws{}, instances{};
+    unsigned materialDescriptors{},materialReuses{};
+    std::uint64_t submittedTriangles{};
+    double uiPreparation{},textLayout{};
+    unsigned uiDraws{},uiQuads{},uiGlyphs{},uiCulled{};
+    std::uint64_t textCacheHits{},textCacheMisses{};
+    std::size_t textCacheEntries{},textCacheGlyphs{};
+    unsigned spriteDraws{},spriteInstances{},spriteCulled{};
+    bool uiFallback{};
+    std::string uiDiagnostic;
+    double artDirection{};
 };
 GraphicsSettings graphicsPreset(Quality quality);
 void validateGraphics(const GraphicsSettings &);

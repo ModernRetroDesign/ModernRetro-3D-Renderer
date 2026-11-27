@@ -1,0 +1,666 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://modernretro3drenderer.local/schemas/audio-profile-v1",
+  "title": "ModernRetro3dRenderer audio profile v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "audio"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9_.-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "backend": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "system",
+        "backend",
+        "revision",
+        "sha256"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "original",
+        "full-replacement",
+        "selective-music",
+        "overlay"
+      ]
+    },
+    "assets": {
+      "type": "object",
+      "maxProperties": 64,
+      "additionalProperties": {
+        "$ref": "#/$defs/asset"
+      },
+      "propertyNames": {
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+      }
+    },
+    "musicSource": {
+      "$ref": "#/$defs/source"
+    },
+    "music": {
+      "type": "object",
+      "maxProperties": 128,
+      "propertyNames": {
+        "pattern": "^(0|[1-9][0-9]{0,9})$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/track"
+      }
+    },
+    "effects": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/effect"
+      }
+    },
+    "gains": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "original": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "music": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "effects": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "ambience": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "ui": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "master": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        }
+      },
+      "required": []
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lowpass": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1
+        },
+        "reverb": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.6
+        }
+      },
+      "required": []
+    },
+    "ambience": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9_.-]+$"
+    },
+    "listener": {
+      "enum": [
+        "camera",
+        "authored",
+        "player"
+      ]
+    },
+    "guard": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "region": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16777216
+        },
+        "bytes": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "minItems": 1,
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "region",
+        "offset",
+        "bytes"
+      ]
+    },
+    "ambienceSpatial": {
+      "$ref": "#/$defs/spatial"
+    },
+    "frameDecoder": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "frameEvents": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "asset",
+          "verified",
+          "evidence",
+          "useEventPosition"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "melee",
+              "projectileFired",
+              "damage",
+              "collectiblePickedUp",
+              "healthPickedUp",
+              "death",
+              "gateOpened",
+              "checkpointReached"
+            ]
+          },
+          "asset": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "useEventPosition": {
+            "type": "boolean"
+          },
+          "gain": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "pitch": {
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 4
+          },
+          "maxInstances": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          }
+        }
+      }
+    },
+    "authoredListener": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "position",
+        "forward",
+        "up"
+      ],
+      "properties": {
+        "position": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -1000000.0,
+            "maximum": 1000000.0
+          }
+        },
+        "forward": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -1000000.0,
+            "maximum": 1000000.0
+          }
+        },
+        "up": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -1000000.0,
+            "maximum": 1000000.0
+          }
+        }
+      }
+    },
+    "listenerEvidence": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 2048
+    }
+  },
+  "required": [
+    "type",
+    "version",
+    "id",
+    "name",
+    "binding",
+    "mode",
+    "assets",
+    "music",
+    "effects"
+  ],
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "region": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16777216
+        },
+        "width": {
+          "enum": [
+            1,
+            2,
+            4
+          ]
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "byteOrder": {
+          "enum": [
+            "little",
+            "big"
+          ]
+        }
+      },
+      "required": [
+        "region",
+        "offset",
+        "width",
+        "verified",
+        "evidence"
+      ]
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "stream": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path",
+        "license",
+        "author",
+        "stream"
+      ]
+    },
+    "loop": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "begin": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "end": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "unit": {
+          "enum": [
+            "samples",
+            "seconds",
+            "milliseconds"
+          ]
+        },
+        "repeats": {
+          "type": "integer",
+          "minimum": -1,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "begin",
+        "end",
+        "unit",
+        "repeats"
+      ]
+    },
+    "spatial": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000.0,
+            "maximum": 1000000.0
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "minimumDistance": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1000000.0
+        },
+        "maximumDistance": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1000000.0
+        },
+        "rolloff": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "space": {
+          "enum": [
+            "world",
+            "screen",
+            "camera"
+          ]
+        }
+      },
+      "required": [
+        "enabled"
+      ]
+    },
+    "track": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "loop": {
+          "$ref": "#/$defs/loop"
+        },
+        "fade": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "curve": {
+          "enum": [
+            "linear",
+            "equal-power"
+          ]
+        },
+        "gain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "stop": {
+          "type": "boolean"
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "outro": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "ambience": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "spatial": {
+          "$ref": "#/$defs/spatial"
+        }
+      },
+      "required": []
+    },
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "asset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "gain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "pitch": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 4
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "maxInstances": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "cooldownFrames": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 36000
+        },
+        "spatial": {
+          "$ref": "#/$defs/spatial"
+        },
+        "bus": {
+          "enum": [
+            "effects",
+            "ambience",
+            "ui"
+          ]
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "variants": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "positionSource": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "$ref": "#/$defs/source"
+            },
+            "y": {
+              "$ref": "#/$defs/source"
+            },
+            "z": {
+              "$ref": "#/$defs/source"
+            },
+            "scale": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number",
+                "minimum": -1000000.0,
+                "maximum": 1000000.0
+              }
+            },
+            "origin": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number",
+                "minimum": -1000000.0,
+                "maximum": 1000000.0
+              }
+            },
+            "subtractX": {
+              "$ref": "#/$defs/source"
+            },
+            "subtractY": {
+              "$ref": "#/$defs/source"
+            },
+            "subtractZ": {
+              "$ref": "#/$defs/source"
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "asset",
+        "source"
+      ]
+    }
+  },
+  "$comment": "The C++ validator additionally checks decoded loop boundaries, resource/identity binding, asset paths, cache bounds and suppression capability. Verified source metadata does not authorize native source isolation.",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "listener": {
+            "const": "player"
+          }
+        },
+        "required": [
+          "listener"
+        ]
+      },
+      "then": {
+        "required": [
+          "frameDecoder",
+          "listenerEvidence"
+        ]
+      }
+    }
+  ]
+}

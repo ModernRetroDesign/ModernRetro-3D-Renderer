@@ -1,0 +1,7 @@
+{
+  "author": "ModernRetro3dRenderer",
+  "license": "MIT",
+  "source": "tools/generate_art_fixtures.py",
+  "redistributionAllowed": true,
+  "description": "Original procedural color and authored grayscale masks; no game data or recovered material claims."
+}

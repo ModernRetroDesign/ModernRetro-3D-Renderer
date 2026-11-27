@@ -68,6 +68,7 @@ SpriteClip readClip(const Json& source, unsigned maxFrame) {
     SpriteClip clip;
     clip.loop = source.value("loop", true);
     clip.speed = number(source.value("speed", Json(1)), 0.01F, 100, "speed");
+    if(source.contains("offset"))clip.offset=pair(source.at("offset"),-16384,16384,"offset");
     const auto& directions = source.at("directions");
     if (!directions.is_array() || (directions.size() != 1 && directions.size() != 4 &&
         directions.size() != 8 && directions.size() != 16)) { throw std::runtime_error("Expected 1, 4, 8 or 16 directions"); }
@@ -98,7 +99,7 @@ SpriteUV SpriteAtlas::uv(unsigned index, bool flipX, bool flipY) const {
 
 SpriteAtlas readSpriteAtlas(std::istream& input) {
     const auto root = Json::parse(input);
-    integer(root.at("version"), 1, 1, "version");
+    const auto version=integer(root.at("version"), 1, 2, "version");
     SpriteAtlas atlas;
     const auto utf8Path = root.at("texture").get<std::string>();
     atlas.texture = std::filesystem::path(std::u8string(utf8Path.begin(), utf8Path.end()));
@@ -131,12 +132,27 @@ SpriteAtlas readSpriteAtlas(std::istream& input) {
         }
     }
     if (atlas.frames.empty()) { throw std::runtime_error("Atlas has no frame rectangles"); }
+    if(root.contains("font")){
+        if(version<2)throw std::runtime_error("Bitmap font metadata requires atlas version 2");
+        atlas.font=parseBitmapFont(root.at("font").dump(),static_cast<unsigned>(atlas.frames.size()));
+    }
     const auto& actors = root.at("actors");
     if (!actors.is_object()) { throw std::runtime_error("Expected an actor map"); }
     for (const auto& [name, actor] : actors.items()) {
         SpriteDefinition def;
         def.size = pair(actor.at("size"), 0.001F, 1000, "size");
         if (actor.contains("pivot")) { def.pivot = pair(actor.at("pivot"), 0, 1, "pivot"); }
+        if(actor.contains("sizing")){
+            if(version<2)throw std::runtime_error("Sprite sizing requires atlas version 2");
+            def.sizing=parseSpriteSizing(actor.at("sizing").dump());
+        }
+        if(actor.contains("frameSizing")){
+            if(version<2||!actor.at("frameSizing").is_array()||actor.at("frameSizing").size()>atlas.frames.size())throw std::runtime_error("Invalid per-frame sprite sizing");
+            for(const auto& f:actor.at("frameSizing")){
+                const auto index=integer(f.at("frame"),0,static_cast<unsigned>(atlas.frames.size()-1),"frame");
+                if(!def.frameSizing.emplace(index,parseSpriteSizing(f.at("sizing").dump())).second)throw std::runtime_error("Duplicate sprite frame sizing");
+            }
+        }
         const auto billboard = actor.value("billboard", std::string("upright"));
         if (billboard == "screenFacing") { def.billboard = Billboard::screenFacing; }
         else if (billboard == "fixed") { def.billboard = Billboard::fixed; }
@@ -144,9 +160,11 @@ SpriteAtlas readSpriteAtlas(std::istream& input) {
         def.hysteresisRadians = number(actor.value("hysteresisDegrees", Json(0)), 0, 45, "hysteresisDegrees") *
             std::numbers::pi_v<float> / 180;
         def.defaultClip = actor.at("defaultClip").get<std::string>();
+        def.directionOffsetRadians=number(actor.value("directionOffsetDegrees",Json(0)),-180,180,"directionOffsetDegrees")*std::numbers::pi_v<float>/180;
         const auto& clips = actor.at("clips");
         if (!clips.is_object()) { throw std::runtime_error("Expected an animation map"); }
         for (const auto& [clipName, clip] : clips.items()) {
+            if(version<2&&clip.contains("offset"))throw std::runtime_error("Animation offsets require atlas version 2");
             def.clips.emplace(clipName, readClip(clip, static_cast<unsigned>(atlas.frames.size() - 1)));
         }
         if (!def.clips.contains(def.defaultClip)) { throw std::runtime_error("Missing default clip for actor " + name); }

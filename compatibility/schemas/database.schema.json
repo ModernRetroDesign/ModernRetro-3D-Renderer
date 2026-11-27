@@ -770,6 +770,49 @@
         },
         "comparePresentation": {
           "type": "boolean"
+        },
+        "decodedObjects": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/referenceObject"
+              },
+              {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "direction"
+                      ],
+                      "properties": {
+                        "direction": {
+                          "not": {
+                            "type": "null"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "required": [
+                        "animationFrame"
+                      ],
+                      "properties": {
+                        "animationFrame": {
+                          "not": {
+                            "type": "null"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "maxItems": 512,
+          "minItems": 0,
+          "description": "Independent decoded-object expectations, separate from presentation; authored aliases do not establish native identity."
         }
       },
       "required": [

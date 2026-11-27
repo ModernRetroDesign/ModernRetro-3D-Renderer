@@ -1,0 +1,3043 @@
+{
+  "format": "mrr-save-state-investigation-summary",
+  "version": 1,
+  "milestone": "23.6",
+  "aresRevision": "0aafd85789215e84e1e43415c07d4c88461b7899",
+  "nativeBridgeInterface": "mrr-ares-native-state-2",
+  "intervalUnit": "native run calls, not necessarily game ticks",
+  "scope": "Entire exposed main RAM and snapshot availability; native video/availability and PCM counted separately; owned committed telemetry; no hidden-state or retail semantic equivalence claim",
+  "nativePayloadOrCommercialDataPublished": false,
+  "independentStandaloneStateReproduction": "November 22 retry: native same-process full-RAM endpoints completed; Mario/FFVII diverge, Ridge short endpoint matches. See save-state-standalone-m236.json. Exact original integration causes remain unconfirmed.",
+  "configurations": [
+    {
+      "title": "Owned N64 native scene",
+      "system": "n64",
+      "sha256": "88e9918ce849728b877b6a509b8ef60f23346d69a14304d15e42868a00e188d2",
+      "serializer": "ares-v148-n64-v152-sync-mrr-state1",
+      "renderer": "software",
+      "capture": true,
+      "coreBinarySha256": "43c7f3b8a4d91c4be036c9b3be4175c75ad2912d68874e8dc7c6cc37c1a6f81a",
+      "firmwareSha256": null,
+      "memoryBytes": 4194304,
+      "payloadBytes": 4318616,
+      "prefixCalls": 30,
+      "memoryCards": "none (existing adapter configuration)",
+      "saveApiResult": 1,
+      "immediateLoadApiResult": 1,
+      "immediateFullRamEqual": true,
+      "continuedCallsEach": 300,
+      "productionSaveLoadEnabled": false,
+      "cause": "PINNED_SOFTWARE_DRAWING_UNIMPLEMENTED",
+      "standaloneStateVerified": false,
+      "cleanupCompleted": true,
+      "referenceDistinctRamSnapshots": 300,
+      "qualificationStatus": "PRESENTATION_FAILED",
+      "saveStateSpecificDefectConfirmed": false,
+      "modeLimitation": "Pinned software RDP drawing handlers are stubs; pre-save and continued visual output is black/garbled. Byte matches do not qualify usable presentation.",
+      "sameProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 99,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 4
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 120,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 120,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 1
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        }
+      ],
+      "freshProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 0,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {},
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 99,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 4
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 120,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        }
+      ]
+    },
+    {
+      "title": "Owned N64 native scene",
+      "system": "n64",
+      "sha256": "88e9918ce849728b877b6a509b8ef60f23346d69a14304d15e42868a00e188d2",
+      "serializer": "ares-v148-n64-v152-sync-mrr-state1",
+      "renderer": "software",
+      "capture": false,
+      "coreBinarySha256": "43c7f3b8a4d91c4be036c9b3be4175c75ad2912d68874e8dc7c6cc37c1a6f81a",
+      "firmwareSha256": null,
+      "memoryBytes": 4194304,
+      "payloadBytes": 4318616,
+      "prefixCalls": 30,
+      "memoryCards": "none (existing adapter configuration)",
+      "saveApiResult": 1,
+      "immediateLoadApiResult": 1,
+      "immediateFullRamEqual": true,
+      "continuedCallsEach": 300,
+      "productionSaveLoadEnabled": false,
+      "cause": "PINNED_SOFTWARE_DRAWING_UNIMPLEMENTED",
+      "standaloneStateVerified": false,
+      "cleanupCompleted": true,
+      "referenceDistinctRamSnapshots": 300,
+      "qualificationStatus": "PRESENTATION_FAILED",
+      "saveStateSpecificDefectConfirmed": false,
+      "modeLimitation": "Pinned software RDP drawing handlers are stubs; pre-save and continued visual output is black/garbled. Byte matches do not qualify usable presentation.",
+      "sameProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 99,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 4
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 120,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 120,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 1
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        }
+      ],
+      "freshProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 0,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {},
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 99,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 4
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 120,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        }
+      ]
+    },
+    {
+      "title": "Owned N64 native scene",
+      "system": "n64",
+      "sha256": "88e9918ce849728b877b6a509b8ef60f23346d69a14304d15e42868a00e188d2",
+      "serializer": "ares-v148-n64-v152-sync-mrr-state1",
+      "renderer": "gpu",
+      "capture": true,
+      "coreBinarySha256": "43c7f3b8a4d91c4be036c9b3be4175c75ad2912d68874e8dc7c6cc37c1a6f81a",
+      "firmwareSha256": null,
+      "memoryBytes": 4194304,
+      "payloadBytes": 4318616,
+      "prefixCalls": 30,
+      "memoryCards": "none (existing adapter configuration)",
+      "saveApiResult": 1,
+      "immediateLoadApiResult": 1,
+      "immediateFullRamEqual": true,
+      "continuedCallsEach": 300,
+      "productionSaveLoadEnabled": false,
+      "cause": "UNCONFIRMED",
+      "standaloneStateVerified": false,
+      "cleanupCompleted": true,
+      "referenceDistinctRamSnapshots": 300,
+      "qualificationStatus": "PRESENTATION_FAILED",
+      "sameProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 300,
+          "audioDifferences": 99,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 0,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "videoPublicationDifferences": 0,
+            "audioDifferences": 4
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 300,
+          "audioDifferences": 120,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 0,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "videoPublicationDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 300,
+          "audioDifferences": 120,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 0,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "videoPublicationDifferences": 0,
+            "audioDifferences": 1
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        }
+      ],
+      "freshProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 300,
+          "audioDifferences": 0,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 0,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "videoPublicationDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 300,
+          "audioDifferences": 99,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 0,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "videoPublicationDifferences": 0,
+            "audioDifferences": 4
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 300,
+          "audioDifferences": 120,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 0,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "videoPublicationDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        }
+      ]
+    },
+    {
+      "title": "Owned N64 native scene",
+      "system": "n64",
+      "sha256": "88e9918ce849728b877b6a509b8ef60f23346d69a14304d15e42868a00e188d2",
+      "serializer": "ares-v148-n64-v152-sync-mrr-state1",
+      "renderer": "gpu",
+      "capture": false,
+      "coreBinarySha256": "43c7f3b8a4d91c4be036c9b3be4175c75ad2912d68874e8dc7c6cc37c1a6f81a",
+      "firmwareSha256": null,
+      "memoryBytes": 4194304,
+      "payloadBytes": 4318616,
+      "prefixCalls": 30,
+      "memoryCards": "none (existing adapter configuration)",
+      "saveApiResult": 1,
+      "immediateLoadApiResult": 1,
+      "immediateFullRamEqual": true,
+      "continuedCallsEach": 300,
+      "productionSaveLoadEnabled": false,
+      "cause": "UNCONFIRMED",
+      "standaloneStateVerified": false,
+      "cleanupCompleted": true,
+      "referenceDistinctRamSnapshots": 300,
+      "qualificationStatus": "PRESENTATION_FAILED",
+      "sameProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 300,
+          "audioDifferences": 99,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 0,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "videoPublicationDifferences": 0,
+            "audioDifferences": 4
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 300,
+          "audioDifferences": 120,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 0,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "videoPublicationDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 300,
+          "audioDifferences": 120,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 0,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "videoPublicationDifferences": 0,
+            "audioDifferences": 1
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        }
+      ],
+      "freshProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 300,
+          "audioDifferences": 0,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 0,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "videoPublicationDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 300,
+          "audioDifferences": 99,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 0,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "videoPublicationDifferences": 0,
+            "audioDifferences": 4
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 4318616,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 300,
+          "audioDifferences": 120,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 0,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "videoPublicationDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        }
+      ]
+    },
+    {
+      "title": "Super Mario 64 (USA)",
+      "system": "n64",
+      "sha256": "17ce077343c6133f8c9f2d6d6d9a4ab62c8cd2aa57c40aea1f490b4c8bb21d91",
+      "serializer": "ares-v148-n64-v152-sync-mrr-state1",
+      "renderer": "software",
+      "capture": true,
+      "coreBinarySha256": "43c7f3b8a4d91c4be036c9b3be4175c75ad2912d68874e8dc7c6cc37c1a6f81a",
+      "firmwareSha256": "fa7b09795ef1e54461e59f6f2d902368133e3f1cd980e34383e6a780d74beffd",
+      "memoryBytes": 8388608,
+      "payloadBytes": 8513432,
+      "prefixCalls": 3482,
+      "memoryCards": "none (existing adapter configuration)",
+      "saveApiResult": 1,
+      "immediateLoadApiResult": 1,
+      "immediateFullRamEqual": true,
+      "continuedCallsEach": 300,
+      "productionSaveLoadEnabled": false,
+      "cause": "PINNED_SOFTWARE_DRAWING_UNIMPLEMENTED",
+      "standaloneStateVerified": false,
+      "cleanupCompleted": true,
+      "referenceDistinctRamSnapshots": 300,
+      "qualificationStatus": "PRESENTATION_FAILED",
+      "saveStateSpecificDefectConfirmed": false,
+      "modeLimitation": "Pinned software RDP drawing handlers are stubs; pre-save and continued visual output is black/garbled. Byte matches do not qualify usable presentation.",
+      "sameProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 300,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 300,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 300,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        }
+      ],
+      "freshProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 0,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {},
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 300,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 300,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        }
+      ]
+    },
+    {
+      "title": "Super Mario 64 (USA)",
+      "system": "n64",
+      "sha256": "17ce077343c6133f8c9f2d6d6d9a4ab62c8cd2aa57c40aea1f490b4c8bb21d91",
+      "serializer": "ares-v148-n64-v152-sync-mrr-state1",
+      "renderer": "software",
+      "capture": false,
+      "coreBinarySha256": "43c7f3b8a4d91c4be036c9b3be4175c75ad2912d68874e8dc7c6cc37c1a6f81a",
+      "firmwareSha256": "fa7b09795ef1e54461e59f6f2d902368133e3f1cd980e34383e6a780d74beffd",
+      "memoryBytes": 8388608,
+      "payloadBytes": 8513432,
+      "prefixCalls": 3482,
+      "memoryCards": "none (existing adapter configuration)",
+      "saveApiResult": 1,
+      "immediateLoadApiResult": 1,
+      "immediateFullRamEqual": true,
+      "continuedCallsEach": 300,
+      "productionSaveLoadEnabled": false,
+      "cause": "PINNED_SOFTWARE_DRAWING_UNIMPLEMENTED",
+      "standaloneStateVerified": false,
+      "cleanupCompleted": true,
+      "referenceDistinctRamSnapshots": 300,
+      "qualificationStatus": "PRESENTATION_FAILED",
+      "saveStateSpecificDefectConfirmed": false,
+      "modeLimitation": "Pinned software RDP drawing handlers are stubs; pre-save and continued visual output is black/garbled. Byte matches do not qualify usable presentation.",
+      "sameProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 300,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 300,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 300,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        }
+      ],
+      "freshProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 0,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {},
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 300,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 300,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        }
+      ]
+    },
+    {
+      "title": "Super Mario 64 (USA)",
+      "system": "n64",
+      "sha256": "17ce077343c6133f8c9f2d6d6d9a4ab62c8cd2aa57c40aea1f490b4c8bb21d91",
+      "serializer": "ares-v148-n64-v152-sync-mrr-state1",
+      "renderer": "gpu",
+      "capture": true,
+      "coreBinarySha256": "43c7f3b8a4d91c4be036c9b3be4175c75ad2912d68874e8dc7c6cc37c1a6f81a",
+      "firmwareSha256": "fa7b09795ef1e54461e59f6f2d902368133e3f1cd980e34383e6a780d74beffd",
+      "memoryBytes": 8388608,
+      "payloadBytes": 8513432,
+      "prefixCalls": 3482,
+      "memoryCards": "none (existing adapter configuration)",
+      "saveApiResult": 1,
+      "immediateLoadApiResult": 1,
+      "immediateFullRamEqual": true,
+      "continuedCallsEach": 300,
+      "productionSaveLoadEnabled": false,
+      "cause": "UNCONFIRMED",
+      "standaloneStateVerified": false,
+      "cleanupCompleted": true,
+      "referenceDistinctRamSnapshots": 300,
+      "qualificationStatus": "CONTINUATION_FAILED",
+      "sameProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 88,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 300,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 49384,
+              "differingBytes": 53820
+            },
+            {
+              "step": 16,
+              "firstByteOffset": 55052,
+              "differingBytes": 7681
+            },
+            {
+              "step": 46,
+              "firstByteOffset": 8400,
+              "differingBytes": 47054
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 89,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 300,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 49384,
+              "differingBytes": 53820
+            },
+            {
+              "step": 16,
+              "firstByteOffset": 55052,
+              "differingBytes": 7681
+            },
+            {
+              "step": 46,
+              "firstByteOffset": 8400,
+              "differingBytes": 47054
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 89,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 300,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 49384,
+              "differingBytes": 53820
+            },
+            {
+              "step": 16,
+              "firstByteOffset": 55052,
+              "differingBytes": 7681
+            },
+            {
+              "step": 46,
+              "firstByteOffset": 8400,
+              "differingBytes": 47054
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        }
+      ],
+      "freshProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 87,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 0,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 49384,
+              "differingBytes": 53820
+            },
+            {
+              "step": 16,
+              "firstByteOffset": 55052,
+              "differingBytes": 7681
+            },
+            {
+              "step": 46,
+              "firstByteOffset": 8400,
+              "differingBytes": 47054
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 88,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 300,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 49384,
+              "differingBytes": 53820
+            },
+            {
+              "step": 16,
+              "firstByteOffset": 55052,
+              "differingBytes": 7681
+            },
+            {
+              "step": 46,
+              "firstByteOffset": 8400,
+              "differingBytes": 47054
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 87,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 300,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 49384,
+              "differingBytes": 53820
+            },
+            {
+              "step": 16,
+              "firstByteOffset": 55052,
+              "differingBytes": 7681
+            },
+            {
+              "step": 46,
+              "firstByteOffset": 8400,
+              "differingBytes": 47054
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        }
+      ]
+    },
+    {
+      "title": "Super Mario 64 (USA)",
+      "system": "n64",
+      "sha256": "17ce077343c6133f8c9f2d6d6d9a4ab62c8cd2aa57c40aea1f490b4c8bb21d91",
+      "serializer": "ares-v148-n64-v152-sync-mrr-state1",
+      "renderer": "gpu",
+      "capture": false,
+      "coreBinarySha256": "43c7f3b8a4d91c4be036c9b3be4175c75ad2912d68874e8dc7c6cc37c1a6f81a",
+      "firmwareSha256": "fa7b09795ef1e54461e59f6f2d902368133e3f1cd980e34383e6a780d74beffd",
+      "memoryBytes": 8388608,
+      "payloadBytes": 8513432,
+      "prefixCalls": 3482,
+      "memoryCards": "none (existing adapter configuration)",
+      "saveApiResult": 1,
+      "immediateLoadApiResult": 1,
+      "immediateFullRamEqual": true,
+      "continuedCallsEach": 300,
+      "productionSaveLoadEnabled": false,
+      "cause": "UNCONFIRMED",
+      "standaloneStateVerified": false,
+      "cleanupCompleted": true,
+      "referenceDistinctRamSnapshots": 300,
+      "qualificationStatus": "CONTINUATION_FAILED",
+      "sameProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 90,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 300,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 49384,
+              "differingBytes": 53820
+            },
+            {
+              "step": 24,
+              "firstByteOffset": 45438,
+              "differingBytes": 77381
+            },
+            {
+              "step": 44,
+              "firstByteOffset": 12240,
+              "differingBytes": 116920
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 90,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 300,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 49384,
+              "differingBytes": 53820
+            },
+            {
+              "step": 24,
+              "firstByteOffset": 45438,
+              "differingBytes": 77381
+            },
+            {
+              "step": 44,
+              "firstByteOffset": 12240,
+              "differingBytes": 116920
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 89,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 300,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 49384,
+              "differingBytes": 53820
+            },
+            {
+              "step": 24,
+              "firstByteOffset": 45438,
+              "differingBytes": 77381
+            },
+            {
+              "step": 44,
+              "firstByteOffset": 12240,
+              "differingBytes": 116920
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        }
+      ],
+      "freshProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 90,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 0,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 49384,
+              "differingBytes": 53820
+            },
+            {
+              "step": 24,
+              "firstByteOffset": 45438,
+              "differingBytes": 77381
+            },
+            {
+              "step": 44,
+              "firstByteOffset": 12240,
+              "differingBytes": 116920
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 90,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 300,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 49384,
+              "differingBytes": 53820
+            },
+            {
+              "step": 24,
+              "firstByteOffset": 45438,
+              "differingBytes": 77381
+            },
+            {
+              "step": 44,
+              "firstByteOffset": 12240,
+              "differingBytes": 116920
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 8513432,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 90,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 300,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 49384,
+              "differingBytes": 53820
+            },
+            {
+              "step": 24,
+              "firstByteOffset": 45438,
+              "differingBytes": 77381
+            },
+            {
+              "step": 44,
+              "firstByteOffset": 12240,
+              "differingBytes": 116920
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        }
+      ]
+    },
+    {
+      "title": "Legend of Zelda, The - Ocarina of Time (USA) (Rev 2)",
+      "system": "n64",
+      "sha256": "49acd3885f13b0730119b78fb970911cc8aba614fe383368015c21565983368d",
+      "serializer": "ares-v148-n64-v152-sync-mrr-state1",
+      "renderer": "software",
+      "capture": true,
+      "coreBinarySha256": "43c7f3b8a4d91c4be036c9b3be4175c75ad2912d68874e8dc7c6cc37c1a6f81a",
+      "firmwareSha256": "fa7b09795ef1e54461e59f6f2d902368133e3f1cd980e34383e6a780d74beffd",
+      "memoryBytes": 8388608,
+      "payloadBytes": 8545688,
+      "prefixCalls": 3094,
+      "memoryCards": "none (existing adapter configuration)",
+      "saveApiResult": 1,
+      "immediateLoadApiResult": 1,
+      "immediateFullRamEqual": true,
+      "continuedCallsEach": 300,
+      "productionSaveLoadEnabled": false,
+      "cause": "PINNED_SOFTWARE_DRAWING_UNIMPLEMENTED",
+      "standaloneStateVerified": false,
+      "cleanupCompleted": true,
+      "referenceDistinctRamSnapshots": 300,
+      "qualificationStatus": "PRESENTATION_FAILED",
+      "saveStateSpecificDefectConfirmed": false,
+      "modeLimitation": "Pinned software RDP drawing handlers are stubs; pre-save and continued visual output is black/garbled. Byte matches do not qualify usable presentation.",
+      "sameProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 187,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 2
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 154,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 2
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 71,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 10
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        }
+      ],
+      "freshProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 0,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {},
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 187,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 2
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 154,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 2
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        }
+      ]
+    },
+    {
+      "title": "Legend of Zelda, The - Ocarina of Time (USA) (Rev 2)",
+      "system": "n64",
+      "sha256": "49acd3885f13b0730119b78fb970911cc8aba614fe383368015c21565983368d",
+      "serializer": "ares-v148-n64-v152-sync-mrr-state1",
+      "renderer": "software",
+      "capture": false,
+      "coreBinarySha256": "43c7f3b8a4d91c4be036c9b3be4175c75ad2912d68874e8dc7c6cc37c1a6f81a",
+      "firmwareSha256": "fa7b09795ef1e54461e59f6f2d902368133e3f1cd980e34383e6a780d74beffd",
+      "memoryBytes": 8388608,
+      "payloadBytes": 8545688,
+      "prefixCalls": 3094,
+      "memoryCards": "none (existing adapter configuration)",
+      "saveApiResult": 1,
+      "immediateLoadApiResult": 1,
+      "immediateFullRamEqual": true,
+      "continuedCallsEach": 300,
+      "productionSaveLoadEnabled": false,
+      "cause": "PINNED_SOFTWARE_DRAWING_UNIMPLEMENTED",
+      "standaloneStateVerified": false,
+      "cleanupCompleted": true,
+      "referenceDistinctRamSnapshots": 300,
+      "qualificationStatus": "PRESENTATION_FAILED",
+      "saveStateSpecificDefectConfirmed": false,
+      "modeLimitation": "Pinned software RDP drawing handlers are stubs; pre-save and continued visual output is black/garbled. Byte matches do not qualify usable presentation.",
+      "sameProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 187,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 2
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 154,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 2
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 71,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 10
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        }
+      ],
+      "freshProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 0,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {},
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 187,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 2
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 154,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 2
+          },
+          "ramDifferenceDetails": [],
+          "status": "SUPPORTED_WITH_RESTRICTIONS"
+        }
+      ]
+    },
+    {
+      "title": "Legend of Zelda, The - Ocarina of Time (USA) (Rev 2)",
+      "system": "n64",
+      "sha256": "49acd3885f13b0730119b78fb970911cc8aba614fe383368015c21565983368d",
+      "serializer": "ares-v148-n64-v152-sync-mrr-state1",
+      "renderer": "gpu",
+      "capture": true,
+      "coreBinarySha256": "43c7f3b8a4d91c4be036c9b3be4175c75ad2912d68874e8dc7c6cc37c1a6f81a",
+      "firmwareSha256": "fa7b09795ef1e54461e59f6f2d902368133e3f1cd980e34383e6a780d74beffd",
+      "memoryBytes": 8388608,
+      "payloadBytes": 8545688,
+      "prefixCalls": 3094,
+      "memoryCards": "none (existing adapter configuration)",
+      "saveApiResult": 1,
+      "immediateLoadApiResult": 1,
+      "immediateFullRamEqual": true,
+      "continuedCallsEach": 300,
+      "productionSaveLoadEnabled": false,
+      "cause": "UNCONFIRMED",
+      "standaloneStateVerified": false,
+      "cleanupCompleted": true,
+      "referenceDistinctRamSnapshots": 300,
+      "qualificationStatus": "PRESENTATION_FAILED",
+      "sameProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 197,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 158,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "audioDifferences": 2
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 72,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        }
+      ],
+      "freshProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 0,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "videoDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 197,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 158,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "audioDifferences": 2
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        }
+      ]
+    },
+    {
+      "title": "Legend of Zelda, The - Ocarina of Time (USA) (Rev 2)",
+      "system": "n64",
+      "sha256": "49acd3885f13b0730119b78fb970911cc8aba614fe383368015c21565983368d",
+      "serializer": "ares-v148-n64-v152-sync-mrr-state1",
+      "renderer": "gpu",
+      "capture": false,
+      "coreBinarySha256": "43c7f3b8a4d91c4be036c9b3be4175c75ad2912d68874e8dc7c6cc37c1a6f81a",
+      "firmwareSha256": "fa7b09795ef1e54461e59f6f2d902368133e3f1cd980e34383e6a780d74beffd",
+      "memoryBytes": 8388608,
+      "payloadBytes": 8545688,
+      "prefixCalls": 3094,
+      "memoryCards": "none (existing adapter configuration)",
+      "saveApiResult": 1,
+      "immediateLoadApiResult": 1,
+      "immediateFullRamEqual": true,
+      "continuedCallsEach": 300,
+      "productionSaveLoadEnabled": false,
+      "cause": "UNCONFIRMED",
+      "standaloneStateVerified": false,
+      "cleanupCompleted": true,
+      "referenceDistinctRamSnapshots": 300,
+      "qualificationStatus": "PRESENTATION_FAILED",
+      "sameProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 197,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 158,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "audioDifferences": 2
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 72,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        }
+      ],
+      "freshProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 0,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "videoDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 197,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 8545688,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 0,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 300,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 158,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "videoDifferences": 0,
+            "audioDifferences": 2
+          },
+          "ramDifferenceDetails": [],
+          "status": "PRESENTATION_FAILED"
+        }
+      ]
+    },
+    {
+      "title": "Ridge Racer (USA)",
+      "system": "ps1",
+      "sha256": "5329eafe1d9456b95609cc134678e16173fb85538bab89a35ca58d1f7cdfe537",
+      "serializer": "ares-v148-ps1-v148-sync-mrr-state1",
+      "renderer": "pinned PS1 software GPU",
+      "capture": true,
+      "coreBinarySha256": "43c7f3b8a4d91c4be036c9b3be4175c75ad2912d68874e8dc7c6cc37c1a6f81a",
+      "firmwareSha256": "11052b6499e466bbf0a709b1f9cb6834a9418e66680387912451e971cf8a1fef",
+      "memoryBytes": 2097152,
+      "payloadBytes": 4019632,
+      "prefixCalls": 1800,
+      "memoryCards": "none (existing adapter configuration)",
+      "saveApiResult": 1,
+      "immediateLoadApiResult": 1,
+      "immediateFullRamEqual": true,
+      "continuedCallsEach": 300,
+      "productionSaveLoadEnabled": false,
+      "cause": "UNCONFIRMED",
+      "standaloneStateVerified": false,
+      "cleanupCompleted": true,
+      "referenceDistinctRamSnapshots": 300,
+      "qualificationStatus": "CONTINUATION_FAILED",
+      "sameProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 32,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 239,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0,
+            "ramDifferences": 3
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 3,
+              "firstByteOffset": 505568,
+              "differingBytes": 1
+            },
+            {
+              "step": 5,
+              "firstByteOffset": 2096736,
+              "differingBytes": 1
+            },
+            {
+              "step": 6,
+              "firstByteOffset": 57860,
+              "differingBytes": 4
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 17,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 206,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 57860,
+              "differingBytes": 5
+            },
+            {
+              "step": 5,
+              "firstByteOffset": 2096736,
+              "differingBytes": 1
+            },
+            {
+              "step": 6,
+              "firstByteOffset": 57860,
+              "differingBytes": 4
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 140,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 239,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0,
+            "ramDifferences": 3
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 3,
+              "firstByteOffset": 2096744,
+              "differingBytes": 1
+            },
+            {
+              "step": 4,
+              "firstByteOffset": 57860,
+              "differingBytes": 4
+            },
+            {
+              "step": 49,
+              "firstByteOffset": 505568,
+              "differingBytes": 1
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        }
+      ],
+      "freshProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 3,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 0,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 57860,
+              "differingBytes": 5
+            },
+            {
+              "step": 5,
+              "firstByteOffset": 2096736,
+              "differingBytes": 1
+            },
+            {
+              "step": 6,
+              "firstByteOffset": 57860,
+              "differingBytes": 4
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 28,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 239,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0,
+            "ramDifferences": 3
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 3,
+              "firstByteOffset": 505568,
+              "differingBytes": 1
+            },
+            {
+              "step": 5,
+              "firstByteOffset": 2096736,
+              "differingBytes": 1
+            },
+            {
+              "step": 6,
+              "firstByteOffset": 57860,
+              "differingBytes": 4
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 133,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 206,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0,
+            "ramDifferences": 3
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 3,
+              "firstByteOffset": 505568,
+              "differingBytes": 1
+            },
+            {
+              "step": 5,
+              "firstByteOffset": 2096736,
+              "differingBytes": 1
+            },
+            {
+              "step": 6,
+              "firstByteOffset": 57860,
+              "differingBytes": 4
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        }
+      ]
+    },
+    {
+      "title": "Ridge Racer (USA)",
+      "system": "ps1",
+      "sha256": "5329eafe1d9456b95609cc134678e16173fb85538bab89a35ca58d1f7cdfe537",
+      "serializer": "ares-v148-ps1-v148-sync-mrr-state1",
+      "renderer": "pinned PS1 software GPU",
+      "capture": false,
+      "coreBinarySha256": "43c7f3b8a4d91c4be036c9b3be4175c75ad2912d68874e8dc7c6cc37c1a6f81a",
+      "firmwareSha256": "11052b6499e466bbf0a709b1f9cb6834a9418e66680387912451e971cf8a1fef",
+      "memoryBytes": 2097152,
+      "payloadBytes": 4019632,
+      "prefixCalls": 1800,
+      "memoryCards": "none (existing adapter configuration)",
+      "saveApiResult": 1,
+      "immediateLoadApiResult": 1,
+      "immediateFullRamEqual": true,
+      "continuedCallsEach": 300,
+      "productionSaveLoadEnabled": false,
+      "cause": "UNCONFIRMED",
+      "standaloneStateVerified": false,
+      "cleanupCompleted": true,
+      "referenceDistinctRamSnapshots": 300,
+      "qualificationStatus": "CONTINUATION_FAILED",
+      "sameProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 32,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 239,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0,
+            "ramDifferences": 3
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 3,
+              "firstByteOffset": 505568,
+              "differingBytes": 1
+            },
+            {
+              "step": 5,
+              "firstByteOffset": 2096736,
+              "differingBytes": 1
+            },
+            {
+              "step": 6,
+              "firstByteOffset": 57860,
+              "differingBytes": 4
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 17,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 206,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "audioDifferences": 0
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 57860,
+              "differingBytes": 5
+            },
+            {
+              "step": 5,
+              "firstByteOffset": 2096736,
+              "differingBytes": 1
+            },
+            {
+              "step": 6,
+              "firstByteOffset": 57860,
+              "differingBytes": 4
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 140,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 239,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0,
+            "ramDifferences": 3
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 3,
+              "firstByteOffset": 2096744,
+              "differingBytes": 1
+            },
+            {
+              "step": 4,
+              "firstByteOffset": 57860,
+              "differingBytes": 4
+            },
+            {
+              "step": 49,
+              "firstByteOffset": 505568,
+              "differingBytes": 1
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        }
+      ],
+      "freshProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 3,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 0,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 57860,
+              "differingBytes": 5
+            },
+            {
+              "step": 5,
+              "firstByteOffset": 2096736,
+              "differingBytes": 1
+            },
+            {
+              "step": 6,
+              "firstByteOffset": 57860,
+              "differingBytes": 4
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 28,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 239,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0,
+            "ramDifferences": 3
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 3,
+              "firstByteOffset": 505568,
+              "differingBytes": 1
+            },
+            {
+              "step": 5,
+              "firstByteOffset": 2096736,
+              "differingBytes": 1
+            },
+            {
+              "step": 6,
+              "firstByteOffset": 57860,
+              "differingBytes": 4
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 133,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 206,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "audioDifferences": 0,
+            "ramDifferences": 3
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 3,
+              "firstByteOffset": 505568,
+              "differingBytes": 1
+            },
+            {
+              "step": 5,
+              "firstByteOffset": 2096736,
+              "differingBytes": 1
+            },
+            {
+              "step": 6,
+              "firstByteOffset": 57860,
+              "differingBytes": 4
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        }
+      ]
+    },
+    {
+      "title": "Final Fantasy VII (USA) (Disc 1)",
+      "system": "ps1",
+      "sha256": "7708ae170f1cd3c55f21703d66001d33d4ba1980556f709228bf231f34e4c019",
+      "serializer": "ares-v148-ps1-v148-sync-mrr-state1",
+      "renderer": "pinned PS1 software GPU",
+      "capture": true,
+      "coreBinarySha256": "43c7f3b8a4d91c4be036c9b3be4175c75ad2912d68874e8dc7c6cc37c1a6f81a",
+      "firmwareSha256": "11052b6499e466bbf0a709b1f9cb6834a9418e66680387912451e971cf8a1fef",
+      "memoryBytes": 2097152,
+      "payloadBytes": 4019632,
+      "prefixCalls": 1800,
+      "memoryCards": "none (existing adapter configuration)",
+      "saveApiResult": 1,
+      "immediateLoadApiResult": 1,
+      "immediateFullRamEqual": true,
+      "continuedCallsEach": 300,
+      "productionSaveLoadEnabled": false,
+      "cause": "UNCONFIRMED",
+      "standaloneStateVerified": false,
+      "cleanupCompleted": true,
+      "referenceDistinctRamSnapshots": 298,
+      "qualificationStatus": "CONTINUATION_FAILED",
+      "sameProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 276,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 273,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 119,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0,
+            "audioDifferences": 1
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            },
+            {
+              "step": 1,
+              "firstByteOffset": 2096840,
+              "differingBytes": 6
+            },
+            {
+              "step": 2,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 276,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 273,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 26,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0,
+            "audioDifferences": 11
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            },
+            {
+              "step": 1,
+              "firstByteOffset": 2096840,
+              "differingBytes": 6
+            },
+            {
+              "step": 2,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 273,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 273,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 119,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0,
+            "audioDifferences": 1
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            },
+            {
+              "step": 1,
+              "firstByteOffset": 2096840,
+              "differingBytes": 6
+            },
+            {
+              "step": 2,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        }
+      ],
+      "freshProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 214,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 0,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            },
+            {
+              "step": 1,
+              "firstByteOffset": 2096840,
+              "differingBytes": 6
+            },
+            {
+              "step": 2,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 276,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 273,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 119,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0,
+            "audioDifferences": 1
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            },
+            {
+              "step": 1,
+              "firstByteOffset": 2096840,
+              "differingBytes": 6
+            },
+            {
+              "step": 2,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 273,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 273,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 26,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0,
+            "audioDifferences": 11
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            },
+            {
+              "step": 1,
+              "firstByteOffset": 2096840,
+              "differingBytes": 6
+            },
+            {
+              "step": 2,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        }
+      ]
+    },
+    {
+      "title": "Final Fantasy VII (USA) (Disc 1)",
+      "system": "ps1",
+      "sha256": "7708ae170f1cd3c55f21703d66001d33d4ba1980556f709228bf231f34e4c019",
+      "serializer": "ares-v148-ps1-v148-sync-mrr-state1",
+      "renderer": "pinned PS1 software GPU",
+      "capture": false,
+      "coreBinarySha256": "43c7f3b8a4d91c4be036c9b3be4175c75ad2912d68874e8dc7c6cc37c1a6f81a",
+      "firmwareSha256": "11052b6499e466bbf0a709b1f9cb6834a9418e66680387912451e971cf8a1fef",
+      "memoryBytes": 2097152,
+      "payloadBytes": 4019632,
+      "prefixCalls": 1800,
+      "memoryCards": "none (existing adapter configuration)",
+      "saveApiResult": 1,
+      "immediateLoadApiResult": 1,
+      "immediateFullRamEqual": true,
+      "continuedCallsEach": 300,
+      "productionSaveLoadEnabled": false,
+      "cause": "UNCONFIRMED",
+      "standaloneStateVerified": false,
+      "cleanupCompleted": true,
+      "referenceDistinctRamSnapshots": 298,
+      "qualificationStatus": "CONTINUATION_FAILED",
+      "sameProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 276,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 273,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 119,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0,
+            "audioDifferences": 1
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            },
+            {
+              "step": 1,
+              "firstByteOffset": 2096840,
+              "differingBytes": 6
+            },
+            {
+              "step": 2,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 276,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 273,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 26,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0,
+            "audioDifferences": 11
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            },
+            {
+              "step": 1,
+              "firstByteOffset": 2096840,
+              "differingBytes": 6
+            },
+            {
+              "step": 2,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 273,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 273,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 119,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0,
+            "audioDifferences": 1
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            },
+            {
+              "step": 1,
+              "firstByteOffset": 2096840,
+              "differingBytes": 6
+            },
+            {
+              "step": 2,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        }
+      ],
+      "freshProcess": [
+        {
+          "cycle": 0,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 214,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 0,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 0,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            },
+            {
+              "step": 1,
+              "firstByteOffset": 2096840,
+              "differingBytes": 6
+            },
+            {
+              "step": 2,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 1,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 276,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 273,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 119,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0,
+            "audioDifferences": 1
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            },
+            {
+              "step": 1,
+              "firstByteOffset": 2096840,
+              "differingBytes": 6
+            },
+            {
+              "step": 2,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        },
+        {
+          "cycle": 2,
+          "loadApiResult": 1,
+          "payloadBytes": 4019632,
+          "initialRamEqual": true,
+          "continuedCalls": 300,
+          "ramDifferences": 273,
+          "snapshotAvailabilityDifferences": 0,
+          "videoDifferences": 273,
+          "videoPublicationDifferences": 0,
+          "audioDifferences": 26,
+          "semanticDifferences": 0,
+          "freshSnapshots": 300,
+          "newVideoFrames": 300,
+          "firstDifference": {
+            "ramDifferences": 0,
+            "videoDifferences": 0,
+            "audioDifferences": 11
+          },
+          "ramDifferenceDetails": [
+            {
+              "step": 0,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            },
+            {
+              "step": 1,
+              "firstByteOffset": 2096840,
+              "differingBytes": 6
+            },
+            {
+              "step": 2,
+              "firstByteOffset": 58112,
+              "differingBytes": 13
+            }
+          ],
+          "status": "CONTINUATION_FAILED"
+        }
+      ]
+    }
+  ],
+  "initialStandaloneAttempt": "NOT_YET_VERIFIED: window capture tool unavailable",
+  "standaloneRetryRecord": "save-state-standalone-m236.json"
+}

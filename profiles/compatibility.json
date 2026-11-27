@@ -194,14 +194,16 @@
       "backend": "ares",
       "controller": "A, B, X, Y, L, R, Start, Select and D-pad",
       "formats": [
-        "headerless ROM-only LoROM"
+        "Ordinary LoROM/HiROM with optional SRAM; 32 KiB-4 MiB and optional 512-byte copier prefix",
+        "Exact original Signal Relay and Mode 7 fixtures retain their original lab boot"
       ],
       "memory": [
         "cpu-ram",
         "vram",
         "palette",
         "oam",
-        "ppu-state"
+        "ppu-state",
+        "save-ram (when cartridge SRAM is present)"
       ],
       "graphics": {
         "mode1": "verified",
@@ -214,10 +216,13 @@
       "audio": "verified-stream-silent-demo",
       "semanticScene": "game-profile-specific",
       "replacementRendering": "game-profile-specific",
-      "saveData": "unsupported",
+      "saveData": "private-file SRAM load/persist for one declared device; volatile opt-out",
       "saveStates": "unavailable",
       "issues": [
-        "Original SPC bootstrap remains idle. Super Famicom is an original-output variant."
+        "Ordinary cartridges require explicit local 64-byte SPC700 ipl.rom; only exact lab fixtures retain the idle bootstrap.",
+        "Coprocessor/accessory/extended-board paths require separate integration and qualification.",
+        "See docs/SnesRetailLoading.md for Super Metroid measurements; native loading does not verify retail reconstruction.",
+        "Private save-file scope, formats and measured games: docs/SaveFilePersistence.md. No save states or accessory/multi-device save transactions."
       ],
       "diagnostics": [
         {
@@ -271,7 +276,8 @@
       "backend": "ares",
       "controller": "Analog stick, D-pad, A/B/Z/Start, L/R and four C buttons",
       "formats": [
-        "128 KiB big-endian MRRN64 direct-boot cartridge family"
+        "128 KiB big-endian MRRN64 direct-boot cartridge family",
+        "Retail z64/v64/n64 cartridges, 4 KiB-64 MiB; local regional PIF required"
       ],
       "memory": [
         "rdram",
@@ -288,7 +294,7 @@
         "F3DEX": "unsupported",
         "other_microcode": "unsupported"
       },
-      "saveData": "unavailable",
+      "saveData": "private-file load/persist for one declared cartridge SRAM/EEPROM/Flash device; volatile opt-out",
       "level": 2,
       "video": "verified-controlled-family",
       "audio": "connected-silent-fixture",
@@ -297,8 +303,9 @@
       "saveStates": "unavailable",
       "issues": [
         "Native N64 graphics requires paraLLEl-RDP and a supported Vulkan driver.",
-        "Original direct boot does not support Nintendo IPL3/retail ROM boot.",
-        "Only the original MRR graphics protocol and scoped RGBA16 texture path are verified."
+        "Only the original MRR graphics protocol and scoped RGBA16 texture path are verified.",
+        "Retail loading is separate from demo boot; private save files available; volatile loading evidence retained separately. See docs/N64RetailLoading.md for measured scope and integration restrictions.",
+        "Private save-file scope, formats and measured games: docs/SaveFilePersistence.md. No save states or accessory/multi-device save transactions."
       ]
     },
     {

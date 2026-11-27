@@ -1,0 +1,230 @@
+{
+  "format": "mrr-integration-limitation-record",
+  "version": 1,
+  "checkedLocalDate": "2026-11-21",
+  "classification": "B: normal cartridge metadata/VFS loading and read-only SRAM observation; no emulator hardware changes",
+  "backend": {
+    "id": "ares",
+    "version": "v148",
+    "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+    "binarySha256": "2aa036428e3285009e94df2d2d0df24c604f75d1f244ca2041e6e61f333916e8"
+  },
+  "previousRestriction": {
+    "category": "INTEGRATION_LIMITATION",
+    "reason": "SNES validation rejected any cartridge type/RAM flag; native host provided only a minimal ROM-only LoROM board and idle SPC program.",
+    "beforeExecutedFrames": 0,
+    "beforePlannedFrames": 4324,
+    "disposition": "Superseded for ordinary LoROM/HiROM with SRAM and local SPC IPL. Historical measurements remain unchanged."
+  },
+  "supportedMedia": "Ordinary LoROM/HiROM and SRAM variants; 32 KiB-4 MiB in 32-KiB units; optional 512-byte copier prefix; at most 128 KiB SRAM",
+  "firmware": {
+    "file": "ipl.rom",
+    "bytes": 64,
+    "sha256": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+    "source": "Explicit local pinned-checkout resource; never embedded or packaged"
+  },
+  "saveRam": "Normal MIA empty-device 0xff provisioning through VFS; core owns all mapping and writes. Cold volatile only; no existing save-file import/persistence or save states.",
+  "restrictions": [
+    "Local 64-byte SPC IPL required for ordinary cartridges.",
+    "Coprocessor, RTC, expansion, satellite, Super Game Boy and unsupported/ambiguous/interleaved board paths require separate integration.",
+    "Additional device resources are rejected rather than silently dropped.",
+    "SRAM file import/persistence and save states unavailable.",
+    "Native loading is separate from retail reconstruction, character, camera, animation and replacement qualification.",
+    "PAL and other exact retail revisions need their own qualification."
+  ],
+  "game": {
+    "title": "Super Metroid (Japan, USA) (En,Ja)",
+    "sha256": "12b77c4bc9c1832cee8881244659065ee1d84c70c3d29e6eaf92e6798cc2ca72",
+    "bytes": 3145728,
+    "board": "LOROM-RAM",
+    "saveRamBytes": 8192,
+    "region": "NTSC, cartridge header country code 0",
+    "configuration": "Accurate PPU; normal SPC IPL; upstream board database; cold volatile SRAM; native power/run; no seed/WRAM/ARAM/register forcing",
+    "recipe": "1800 neutral warmup; Start 2, neutral 120, right 120, right+primary 2, right 118; two cold-load repeats; original comparison begins at 1801",
+    "historicalQualificationOnIntegration9afc96f9361d": {
+      "executed": 4324,
+      "planned": 4324,
+      "outcome": "passed",
+      "scope": "Native video and available graphics references; no RAM selections or semantic/replacement reference.",
+      "nativeCapture": "Separate 2162-step run reached native SAMUS DATA save-slot menu with NO DATA slots."
+    },
+    "captureOnOffOnIntegration9afc96f9361d": {
+      "stepsPerRun": 2162,
+      "wramBytes": 131072,
+      "saveRamBytes": 8192,
+      "configuration": "; snes-normal-boot; firmware-sha256=c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f; cartridge-save=cold-volatile; board=pinned-mia",
+      "differences": {
+        "backendFrame": {
+          "count": 0,
+          "first": null
+        },
+        "wram": {
+          "count": 2162,
+          "first": 1
+        },
+        "saveRam": {
+          "count": 0,
+          "first": null
+        },
+        "video": {
+          "count": 0,
+          "first": null
+        },
+        "audio": {
+          "count": 1392,
+          "first": 379
+        }
+      },
+      "allAvailableRamVideoAudioMatch": false,
+      "availableSnapshots": [
+        {
+          "wram": 2162,
+          "saveRam": 2162
+        },
+        {
+          "wram": 2162,
+          "saveRam": 2162
+        }
+      ]
+    },
+    "finalQualification": {
+      "backendBinarySha256": "2aa036428e3285009e94df2d2d0df24c604f75d1f244ca2041e6e61f333916e8",
+      "outcome": "passed",
+      "executed": 4324,
+      "planned": 4324,
+      "comparison": "Original native-video/available-graphics checks from step 1801, no selected RAM or semantic reference; complete original prefix retained.",
+      "captureOnOffAndOffOff": {
+        "1": {
+          "stepsPerRun": 2162,
+          "wramBytes": 131072,
+          "saveRamBytes": 8192,
+          "configuration": "; snes-normal-boot; firmware-sha256=c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f; cartridge-save=cold-volatile; board=pinned-mia",
+          "differences": {
+            "backendFrame": {
+              "count": 0,
+              "first": null
+            },
+            "wram": {
+              "count": 0,
+              "first": null
+            },
+            "saveRam": {
+              "count": 0,
+              "first": null
+            },
+            "video": {
+              "count": 0,
+              "first": null
+            },
+            "audio": {
+              "count": 0,
+              "first": null
+            }
+          },
+          "strictMatch": true
+        },
+        "off2": {
+          "stepsPerRun": 2162,
+          "wramBytes": 131072,
+          "saveRamBytes": 8192,
+          "configuration": "; snes-normal-boot; firmware-sha256=c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f; cartridge-save=cold-volatile; board=pinned-mia",
+          "differences": {
+            "backendFrame": {
+              "count": 0,
+              "first": null
+            },
+            "wram": {
+              "count": 0,
+              "first": null
+            },
+            "saveRam": {
+              "count": 0,
+              "first": null
+            },
+            "video": {
+              "count": 0,
+              "first": null
+            },
+            "audio": {
+              "count": 0,
+              "first": null
+            }
+          },
+          "strictMatch": true
+        }
+      },
+      "scope": "Each independent process executes 2162 original input steps from normal cold load. All available 128-KiB WRAM, 8-KiB SRAM, native video, native audio and step digests match in these two final pairs. No internal/save-state or arbitrary initialization equivalence claim."
+    }
+  },
+  "controlledTests": {
+    "purpose": "Original test cartridge verifies core LoROM/HiROM SRAM write/readback and untouched empty SRAM in both capture modes and copier-prefix cases. No host memory writes. Original test-only idle SPC program is not retail boot evidence.",
+    "initialAssertionsPassed": 202,
+    "finalAssertions": 226,
+    "finalOutcome": "passed",
+    "unsupportedExtraDevices": "Negative metadata case rejects expansion RAM instead of silently dropping it."
+  },
+  "regressionValidation": {
+    "release": {
+      "passed": 63,
+      "total": 63,
+      "gpuTests": 30,
+      "seconds": 222.9
+    },
+    "headlessDebug": {
+      "passed": 18,
+      "total": 18,
+      "seconds": 174.27
+    },
+    "debugAffected": {
+      "passed": 22,
+      "total": 22,
+      "gpuTests": 14,
+      "seconds": 189.51,
+      "configuration": "Khronos validation and synchronization validation enabled; existing SDL background-input test setting retained; no recorded VUID/synchronization validation errors"
+    },
+    "scope": {
+      "reviewedIntegrationFiles": 35,
+      "reviewGateOnly": true,
+      "rejectedNegativeCases": 4,
+      "reviewedAresOverlays": 24,
+      "unchangedN64MediaFunctions": 3,
+      "unchangedSnesMediaFunctions": 21,
+      "unchangedSnesBoardDatabase": true,
+      "aresUnchangedUpstreamFiles": 3633,
+      "sameboyUnchangedUpstreamFiles": 637
+    },
+    "notices": "Exact pinned source texts match; dependency versions and licenses unchanged.",
+    "packaging": "Fresh explicit allowlist; private generated profiles, commercial data and proprietary firmware excluded."
+  },
+  "privacy": "Metadata and hashes only. No ROM, IPL, raw memory, private paths, screenshots or experimental binary in public data.",
+  "labBootstrapPreservation": "Exact Signal Relay and Mode 7 originals plus the existing single unused-padding-byte UI fallback fixture only. Replacement profile matching remains exact and unknown for the mutated fixture.",
+  "manualGpuChecks": {
+    "standardConfiguredSmoke": "Passed with existing SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1 test setting and unchanged assertions.",
+    "directUnconfiguredRun": "Two manual runs without the existing background-input test setting failed virtual-controller control; not an emulator defect or production behavior modification."
+  },
+  "initialRegressions": {
+    "initialRelease": "62/63; vulkan_snes rejected the existing owned unknown-profile padding fixture. Corrected the lab bootstrap identity selection without changing the original test or assertion.",
+    "finalRelease": "63/63 passed, 222.90 seconds; original controller/background-input settings and all existing assertions retained.",
+    "finalDebugValidation": "22/22 passed with validation; all original assertions retained."
+  },
+  "loaderRejectionTests": [
+    {
+      "case": "missing-firmware",
+      "outcome": "blocked as expected",
+      "executed": 0,
+      "planned": 2162,
+      "issue": "integration.load-limitation",
+      "subsystem": "integration",
+      "category": "INTEGRATION_LIMITATION"
+    },
+    {
+      "case": "invalid-firmware",
+      "outcome": "blocked as expected",
+      "executed": 0,
+      "planned": 2162,
+      "issue": "integration.load-limitation",
+      "subsystem": "integration",
+      "category": "INTEGRATION_LIMITATION"
+    }
+  ]
+}

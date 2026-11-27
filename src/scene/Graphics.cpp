@@ -69,6 +69,18 @@ void validateGraphics(const GraphicsSettings &s) {
             throw std::invalid_argument("Invalid graphics color");
         }
     }
+    for(const auto v:{s.gradeLift,s.gradeGamma,s.gradeGain})
+        if(!std::isfinite(v.x)||!std::isfinite(v.y)||!std::isfinite(v.z))throw std::invalid_argument("Nonfinite grade");
+    for(float n:{s.gradeLift.x,s.gradeLift.y,s.gradeLift.z})if(n< -1||n>1)throw std::invalid_argument("Grade lift range");
+    for(float n:{s.gradeGamma.x,s.gradeGamma.y,s.gradeGamma.z})if(n<.1F||n>4)throw std::invalid_argument("Grade gamma range");
+    for(float n:{s.gradeGain.x,s.gradeGain.y,s.gradeGain.z})if(n<0||n>4)throw std::invalid_argument("Grade gain range");
+    if(s.gradePalette.size()>256)throw std::invalid_argument("Grade palette limit");
+    for(auto c:s.gradePalette)for(float n:{c.x,c.y,c.z})if(!range(n,0,1))throw std::invalid_argument("Grade palette color");
+}
+void validateColorGrade(const ColorGrade &g){
+    GraphicsSettings s;s.exposure=g.exposure;s.contrast=g.contrast;s.saturation=g.saturation;
+    s.tint=g.tint;s.gradeLift=g.lift;s.gradeGamma=g.gamma;s.gradeGain=g.gain;s.toneMap=g.toneMap;validateGraphics(s);
+    if(!std::isfinite(g.temperature)||g.temperature< -1||g.temperature>1)throw std::invalid_argument("Grade temperature range");
 }
 void validateLight(const Light &light) {
     const auto finite = [](Vec3 v) { return std::isfinite(v.x) && std::isfinite(v.y) && std::isfinite(v.z); };
@@ -122,9 +134,11 @@ void saveGraphics(const std::filesystem::path &path, const GraphicsSettings &s) 
     SAVE(reflectionIntensity);
 #undef SAVE
     json["toneMap"] = static_cast<unsigned>(s.toneMap);
+    json["gradePalette"]=Json::array();for(auto color:s.gradePalette)json["gradePalette"].push_back({color.x,color.y,color.z});
     json["debug"] = static_cast<unsigned>(s.debug);
     for (const auto &[name, value] :
-         {std::pair{"tint", s.tint}, {"ambient", s.ambient}, {"fogColor", s.fogColor}}) {
+         {std::pair{"tint", s.tint}, {"ambient", s.ambient}, {"fogColor", s.fogColor},
+          {"gradeLift",s.gradeLift},{"gradeGamma",s.gradeGamma},{"gradeGain",s.gradeGain}}) {
         json[name] = {value.x, value.y, value.z};
     }
     // Publish in one replace operation. The temporary lives beside the destination.
@@ -187,8 +201,10 @@ GraphicsSettings parseGraphics(std::string_view source) {
 #undef LOAD
     s.toneMap = static_cast<ToneMap>(json.value("toneMap", 2U));
     s.debug = static_cast<DebugView>(json.value("debug",0U));
+    if(json.contains("gradePalette")){const auto &palette=json.at("gradePalette");if(!palette.is_array()||palette.size()>256)throw std::invalid_argument("Grade palette limit");for(const auto &c:palette){if(!c.is_array()||c.size()!=3)throw std::invalid_argument("Grade palette color");s.gradePalette.push_back({c[0].get<float>(),c[1].get<float>(),c[2].get<float>()});}}
     for (const auto &[name, value] :
-         {std::pair{"tint", &s.tint}, {"ambient", &s.ambient}, {"fogColor", &s.fogColor}}) {
+         {std::pair{"tint", &s.tint}, {"ambient", &s.ambient}, {"fogColor", &s.fogColor},
+          {"gradeLift",&s.gradeLift},{"gradeGamma",&s.gradeGamma},{"gradeGain",&s.gradeGain}}) {
         if (json.contains(name)) {
             const auto &v = json.at(name);
             if (!v.is_array() || v.size() != 3) {

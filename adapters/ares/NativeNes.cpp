@@ -20,9 +20,15 @@ bool openNes(MrrAres& host, unsigned system, std::span<const uint8_t> image) {
     pak->append("program.rom", {image.data()+cart.offset,prg});
     if(cart.character)pak->append("character.rom",{image.data()+cart.offset+prg,cart.character});
     if(cart.characterRam)pak->append("character.ram",cart.characterRam);
-    if(cart.programRam)pak->append("save.ram",cart.programRam);
+    if(cart.programRam){
+        if(cart.battery&&!(mrrAresProgressRestrictions(system,image.data(),image.size())&MRR_PROGRESS_NES_NV_LAYOUT)){
+            if(!host.provisionSave("save.ram",cart.programRam))return false;
+        }
+        else pak->append("save.ram",cart.programRam);
+    }
     if (!fc::load(host.root, nall::string{"[Nintendo] Famicom (", market, ")"}) ||
-        !host.connect(fc::cartridgeSlot.port) || !host.connect(fc::controllerPort1.port, "Gamepad")) { return false; }
+        !host.connect(fc::cartridgeSlot.port) || !host.connectController(fc::controllerPort1.port,0,"Gamepad") ||
+        !host.connectController(fc::controllerPort2.port,1,"Gamepad")) { return false; }
     fc::ppu.screen->setOverscan(true);
     host.raster = [system](unsigned, unsigned) { return MrrRaster{system == MRR_NES_PAL ? 18U : 16U, 0, 256, 240}; };
     host.controller = {{{"Right", MRR_RIGHT}, {"Left", MRR_LEFT}, {"Up", MRR_UP}, {"Down", MRR_DOWN},

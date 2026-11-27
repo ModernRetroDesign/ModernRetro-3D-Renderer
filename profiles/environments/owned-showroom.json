@@ -1,0 +1,258 @@
+{
+  "type": "mrr-environment",
+  "version": 1,
+  "id": "owned-showroom",
+  "name": "Original environment presentation showroom",
+  "binding": {
+    "system": "renderer-fixture",
+    "backend": "presentation-only",
+    "revision": "owned-showroom-v1-no-native-game",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "enabled": true,
+  "safeState": "original",
+  "assets": {
+    "diagnostic-cube": {
+      "faces": [
+        "assets/environment/sky-px.png",
+        "assets/environment/sky-nx.png",
+        "assets/environment/sky-py.png",
+        "assets/environment/sky-ny.png",
+        "assets/environment/sky-pz.png",
+        "assets/environment/sky-nz.png"
+      ],
+      "author": "ModernRetro3dRenderer contributors",
+      "license": "MIT; original reproducible solid-color orientation fixture"
+    }
+  },
+  "states": {
+    "original": {
+      "name": "Original presentation",
+      "enabled": false
+    },
+    "clear": {
+      "name": "Clear authored daylight",
+      "atmosphere": {
+        "sky": true,
+        "clouds": 0.2
+      },
+      "wind": {
+        "speed": 2,
+        "gust": 1
+      }
+    },
+    "water": {
+      "name": "Authored water and underwater camera region",
+      "atmosphere": {
+        "sky": true,
+        "clouds": 0.35,
+        "caustics": 0.4
+      },
+      "wind": {
+        "speed": 2,
+        "gust": 1
+      },
+      "fogDensity": 0.008,
+      "waters": [
+        {
+          "id": "pool",
+          "evidence": "Original renderer-authored pool bounds; no native water/swimming claim",
+          "region": {
+            "min": [
+              -5,
+              -4,
+              -4
+            ],
+            "max": [
+              5,
+              2,
+              4
+            ]
+          },
+          "height": 0.5,
+          "amplitude": 0.1,
+          "frequency": 2,
+          "refraction": 0.035,
+          "opacity": 0.62
+        }
+      ]
+    },
+    "storm": {
+      "name": "Authored storm with reduced flashes",
+      "weather": "storm",
+      "intensity": 1,
+      "wetness": 1,
+      "wind": {
+        "speed": 8,
+        "gust": 4,
+        "turbulence": 1
+      },
+      "lightning": true,
+      "reducedFlashes": true,
+      "lightningPeriod": 4,
+      "atmosphere": {
+        "sky": true,
+        "zenith": [
+          0.04,
+          0.06,
+          0.1
+        ],
+        "horizon": [
+          0.2,
+          0.25,
+          0.3
+        ],
+        "clouds": 1
+      },
+      "emission": {
+        "min": [
+          -8,
+          -3,
+          -10
+        ],
+        "max": [
+          8,
+          6,
+          2
+        ],
+        "target": "camera"
+      },
+      "materials": [
+        {
+          "sources": [
+            1
+          ],
+          "surface": {
+            "type": "standard",
+            "wetness": 1
+          }
+        }
+      ]
+    },
+    "snow": {
+      "name": "Authored snow",
+      "weather": "snow",
+      "intensity": 1,
+      "snowCover": 0.7,
+      "wind": {
+        "speed": 3,
+        "gust": 2
+      },
+      "fogColor": [
+        0.5,
+        0.58,
+        0.65
+      ],
+      "atmosphere": {
+        "sky": true,
+        "zenith": [
+          0.25,
+          0.35,
+          0.5
+        ],
+        "horizon": [
+          0.6,
+          0.65,
+          0.7
+        ],
+        "clouds": 0.7
+      },
+      "emission": {
+        "min": [
+          -8,
+          -3,
+          -10
+        ],
+        "max": [
+          8,
+          6,
+          2
+        ],
+        "target": "camera"
+      },
+      "materials": [
+        {
+          "sources": [
+            1
+          ],
+          "surface": {
+            "type": "standard"
+          }
+        }
+      ]
+    },
+    "forest": {
+      "name": "Authored seeded forest floor",
+      "wind": {
+        "speed": 5,
+        "gust": 3
+      },
+      "atmosphere": {
+        "sky": true,
+        "clouds": 0.3
+      },
+      "foliage": [
+        {
+          "id": "grass",
+          "evidence": "Approved original seeded visual placement; no native collision",
+          "region": {
+            "min": [
+              -7,
+              0,
+              -6
+            ],
+            "max": [
+              7,
+              1,
+              5
+            ]
+          },
+          "count": 400,
+          "scale": 0.9,
+          "wind": 0.4,
+          "visibilityRadius": 1
+        }
+      ]
+    },
+    "underwater": {
+      "name": "Authored underwater preview",
+      "atmosphere": {
+        "sky": true,
+        "underwater": true,
+        "underwaterDensity": 0.18,
+        "caustics": 0.6,
+        "distortion": 0.006
+      },
+      "audio": {
+        "lowpass": 0.08,
+        "reverb": 0.3,
+        "policy": "overlay"
+      },
+      "wind": {
+        "speed": 0.1
+      },
+      "emission": {
+        "min": [
+          -5,
+          -3,
+          -8
+        ],
+        "max": [
+          5,
+          4,
+          1
+        ],
+        "target": "camera"
+      }
+    },
+    "cubemap": {
+      "name": "Authored diagnostic cubemap sky",
+      "skyAsset": "diagnostic-cube",
+      "atmosphere": {
+        "sky": true,
+        "mode": "cubemap"
+      }
+    }
+  },
+  "rules": []
+}

@@ -1,0 +1,166 @@
+{
+  "type": "cinematic",
+  "version": 1,
+  "id": "n64-cinematic",
+  "name": "Cinematic Signal 64 \u2014 source-scripted scene",
+  "binding": {
+    "system": "n64",
+    "backend": "ares",
+    "revision": "0aafd85789215e84e1e43415c07d4c88461b7899",
+    "sha256": "2d8621a350371b7215571856c964791c318b14a33b3024770e89136446ecd088"
+  },
+  "mode": "original",
+  "frameDecoder": "mrr-n64-demo",
+  "worldEvidence": "Separately hashed original cinematic-n64 game retains verified submitted MRR9 world geometry, object transforms and exact unchanged RSP microcode",
+  "assets": {
+    "pilot": {
+      "path": "assets/cinematic/pilot.json",
+      "license": "MIT",
+      "author": "Project contributors"
+    },
+    "guide": {
+      "path": "assets/cinematic/guide.json",
+      "license": "MIT",
+      "author": "Project contributors"
+    },
+    "signal-bed": {
+      "path": "assets/cinematic/signal-bed.wav",
+      "author": "Project contributors",
+      "license": "MIT"
+    }
+  },
+  "detection": {
+    "identity": {
+      "region": "rdram",
+      "offset": 4200,
+      "width": 4,
+      "verified": true,
+      "evidence": "Owned VR4300 cinematicId; zero means ordinary gameplay",
+      "byteOrder": "big"
+    },
+    "position": {
+      "region": "rdram",
+      "offset": 4204,
+      "width": 4,
+      "verified": true,
+      "evidence": "Owned VR4300 game-loop counter; inspect as source progress, not a verified fixed-frequency clock. Actual cinematic end remains source-ID driven.",
+      "byteOrder": "big"
+    },
+    "ticksPerSecond": 30,
+    "skip": {
+      "region": "rdram",
+      "offset": 4208,
+      "width": 4,
+      "verified": true,
+      "evidence": "Owned native B-button skipCount counter",
+      "byteOrder": "big"
+    },
+    "dialogue": {
+      "region": "rdram",
+      "offset": 4212,
+      "width": 4,
+      "verified": true,
+      "evidence": "Owned source dialogueId selects exact text also published at packet byte 768",
+      "byteOrder": "big"
+    },
+    "guard": {
+      "region": "rdram",
+      "offset": 4220,
+      "bytes": [
+        67,
+        77,
+        50,
+        50
+      ]
+    }
+  },
+  "sequences": [
+    {
+      "id": "signal-arrival",
+      "sourceId": 1,
+      "verified": true,
+      "evidence": "New original VR4300 script owns character transforms, camera, dialogue and skip. Measured 180 game-loop ticks occupy variable native video-frame counts; use verified-start emulated-frame timing for the authored camera/audio, track the actual player, and let source ID end the scene.",
+      "type": "in-engine",
+      "sync": "frames",
+      "requireWorld": true,
+      "audio": "overlay",
+      "expectedDuration": 0,
+      "fadeIn": 0.15,
+      "fadeOut": 0,
+      "camera": [
+        {
+          "seconds": 0,
+          "eye": [
+            7,
+            6,
+            12
+          ],
+          "target": [
+            -4,
+            1,
+            0
+          ],
+          "fov": 0.75,
+          "ease": "cut"
+        },
+        {
+          "seconds": 3,
+          "eye": [
+            2,
+            4,
+            9
+          ],
+          "target": [
+            0,
+            1,
+            0
+          ],
+          "fov": 0.65,
+          "ease": "smooth"
+        },
+        {
+          "seconds": 6,
+          "eye": [
+            -6,
+            5,
+            8
+          ],
+          "target": [
+            4,
+            1,
+            0
+          ],
+          "fov": 0.8,
+          "ease": "smooth"
+        }
+      ],
+      "cues": [
+        {
+          "begin": 0,
+          "end": 7200,
+          "text": "THE SIGNAL IS CLEAR.",
+          "speaker": "PILOT",
+          "portrait": "pilot",
+          "dialogue": 1
+        },
+        {
+          "begin": 0,
+          "end": 7200,
+          "text": "RETURN TO THE DECK.",
+          "speaker": "GUIDE",
+          "portrait": "guide",
+          "dialogue": 2
+        }
+      ],
+      "requireDialogue": true,
+      "audioAsset": "signal-bed",
+      "audioLoop": true,
+      "trackObject": 6,
+      "trackOffset": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

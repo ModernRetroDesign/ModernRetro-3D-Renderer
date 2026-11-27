@@ -81,6 +81,7 @@ bool VulkanRenderer::rebuildSwapchain() {
         vkCheck(vkCreateSemaphore(device_, &semaphore, nullptr, &image.rendered), "Creating presentation semaphore");
     }
     resizePending_ = false;
+    observeDisplayOutput();
     return true;
 }
 
@@ -96,14 +97,14 @@ void VulkanRenderer::destroySwapchain() noexcept {
     swapchain_ = {};
 }
 
-VkImageView VulkanRenderer::makeImageView(VkImage image, VkFormat format, VkImageAspectFlags aspect) const {
+VkImageView VulkanRenderer::makeImageView(VkImage image, VkFormat format, VkImageAspectFlags aspect,unsigned mipLevels) const {
     VkImageView result{};
     VkImageViewCreateInfo info{};
     info.sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO;
     info.image = image;
     info.viewType = VK_IMAGE_VIEW_TYPE_2D;
     info.format = format;
-    info.subresourceRange = {aspect, 0, 1, 0, 1};
+    info.subresourceRange = {aspect, 0, mipLevels, 0, 1};
     vkCheck(vkCreateImageView(device_, &info, nullptr, &result), "Creating image view");
     return result;
 }

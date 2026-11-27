@@ -1,9 +1,13 @@
 #include "VulkanRenderer.hpp"
+#include <ModernRetro3dRenderer/PrimitiveGeometry.hpp>
+#include <ModernRetro3dRenderer/Startup.hpp>
 
 #include "scene_frag.hpp"
 #include "scene_vert.hpp"
 #include "sprite_frag.hpp"
 #include "sprite_vert.hpp"
+#include "video_vert.hpp"
+#include "video_frag.hpp"
 
 #include <algorithm>
 #include <array>
@@ -58,6 +62,7 @@ struct ShaderModules {
         for (auto handle : handles) { vkDestroyShaderModule(device, handle, nullptr); }
     }
     void set(std::size_t index, std::span<const std::uint32_t> code) {
+        startup::Scope phase("shader module creation");
         VkShaderModuleCreateInfo info{};
         info.sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO;
         info.codeSize = code.size_bytes();
@@ -68,14 +73,14 @@ struct ShaderModules {
 
 }  // namespace
 
-VkRenderPass VulkanRenderer::createRenderPass(VkImageLayout colorFinal) {
+VkRenderPass VulkanRenderer::createRenderPass(VkImageLayout colorFinal,bool load) {
     const VkAttachmentDescription attachments[]{
-        {0, surfaceFormat_.format, VK_SAMPLE_COUNT_1_BIT, VK_ATTACHMENT_LOAD_OP_CLEAR, VK_ATTACHMENT_STORE_OP_STORE,
+        {0, surfaceFormat_.format, VK_SAMPLE_COUNT_1_BIT, load?VK_ATTACHMENT_LOAD_OP_LOAD:VK_ATTACHMENT_LOAD_OP_CLEAR, VK_ATTACHMENT_STORE_OP_STORE,
             VK_ATTACHMENT_LOAD_OP_DONT_CARE, VK_ATTACHMENT_STORE_OP_DONT_CARE,
-            VK_IMAGE_LAYOUT_UNDEFINED, colorFinal},
+            load?VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL:VK_IMAGE_LAYOUT_UNDEFINED, colorFinal},
         {0, depthFormat_, VK_SAMPLE_COUNT_1_BIT, VK_ATTACHMENT_LOAD_OP_CLEAR, VK_ATTACHMENT_STORE_OP_DONT_CARE,
             VK_ATTACHMENT_LOAD_OP_DONT_CARE, VK_ATTACHMENT_STORE_OP_DONT_CARE,
-            VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL}
+            load?VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL:VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL}
     };
     const VkAttachmentReference color{0, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL};
     const VkAttachmentReference depth{1, VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL};
@@ -85,6 +90,8 @@ VkRenderPass VulkanRenderer::createRenderPass(VkImageLayout colorFinal) {
     subpass.pColorAttachments = &color;
     subpass.pDepthStencilAttachment = &depth;
     const auto stages = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT;
+    // Dependencies remain identical for compatibility with existing framebuffers/pipelines.
+    // The recording copy -> load ordering uses an explicit barrier between passes.
     const VkSubpassDependency before{VK_SUBPASS_EXTERNAL, 0, stages, stages, 0,
         VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT, 0};
     VkRenderPassCreateInfo info{};
@@ -102,8 +109,8 @@ VkRenderPass VulkanRenderer::createRenderPass(VkImageLayout colorFinal) {
 
 void VulkanRenderer::createPipeline() {
     ShaderModules shaders{device_};
-    shaders.set(0, scene_vert);
-    shaders.set(1, scene_frag);
+    shaders.set(0, shaderWords("scene.vert.spv"));
+    shaders.set(1, shaderWords("scene.frag.spv"));
     const VkPipelineShaderStageCreateInfo stages[]{
         {VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, nullptr, 0, VK_SHADER_STAGE_VERTEX_BIT,
             shaders.handles[0], "main", nullptr},
@@ -137,8 +144,8 @@ void VulkanRenderer::createPipeline() {
 
 void VulkanRenderer::createSpritePipelines() {
     ShaderModules shaders{device_};
-    shaders.set(0, sprite_vert);
-    shaders.set(1, sprite_frag);
+    shaders.set(0, shaderWords("sprite.vert.spv"));
+    shaders.set(1, shaderWords("sprite.frag.spv"));
     const VkPipelineShaderStageCreateInfo stages[]{
         {VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, nullptr, 0, VK_SHADER_STAGE_VERTEX_BIT,
             shaders.handles[0], "main", nullptr},
@@ -161,11 +168,18 @@ void VulkanRenderer::createSpritePipelines() {
     }
     spritePipelines_[4] = makePipeline(spriteLayout_, stages, vertices, false, false, false);
     spritePipelines_[5] = makePipeline(spriteLayout_, stages, vertices, false, false, true);
+    ShaderModules video{device_};video.set(0,shaderWords("video.vert.spv"));video.set(1,shaderWords("video.frag.spv"));
+    const VkPipelineShaderStageCreateInfo videoStages[]{
+        {VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,nullptr,0,VK_SHADER_STAGE_VERTEX_BIT,video.handles[0],"main",nullptr},
+        {VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,nullptr,0,VK_SHADER_STAGE_FRAGMENT_BIT,video.handles[1],"main",nullptr}};
+    const std::array videoLayouts{spriteSetLayout_,videoGradeSetLayout_};layout.setLayoutCount=unsigned(videoLayouts.size());layout.pSetLayouts=videoLayouts.data();
+    vkCheck(vkCreatePipelineLayout(device_,&layout,nullptr,&videoGradeLayout_),"Creating video grade pipeline layout");
+    videoGradePipeline_=makePipeline(videoGradeLayout_,videoStages,vertices,false,false,true);
 }
 
 VkPipeline VulkanRenderer::makePipeline(VkPipelineLayout layout, std::span<const VkPipelineShaderStageCreateInfo> stages,
     const VkPipelineVertexInputStateCreateInfo& vertexInput, bool testDepth, bool writeDepth, bool alphaBlend,
-    VkRenderPass pass, unsigned colorCount) {
+    VkRenderPass pass, unsigned colorCount, bool overwriteAuxiliary) {
     VkPipelineInputAssemblyStateCreateInfo assembly{};
     assembly.sType = VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO;
     assembly.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;
@@ -198,7 +212,8 @@ VkPipeline VulkanRenderer::makePipeline(VkPipelineLayout layout, std::span<const
     color.alphaBlendOp = VK_BLEND_OP_ADD;
     VkPipelineColorBlendStateCreateInfo blend{};
     blend.sType = VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO;
-    const std::array colors{color,color};
+    std::array colors{color,color};
+    if(overwriteAuxiliary) colors[1].blendEnable=VK_FALSE;
     blend.attachmentCount = colorCount;
     blend.pAttachments = colors.data();
     const VkDynamicState states[]{VK_DYNAMIC_STATE_VIEWPORT, VK_DYNAMIC_STATE_SCISSOR};
@@ -222,42 +237,22 @@ VkPipeline VulkanRenderer::makePipeline(VkPipelineLayout layout, std::span<const
     info.layout = layout;
     info.renderPass = pass ? pass : renderPass_;
     VkPipeline pipeline{};
+    const auto creationStarted=startup::Clock::now();
     const auto result=vkCreateGraphicsPipelines(device_,pipelineCache_,1,&info,nullptr,&pipeline);
+    cacheStatistics_.pipelineMilliseconds+=std::chrono::duration<double,std::milli>(startup::Clock::now()-creationStarted).count();
+    if(result==VK_SUCCESS)++cacheStatistics_.pipelines;
     if (result!=VK_SUCCESS) { vkDestroyPipeline(device_,pipeline,nullptr); }
     vkCheck(result,"Creating graphics pipeline");
     return pipeline;
 }
 
 void VulkanRenderer::createGeometry() {
-    std::vector<Vertex> vertices;
-    std::vector<std::uint16_t> indices;
-    const auto face = [&](Vec3 n, Vec3 u, Vec3 v) {
-        const auto base = static_cast<std::uint16_t>(vertices.size());
-        const auto center = n * 0.5F;
-        vertices.push_back({center - u - v, n, {0, 0}});
-        vertices.push_back({center + u - v, n, {1, 0}});
-        vertices.push_back({center + u + v, n, {1, 1}});
-        vertices.push_back({center - u + v, n, {0, 1}});
-        for (const int index : {0, 1, 2, 0, 2, 3}) { indices.push_back(static_cast<std::uint16_t>(base + index)); }
-    };
-    face({1, 0, 0}, {0, 0, -0.5F}, {0, 0.5F, 0});
-    face({-1, 0, 0}, {0, 0, 0.5F}, {0, 0.5F, 0});
-    face({0, 1, 0}, {0.5F, 0, 0}, {0, 0, -0.5F});
-    face({0, -1, 0}, {0.5F, 0, 0}, {0, 0, 0.5F});
-    face({0, 0, 1}, {0.5F, 0, 0}, {0, 0.5F, 0});
-    face({0, 0, -1}, {-0.5F, 0, 0}, {0, 0.5F, 0});
-    for (const float x : {-0.5F, 0.5F}) {
-        for (const float y : {-0.5F, 0.5F}) {
-            for (const float z : {-0.5F, 0.5F}) {
-                const auto n = normalized(Vec3{x, y, z}, {0, 1, 0});
-                const auto base = static_cast<std::uint16_t>(vertices.size());
-                vertices.push_back({{x, 0, 0}, n, {0, 0}});
-                vertices.push_back({{0, y, 0}, n, {0.5F, 1}});
-                vertices.push_back({{0, 0, z}, n, {1, 0}});
-                for (const int index : {0, 1, 2}) { indices.push_back(static_cast<std::uint16_t>(base + index)); }
-            }
-        }
-    }
+    auto box=primitiveGeometry(Primitive::box);
+    auto crystal=primitiveGeometry(Primitive::crystal);
+    auto vertices=std::move(box.vertices);auto indices=std::move(box.indices);
+    const auto base=static_cast<std::uint16_t>(vertices.size());
+    vertices.insert(vertices.end(),crystal.vertices.begin(),crystal.vertices.end());
+    for(auto index:crystal.indices)indices.push_back(static_cast<std::uint16_t>(base+index));
 
     indexOffset_ = vertices.size() * sizeof(Vertex);
     VkBufferCreateInfo info{};
@@ -330,6 +325,7 @@ void VulkanRenderer::drawMeshes(const RenderScene& scene, const Matrix& clip) co
     VkDescriptorSet boundTexture{};
     VkBuffer boundBuffer{};
     for (const auto& instance : scene.meshes) {
+        if(!instance.visible)continue;
         const auto mesh = meshes_.find(instance.mesh);
         if (instance.mesh && mesh == meshes_.end()) { continue; }
         const bool external = mesh != meshes_.end();
@@ -366,6 +362,8 @@ void VulkanRenderer::drawMeshes(const RenderScene& scene, const Matrix& clip) co
 }
 
 MeshId VulkanRenderer::uploadMesh(const MeshData& mesh) {
+    if(std::ranges::any_of(mesh.vertices,[](const auto &v){return std::ranges::any_of(v.weights,[](float w){return w>0;});})&&!advanced_)
+        throw std::runtime_error("Skeletal meshes require the advanced Vulkan pipeline; previous presentation retained");
     const auto vertices = std::span(mesh.vertices);
     const auto indices = std::span(mesh.indices);
     if (vertices.size() < 3 || vertices.size() > 8192 || indices.empty() || indices.size() > 24'576 ||
@@ -373,6 +371,21 @@ MeshId VulkanRenderer::uploadMesh(const MeshData& mesh) {
         throw std::runtime_error("Invalid replacement mesh topology");
     }
     if (meshes_.size() >= 64 || !nextMesh_) { throw std::runtime_error("Replacement mesh cache is full"); }
+    std::vector<std::optional<Bounds>> jointBounds;
+    for(const auto &v:vertices) {
+        float sum{};
+        for(unsigned k=0;k<4;++k) {
+            const float w=v.weights[k];
+            if(!std::isfinite(w)||w<0||v.joints[k]>=128) throw std::runtime_error("Invalid GPU skin influence");
+            sum+=w;if(!w)continue;
+            if(jointBounds.size()<=v.joints[k])jointBounds.resize(v.joints[k]+1);
+            auto &b=jointBounds[v.joints[k]];
+            if(!b)b=Bounds{v.position,v.position};
+            b->min={std::min(b->min.x,v.position.x),std::min(b->min.y,v.position.y),std::min(b->min.z,v.position.z)};
+            b->max={std::max(b->max.x,v.position.x),std::max(b->max.y,v.position.y),std::max(b->max.z,v.position.z)};
+        }
+        if(sum!=0&&std::abs(sum-1)>.002F)throw std::runtime_error("Unnormalized GPU skin weights");
+    }
     auto data = makeHostBuffer(vertices.size_bytes() + indices.size_bytes(),
                                VK_BUFFER_USAGE_VERTEX_BUFFER_BIT | VK_BUFFER_USAGE_INDEX_BUFFER_BIT);
     std::memcpy(data->mapped, vertices.data(), vertices.size_bytes());
@@ -387,7 +400,8 @@ MeshId VulkanRenderer::uploadMesh(const MeshData& mesh) {
         bounds.min={std::min(bounds.min.x,vertex.position.x),std::min(bounds.min.y,vertex.position.y),std::min(bounds.min.z,vertex.position.z)};
         bounds.max={std::max(bounds.max.x,vertex.position.x),std::max(bounds.max.y,vertex.position.y),std::max(bounds.max.z,vertex.position.z)};
     }
-    meshes_.emplace(id, GpuMesh{std::move(data), vertices.size_bytes(), static_cast<std::uint32_t>(indices.size()),bounds});
+    meshes_.emplace(id, GpuMesh{std::move(data), vertices.size_bytes(), static_cast<std::uint32_t>(indices.size()),bounds,std::move(jointBounds)});
+    ++resources_.meshUploads;
     return id;
 }
 
@@ -395,6 +409,7 @@ void VulkanRenderer::releaseMesh(MeshId id) {
     if (!meshes_.contains(id)) { return; }
     vkCheck(vkDeviceWaitIdle(device_), "Waiting to release replacement mesh");
     meshes_.erase(id);
+    ++resources_.releasedMeshes;
 }
 
 }  // namespace mrr

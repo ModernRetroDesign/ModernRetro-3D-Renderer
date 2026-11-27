@@ -1,0 +1,49 @@
+{
+  "type": "visual",
+  "version": 1,
+  "id": "m16-smb-display-reference-source",
+  "name": "Experimental source-coordinate inspection - partial player only",
+  "game": "m16-smb-display-reference",
+  "system": "nes-ntsc",
+  "fallback": "original",
+  "rendering": {
+    "mode": "enhanced2d",
+    "characters": "mixed",
+    "world": "original",
+    "background": [
+      0.015,
+      0.025,
+      0.045
+    ],
+    "lighting": 0.8,
+    "shadows": false
+  },
+  "camera": {
+    "mode": "decoded",
+    "projection": "orthographic",
+    "fov": 0.927295218,
+    "orthoHeight": 15
+  },
+  "pixels": {
+    "lowResolution": false,
+    "resolution": [
+      256,
+      240
+    ],
+    "preserveAspect": true,
+    "integerScale": false
+  },
+  "assets": [],
+  "rules": [
+    {
+      "id": "retain-player-source",
+      "scope": "game",
+      "match": {
+        "objectType": "player"
+      },
+      "appearance": {
+        "kind": "original"
+      }
+    }
+  ]
+}

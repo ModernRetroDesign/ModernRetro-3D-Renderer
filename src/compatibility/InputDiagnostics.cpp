@@ -9,11 +9,86 @@
 #include "CompatibilityJson.hpp"
 #include <chrono>
 #include <iostream>
+#include <set>
 
 namespace mrr::compatibility
 {
 using namespace detail;
 namespace {
+// A metamorphic check of persistent visual association on identical source
+// observations. It does not assign semantic labels or alter emulator inputs.
+class TrackOrderMeasurements {
+    reconstruction::VisualTracker original_, reordered_;
+    std::uint64_t frames_{}, groups_{}, differences_{}, unambiguousDifferences_{};
+    std::uint64_t continuityDifferences_{}, retainedGroups_{};
+    std::array<std::map<std::uint64_t,std::string>,2> origins_;
+    Json inputs_=Json::array();
+    bool truncated_{};
+    Json examples_ = Json::array();
+  public:
+    void observe(const reconstruction::Observation& observation,
+                 const std::vector<reconstruction::SpriteGroup>& groups, std::uint64_t videoDigest) {
+        auto reversed = groups;
+        if (frames_) std::reverse(reversed.begin(), reversed.end());
+        original_.update(observation, groups);
+        reordered_.update(observation, reversed);
+        for (unsigned i=0;i<2;++i) {
+            const auto& tracks=i?reordered_.tracks():original_.tracks();
+            std::set<std::uint64_t> retained;
+            for (const auto& visual:tracks) {
+                const auto& track=visual.track;
+                retained.insert(track.id);
+                origins_[i].try_emplace(track.id,std::to_string(track.first)+"/"+track.object.source);
+            }
+            std::erase_if(origins_[i],[&](const auto& item){return !retained.contains(item.first);});
+        }
+        ++frames_;
+        Json rows=Json::array();
+        const bool retain=inputs_.size()<512 && retainedGroups_+groups.size()<=32768;
+        for (const auto& group : groups) {
+            const auto active = [&](const reconstruction::VisualTrack& value) {
+                return !value.track.removed && value.track.last == observation.frame &&
+                       value.track.object.source == group.key;
+            };
+            const auto a = std::ranges::find_if(original_.tracks(), active);
+            const auto b = std::ranges::find_if(reordered_.tracks(), active);
+            demand(a != original_.tracks().end() && b != reordered_.tracks().end(),
+                   "Visual group missing from persistent tracking");
+            ++groups_;
+            const auto& normalOrigin=origins_[0].at(a->track.id);
+            const auto& reverseOrigin=origins_[1].at(b->track.id);
+            continuityDifferences_+=normalOrigin!=reverseOrigin;
+            if(retain) rows.push_back(Json{{"source",group.key},
+                {"position",{a->track.object.position.x,a->track.object.position.y,a->track.object.position.z}},
+                {"appearance",std::to_string(group.signature.paletteIndependent)},{"ambiguous",group.ambiguous},
+                {"normalOrigin",normalOrigin},{"reverseOrigin",reverseOrigin}});
+            if (a->track.id == b->track.id) continue;
+            ++differences_;
+            const bool unambiguous = a->identity != reconstruction::Identity::ambiguous &&
+                                     b->identity != reconstruction::Identity::ambiguous;
+            unambiguousDifferences_ += unambiguous;
+            if (examples_.size() < 16)
+                examples_.push_back(Json{{"frame",observation.frame},{"source",group.key},
+                    {"originalTrack",a->track.id},{"reorderedTrack",b->track.id},
+                    {"bothUnambiguous",unambiguous}});
+        }
+        if(retain) {
+            inputs_.push_back(Json{{"frame",observation.frame},{"videoDigest",videoDigest},{"groups",rows}});
+            retainedGroups_+=groups.size();
+        } else truncated_=true;
+    }
+    Json inputs() const { return Json{{"format","mrr-private-track-inputs"},{"version",1},
+        {"truncated",truncated_},{"frames",inputs_},
+        {"scope","Bounded copied screen-group evidence; no semantic labels, source pixels, ROM or RAM payloads"}}; }
+    Json summary() const {
+        return Json{{"format","mrr-visual-track-order-check"},{"version",1},{"frames",frames_},
+            {"groupObservations",groups_},{"differentTrackAssignments",differences_},
+            {"unambiguousDifferentAssignments",unambiguousDifferences_},{"examples",examples_},
+            {"differentContinuityAssignments",continuityDifferences_},
+            {"scope","Same source observations; reverse group iteration after the shared initial frame. "
+                     "Checks association order dependence, not semantic identity accuracy or replay determinism."}};
+    }
+};
 Json visualGroupRows(std::span<const reconstruction::SpriteGroup> groups) {
     Json rows=Json::array();
     for(const auto& group:groups)
@@ -57,7 +132,7 @@ Json benchmarkAnalysis(const ICartridgeBackend& backend, const analysis::Context
     using Clock = std::chrono::steady_clock;
     constexpr unsigned warmups = 8, samples = 64;
     demand(!source.empty() && source.size() <= 8, "Capture up to eight NES source frames before benchmarking");
-    std::array<std::vector<double>,4> times;
+    std::array<std::vector<double>,5> times;
     std::uint64_t expectedFingerprint{};
     std::size_t sprites{}, groups{}, ambiguous{}, complete{}, partial{};
     const auto before = backend.frameNumber();
@@ -80,6 +155,13 @@ Json benchmarkAnalysis(const ICartridgeBackend& backend, const analysis::Context
         reconstruction::VisualTracker tracker;
         tracker.update(observations.back(),grouped);
         const auto trackingEnd=Clock::now();
+        reconstruction::VisualTracker persistent;
+        for (std::size_t i=0;i+1<observations.size();++i)
+            persistent.update(observations[i],reconstruction::groupSprites(
+                std::span<const reconstruction::Observation>(observations.data(),i+1)));
+        const auto persistentBegin=Clock::now();
+        persistent.update(observations.back(),grouped);
+        const auto persistentEnd=Clock::now();
         // Consume results outside the timing windows, and reject changed output
         // fingerprints across repetitions on the identical immutable input.
         std::uint64_t fingerprint=14695981039346656037ULL;
@@ -93,6 +175,7 @@ Json benchmarkAnalysis(const ICartridgeBackend& backend, const analysis::Context
         groups=grouped.size(); ambiguous=0;
         for(const auto& group:grouped) {mix(group.signature.exact); mix(group.members.size()); ambiguous+=group.ambiguous;}
         mix(tracker.tracks().size());
+        for (const auto& value:persistent.tracks()) { mix(value.track.id); mix(value.track.last); mix(unsigned(value.identity)); }
         if(trial==0) expectedFingerprint=fingerprint;
         demand(fingerprint==expectedFingerprint,"Frozen analysis output changed across benchmark repetitions");
         if(trial>=warmups) {
@@ -100,6 +183,7 @@ Json benchmarkAnalysis(const ICartridgeBackend& backend, const analysis::Context
             times[1].push_back(observationMs/static_cast<double>(source.size()));
             times[2].push_back(std::chrono::duration<double,std::milli>(groupingEnd-observationEnd).count());
             times[3].push_back(std::chrono::duration<double,std::milli>(trackingEnd-groupingEnd).count());
+            times[4].push_back(std::chrono::duration<double,std::milli>(persistentEnd-persistentBegin).count());
         }
     }
     demand(backend.frameNumber()==before,"Analysis benchmark advanced the native frame");
@@ -111,7 +195,7 @@ Json benchmarkAnalysis(const ICartridgeBackend& backend, const analysis::Context
     };
     Json frames=Json::array();
     for(const auto& frame:source) frames.push_back(frame.number);
-    return Json{{"format","mrr-frozen-analysis-benchmark"},{"version",1},{"cancelled",false},
+    return Json{{"format","mrr-frozen-analysis-benchmark"},{"version",2},{"cancelled",false},
                 {"context",{{"backend",context.backend},{"system",context.console},{"romSha256",context.romHash},
                             {"revision",context.revision},{"configuration",context.configuration}}},
                 {"warmups",warmups},{"repetitions",samples},{"sourceFrames",frames},
@@ -121,7 +205,8 @@ Json benchmarkAnalysis(const ICartridgeBackend& backend, const analysis::Context
                 {"ambiguousLatestGroups",ambiguous},{"outputFingerprint",expectedFingerprint},
                 {"extractionMsPerLatestFrame",stats(times[0])},{"observationMsPerFrame",stats(times[1])},
                 {"groupingMsPerHistory",stats(times[2])},{"initialTrackingMsPerPublication",stats(times[3])},
-                {"scope","Frozen NES snapshots only. Extraction decodes the latest published snapshot; observation averages an up-to-eight-frame batch; grouping uses that history; tracking publishes once into a fresh tracker. Excludes emulator stepping, rendering, UI, IO and persistent tracking. Timings are measurements, not correctness or real-time guarantees."}};
+                {"persistentTrackingMsPerLatestFrame",stats(times[4])},
+                {"scope","Frozen NES snapshots only. Extraction decodes the latest published snapshot; observation averages an up-to-eight-frame batch; grouping uses that history; initial tracking publishes once into a fresh tracker. Persistent tracking measures the final update after untimed prefill from earlier frozen frames. Excludes emulator stepping, rendering, UI, IO and longer histories. Timings are measurements, not correctness or real-time guarantees."}};
 }
 struct SpriteSignatureMeasurements {
     std::uint64_t samples{}, tall{}, flipped{}, referencePixels{}, legacyPixels{},
@@ -224,6 +309,7 @@ int runInputDiagnostics(const CommandOptions &options, const std::function<bool(
     Json benchmark=Json::object();
     std::uint64_t sampledPixels{}, legacyBankErrors{}, correctedBankErrors{};
     SpriteSignatureMeasurements signatures;
+    TrackOrderMeasurements trackOrder;
     for (unsigned trial = 0; trial < 3; ++trial)
     {
         auto test = manifest;
@@ -269,6 +355,9 @@ int runInputDiagnostics(const CommandOptions &options, const std::function<bool(
                         graphicsHistory.push_back(std::move(observation));
                         if (graphicsHistory.size() > 8)
                             graphicsHistory.erase(graphicsHistory.begin());
+                        if (graphicsHistory.back().frame > manifest.warmup)
+                            trackOrder.observe(graphicsHistory.back(), reconstruction::groupSprites(graphicsHistory),
+                                runner.latest()->snapshot ? runner.latest()->snapshot->videoDigest : 0);
                         if(checkpointGroups.size()<16 &&
                            std::ranges::binary_search(manifest.checkpoints,unsigned(graphicsHistory.back().frame))) {
                             Json frames=Json::array();
@@ -455,6 +544,7 @@ int runInputDiagnostics(const CommandOptions &options, const std::function<bool(
                       {"correctedBankMismatches", correctedBankErrors},
                       {"spriteSignatures", signatures.summary()},
                       {"analysisBenchmark",benchmark},
+                      {"persistentTrackOrder",trackOrder.summary()},
                       {"patternReference", "Captured PPU sprite-control state and the pre-existing NES sprite sampler; "
                                            "not semantic or perceptual ground truth"},
                       {"comparedFrames", comparison.compared},
@@ -464,6 +554,12 @@ int runInputDiagnostics(const CommandOptions &options, const std::function<bool(
                                 "digests; not complete emulator-state equivalence"},
                       {"analysis", finding}};
     analysis::writeLocalJson(options.output, "input-diagnostics.json", authority.dump(2));
+    auto trackingInputs=trackOrder.inputs();
+    trackingInputs["sha256"]=manifest.sha256;
+    trackingInputs["system"]=manifest.system;
+    trackingInputs["captureReport"]=reports[1].id;
+    trackingInputs["nativeCaptureEqual"]=comparison.equal;
+    analysis::writeLocalJson(options.output,"tracking-inputs.private.json",trackingInputs.dump(2));
     std::cout << "Native versus capture observations: " << (comparison.equal ? "equal" : "different") << "; "
               << comparison.compared << " frames; " << candidates.size()
               << " inferred candidates (not semantic ground truth)\n";

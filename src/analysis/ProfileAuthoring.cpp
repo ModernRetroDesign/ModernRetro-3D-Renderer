@@ -1,6 +1,7 @@
 #include <ModernRetro3dRenderer/DeclarativeDecoder.hpp>
 #include <ModernRetro3dRenderer/Profiles.hpp>
 #include "AnalysisJson.hpp"
+#include "LocalPath.hpp"
 #include <chrono>
 #include <fstream>
 #include <regex>
@@ -9,7 +10,7 @@
 namespace mrr::analysis {
 using namespace detail;
 AuthoringBundle authorProfile(const DecoderProgram &input, const Context &context, std::string id, std::string name,
-                              std::string replacement, unsigned nativeWidth, unsigned nativeHeight) {
+                              std::string replacement, unsigned nativeWidth, unsigned nativeHeight,std::string_view draftRegionDescriptor) {
     demand(nativeWidth && nativeHeight && nativeWidth <= 4096 && nativeHeight <= 4096,
            "Invalid authored native resolution");
     demand(id.size() <= 56 && std::regex_match(id, std::regex("[A-Za-z0-9][A-Za-z0-9_.-]*")) && !name.empty() &&
@@ -65,7 +66,10 @@ AuthoringBundle authorProfile(const DecoderProgram &input, const Context &contex
                 offset = m.location.offset;
             }
         }
-    demand(!region.empty(), "A game profile needs at least one observed memory mapping");
+    for(const auto& [role,m]:program.globals){(void)role;if(region.empty()&&!m.constant){region=m.location.region;offset=m.location.offset;}}
+    if(region.empty()&&program.projectionModel)region="cpu-ram"; // Descriptor only; this rule reads copied graphics, not RAM.
+    if(region.empty()&&!program.complete&&!draftRegionDescriptor.empty())region=draftRegionDescriptor;
+    demand(!region.empty(), "A game profile needs an observed memory mapping or reviewed source-model contract");
     Json game{{"type", "game"},
               {"version", 1},
               {"id", id},
@@ -129,10 +133,12 @@ AuthoringBundle assignAssets(AuthoringBundle bundle, std::span<const AssetAssign
                "Invalid/repeated asset assignment");
         for (float v : {assignment.offset.x, assignment.offset.y, assignment.offset.z})
             demand(std::isfinite(v) && std::abs(v) <= 1e5, "Invalid asset offset");
+        for(float v:{assignment.rotation.x,assignment.rotation.y,assignment.rotation.z})demand(std::isfinite(v)&&std::abs(v)<=1e5,"Invalid asset rotation");
         const auto id = "authored-asset-" + std::to_string(assignment.object);
         Json appearance{{"kind", assignment.kind},
                         {"scale", Json::array({assignment.scale, assignment.scale, assignment.scale})},
                         {"offset", Json::array({assignment.offset.x, assignment.offset.y, assignment.offset.z})}};
+        if(assignment.rotation!=Vec3{})appearance["rotation"]=vectorJson(assignment.rotation);
         if (assignment.kind == "sprite" || !assignment.file.empty()) {
             Json asset{{"id", id}, {"kind", assignment.kind == "sprite" ? "atlas" : "mesh"}};
             if (assignment.file.empty())
@@ -168,14 +174,17 @@ void exportProfile(const std::filesystem::path &profileRoot, const AuthoringBund
     const auto stage = root / folder;
     demand(stage.parent_path() == root && stage.filename().string().starts_with(".analysis-stage-"),
            "Invalid validation staging directory");
-    std::filesystem::create_directory(stage);
+    demand(std::filesystem::create_directory(nativeLocalPath(stage)),
+           "Profile validation staging directory was already claimed");
     struct Cleanup {
         std::filesystem::path path, root;
         ~Cleanup() {
             try {
-                if (std::filesystem::exists(path) && std::filesystem::canonical(path).parent_path() == root &&
+                if (std::filesystem::exists(nativeLocalPath(path)) &&
+                    nativeLocalPath(std::filesystem::canonical(nativeLocalPath(path))).parent_path() ==
+                        nativeLocalPath(root) &&
                     path.filename().string().starts_with(".analysis-stage-"))
-                    std::filesystem::remove_all(path);
+                    std::filesystem::remove_all(nativeLocalPath(path));
             } catch (...) {
             }
         }
@@ -185,7 +194,7 @@ void exportProfile(const std::filesystem::path &profileRoot, const AuthoringBund
     // Reuse the existing whole-root validator and asset loader, preserving all
     // declared relative paths in a bounded private staging copy.
     for (const auto *category : {"systems", "games", "visuals", "assets"}) {
-        std::filesystem::create_directory(stage / category);
+        std::filesystem::create_directory(nativeLocalPath(stage / category));
         if (!std::filesystem::exists(root / category))
             continue;
         demand(!std::filesystem::is_symlink(root / category), "Linked profile category cannot be staged safely");
@@ -193,7 +202,7 @@ void exportProfile(const std::filesystem::path &profileRoot, const AuthoringBund
             demand(!entry.is_symlink(), "Linked profile assets cannot be staged safely");
             const auto relative = entry.path().lexically_relative(root);
             if (entry.is_directory()) {
-                std::filesystem::create_directories(stage / relative);
+                std::filesystem::create_directories(nativeLocalPath(stage / relative));
                 continue;
             }
             demand(entry.is_regular_file() && ++files <= 512, "Profile staging file count exceeded");
@@ -201,7 +210,7 @@ void exportProfile(const std::filesystem::path &profileRoot, const AuthoringBund
             demand(size <= 16 * 1024 * 1024 && bytes <= 32 * 1024 * 1024 - size,
                    "Profile staging byte budget exceeded");
             bytes += size;
-            std::filesystem::copy_file(entry.path(), stage / relative,
+            std::filesystem::copy_file(nativeLocalPath(entry.path()), nativeLocalPath(stage / relative),
                                        std::filesystem::copy_options::overwrite_existing);
         }
     }

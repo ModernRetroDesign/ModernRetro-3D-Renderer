@@ -1,0 +1,250 @@
+{
+  "type": "mrr-environment",
+  "version": 1,
+  "id": "authored-biomes",
+  "name": "Reusable authored biome presentation templates",
+  "binding": {
+    "system": "renderer-fixture",
+    "backend": "presentation-only",
+    "revision": "owned-showroom-v1-no-native-game",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "enabled": true,
+  "safeState": "original",
+  "assets": {},
+  "rules": [],
+  "states": {
+    "original": {
+      "name": "Original fallback",
+      "enabled": false
+    },
+    "forest": {
+      "name": "Authored seeded forest floor",
+      "wind": {
+        "speed": 5,
+        "gust": 3
+      },
+      "atmosphere": {
+        "sky": true,
+        "clouds": 0.3
+      },
+      "foliage": [
+        {
+          "id": "grass",
+          "evidence": "Approved original seeded visual placement; no native collision",
+          "region": {
+            "min": [
+              -7,
+              0,
+              -6
+            ],
+            "max": [
+              7,
+              1,
+              5
+            ]
+          },
+          "count": 400,
+          "scale": 0.9,
+          "wind": 0.4,
+          "visibilityRadius": 1
+        }
+      ]
+    },
+    "snow": {
+      "name": "Authored snow",
+      "weather": "snow",
+      "intensity": 1,
+      "snowCover": 0.7,
+      "wind": {
+        "speed": 3,
+        "gust": 2
+      },
+      "fogColor": [
+        0.5,
+        0.58,
+        0.65
+      ],
+      "atmosphere": {
+        "sky": true,
+        "zenith": [
+          0.25,
+          0.35,
+          0.5
+        ],
+        "horizon": [
+          0.6,
+          0.65,
+          0.7
+        ],
+        "clouds": 0.7
+      },
+      "emission": {
+        "min": [
+          -8,
+          -3,
+          -10
+        ],
+        "max": [
+          8,
+          6,
+          2
+        ],
+        "target": "camera"
+      },
+      "materials": [
+        {
+          "sources": [
+            1
+          ],
+          "surface": {
+            "type": "standard"
+          }
+        }
+      ]
+    },
+    "underwater": {
+      "name": "Authored underwater preview",
+      "atmosphere": {
+        "sky": true,
+        "underwater": true,
+        "underwaterDensity": 0.18,
+        "caustics": 0.6,
+        "distortion": 0.006
+      },
+      "audio": {
+        "lowpass": 0.08,
+        "reverb": 0.3,
+        "policy": "overlay"
+      },
+      "wind": {
+        "speed": 0.1
+      },
+      "emission": {
+        "min": [
+          -5,
+          -3,
+          -8
+        ],
+        "max": [
+          5,
+          4,
+          1
+        ],
+        "target": "camera"
+      }
+    },
+    "desert": {
+      "name": "Authored desert haze",
+      "fogColor": [
+        0.55,
+        0.4,
+        0.22
+      ],
+      "fogDensity": 0.018,
+      "wind": {
+        "speed": 5,
+        "gust": 2,
+        "turbulence": 1
+      },
+      "weather": "dust",
+      "intensity": 0.3,
+      "atmosphere": {
+        "sky": true,
+        "zenith": [
+          0.1,
+          0.35,
+          0.65
+        ],
+        "horizon": [
+          0.7,
+          0.55,
+          0.35
+        ],
+        "haze": 0.5
+      }
+    },
+    "cavern": {
+      "name": "Authored cavern",
+      "fogColor": [
+        0.04,
+        0.06,
+        0.09
+      ],
+      "fogDensity": 0.04,
+      "lightIntensity": 0.3,
+      "ambient": [
+        0.025,
+        0.04,
+        0.06
+      ],
+      "audio": {
+        "lowpass": 0.8,
+        "reverb": 0.4,
+        "policy": "overlay"
+      }
+    },
+    "industrial": {
+      "name": "Authored industrial",
+      "fogColor": [
+        0.12,
+        0.14,
+        0.15
+      ],
+      "fogDensity": 0.025,
+      "lightColor": [
+        0.7,
+        0.8,
+        1
+      ],
+      "ambient": [
+        0.05,
+        0.06,
+        0.08
+      ],
+      "wind": {
+        "speed": 1
+      },
+      "atmosphere": {
+        "sky": true,
+        "zenith": [
+          0.08,
+          0.1,
+          0.13
+        ],
+        "clouds": 0.85
+      }
+    },
+    "urban": {
+      "name": "Authored urban night",
+      "lightColor": [
+        1,
+        0.65,
+        0.35
+      ],
+      "lightIntensity": 0.7,
+      "ambient": [
+        0.04,
+        0.055,
+        0.08
+      ],
+      "atmosphere": {
+        "sky": true,
+        "zenith": [
+          0.005,
+          0.01,
+          0.03
+        ],
+        "horizon": [
+          0.08,
+          0.1,
+          0.15
+        ],
+        "sunIntensity": 0,
+        "moonIntensity": 0.12,
+        "stars": 0.6,
+        "clouds": 0.15
+      }
+    }
+  }
+}

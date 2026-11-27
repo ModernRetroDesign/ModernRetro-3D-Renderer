@@ -1,0 +1,2131 @@
+{
+  "version": 2,
+  "texture": "oversized.rgba",
+  "width": 1024,
+  "height": 832,
+  "frames": [
+    {
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "x": 40,
+      "y": 0,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "x": 112,
+      "y": 0,
+      "width": 96,
+      "height": 96
+    },
+    {
+      "x": 216,
+      "y": 0,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "x": 352,
+      "y": 0,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "x": 616,
+      "y": 0,
+      "width": 137,
+      "height": 91
+    },
+    {
+      "x": 0,
+      "y": 272,
+      "width": 128,
+      "height": 192
+    },
+    {
+      "x": 136,
+      "y": 272,
+      "width": 144,
+      "height": 192
+    },
+    {
+      "x": 288,
+      "y": 272,
+      "width": 256,
+      "height": 192
+    },
+    {
+      "x": 552,
+      "y": 272,
+      "width": 192,
+      "height": 96
+    },
+    {
+      "x": 0,
+      "y": 480,
+      "width": 384,
+      "height": 320
+    },
+    {
+      "x": 392,
+      "y": 480,
+      "width": 384,
+      "height": 320
+    }
+  ],
+  "actors": {
+    "scale-0": {
+      "size": [
+        2,
+        2
+      ],
+      "sizing": {
+        "sourceSize": [
+          32,
+          32
+        ],
+        "logicalSize": [
+          32,
+          32
+        ],
+        "visualSize": [
+          32,
+          32
+        ],
+        "unitsPerLogical": 0.0625,
+        "overflow": true,
+        "anchor": "bottom-center"
+      },
+      "defaultClip": "idle",
+      "clips": {
+        "idle": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "walk": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "jump": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "fall": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "attack": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "hurt": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "death": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 0,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scale-1": {
+      "size": [
+        2,
+        2
+      ],
+      "sizing": {
+        "sourceSize": [
+          32,
+          32
+        ],
+        "logicalSize": [
+          32,
+          32
+        ],
+        "visualSize": [
+          32,
+          32
+        ],
+        "unitsPerLogical": 0.0625,
+        "overflow": true,
+        "anchor": "bottom-center"
+      },
+      "defaultClip": "idle",
+      "clips": {
+        "idle": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 1,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 1,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 1,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "walk": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 1,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 1,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 1,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "jump": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 1,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 1,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 1,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "fall": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 1,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 1,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 1,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "attack": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 1,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 1,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 1,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "hurt": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 1,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 1,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 1,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "death": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 1,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 1,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 1,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scale-2": {
+      "size": [
+        2,
+        2
+      ],
+      "sizing": {
+        "sourceSize": [
+          32,
+          32
+        ],
+        "logicalSize": [
+          32,
+          32
+        ],
+        "visualSize": [
+          32,
+          32
+        ],
+        "unitsPerLogical": 0.0625,
+        "overflow": true,
+        "anchor": "bottom-center"
+      },
+      "defaultClip": "idle",
+      "clips": {
+        "idle": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 2,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 2,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 2,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "walk": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 2,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 2,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 2,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "jump": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 2,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 2,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 2,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "fall": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 2,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 2,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 2,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "attack": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 2,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 2,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 2,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "hurt": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 2,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 2,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 2,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "death": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 2,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 2,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 2,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scale-3": {
+      "size": [
+        2,
+        2
+      ],
+      "sizing": {
+        "sourceSize": [
+          32,
+          32
+        ],
+        "logicalSize": [
+          32,
+          32
+        ],
+        "visualSize": [
+          32,
+          32
+        ],
+        "unitsPerLogical": 0.0625,
+        "overflow": true,
+        "anchor": "bottom-center"
+      },
+      "defaultClip": "idle",
+      "clips": {
+        "idle": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 3,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 3,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 3,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "walk": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 3,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 3,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 3,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "jump": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 3,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 3,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 3,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "fall": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 3,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 3,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 3,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "attack": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 3,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 3,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 3,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "hurt": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 3,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 3,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 3,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "death": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 3,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 3,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 3,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scale-4": {
+      "size": [
+        2,
+        2
+      ],
+      "sizing": {
+        "sourceSize": [
+          32,
+          32
+        ],
+        "logicalSize": [
+          32,
+          32
+        ],
+        "visualSize": [
+          32,
+          32
+        ],
+        "unitsPerLogical": 0.0625,
+        "overflow": true,
+        "anchor": "bottom-center"
+      },
+      "defaultClip": "idle",
+      "clips": {
+        "idle": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "walk": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "jump": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "fall": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "attack": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "hurt": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "death": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 4,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scale-5": {
+      "size": [
+        2,
+        2
+      ],
+      "sizing": {
+        "sourceSize": [
+          32,
+          32
+        ],
+        "logicalSize": [
+          32,
+          32
+        ],
+        "visualSize": [
+          32,
+          32
+        ],
+        "unitsPerLogical": 0.0625,
+        "overflow": true,
+        "anchor": "bottom-center"
+      },
+      "defaultClip": "idle",
+      "clips": {
+        "idle": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 5,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 5,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 5,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "walk": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 5,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 5,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 5,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "jump": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 5,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 5,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 5,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "fall": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 5,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 5,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 5,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "attack": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 5,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 5,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 5,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "hurt": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 5,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 5,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 5,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "death": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 5,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 5,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 5,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "hero": {
+      "size": [
+        2,
+        2
+      ],
+      "sizing": {
+        "sourceSize": [
+          32,
+          32
+        ],
+        "logicalSize": [
+          32,
+          32
+        ],
+        "visualSize": [
+          48,
+          72
+        ],
+        "unitsPerLogical": 0.0625,
+        "overflow": true,
+        "pixelPivot": [
+          64,
+          184
+        ]
+      },
+      "frameSizing": [
+        {
+          "frame": 7,
+          "sizing": {
+            "sourceSize": [
+              32,
+              32
+            ],
+            "logicalSize": [
+              32,
+              32
+            ],
+            "visualSize": [
+              56,
+              72
+            ],
+            "unitsPerLogical": 0.0625,
+            "overflow": true,
+            "pixelPivot": [
+              72,
+              184
+            ]
+          }
+        },
+        {
+          "frame": 8,
+          "sizing": {
+            "sourceSize": [
+              32,
+              32
+            ],
+            "logicalSize": [
+              32,
+              32
+            ],
+            "visualSize": [
+              112,
+              80
+            ],
+            "unitsPerLogical": 0.0625,
+            "overflow": true,
+            "pixelPivot": [
+              76,
+              184
+            ]
+          }
+        },
+        {
+          "frame": 9,
+          "sizing": {
+            "sourceSize": [
+              32,
+              32
+            ],
+            "logicalSize": [
+              32,
+              32
+            ],
+            "visualSize": [
+              96,
+              48
+            ],
+            "unitsPerLogical": 0.0625,
+            "overflow": true,
+            "pixelPivot": [
+              96,
+              88
+            ]
+          }
+        }
+      ],
+      "defaultClip": "idle",
+      "clips": {
+        "idle": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 6,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 6,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 6,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "walk": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 6,
+                  "ms": 120
+                },
+                {
+                  "index": 7,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 6,
+                  "ms": 120
+                },
+                {
+                  "index": 7,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 6,
+                  "ms": 120
+                },
+                {
+                  "index": 7,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "jump": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 7,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 7,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 7,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "fall": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 7,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 7,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 7,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "attack": {
+          "loop": false,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 8,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 8,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 8,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "hurt": {
+          "loop": false,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 6,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 6,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 6,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "death": {
+          "loop": false,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 9,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 9,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 9,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "boss": {
+      "size": [
+        2,
+        2
+      ],
+      "sizing": {
+        "sourceSize": [
+          32,
+          32
+        ],
+        "logicalSize": [
+          32,
+          32
+        ],
+        "visualSize": [
+          192,
+          160
+        ],
+        "unitsPerLogical": 0.0625,
+        "overflow": true,
+        "pixelPivot": [
+          192,
+          312
+        ]
+      },
+      "defaultClip": "idle",
+      "clips": {
+        "idle": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 10,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 10,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 10,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "walk": {
+          "loop": true,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 10,
+                  "ms": 120
+                },
+                {
+                  "index": 11,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 10,
+                  "ms": 120
+                },
+                {
+                  "index": 11,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 10,
+                  "ms": 120
+                },
+                {
+                  "index": 11,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "attack": {
+          "loop": false,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 11,
+                  "ms": 120
+                },
+                {
+                  "index": 10,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 11,
+                  "ms": 120
+                },
+                {
+                  "index": 10,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 11,
+                  "ms": 120
+                },
+                {
+                  "index": 10,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "hurt": {
+          "loop": false,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 11,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 11,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 11,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        },
+        "death": {
+          "loop": false,
+          "directions": [
+            {
+              "frames": [
+                {
+                  "index": 10,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "mirrorFrom": 0
+            },
+            {
+              "frames": [
+                {
+                  "index": 10,
+                  "ms": 120
+                }
+              ]
+            },
+            {
+              "frames": [
+                {
+                  "index": 10,
+                  "ms": 120
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

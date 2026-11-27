@@ -187,6 +187,7 @@ void ConsoleDebugUi::reset() noexcept {
     inspected_.reset();
     visibleBytes_ = 0;
     compare_ = false;
+    geometryInspector_.reset();geometrySystem_.clear();
 }
 
 void ConsoleDebugUi::drawMemory(const IEmulatorBackend& backend) {
@@ -393,7 +394,13 @@ void ConsoleDebugUi::drawGeometry(const IEmulatorBackend& backend, const RenderS
     const bool ps1=backend.systemInformation().systemId=="ps1";
     const auto sourceNumber=backend.frameNumber();const auto* number=std::get_if<std::uint64_t>(&sourceNumber);
     const bool current=state&&state->geometry&&number&&state->geometry->sourceFrame==*number;
-    const auto data=current?state->geometry:ps1?Ps1GraphicsExtractor{}.extract(backend):N64GraphicsExtractor{}.extract(backend);
+    const auto system=std::string(backend.systemInformation().systemId);
+    if(!geometryInspector_ || geometrySystem_!=system) {
+        geometrySystem_=system;
+        if(ps1)geometryInspector_=std::make_shared<Ps1GraphicsExtractor>();
+        else geometryInspector_=std::make_shared<N64GraphicsExtractor>();
+    }
+    const auto data=current?state->geometry:geometryInspector_->extract(backend);
     ImGui::SetNextWindowPos({425,16},ImGuiCond_FirstUseEver);
     ImGui::SetNextWindowSize({710,680},ImGuiCond_FirstUseEver);
     if(!ImGui::Begin(ps1?"PS1 graphics capture":"N64 graphics capture",&graphics)){ImGui::End();return;}
@@ -404,7 +411,15 @@ void ConsoleDebugUi::drawGeometry(const IEmulatorBackend& backend, const RenderS
         static_cast<unsigned long long>(data->sourceFrame),static_cast<unsigned long long>(data->gameFrame),
         data->draws.size(),data->nativeTriangles,data->nativeTexturedTriangles);
     ImGui::Text("GPU words %u | Dropped %u | Unsupported commands %u | Unsupported textures %u",data->nativeWords,data->dropped,data->unsupportedCommands,data->unsupportedTextures);
-    ImGui::Text("Model/world maximum error %.5f world units",data->worldError);
+    if(data->confidence==GraphicsConfidence::verified)
+        ImGui::Text("Model/world maximum error %.5f world units",data->worldError);
+    else ImGui::TextUnformatted("World alignment unavailable: no independently verified world contract");
+    if(data->modelQualification) {
+        const auto& q=*data->modelQualification;
+        ImGui::Text("Selected model: %u polygons / %u grid nodes; maximum projection error %.3f pixels",
+            q.primitives,q.gridVertices,q.maximumProjectionError);
+        ImGui::TextWrapped("%s",q.evidence.c_str());
+    }
     ImGui::Text("Texture %s",data->textureIdentity.c_str());
     ImGui::TextUnformatted("Normal source: triangle cross product");
     if(data->texture.width&&ImGui::CollapsingHeader("Converted source texture",ImGuiTreeNodeFlags_DefaultOpen)) {
@@ -421,10 +436,35 @@ void ConsoleDebugUi::drawGeometry(const IEmulatorBackend& backend, const RenderS
     ImGui::Checkbox("Wireframe overlay",&wire);ImGui::SameLine();ImGui::Checkbox("Normals",&normals);
     ImGui::Checkbox("Axes",&axes);ImGui::SameLine();ImGui::Checkbox("Object bounds",&bounds);
     ImGui::Checkbox("Original camera frustum",&frustum);
-    ImGui::Text("Semantic match: %s",current?"verified exact-ROM telemetry":"unavailable; graphics observation only");
+    ImGui::Text("Semantic match: %s",data->modelQualification?"authored source-group alias; native gameplay identity unavailable":
+        current?"verified exact-ROM telemetry":"unavailable; graphics observation only");
     ImGui::Text("Converted textures: %zu",data->textures.size()+(data->texture.width?1:0));
     if(ps1) {
-        ImGui::TextWrapped("World/camera: explicitly metadata-assisted and checked against actual GTE input/output. Raw GP0 positions remain screen space. Modern Z buffer and captured world submission order are separate profiles. Exact PS1 blend math/affine rasterization stays in native video.");
+        if(data->sourceProjection && ImGui::TreeNode("Causal GPU/GTE projection candidates")) {
+            const auto& evidence=*data->sourceProjection;
+            ImGui::Text("GPU observation %llu | Incomplete captured intervals %u | Analysis %.3f ms",
+                static_cast<unsigned long long>(evidence.sourceFrame),evidence.incompleteCaptures,evidence.milliseconds);
+            for(const auto& age:evidence.ages)
+                ImGui::Text("Age %u / GTE frame %llu: %u/%u vertices, %u ambiguous, %u coherent polygons",
+                    age.age,static_cast<unsigned long long>(age.observationFrame),age.matchedVertices,
+                    age.vertices,age.ambiguousVertices,age.coherentPrimitives);
+            ImGui::TextWrapped("Candidate coordinates use native GTE units and exact submitted screen vertices. Different ages remain alternatives. They do not prove world coordinates, gameplay identity, camera recovery or suppression ownership. Capture drops mean coverage is partial.");
+            if(!evidence.candidates.empty()) {
+                static int candidate{};candidate=std::clamp(candidate,0,int(evidence.candidates.size())-1);
+                ImGui::SliderInt("Projection candidate",&candidate,0,int(evidence.candidates.size())-1);
+                const auto& c=evidence.candidates[candidate];
+                ImGui::Text("Primitive %u | GTE observation %llu / age %u | maximum projection error %.3f pixels",
+                    c.primitive,static_cast<unsigned long long>(c.observationFrame),c.age,c.maximumError);
+                for(unsigned v=0;v<c.vertexCount;++v)
+                    ImGui::Text("v%u: input %.3f %.3f %.3f -> transformed %.3f %.3f %.3f | operation %u / slot %u",
+                        v,c.input[v].x,c.input[v].y,c.input[v].z,c.transformed[v].x,c.transformed[v].y,c.transformed[v].z,c.operation[v],c.inputSlot[v]);
+            }
+            ImGui::TextUnformatted("Regression: M16 PS1 projection association (tests/Ps1.cpp)");
+            ImGui::TreePop();
+        }
+        ImGui::TextWrapped(data->modelQualification?
+            "Camera is relative to the selected GTE input model frame. World placement and native entity ownership are unavailable. Raw GP0 remains screen space; exact PS1 rasterization stays in native video.":
+            "World/camera recovery requires the independently checked fixture contract. Raw GP0 remains screen space. Exact PS1 blend math/affine rasterization stays in native video.");
         const auto capture=readPs1Capture(backend);
         if(capture) {
             ImGui::Text("GTE %zu | GP0 %zu words | DMA links %zu | seal %u",capture->transforms.size(),capture->gp0.size(),capture->dmaLinks.size(),capture->serial);
@@ -478,8 +518,10 @@ void ConsoleDebugUi::drawGeometry(const IEmulatorBackend& backend, const RenderS
     ImGui::Text("Source ID %llu | %zu vertices / %zu triangles",static_cast<unsigned long long>(item.source),item.mesh.vertices.size(),item.mesh.indices.size()/3);
     ImGui::TextWrapped("Geometry %s",item.geometry.c_str());
     ImGui::Text("Position %.3f %.3f %.3f | Visible %s",item.model.position.x,item.model.position.y,item.model.position.z,item.visible?"yes":"no");
-    ImGui::TextUnformatted(ps1?"GTE inputs: verified fixture world space. GP0 primitives: screen space.":"RSP packet geometry: model space. RDP edge anchors: screen space.");
-    ImGui::TextUnformatted(ps1?"Object identity: hash-scoped metadata. Camera: GTE with independent telemetry check. Normals: inferred.":"Geometry/camera provenance: recognized graphics task. Normals: inferred. Classification: authored profile label.");
+    ImGui::TextUnformatted(data->modelQualification?"GTE inputs: selected model frame. Source ID: authored group alias; gameplay identity unavailable.":
+        ps1?"GTE inputs: verified fixture world space. GP0 primitives: screen space.":"RSP packet geometry: model space. RDP edge anchors: screen space.");
+    ImGui::TextUnformatted(data->modelQualification?"Camera: model-frame projection checked against GP0. Normals: inferred.":
+        ps1?"Object identity: hash-scoped metadata. Camera: GTE with independent telemetry check. Normals: inferred.":"Geometry/camera provenance: recognized graphics task. Normals: inferred. Classification: authored profile label.");
     if(ImGui::TreeNode("Native primitive identifiers")) {
         for(unsigned i=0;i<data->raster.size();++i)ImGui::Text("Primitive %u | GPU word %u | opcode %02x | screen space",i,data->raster[i].commandWord,data->raster[i].opcode);
         ImGui::TreePop();

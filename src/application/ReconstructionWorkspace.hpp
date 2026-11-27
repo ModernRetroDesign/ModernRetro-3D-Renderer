@@ -13,6 +13,9 @@ class ReconstructionWorkspace {
     ReconstructionWorkspace(IRenderer &, std::filesystem::path root);
     ~ReconstructionWorkspace();
     void bind(analysis::Context);
+    std::string projectDraft() const;
+    void restoreProjectDraft(std::string_view,const std::filesystem::path& assets = {});
+    void discontinuity();
     void observe(reconstruction::Observation);
     bool collecting() const {
         return visible && capture_;
@@ -24,6 +27,12 @@ class ReconstructionWorkspace {
     void selectTab(unsigned index) {
         requestedTab_ = index;
     }
+    void selectCharacterPreview(std::string rig,std::string clip,std::string settings) {
+        characterRig_=std::move(rig);characterClip_=std::move(clip);characterJson_=std::move(settings);
+        characterViewer_=true;characterBones_=true;
+    }
+    void closeCharacterPreview(){characterViewer_=false;}
+    bool previewActive() const {return previewEnabled||characterViewer_;}
     void analyze();
     void bake();
     bool running() const {
@@ -75,6 +84,7 @@ class ReconstructionWorkspace {
     reconstruction::SceneReconstructor previewEngine_;
     SpriteAnimator animator_;
     std::optional<reconstruction::BakedSprites> baked_;
+    reconstruction::SpriteBakeCache bakeCache_;
     TextureId bakeTexture_{};
     reconstruction::GroupSettings grouping_;
     reconstruction::Budget budget_;
@@ -89,6 +99,10 @@ class ReconstructionWorkspace {
     unsigned directionFilter_{}, reviewDirections_{};
     float animationRate_ = 1;
     bool allClips_ = true;
+    std::string characterRig_, characterClip_="idle", characterJson_, characterProfileId_="local-character-draft";
+    bool characterViewer_{}, characterBones_{}, characterSave_{}, characterBake_{};
+    float characterTime_{},characterRate_=1,characterRootLimit_{};
+    unsigned characterRule_{};
     std::string author_ = "Local developer", notes_, profileId_ = "authored-reconstruction", baseVisual_, modelPath_,
                 projectPath_ = "assets/reconstruction/session.json", importPath_,
                 bakeStem_ = "assets/reconstruction/workshop-robot",

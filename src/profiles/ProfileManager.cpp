@@ -1,7 +1,12 @@
+#include <ModernRetro3dRenderer/FilePublication.hpp>
 #include <ModernRetro3dRenderer/Profiles.hpp>
+#include <ModernRetro3dRenderer/AudioProfile.hpp>
+#include <ModernRetro3dRenderer/Cinematic.hpp>
 #include <ModernRetro3dRenderer/Gltf.hpp>
 #include <ModernRetro3dRenderer/DeclarativeDecoder.hpp>
+#include <ModernRetro3dRenderer/AnalysisStorage.hpp>
 #include <ModernRetro3dRenderer/ProceduralReconstruction.hpp>
+#include "../analysis/LocalPath.hpp"
 #include "ProfileSchemas.hpp"
 
 #include <nlohmann/json.hpp>
@@ -99,6 +104,9 @@ void check(const Json& data, const Json& schema, const Json& root, const std::st
         for (const auto& [name, value] : data.items()) {
             if (!properties.contains(name)) {
                 if(schema.contains("additionalProperties")&&schema.at("additionalProperties")==true)continue;
+                if(schema.contains("additionalProperties")&&schema.at("additionalProperties").is_object()) {
+                    check(value,schema.at("additionalProperties"),root,path+"."+name);continue;
+                }
                 invalid("unknown property " + name);
             }
             check(value, properties.at(name), root, path + "." + name);
@@ -142,7 +150,7 @@ Json migrate(Json document) {
     if (!document.is_object() || !document.contains("version") || !document.at("version").is_number_integer()) {
         fail("$.version: required integer schema version");
     }
-    if (document.at("version") != 1) { fail("$.version: unsupported profile version"); }
+    if(document.at("version")!=1&&!(document.value("type",std::string{})=="visual"&&document.at("version")==2))fail("$.version: unsupported profile version");
     return document;
 }
 
@@ -195,7 +203,9 @@ fs::path relativeAsset(const fs::path& root, std::string_view authored) {
         }
     }
     const auto result = (root / path).lexically_normal();
-    if (!within(root, fs::weakly_canonical(result))) { fail("Asset escapes the configured profile root: " + result.string()); }
+    const auto canonicalResult = analysis::detail::nativeLocalPath(
+        fs::weakly_canonical(analysis::detail::nativeLocalPath(result)));
+    if (!within(analysis::detail::nativeLocalPath(root), canonicalResult)) { fail("Asset escapes the configured profile root: " + result.string()); }
     return result;
 }
 
@@ -400,6 +410,8 @@ Appearance readAppearance(const Json& value) {
     look.nativeFeet = value.value("anchor", std::string{}) == "native-feet";
     look.fallbackClip = value.value("fallbackClip", std::string{});
     look.directions = value.value("directions", 0U);
+    if(value.contains("character"))look.character=character::parseSettings(value.at("character").dump());
+    if(value.contains("sizing")){if(look.kind!=AppearanceKind::sprite)fail("Sprite sizing requires a sprite appearance");look.sizing=parseSpriteSizing(value.at("sizing").dump());}
     for (const auto& alias : array(value, "aliases")) {
         insertUnique(look.aliases, str(alias, "from"), str(alias, "to"), "sprite animation alias");
     }
@@ -408,7 +420,7 @@ Appearance readAppearance(const Json& value) {
     }
     if (look.kind == AppearanceKind::material && look.material.empty()) { fail("Material appearance requires material ID"); }
     if (look.kind != AppearanceKind::sprite && (!look.actor.empty() || !look.aliases.empty() || look.directions ||
-        value.contains("animationRate") || value.contains("anchor") || value.contains("fallbackClip") || look.billboard || look.blend || look.cutoff)) {
+        (value.contains("animationRate")&&!look.character) || (value.contains("anchor")&&!look.character) || value.contains("fallbackClip") || look.billboard || look.blend || look.cutoff)) {
         fail("Sprite settings require a sprite appearance");
     }
     if (look.kind != AppearanceKind::mesh && value.contains("primitive")) { fail("Primitive requires a mesh appearance"); }
@@ -430,6 +442,7 @@ void readSettings(PreparedProfile& profile, const Json& visual, const Json& game
     profile.arena.mode = enumValue<CharacterMode>(render.at("characters"), std::array{"sprites", "meshes", "mixed"});
     profile.world = enumValue<ProfileWorld>(render.at("world"), std::array{"original", "mapped", "hidden"});
     profile.lighting = render.value("lighting", 1.F);
+    if(visual.contains("display"))profile.display=parseDisplay(visual.at("display").dump());
     if (visual.contains("graphics")) {
         auto settings = visual.at("graphics");
         settings["version"] = 1;
@@ -562,10 +575,34 @@ void recordDependency(PreparedProfile& profile, const Document& document) {
 void validateAppearance(const PreparedProfile& profile, const Appearance& look,
                         const std::map<std::string, std::string>& declared) {
     if (!look.material.empty() && !profile.materials.contains(look.material)) { fail("Unknown material: " + look.material); }
+    if(look.character) {
+        const auto &c=*look.character;
+        if(look.kind!=AppearanceKind::mesh&&look.kind!=AppearanceKind::sprite)fail("Character settings require a mesh or sprite");
+        if(look.kind==AppearanceKind::mesh&&look.asset!=c.rig)fail("Skeletal mesh appearance asset must match its rig");
+        if(!declared.contains(c.rig)||declared.at(c.rig)!="skeletal")fail("Character rig must name a skeletal asset");
+        if(profile.assets.contains(c.rig)) {
+            const auto &rig=*profile.assets.at(c.rig)->skeleton;
+            const character::SkeletalModel *clips=&rig;
+            if(!c.retargetSource.empty()) {
+                if(!profile.assets.contains(c.retargetSource)||!profile.assets.at(c.retargetSource)->skeleton)fail("Retarget source unavailable");
+                clips=profile.assets.at(c.retargetSource)->skeleton.get();
+                const auto errors=character::validateRetarget(*clips,rig,c.retarget);if(!errors.empty())fail(errors.front());
+            }
+            const auto hasClip=[&](const std::string &name){return std::ranges::any_of(clips->clips,[&](const auto &clip){return clip.name==name;});};
+            if(!hasClip(c.fallback))fail("Unknown character fallback clip");
+            for(auto &[state,request]:c.states){static_cast<void>(state);if(!hasClip(request.clip))fail("Unknown character state clip");}
+            for(auto &a:c.attachments) {
+                if(!declared.contains(a.asset)||(declared.at(a.asset)!="mesh"&&declared.at(a.asset)!="atlas"))fail("Attachment asset must name mesh or atlas");
+                if(!character::nodeIndex(rig,a.anchor.joint))fail("Unknown character attachment joint");
+                if(a.event&&std::ranges::find(eventTypes,*a.event)==eventTypes.end())fail("Unknown attachment event");
+            }
+        }
+    }
     if (look.asset.empty()) { return; }
     const auto kind = declared.find(look.asset);
     if (kind == declared.end()) { fail("Unknown asset: " + look.asset); }
-    if (kind->second != (look.kind == AppearanceKind::sprite ? "atlas" : "mesh")) {
+    if (kind->second != (look.kind == AppearanceKind::sprite ? "atlas" : "mesh")&&
+        !(look.kind==AppearanceKind::mesh&&kind->second=="skeletal"&&look.character&&look.character->rig==look.asset)) {
         fail("Incorrect asset kind: " + look.asset);
     }
     const auto found = profile.assets.find(look.asset);
@@ -629,6 +666,9 @@ void readRules(PreparedProfile& profile, const Json& visual, const std::map<std:
             }
         }
         rule.appearance = readAppearance(value.at("appearance"));
+        if(rule.appearance.character&&(std::ranges::find(rule.requiresKeys,"instance")==rule.requiresKeys.end()||
+            rule.match.contains("tile")||rule.match.contains("group")||rule.match.contains("layer")))
+            fail("Character rules require decoded instance identity and cannot target terrain");
         validateAppearance(profile, rule.appearance, declared);
         for (const auto& existing : profile.rules) {
             if (existing.scope != rule.scope) { continue; }
@@ -648,6 +688,7 @@ void readRules(PreparedProfile& profile, const Json& visual, const std::map<std:
     });
     if (visual.contains("defaults")) {
         profile.defaults = readAppearance(visual.at("defaults"));
+        if(profile.defaults->character)fail("Character settings require an explicit decoded-instance rule");
         validateAppearance(profile, *profile.defaults, declared);
     }
 }
@@ -657,9 +698,11 @@ struct ProfileManager::State {
     struct Cached {
         std::string source, pixels;
         std::weak_ptr<const ProfileAsset> asset;
+        std::map<fs::path,std::uint64_t> dependencies;
     };
     fs::path root;
     std::map<std::string, Cached> cache;
+    std::map<std::string,std::weak_ptr<const ProfileAsset>> artCache;
 
     std::shared_ptr<const ProfileAsset> asset(const Json& spec, PreparedProfile& profile) {
         const auto kind = str(spec, "kind"), builtin = str(spec, "builtin"), name = str(spec, "file");
@@ -667,6 +710,7 @@ struct ProfileManager::State {
         parsed->kind = kind;
         parsed->builtin = builtin;
         std::string source, pixels, key;
+        std::map<fs::path,std::uint64_t> loaded;
         if (!builtin.empty()) {
             key = builtin;
             source = joinText(profile_schemas::demoAtlas);
@@ -677,11 +721,32 @@ struct ProfileManager::State {
                 if (!within(root, resolved)) { fail("Asset link escapes the configured root"); }
                 auto bytes = readFile(resolved, limit);
                 profile.dependencies[path] = fingerprint(bytes);
+                loaded[path]=profile.dependencies[path];
                 return bytes;
             };
             const auto path = relativeAsset(root, name);
             key = kind + ":" + path.string();
-            source = load(path, kind == "texture" ? imageLimit : jsonLimit);
+            source = load(path, kind == "skeletal" ? 8*1024*1024 : kind == "texture" ? imageLimit : jsonLimit);
+            if(kind=="skeletal") {
+                if(const auto cached=cache.find(key);cached!=cache.end()&&cached->second.source==source) {
+                    if(auto hit=cached->second.asset.lock()) {
+                        bool unchanged=true;
+                        for(const auto &[dependency,digest]:cached->second.dependencies) {
+                            if(dependency==path)continue;
+                            static_cast<void>(load(dependency,imageLimit));
+                            unchanged&=loaded.at(dependency)==digest;
+                        }
+                        if(unchanged)return hit;
+                    }
+                }
+                auto model=character::readSkeletalGltf(source,[&](std::string_view uri){
+                    const auto buffer=path.parent_path()/relativeAsset(root,uri).lexically_relative(root);
+                    auto bytes=load(buffer,imageLimit);
+                    pixels+=std::to_string(bytes.size())+":"+bytes;
+                    return bytes;
+                });
+                parsed->skeleton=std::make_shared<const character::SkeletalModel>(std::move(model));
+            }
             if (kind == "mesh" && path.extension() == ".gltf") {
                 static_cast<void>(parse(source));
                 auto gltf = readGltfMesh(source,[&](std::string_view uri) {
@@ -696,7 +761,7 @@ struct ProfileManager::State {
                 const auto atlasJson = parse(source); // Apply untrusted JSON limits before the legacy atlas parser.
                 std::istringstream input(source);
                 parsed->atlas = readSpriteAtlas(input);
-                if (parsed->atlas->actors.empty()) { fail("External atlas has no actors"); }
+                if (parsed->atlas->actors.empty()&&atlasJson.at("version")==1) { fail("External version 1 atlas has no actors"); }
                 static_cast<void>(relativeAsset(root, atlasJson.at("texture").get<std::string>()));
                 const auto atlasPath = path.parent_path() / parsed->atlas->texture;
                 if (atlasPath.extension() != ".rgba") { fail("External atlas must use an uncompressed .rgba image"); }
@@ -707,6 +772,8 @@ struct ProfileManager::State {
                 key += ":" + spec.at("dimensions").dump() + (parsed->linear ? ":linear" : ":srgb");
             }
         }
+        const bool mipmaps=spec.value("mipmaps",false);if(mipmaps)key+=":mipmaps";
+        if(mipmaps&&parsed->atlas&&(parsed->atlas->frames.size()!=1||parsed->atlas->frames[0].x||parsed->atlas->frames[0].y||parsed->atlas->frames[0].width!=parsed->atlas->width||parsed->atlas->frames[0].height!=parsed->atlas->height))fail("Mipmaps require one complete image; packed atlas frames need level zero to prevent bleeding");
         std::erase_if(cache, [](const auto& entry) { return entry.second.asset.expired(); });
         if (const auto it = cache.find(key); it != cache.end() && it->second.source == source && it->second.pixels == pixels) {
             if (auto hit = it->second.asset.lock()) { return hit; }
@@ -718,10 +785,12 @@ struct ProfileManager::State {
             parsed->image = rgbaImage(pixels, parsed->atlas->width, parsed->atlas->height);
         } else if (kind == "mesh") {
             if (!parsed->meshMaterial) { parsed->mesh = meshData(source); }
-        } else {
+        } else if(kind!="skeletal") {
             parsed->image = rgbaImage(source, spec.at("dimensions").at(0).get<unsigned>(), spec.at("dimensions").at(1).get<unsigned>());
         }
-        cache[key] = {std::move(source), std::move(pixels), parsed};
+        parsed->image.mipmaps=mipmaps;
+        parsed->dependencies=loaded;
+        cache[key] = {std::move(source), std::move(pixels), parsed,std::move(loaded)};
         return parsed;
     }
 
@@ -731,6 +800,14 @@ struct ProfileManager::State {
         const auto& game = requireProfile(catalog, str(visual, "game"), "game");
         const auto& system = requireProfile(catalog, str(game.json, "system"), "system");
         auto profile = std::make_shared<PreparedProfile>();
+        if(visual.at("version")==1){
+            if(visual.contains("artDirection"))fail("Art direction requires visual profile version 2");
+            if(visual.contains("ui"))fail("UI presentation requires visual profile version 2");
+            if(visual.contains("defaults")&&visual["defaults"].contains("sizing"))fail("Sprite sizing requires visual profile version 2");
+            for(const auto& r:array(visual,"rules"))if(r.at("appearance").contains("sizing"))fail("Sprite sizing requires visual profile version 2");
+        }
+        if(visual.contains("ui"))profile->ui=std::make_shared<const UIProfile>(parseUIProfile(visual.at("ui").dump()));
+        if(visual.contains("artDirection"))profile->artDirection=art::parseProfile(visual.at("artDirection").dump());
         profile->id = item.entry.id;
         profile->name = item.entry.name;
         profile->path = item.entry.path;
@@ -749,6 +826,7 @@ struct ProfileManager::State {
         for (const auto& spec : array(visual, "assets")) {
             const auto id = str(spec, "id"), kind = str(spec, "kind"), file = str(spec, "file");
             const bool builtin = spec.contains("builtin");
+            if(spec.contains("mipmaps")&&(visual.at("version")!=2||builtin||(kind!="texture"&&kind!="atlas")))fail("Mipmaps require a version 2 external image asset");
             insertUnique(declared, id, kind, "asset ID");
             if (builtin == !file.empty() || (builtin && kind != "atlas") ||
                 (spec.contains("dimensions") != (kind == "texture"))) { fail("Incompatible fields for asset " + id); }
@@ -758,7 +836,8 @@ struct ProfileManager::State {
                 const auto extension = utf8Path(file).extension();
                 if ((kind == "texture" && extension != ".rgba") ||
                     (kind == "atlas" && extension != ".json") ||
-                    (kind == "mesh" && extension != ".json" && extension != ".gltf")) {
+                    (kind == "mesh" && extension != ".json" && extension != ".gltf") ||
+                    (kind == "skeletal" && extension != ".gltf" && extension != ".glb")) {
                     fail("Unsupported file extension for " + id);
                 }
             }
@@ -770,13 +849,49 @@ struct ProfileManager::State {
                     std::string(fallbackName(profile->fallback)));
             }
             if (resource) {
+                if(profile->artDirection){
+                    const auto policy=profile->artDirection->assets.find(id);
+                    if(policy!=profile->artDirection->assets.end()&&policy->second.processAuthored&&!policy->second.excluded){
+                        if(resource->image.rgba.empty())fail("Art texture processing requires decoded external image data: "+id);
+                        auto effective=art::applyPatch(art::applyPatch(art::preset(profile->artDirection->preset),profile->artDirection->game),policy->second.override);
+                        auto options=effective.texture;
+                        if(resource->linear!=(options.channels!=art::Channels::srgb))fail("Art processing semantics must match registered color/data asset: "+id);
+                        auto identity=resource->kind+art::imageHash(resource->image)+art::textureOptionsJson(options);
+                        for(const auto &[path,hash]:resource->dependencies)identity+=path.generic_string()+":"+std::to_string(hash);
+                        std::erase_if(artCache,[](const auto &entry){return entry.second.expired();});
+                        if(auto hit=artCache[identity].lock())resource=std::move(hit);
+                        else{
+                        auto derivative=std::make_shared<ProfileAsset>(*resource);
+                        if(resource->atlas){auto result=art::enhanceAtlas(resource->image,*resource->atlas,options);derivative->image=std::move(result.image);derivative->atlas=std::move(result.atlas);}
+                        else derivative->image=art::enhance(resource->image,options);
+                        derivative->processingIdentity=art::imageHash(derivative->image)+art::textureOptionsJson(options);
+                        if(resource->atlas)derivative->textureScale=options.scale;
+                        resource=std::move(derivative);artCache[identity]=resource;
+                        while(artCache.size()>512)artCache.erase(artCache.begin());
+                        }
+                    }
+                }
                 total += resource->image.rgba.size() + resource->mesh.vertices.size() * sizeof(MeshVertex) +
                     resource->mesh.indices.size() * sizeof(std::uint16_t);
+                if(resource->image.mipmaps){auto w=resource->image.width,h=resource->image.height;while(w>1||h>1){w=std::max(1U,w/2);h=std::max(1U,h/2);total+=std::size_t(w)*h*4;}}
+                if(resource->skeleton)for(auto &p:resource->skeleton->primitives)total+=p.mesh.vertices.size()*sizeof(MeshVertex)+p.mesh.indices.size()*2;
+                if(resource->skeleton)for(auto &c:resource->skeleton->clips)for(auto &ch:c.channels)total+=ch.times.size()*sizeof(float)+ch.values.size()*sizeof(std::array<float,4>);
                 if (total > 32 * 1024 * 1024) { fail("Profile exceeds decoded asset memory budget"); }
                 profile->assets.emplace(id, std::move(resource));
             }
         }
         std::set<std::string> layers;
+        if(profile->ui){
+            const auto uiAsset=[&](const std::string& id,bool font,unsigned frame){
+                const auto declaredAsset=declared.find(id);
+                if(declaredAsset==declared.end()||(declaredAsset->second!="atlas"&&(!(!font&&declaredAsset->second=="texture"))))fail("Unknown/incompatible UI asset: "+id);
+                const auto found=profile->assets.find(id);if(found==profile->assets.end())return; // Existing fallback policy retains original.
+                if(font&&(!found->second->atlas||!found->second->atlas->font))fail("UI font asset has no bitmap font metadata: "+id);
+                if(!font&&found->second->atlas&&frame>=found->second->atlas->frames.size())fail("UI frame outside atlas: "+id);
+            };
+            for(const auto& id:profile->ui->fontFallback)uiAsset(id,true,0);
+            for(const auto& b:profile->ui->bindings){if(!b.asset.empty())uiAsset(b.asset,false,b.frame);if(!b.font.empty())uiAsset(b.font,true,0);}
+        }
         for (const auto& spec : array(visual, "backgroundLayers")) {
             BackgroundLayer layer;
             layer.id = str(spec, "id");
@@ -806,6 +921,7 @@ struct ProfileManager::State {
             material.value.color = vectorOr(value, "color", {1, 1, 1});
             material.value.pattern = value.value("pattern", 0.F);
             material.value.emission = value.value("emission", 0.F);
+            material.value.emissionPulse=value.value("emissionPulse",0.F);
             material.value.emissiveColor = vectorOr(value,"emissiveColor",material.value.color);
             material.value.metallic = value.value("metallic",0.F);
             material.value.roughness = value.value("roughness",.75F);
@@ -837,13 +953,14 @@ struct ProfileManager::State {
             }
             insertUnique(profile->materials, str(spec, "id"), material, "material ID");
         }
+        if(profile->artDirection)for(const auto &[id,policy]:profile->artDirection->assets){(void)policy;if(!declared.contains(id))fail("Art policy targets an unregistered asset: "+id);}
         if (!profile->environment.empty() && (!declared.contains(profile->environment) || declared.at(profile->environment) != "texture")) {
             fail("Environment requires a texture asset");
         }
         if(visual.contains("reconstruction")){
             profile->reconstructionReference=reconstruction::validateProfileSpec(visual.at("reconstruction").dump());
             if(!profile->reconstructionReference.empty()){
-                const auto path=relativeAsset(root,profile->reconstructionReference);const auto bytes=readFile(path,jsonLimit);profile->dependencies[path]=fingerprint(bytes);auto pack=reconstruction::parseRulePack(bytes);
+                const auto path=relativeAsset(root,profile->reconstructionReference);const auto bytes=analysis::readLocalJson(path,jsonLimit);profile->dependencies[path]=fingerprint(bytes);auto pack=reconstruction::parseRulePack(bytes);
                 for(const auto& rule:pack.rules){for(const auto& module:{rule.module,rule.edgeModule,rule.cornerModule})if(!module.empty()&&(!profile->assets.contains(module)||profile->assets.at(module)->kind!="mesh"))profile->warnings.push_back(rule.id+": module unavailable; native-source fallback remains available: "+module);if(rule.category==reconstruction::TileCategory::slope&&rule.module.empty()){auto asset=std::make_shared<ProfileAsset>();asset->kind="mesh";asset->mesh=reconstruction::slopeModule();profile->assets.emplace("mrr-slope",std::move(asset));}}
                 profile->reconstruction=std::make_shared<reconstruction::RulePack>(std::move(pack));
             }
@@ -857,6 +974,7 @@ ProfileManager::ProfileManager(fs::path root) : state_(std::make_unique<State>()
     state_->root = fs::weakly_canonical(fs::absolute(root));
 }
 ProfileManager::~ProfileManager() = default;
+void ProfileManager::swap(ProfileManager& other) noexcept { state_.swap(other.state_); }
 const fs::path& ProfileManager::root() const noexcept { return state_->root; }
 std::vector<ProfileEntry> ProfileManager::discover() const {
     std::vector<ProfileEntry> result;
@@ -913,6 +1031,18 @@ std::shared_ptr<const PreparedProfile> ProfileManager::prepare(std::string_view 
 }
 void ProfileManager::validate(const fs::path& file, std::ostream& report) {
     const auto path = fs::absolute(file).lexically_normal();
+    if(!within(root(),fs::weakly_canonical(path)))fail("Profile path escapes the configured root");
+    const auto audioDocument=parse(readFile(path,jsonLimit));
+    if(audioDocument.value("type",std::string{})=="cinematic") {
+        const auto profile=cinematic::loadProfile(root(),path);
+        report<<"Valid cinematic profile v1: "<<profile->id<<", sequences: "<<profile->sequences.size()<<'\n';
+        return;
+    }
+    if(audioDocument.value("type",std::string{})=="audio") {
+        const auto profile=audio::loadProfile(root(),path);
+        report<<"Valid audio profile v1: "<<profile->id<<", ready assets: "<<profile->assets.size()<<'\n';
+        return;
+    }
     const auto docs = scan(root(), path);
     const auto& doc = docs.front();
     if (!doc.entry.error.empty()) { fail(doc.entry.error); }
@@ -932,7 +1062,7 @@ void ProfileManager::validate(const fs::path& file, std::ostream& report) {
             report << "System: " << profile.system << '\n';
         }
     }
-    report << "Valid " << doc.entry.type << " profile v1: " << doc.entry.id << '\n';
+    report << "Valid " << doc.entry.type << " profile v"<<doc.json.at("version")<<": " << doc.entry.id << '\n';
 }
 bool ProfileManager::changed(const PreparedProfile& profile) const {
     for (const auto& [path, expected] : profile.dependencies) {
@@ -946,10 +1076,11 @@ bool ProfileManager::changed(const PreparedProfile& profile) const {
     return false;
 }
 fs::path ProfileManager::saveCopy(const PreparedProfile& profile, std::string_view id, std::optional<Vec3> background,
-                                  std::optional<InstanceAppearanceEdit> edit) {
+                                  std::optional<InstanceAppearanceEdit> edit,std::optional<UIProfile> ui) {
     auto json = parse(profile.sourceJson);
     json["id"] = id;
     if (background) { json["rendering"]["background"] = {background->x, background->y, background->z}; }
+    if(ui){json["version"]=2;json["ui"]=Json::parse(serializeUIProfile(*ui));}
     if (edit) {
         const auto& change = *edit;
         if (change.kind == AppearanceKind::hide) { fail("Choose original, sprite, mesh or material"); }
@@ -960,13 +1091,14 @@ fs::path ProfileManager::saveCopy(const PreparedProfile& profile, std::string_vi
         if (change.kind == AppearanceKind::sprite) {
             appearance["actor"] = change.actor;
             if(change.nativeFeet.value_or(false)) appearance["anchor"] = "native-feet";
+            if(change.sizing){json["version"]=2;appearance["sizing"]=Json::parse(serializeSpriteSizing(*change.sizing));}
         }
         if (!change.material.empty()) { appearance["material"] = change.material; }
         if (!change.classification.empty()) { appearance["variant"] = change.classification; }
         auto& rules = json.at("rules");
         const auto exists = std::ranges::find_if(rules, [&](const Json& rule) {
             return rule.at("scope") == "instance" && rule.at("match").value("instance", ObjectId{}) == change.object &&
-                rule.at("match").size() == 1 && array(rule, "requires").empty();
+                rule.at("match").size() == 1;
         });
         if (exists != rules.end()) { (*exists)["appearance"] = std::move(appearance); }
         else {
@@ -998,7 +1130,7 @@ fs::path ProfileManager::saveCopy(const PreparedProfile& profile, std::string_vi
         }
         Document staged{{"visual", std::string(id), str(json, "name"), file, {}, {}, {}, {}}, std::move(json)};
         static_cast<void>(state_->prepare(staged, catalog));
-        fs::create_hard_link(temporary, file); // Publish atomically without replacing a concurrently created file.
+        files::publishNewFile(temporary, file);
         cleanup();
     } catch (...) {
         cleanup();

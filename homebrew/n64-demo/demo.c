@@ -31,11 +31,29 @@ static void pad(void){
     volatile u32* p=(volatile u32*)0xa0003000;
     for(u32 i=0;i<16;i++)p[i]=0;
     p[0]=0x01040100;p[1]=0x000000fe;p[15]=1;
+#ifdef MRR_MULTI_CONTROLLER_FIXTURE
+    volatile u8* request=(volatile u8*)p;
+    for(u32 channel=0;channel<4;channel++){
+        request[7*channel]=1;request[7*channel+1]=4;request[7*channel+2]=1;
+        for(u32 j=3;j<7;j++)request[7*channel+j]=0;
+    }
+    request[28]=0xfe;
+#endif
     while(REG(0xa4800018)&3){} REG(0xa4800000)=0x3000;REG(0xa4800010)=0x1fc007c0;
     while(REG(0xa4800018)&3){} REG(0xa4800000)=0x3000;REG(0xa4800004)=0x1fc007c0;
     while(REG(0xa4800018)&3){}
     volatile u8* b=(volatile u8*)p;oldkeys=keys;keys=((u32)b[3]<<8)|b[4];
     ax=(signed char)b[5];ay=(signed char)b[6];
+#ifdef MRR_MULTI_CONTROLLER_FIXTURE
+    volatile u32* ports=(volatile u32*)0xa0001500;
+    for(u32 channel=0;channel<4;channel++){
+        ports[2+4*channel]=b[7*channel+1]&0xc0;
+        ports[3+4*channel]=((u32)b[7*channel+3]<<8)|b[7*channel+4];
+        ports[4+4*channel]=(s32)(signed char)b[7*channel+5];
+        ports[5+4*channel]=(s32)(signed char)b[7*channel+6];
+    }
+    ports[1]=frame;ports[0]=0x4d323649;
+#endif
 }
 static void init(void){
     for(s32 i=0;i<256;i++){

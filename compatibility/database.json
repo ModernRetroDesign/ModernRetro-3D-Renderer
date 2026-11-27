@@ -119,7 +119,7 @@
         "camera",
         "replacement"
       ],
-      "title": "Signal Relay \u00c3\u201a\u00c2\u00b7 Game Boy Advance",
+      "title": "Signal Relay Ã‚Â· Game Boy Advance",
       "visualProfiles": [
         "signal-relay-gba-hybrid"
       ]
@@ -242,7 +242,7 @@
         "camera",
         "replacement"
       ],
-      "title": "Signal Relay \u00c3\u201a\u00c2\u00b7 Sega Genesis (NTSC-U)",
+      "title": "Signal Relay Ã‚Â· Sega Genesis (NTSC-U)",
       "visualProfiles": [
         "signal-relay-md-hybrid"
       ]
@@ -365,7 +365,7 @@
         "camera",
         "replacement"
       ],
-      "title": "Signal Relay \u00c3\u201a\u00c2\u00b7 Master System",
+      "title": "Signal Relay Ã‚Â· Master System",
       "visualProfiles": [
         "signal-relay-sms-hybrid"
       ]
@@ -488,7 +488,7 @@
         "camera",
         "replacement"
       ],
-      "title": "Signal Relay \u00c3\u201a\u00c2\u00b7 Super Nintendo (NTSC)",
+      "title": "Signal Relay Ã‚Â· Super Nintendo (NTSC)",
       "visualProfiles": [
         "signal-relay-snes-hybrid"
       ]
@@ -611,7 +611,7 @@
         "camera",
         "replacement"
       ],
-      "title": "Signal Yard \u00c3\u201a\u00c2\u00b7 ModernRetro3dRendererNESDemo",
+      "title": "Signal Yard Ã‚Â· ModernRetro3dRendererNESDemo",
       "visualProfiles": [
         "signal-yard-hybrid"
       ]
@@ -734,7 +734,7 @@
         "camera",
         "replacement"
       ],
-      "title": "Sky Dock \u00c3\u201a\u00c2\u00b7 Original Game Boy Homebrew",
+      "title": "Sky Dock Ã‚Â· Original Game Boy Homebrew",
       "visualProfiles": [
         "sky-dock-hybrid"
       ]
@@ -4877,6 +4877,1609 @@
         "planned validation target"
       ],
       "title": "Jumping Flash!",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "c09495c5da7dcc9edad31f845c72a9c083c809b3a34ede4d47de50ae26ecb63e",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "",
+      "firmware": "Explicit local firmware where required; not redistributed",
+      "gameProfile": "",
+      "id": "m16-nes-ntsc-0b3d9e1f01ed",
+      "license": "User-supplied commercial content; not redistributed",
+      "rationale": [
+        "M16 exact-content local baseline; see docs/Milestone16Campaign.md. Native boot/menu checks do not certify full-game or reconstruction compatibility.",
+        "Shared correction tested on copied groups with normal/reversed order; see docs/Milestone16Campaign.md. Candidate continuity is not verified semantic identity or commercial replacement acceptance."
+      ],
+      "redistributable": false,
+      "region": "not reported",
+      "revision": "identified by exact content hash",
+      "sha256": "0b3d9e1f01ed1668205bab34d6c82b0e281456e137352e4f36a9b2cfa3b66dea",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162",
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "m16-nes-ntsc-0b3d9e1f01ed"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162",
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "m16-nes-ntsc-0b3d9e1f01ed"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "nes-ntsc",
+      "techniques": [
+        "M16 copied screen-group continuity regression"
+      ],
+      "title": "Super Mario Bros. (World)",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "c09495c5da7dcc9edad31f845c72a9c083c809b3a34ede4d47de50ae26ecb63e",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "",
+      "firmware": "Explicit local firmware where required; not redistributed",
+      "gameProfile": "",
+      "id": "m16-nes-ntsc-1ddc4b429490",
+      "license": "User-supplied commercial content; not redistributed",
+      "rationale": [
+        "M16 exact-content local baseline; see docs/Milestone16Campaign.md. Native boot/menu checks do not certify full-game or reconstruction compatibility.",
+        "Shared correction tested on copied groups with normal/reversed order; see docs/Milestone16Campaign.md. Candidate continuity is not verified semantic identity or commercial replacement acceptance."
+      ],
+      "redistributable": false,
+      "region": "not reported",
+      "revision": "identified by exact content hash",
+      "sha256": "1ddc4b429490e298c05fa70389034107c0cb50f671c7c1baaa3f228224afc2e9",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162",
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "m16-nes-ntsc-1ddc4b429490"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162",
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "m16-nes-ntsc-1ddc4b429490"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "nes-ntsc",
+      "techniques": [
+        "M16 copied screen-group continuity regression"
+      ],
+      "title": "Super Mario Bros. 3 (USA) (Rev 1)",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "c09495c5da7dcc9edad31f845c72a9c083c809b3a34ede4d47de50ae26ecb63e",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "",
+      "firmware": "Explicit local firmware where required; not redistributed",
+      "gameProfile": "",
+      "id": "m16-gba-4dd4bd22441f",
+      "license": "User-supplied commercial content; not redistributed",
+      "rationale": [
+        "M16 exact-content local baseline; see docs/Milestone16Campaign.md. Native boot/menu checks do not certify full-game or reconstruction compatibility.",
+        "Shared correction tested on copied groups with normal/reversed order; see docs/Milestone16Campaign.md. Candidate continuity is not verified semantic identity or commercial replacement acceptance."
+      ],
+      "redistributable": false,
+      "region": "not reported",
+      "revision": "identified by exact content hash",
+      "sha256": "4dd4bd22441f29b22ca5af554f30bf0eb7d2b1a5daff0e2cd071a43e11383305",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162",
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "m16-gba-4dd4bd22441f"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162",
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "m16-gba-4dd4bd22441f"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "gba",
+      "techniques": [
+        "M16 copied screen-group continuity regression"
+      ],
+      "title": "Advance Wars (USA) (Rev 1)",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "c09495c5da7dcc9edad31f845c72a9c083c809b3a34ede4d47de50ae26ecb63e",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "",
+      "firmware": "Explicit local firmware where required; not redistributed",
+      "gameProfile": "",
+      "id": "m16-gba-910f88d3701e",
+      "license": "User-supplied commercial content; not redistributed",
+      "rationale": [
+        "M16 exact-content local baseline; see docs/Milestone16Campaign.md. Native boot/menu checks do not certify full-game or reconstruction compatibility.",
+        "Shared correction tested on copied groups with normal/reversed order; see docs/Milestone16Campaign.md. Candidate continuity is not verified semantic identity or commercial replacement acceptance."
+      ],
+      "redistributable": false,
+      "region": "not reported",
+      "revision": "identified by exact content hash",
+      "sha256": "910f88d3701e6c9f99c0d63660c14c61d8b79b0c17bfd7b35a15185be36430a5",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162",
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "m16-gba-910f88d3701e"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162",
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "m16-gba-910f88d3701e"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "gba",
+      "techniques": [
+        "M16 copied screen-group continuity regression"
+      ],
+      "title": "Castlevania - Aria of Sorrow (USA)",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "c09495c5da7dcc9edad31f845c72a9c083c809b3a34ede4d47de50ae26ecb63e",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "",
+      "firmware": "Explicit local firmware where required; not redistributed",
+      "gameProfile": "",
+      "id": "m16-ps1-7708ae170f1c",
+      "license": "User-supplied commercial content; not redistributed",
+      "rationale": [
+        "M16 exact-content local baseline; see docs/Milestone16Campaign.md. Native boot/menu checks do not certify full-game or reconstruction compatibility."
+      ],
+      "redistributable": false,
+      "region": "not reported",
+      "revision": "identified by exact content hash",
+      "sha256": "7708ae170f1cd3c55f21703d66001d33d4ba1980556f709228bf231f34e4c019",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162",
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "m16-ps1-7708ae170f1c"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "ps1",
+      "techniques": [],
+      "title": "Final Fantasy VII (USA) (Disc 1)",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "c09495c5da7dcc9edad31f845c72a9c083c809b3a34ede4d47de50ae26ecb63e",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "",
+      "firmware": "Explicit local firmware where required; not redistributed",
+      "gameProfile": "",
+      "id": "m16-ps1-5329eafe1d94",
+      "license": "User-supplied commercial content; not redistributed",
+      "rationale": [
+        "M16 exact-content local baseline; see docs/Milestone16Campaign.md. Native boot/menu checks do not certify full-game or reconstruction compatibility.",
+        "A separate expanded-SDK exact-title source/material profile qualifies the 560-quad title flag and model-frame projection; see docs/Milestone16Ps1ModelResults.md. This baseline record retains its original native identity/stages. General game-world/entity recovery and whole-game replacement remain unverified."
+      ],
+      "redistributable": false,
+      "region": "not reported",
+      "revision": "identified by exact content hash",
+      "sha256": "5329eafe1d9456b95609cc134678e16173fb85538bab89a35ca58d1f7cdfe537",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162",
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "m16-ps1-5329eafe1d94"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162",
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162"
+          ],
+          "limitations": [
+            "Raw capture is available, but unsupported or dropped observations prevent full extraction verification",
+            "Raw capture is available, but unsupported or dropped observations prevent full extraction verification",
+            "Raw capture is available, but unsupported or dropped observations prevent full extraction verification",
+            "Raw capture is available, but unsupported or dropped observations prevent full extraction verification"
+          ],
+          "scenarios": [
+            "m16-ps1-5329eafe1d94"
+          ],
+          "status": 2
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "ps1",
+      "techniques": [],
+      "title": "Ridge Racer (USA)",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "id": "ares",
+        "version": "v148",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "binaryDigest": "f46272d2ab69767e2af15a6cd576b4ec9b98892ccce60b8a34165fb1f7e8c849"
+      },
+      "contentFormat": "z64",
+      "firmware": "Explicit local NTSC PIF; cold volatile cartridge saves; no firmware redistribution",
+      "gameProfile": "",
+      "id": "m16-n64-17ce077343c6",
+      "license": "User-supplied commercial content; not redistributed",
+      "rationale": [
+        "M16 exact-content local baseline; see docs/Milestone16Campaign.md. Native boot/menu checks do not certify full-game or reconstruction compatibility.",
+        "Retail loader qualification supersedes the old zero-frame integration block; historical M16-M20 measurements are preserved. See docs/N64RetailLoading.md."
+      ],
+      "redistributable": false,
+      "region": "NTSC-U",
+      "revision": "USA",
+      "sha256": "17ce077343c6133f8c9f2d6d6d9a4ab62c8cd2aa57c40aea1f490b4c8bb21d91",
+      "stages": [
+        {
+          "status": 3,
+          "evidence": [
+            "compatibility/integration-limitations/n64-loading.json",
+            "Native Mario title/face screen; no gameplay qualification"
+          ],
+          "scenarios": [
+            "n64-retail-17ce077343c6"
+          ],
+          "limitations": [
+            "Bounded cold-load boot/menu output only; no full-game claim.",
+            "Full exposed RDRAM differs in one capture-on/off pair; native video/audio and step timeline match."
+          ]
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "n64",
+      "techniques": [],
+      "title": "Super Mario 64 (USA)",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "id": "ares",
+        "version": "v148",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "binaryDigest": "2aa036428e3285009e94df2d2d0df24c604f75d1f244ca2041e6e61f333916e8"
+      },
+      "contentFormat": "sfc",
+      "firmware": "Explicit local 64-byte SPC IPL; cold volatile 8-KiB SRAM; no persistence/import",
+      "gameProfile": "",
+      "id": "m16-snes-12b77c4bc9c1",
+      "license": "User-supplied commercial content; not redistributed",
+      "rationale": [
+        "M16 exact-content local baseline; see docs/Milestone16Campaign.md. Native boot/menu checks do not certify full-game or reconstruction compatibility.",
+        "Ordinary SNES board/SRAM loading supersedes the historical zero-frame integration block; bounded native boot/menu/replay only. See docs/SnesRetailLoading.md."
+      ],
+      "redistributable": false,
+      "region": "NTSC; cartridge header code 0",
+      "revision": "Exact Japan/USA En/Ja content SHA-256",
+      "sha256": "12b77c4bc9c1832cee8881244659065ee1d84c70c3d29e6eaf92e6798cc2ca72",
+      "stages": [
+        {
+          "status": 3,
+          "evidence": [
+            "compatibility/integration-limitations/snes-loading.json",
+            "Native SAMUS DATA save-slot menu; bounded replay 4324/4324"
+          ],
+          "scenarios": [
+            "snes-retail-12b77c4bc9c1"
+          ],
+          "limitations": [
+            "No full-game completion, persistence, save-state or retail reconstruction claim.",
+            "Strict initial and final exposed-state comparisons retained separately; no general internal state equality claim."
+          ]
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "snes",
+      "techniques": [],
+      "title": "Super Metroid (Japan, USA) (En,Ja)",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "c09495c5da7dcc9edad31f845c72a9c083c809b3a34ede4d47de50ae26ecb63e",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "",
+      "firmware": "Explicit local firmware where required; not redistributed",
+      "gameProfile": "",
+      "id": "m16-genesis-1b7f6635bd71",
+      "license": "User-supplied commercial content; not redistributed",
+      "rationale": [
+        "M16 exact-content local baseline; see docs/Milestone16Campaign.md. Native boot/menu checks do not certify full-game or reconstruction compatibility.",
+        "Shared correction tested on copied groups with normal/reversed order; see docs/Milestone16Campaign.md. Candidate continuity is not verified semantic identity or commercial replacement acceptance."
+      ],
+      "redistributable": false,
+      "region": "not reported",
+      "revision": "identified by exact content hash",
+      "sha256": "1b7f6635bd713f37f3c2f44f302b872c2e3c5f56e63637918dad4637146900fd",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162",
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "m16-genesis-1b7f6635bd71"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162",
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "m16-genesis-1b7f6635bd71"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "genesis",
+      "techniques": [
+        "M16 copied screen-group continuity regression"
+      ],
+      "title": "Sonic The Hedgehog (Japan, Europe, Korea) (En)",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "c09495c5da7dcc9edad31f845c72a9c083c809b3a34ede4d47de50ae26ecb63e",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "",
+      "firmware": "Explicit local firmware where required; not redistributed",
+      "gameProfile": "",
+      "id": "m16-genesis-568e5e9557c4",
+      "license": "User-supplied commercial content; not redistributed",
+      "rationale": [
+        "M16 exact-content local baseline; see docs/Milestone16Campaign.md. Native boot/menu checks do not certify full-game or reconstruction compatibility.",
+        "Shared correction tested on copied groups with normal/reversed order; see docs/Milestone16Campaign.md. Candidate continuity is not verified semantic identity or commercial replacement acceptance."
+      ],
+      "redistributable": false,
+      "region": "not reported",
+      "revision": "identified by exact content hash",
+      "sha256": "568e5e9557c4c1ef67305fcda429ce503149144e80de6f9aba80e709a8fcde66",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162",
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "m16-genesis-568e5e9557c4"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162",
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "m16-genesis-568e5e9557c4"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "genesis",
+      "techniques": [
+        "M16 copied screen-group continuity regression"
+      ],
+      "title": "Sonic The Hedgehog 2 (World) (Rev B)",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "id": "ares",
+        "version": "v148",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "binaryDigest": "f46272d2ab69767e2af15a6cd576b4ec9b98892ccce60b8a34165fb1f7e8c849"
+      },
+      "contentFormat": "z64",
+      "firmware": "Explicit local NTSC PIF; cold volatile cartridge saves; no firmware redistribution",
+      "gameProfile": "",
+      "id": "m16-n64-49acd3885f13",
+      "license": "User-supplied commercial content; not redistributed",
+      "rationale": [
+        "M16 exact-content local baseline; see docs/Milestone16Campaign.md. Native boot/menu checks do not certify full-game or reconstruction compatibility.",
+        "Retail loader qualification supersedes the old zero-frame integration block; historical M16-M20 measurements are preserved. See docs/N64RetailLoading.md."
+      ],
+      "redistributable": false,
+      "region": "NTSC-U",
+      "revision": "USA Rev 2",
+      "sha256": "49acd3885f13b0730119b78fb970911cc8aba614fe383368015c21565983368d",
+      "stages": [
+        {
+          "status": 3,
+          "evidence": [
+            "compatibility/integration-limitations/n64-loading.json",
+            "Native name-entry screen; no gameplay qualification"
+          ],
+          "scenarios": [
+            "n64-retail-49acd3885f13"
+          ],
+          "limitations": [
+            "Bounded cold-load boot/menu output only; no full-game claim.",
+            "Ocarina cold-load repeated framebuffer divergence remains failed."
+          ]
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "n64",
+      "techniques": [],
+      "title": "Legend of Zelda, The - Ocarina of Time (USA) (Rev 2)",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "c09495c5da7dcc9edad31f845c72a9c083c809b3a34ede4d47de50ae26ecb63e",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "",
+      "firmware": "Explicit local firmware where required; not redistributed",
+      "gameProfile": "",
+      "id": "m16-snes-628147468c35",
+      "license": "User-supplied commercial content; not redistributed",
+      "rationale": [
+        "M16 exact-content local baseline; see docs/Milestone16Campaign.md. Native boot/menu checks do not certify full-game or reconstruction compatibility."
+      ],
+      "redistributable": false,
+      "region": "not reported",
+      "revision": "identified by exact content hash",
+      "sha256": "628147468c3539283197f58f03b94df49758a332831857481ea9cc31645f0527",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162"
+          ],
+          "limitations": [
+            "Scenario did not finish every required checkpoint/repeat; completed observations are partial evidence"
+          ],
+          "scenarios": [
+            "m16-snes-628147468c35"
+          ],
+          "status": 2
+        },
+        {
+          "evidence": [
+            "checkpoint 1922 / source frame 1922",
+            "checkpoint 2162 / source frame 2162"
+          ],
+          "limitations": [
+            "Scenario did not finish every required checkpoint/repeat; completed observations are partial evidence"
+          ],
+          "scenarios": [
+            "m16-snes-628147468c35"
+          ],
+          "status": 2
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "snes",
+      "techniques": [],
+      "title": "Donkey Kong Country (USA) (Rev 2)",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "acea0571e05b6e766a88b4d42f7265b0870c90d953d268896a2b499ea66a4d60",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "",
+      "firmware": "Explicit local firmware where required; not redistributed",
+      "gameProfile": "",
+      "id": "m17-gba-4dd4bd22441f",
+      "license": "User-supplied commercial content; not redistributed",
+      "rationale": [
+        "M17 bounded native sequence: 962 frames, one cold-load run. Gameplay access is not inferred from title/input labels.",
+        "Inactive draft and bounded observation analysis only; no automatic semantic mappings were verified. See docs/Milestone17ImplementationReport.md."
+      ],
+      "redistributable": false,
+      "region": "not reported",
+      "revision": "identified by exact content hash",
+      "sha256": "4dd4bd22441f29b22ca5af554f30bf0eb7d2b1a5daff0e2cd071a43e11383305",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 722 / source frame 722",
+            "checkpoint 962 / source frame 962"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "commercial-4dd4bd22441f29b22ca5af55"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 722 / source frame 722",
+            "checkpoint 962 / source frame 962"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "commercial-4dd4bd22441f29b22ca5af55"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "gba",
+      "techniques": [
+        "M16 copied screen-group continuity regression"
+      ],
+      "title": "Advance Wars (USA) (Rev 1)",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "acea0571e05b6e766a88b4d42f7265b0870c90d953d268896a2b499ea66a4d60",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "",
+      "firmware": "Explicit local firmware where required; not redistributed",
+      "gameProfile": "",
+      "id": "m17-gba-910f88d3701e",
+      "license": "User-supplied commercial content; not redistributed",
+      "rationale": [
+        "M17 bounded native sequence: 962 frames, one cold-load run. Gameplay access is not inferred from title/input labels.",
+        "Inactive draft and bounded observation analysis only; no automatic semantic mappings were verified. See docs/Milestone17ImplementationReport.md."
+      ],
+      "redistributable": false,
+      "region": "not reported",
+      "revision": "identified by exact content hash",
+      "sha256": "910f88d3701e6c9f99c0d63660c14c61d8b79b0c17bfd7b35a15185be36430a5",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 722 / source frame 722",
+            "checkpoint 962 / source frame 962"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "commercial-910f88d3701e6c9f99c0d636"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 722 / source frame 722",
+            "checkpoint 962 / source frame 962"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "commercial-910f88d3701e6c9f99c0d636"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "gba",
+      "techniques": [
+        "M16 copied screen-group continuity regression"
+      ],
+      "title": "Castlevania - Aria of Sorrow (USA)",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "acea0571e05b6e766a88b4d42f7265b0870c90d953d268896a2b499ea66a4d60",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "",
+      "firmware": "Explicit local firmware where required; not redistributed",
+      "gameProfile": "",
+      "id": "m17-genesis-1b7f6635bd71",
+      "license": "User-supplied commercial content; not redistributed",
+      "rationale": [
+        "M17 bounded native sequence: 962 frames, one cold-load run. Gameplay access is not inferred from title/input labels.",
+        "Inactive draft and bounded observation analysis only; no automatic semantic mappings were verified. See docs/Milestone17ImplementationReport.md."
+      ],
+      "redistributable": false,
+      "region": "not reported",
+      "revision": "identified by exact content hash",
+      "sha256": "1b7f6635bd713f37f3c2f44f302b872c2e3c5f56e63637918dad4637146900fd",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 722 / source frame 722",
+            "checkpoint 962 / source frame 962"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "commercial-1b7f6635bd713f37f3c2f44f"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 722 / source frame 722",
+            "checkpoint 962 / source frame 962"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "commercial-1b7f6635bd713f37f3c2f44f"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "genesis",
+      "techniques": [
+        "M16 copied screen-group continuity regression"
+      ],
+      "title": "Sonic The Hedgehog (Japan, Europe, Korea) (En)",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "acea0571e05b6e766a88b4d42f7265b0870c90d953d268896a2b499ea66a4d60",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "",
+      "firmware": "Explicit local firmware where required; not redistributed",
+      "gameProfile": "",
+      "id": "m17-genesis-568e5e9557c4",
+      "license": "User-supplied commercial content; not redistributed",
+      "rationale": [
+        "M17 bounded native sequence: 962 frames, one cold-load run. Gameplay access is not inferred from title/input labels.",
+        "Inactive draft and bounded observation analysis only; no automatic semantic mappings were verified. See docs/Milestone17ImplementationReport.md."
+      ],
+      "redistributable": false,
+      "region": "not reported",
+      "revision": "identified by exact content hash",
+      "sha256": "568e5e9557c4c1ef67305fcda429ce503149144e80de6f9aba80e709a8fcde66",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 722 / source frame 722",
+            "checkpoint 962 / source frame 962"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "commercial-568e5e9557c4c1ef67305fcd"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 722 / source frame 722",
+            "checkpoint 962 / source frame 962"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "commercial-568e5e9557c4c1ef67305fcd"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "genesis",
+      "techniques": [
+        "M16 copied screen-group continuity regression"
+      ],
+      "title": "Sonic The Hedgehog 2 (World) (Rev B)",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "acea0571e05b6e766a88b4d42f7265b0870c90d953d268896a2b499ea66a4d60",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "",
+      "firmware": "Explicit local firmware where required; not redistributed",
+      "gameProfile": "",
+      "id": "m17-nes-ntsc-0b3d9e1f01ed",
+      "license": "User-supplied commercial content; not redistributed",
+      "rationale": [
+        "M17 bounded native sequence: 962 frames, one cold-load run. Gameplay access is not inferred from title/input labels.",
+        "Inactive draft and bounded observation analysis only; no automatic semantic mappings were verified. See docs/Milestone17ImplementationReport.md."
+      ],
+      "redistributable": false,
+      "region": "not reported",
+      "revision": "identified by exact content hash",
+      "sha256": "0b3d9e1f01ed1668205bab34d6c82b0e281456e137352e4f36a9b2cfa3b66dea",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 722 / source frame 722",
+            "checkpoint 962 / source frame 962"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "commercial-0b3d9e1f01ed1668205bab34"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 722 / source frame 722",
+            "checkpoint 962 / source frame 962"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "commercial-0b3d9e1f01ed1668205bab34"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "Opt-in M17 SMB scene/display profile: 644 native frames and six independent held-out scene-code/coordinate checkpoints pass headless and Vulkan; game fnv64:11292256245016693608; visual fnv64:15283557188815838557."
+          ],
+          "limitations": [
+            "Selected gameplay interval and display-point scope only. Other scene codes, native world/camera/entity identity, enemies, animation and whole-game replacement remain unverified. Standalone profile root examples/reconstruction/m17-smb-scenes/profiles; default profile binding is unchanged."
+          ],
+          "scenarios": [
+            "m17-smb-scene-heldout"
+          ],
+          "status": 2
+        },
+        {
+          "evidence": [
+            "Opt-in M17 SMB scene/display profile: 644 native frames and six independent held-out scene-code/coordinate checkpoints pass headless and Vulkan; game fnv64:11292256245016693608; visual fnv64:15283557188815838557."
+          ],
+          "limitations": [
+            "Selected gameplay interval and display-point scope only. Other scene codes, native world/camera/entity identity, enemies, animation and whole-game replacement remain unverified. Standalone profile root examples/reconstruction/m17-smb-scenes/profiles; default profile binding is unchanged."
+          ],
+          "scenarios": [
+            "m17-smb-scene-heldout"
+          ],
+          "status": 2
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "nes-ntsc",
+      "techniques": [
+        "M16 copied screen-group continuity regression"
+      ],
+      "title": "Super Mario Bros. (World)",
+      "visualProfiles": [
+        "m17-smb-scene-reference-visual"
+      ]
+    },
+    {
+      "backend": {
+        "binaryDigest": "acea0571e05b6e766a88b4d42f7265b0870c90d953d268896a2b499ea66a4d60",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "",
+      "firmware": "Explicit local firmware where required; not redistributed",
+      "gameProfile": "",
+      "id": "m17-nes-ntsc-1ddc4b429490",
+      "license": "User-supplied commercial content; not redistributed",
+      "rationale": [
+        "M17 bounded native sequence: 962 frames, one cold-load run. Gameplay access is not inferred from title/input labels.",
+        "Inactive draft and bounded observation analysis only; no automatic semantic mappings were verified. See docs/Milestone17ImplementationReport.md."
+      ],
+      "redistributable": false,
+      "region": "not reported",
+      "revision": "identified by exact content hash",
+      "sha256": "1ddc4b429490e298c05fa70389034107c0cb50f671c7c1baaa3f228224afc2e9",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 722 / source frame 722",
+            "checkpoint 962 / source frame 962"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "commercial-1ddc4b429490e298c05fa703"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 722 / source frame 722",
+            "checkpoint 962 / source frame 962"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "commercial-1ddc4b429490e298c05fa703"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "nes-ntsc",
+      "techniques": [
+        "M16 copied screen-group continuity regression"
+      ],
+      "title": "Super Mario Bros. 3 (USA) (Rev 1)",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "acea0571e05b6e766a88b4d42f7265b0870c90d953d268896a2b499ea66a4d60",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "",
+      "firmware": "Explicit local firmware where required; not redistributed",
+      "gameProfile": "",
+      "id": "m17-ps1-7708ae170f1c",
+      "license": "User-supplied commercial content; not redistributed",
+      "rationale": [
+        "M17 bounded native sequence: 962 frames, one cold-load run. Gameplay access is not inferred from title/input labels.",
+        "Inactive draft and bounded observation analysis only; no automatic semantic mappings were verified. See docs/Milestone17ImplementationReport.md."
+      ],
+      "redistributable": false,
+      "region": "not reported",
+      "revision": "identified by exact content hash",
+      "sha256": "7708ae170f1cd3c55f21703d66001d33d4ba1980556f709228bf231f34e4c019",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 722 / source frame 722",
+            "checkpoint 962 / source frame 962"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "commercial-7708ae170f1cd3c55f21703d"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 722 / source frame 722",
+            "checkpoint 962 / source frame 962"
+          ],
+          "limitations": [
+            "Raw capture is available, but unsupported or dropped observations prevent full extraction verification",
+            "Raw capture is available, but unsupported or dropped observations prevent full extraction verification"
+          ],
+          "scenarios": [
+            "commercial-7708ae170f1cd3c55f21703d"
+          ],
+          "status": 2
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "ps1",
+      "techniques": [],
+      "title": "Final Fantasy VII (USA) (Disc 1)",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "acea0571e05b6e766a88b4d42f7265b0870c90d953d268896a2b499ea66a4d60",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "",
+      "firmware": "Explicit local firmware where required; not redistributed",
+      "gameProfile": "",
+      "id": "m17-ps1-5329eafe1d94",
+      "license": "User-supplied commercial content; not redistributed",
+      "rationale": [
+        "M17 bounded native sequence: 962 frames, one cold-load run. Gameplay access is not inferred from title/input labels.",
+        "Inactive draft and bounded observation analysis only; no automatic semantic mappings were verified. See docs/Milestone17ImplementationReport.md."
+      ],
+      "redistributable": false,
+      "region": "not reported",
+      "revision": "identified by exact content hash",
+      "sha256": "5329eafe1d9456b95609cc134678e16173fb85538bab89a35ca58d1f7cdfe537",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 722 / source frame 722",
+            "checkpoint 962 / source frame 962"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "commercial-5329eafe1d9456b95609cc13"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 722 / source frame 722",
+            "checkpoint 962 / source frame 962"
+          ],
+          "limitations": [
+            "Raw capture is available, but unsupported or dropped observations prevent full extraction verification",
+            "Raw capture is available, but unsupported or dropped observations prevent full extraction verification"
+          ],
+          "scenarios": [
+            "commercial-5329eafe1d9456b95609cc13"
+          ],
+          "status": 2
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "ps1",
+      "techniques": [],
+      "title": "Ridge Racer (USA)",
+      "visualProfiles": []
+    },
+    {
+      "backend": {
+        "binaryDigest": "acea0571e05b6e766a88b4d42f7265b0870c90d953d268896a2b499ea66a4d60",
+        "commit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+        "id": "ares",
+        "version": "v148"
+      },
+      "contentFormat": "",
+      "firmware": "Explicit local firmware where required; not redistributed",
+      "gameProfile": "",
+      "id": "m17-snes-628147468c35",
+      "license": "User-supplied commercial content; not redistributed",
+      "rationale": [
+        "M17 bounded native sequence: 962 frames, one cold-load run. Gameplay access is not inferred from title/input labels.",
+        "Inactive draft and bounded observation analysis only; no automatic semantic mappings were verified. See docs/Milestone17ImplementationReport.md."
+      ],
+      "redistributable": false,
+      "region": "not reported",
+      "revision": "identified by exact content hash",
+      "sha256": "628147468c3539283197f58f03b94df49758a332831857481ea9cc31645f0527",
+      "stages": [
+        {
+          "evidence": [
+            "checkpoint 722 / source frame 722",
+            "checkpoint 962 / source frame 962"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "commercial-628147468c3539283197f58f"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [
+            "checkpoint 722 / source frame 722",
+            "checkpoint 962 / source frame 962"
+          ],
+          "limitations": [],
+          "scenarios": [
+            "commercial-628147468c3539283197f58f"
+          ],
+          "status": 4
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        },
+        {
+          "evidence": [],
+          "limitations": [],
+          "scenarios": [],
+          "status": 0
+        }
+      ],
+      "system": "snes",
+      "techniques": [],
+      "title": "Donkey Kong Country (USA) (Rev 2)",
       "visualProfiles": []
     }
   ],

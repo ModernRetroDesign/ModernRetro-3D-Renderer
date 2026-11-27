@@ -8,8 +8,19 @@
 #include <algorithm>
 #include <iostream>
 #include <fstream>
+#include <filesystem>
 
 using namespace mrr;
+TEST_CASE("retail N64 byte orders are detected and missing firmware preserves the active demo"){
+    for(const auto signature:{std::array<std::uint8_t,4>{0x80,0x37,0x12,0x40},{0x37,0x80,0x40,0x12},{0x40,0x12,0x37,0x80}}){
+        const auto detected=classifyCartridge(signature,8*1024*1024,CartridgeFormat::n64);REQUIRE(std::holds_alternative<CartridgeFormat>(detected));CHECK(std::get<CartridgeFormat>(detected)==CartridgeFormat::n64);CHECK(std::holds_alternative<EmulatorError>(classifyCartridge(signature,65*1024*1024,CartridgeFormat::n64)));}
+    AresAdapter core;REQUIRE(core.initialize()==EmulatorResult<>{});REQUIRE(core.loadRom(MRR_N64_ROM)==EmulatorResult<>{});
+    const auto original=core.cartridge()->sha256;const auto frame=core.frameNumber();
+    const auto file=std::filesystem::temp_directory_path()/("mrr-n64-loader-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count())+".z64");
+    struct Cleanup{std::filesystem::path file;~Cleanup(){std::error_code ec;std::filesystem::remove(file,ec);}}cleanup{file};
+    std::vector<char> bytes(4096);bytes[0]=char(0x80);bytes[1]=0x37;bytes[2]=0x12;bytes[3]=0x40;bytes[0x3e]='E';{std::ofstream out(file,std::ios::binary);out.write(bytes.data(),bytes.size());REQUIRE(out.good());}
+    CHECK(core.loadRom(file)==EmulatorResult<>{EmulatorError::unsupported});CHECK(core.loadDiagnostic().find("INTEGRATION_LIMITATION")!=std::string::npos);CHECK(core.loadDiagnostic().find("pif.ntsc.rom")!=std::string::npos);CHECK(core.cartridge()->sha256==original);CHECK(core.frameNumber()==frame);
+}
 namespace {
 bool ok(const EmulatorResult<>& result) { return std::holds_alternative<std::monostate>(result); }
 std::optional<FrameState> boot(AresAdapter& core, N64DemoDecoder& decoder) {

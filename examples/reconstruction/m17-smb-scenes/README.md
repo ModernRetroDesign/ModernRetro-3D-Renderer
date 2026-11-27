@@ -1,0 +1,7 @@
+# Selected SMB gameplay scene reference
+
+This opt-in profile extends the M16 display-point reference with a reviewed numeric scene selector. It reuses the exact-ROM active-mode scalar, including the existing one-frame copied-observation association. The new regression compares scene code **1** at six independently frozen gameplay checkpoints and retains the independent display-coordinate checks. It passes 644-frame headless and Vulkan runs against the qualified `acea0571…` observation SDK.
+
+This is a selected display/gameplay-interval reference. Other scene codes, title/menu transitions, world coordinates, native camera recovery, persistent native entity identity, enemies, health/AI, animation and whole-game remastering are unverified. The object ID remains an authored alias. The fixed pixel-plane camera remains presentation calibration. No native object, camera or game state is written.
+
+The root is deliberately separate from the default profiles. Supply the matching local game and use `--profiles examples/reconstruction/m17-smb-scenes/profiles` with `compatibility/local/scenarios/m17-smb-scene.json`. The recipe pins native and profile revisions; it contains metadata and numerical references, without the game, firmware, game pixels, models or textures. See [M17 results](../../../docs/Milestone17ImplementationReport.md). The M16 source profile and its original pinned recipes remain intact.

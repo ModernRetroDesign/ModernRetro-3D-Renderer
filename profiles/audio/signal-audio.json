@@ -1,0 +1,408 @@
+{
+  "type": "audio",
+  "version": 1,
+  "id": "signal-audio",
+  "name": "Signal Audio original demonstration",
+  "binding": {
+    "system": "nes-ntsc",
+    "backend": "ares",
+    "revision": "0aafd85789215e84e1e43415c07d4c88461b7899",
+    "sha256": "eb9fde6702c30e0f213d62343cd44e977e3e21df6f68478e5b7d88bc82c9f39b"
+  },
+  "mode": "original",
+  "assets": {
+    "title": {
+      "path": "assets/audio/title.wav",
+      "license": "MIT",
+      "author": "ModernRetro3dRenderer contributors",
+      "stream": true
+    },
+    "level": {
+      "path": "assets/audio/level.flac",
+      "license": "MIT",
+      "author": "ModernRetro3dRenderer contributors",
+      "stream": true
+    },
+    "boss": {
+      "path": "assets/audio/boss.ogg",
+      "license": "MIT",
+      "author": "ModernRetro3dRenderer contributors",
+      "stream": true
+    },
+    "victory": {
+      "path": "assets/audio/victory.wav",
+      "license": "MIT",
+      "author": "ModernRetro3dRenderer contributors",
+      "stream": true
+    },
+    "attack": {
+      "path": "assets/audio/attack.wav",
+      "license": "MIT",
+      "author": "ModernRetro3dRenderer contributors",
+      "stream": false
+    },
+    "jump": {
+      "path": "assets/audio/jump.wav",
+      "license": "MIT",
+      "author": "ModernRetro3dRenderer contributors",
+      "stream": false
+    },
+    "damage": {
+      "path": "assets/audio/damage.wav",
+      "license": "MIT",
+      "author": "ModernRetro3dRenderer contributors",
+      "stream": false
+    },
+    "pickup": {
+      "path": "assets/audio/pickup.wav",
+      "license": "MIT",
+      "author": "ModernRetro3dRenderer contributors",
+      "stream": false
+    },
+    "menu": {
+      "path": "assets/audio/menu.wav",
+      "license": "MIT",
+      "author": "ModernRetro3dRenderer contributors",
+      "stream": false
+    },
+    "forest": {
+      "path": "assets/audio/forest.wav",
+      "license": "MIT",
+      "author": "ModernRetro3dRenderer contributors",
+      "stream": false
+    },
+    "rain": {
+      "path": "assets/audio/rain.wav",
+      "license": "MIT",
+      "author": "ModernRetro3dRenderer contributors",
+      "stream": false
+    },
+    "wind": {
+      "path": "assets/audio/wind.wav",
+      "license": "MIT",
+      "author": "ModernRetro3dRenderer contributors",
+      "stream": false
+    },
+    "industrial": {
+      "path": "assets/audio/industrial.wav",
+      "license": "MIT",
+      "author": "ModernRetro3dRenderer contributors",
+      "stream": false
+    },
+    "water": {
+      "path": "assets/audio/water.wav",
+      "license": "MIT",
+      "author": "ModernRetro3dRenderer contributors",
+      "stream": false
+    },
+    "cavern": {
+      "path": "assets/audio/cavern.wav",
+      "license": "MIT",
+      "author": "ModernRetro3dRenderer contributors",
+      "stream": false
+    },
+    "indoors": {
+      "path": "assets/audio/indoors.wav",
+      "license": "MIT",
+      "author": "ModernRetro3dRenderer contributors",
+      "stream": false
+    },
+    "underwater": {
+      "path": "assets/audio/underwater.wav",
+      "license": "MIT",
+      "author": "ModernRetro3dRenderer contributors",
+      "stream": false
+    }
+  },
+  "musicSource": {
+    "region": "cpu-ram",
+    "offset": 1055,
+    "width": 1,
+    "verified": true,
+    "evidence": "docs/AudioHomebrew.md and homebrew/audio-demo/demo.s AU21 source-owned packet offset 31; exact content binding"
+  },
+  "music": {
+    "1": {
+      "asset": "title",
+      "loop": {
+        "begin": 0,
+        "end": 96000,
+        "unit": "samples",
+        "repeats": -1
+      },
+      "fade": 0.12,
+      "curve": "equal-power",
+      "gain": 0.75,
+      "ambience": "indoors"
+    },
+    "2": {
+      "asset": "level",
+      "loop": {
+        "begin": 48000,
+        "end": 96000,
+        "unit": "samples",
+        "repeats": -1
+      },
+      "fade": 0.12,
+      "curve": "equal-power",
+      "gain": 0.75,
+      "ambience": "forest"
+    },
+    "3": {
+      "asset": "boss",
+      "loop": {
+        "begin": 0,
+        "end": 96000,
+        "unit": "samples",
+        "repeats": -1
+      },
+      "fade": 0.12,
+      "curve": "equal-power",
+      "gain": 0.75,
+      "ambience": "industrial"
+    },
+    "4": {
+      "asset": "victory",
+      "loop": {
+        "begin": 0,
+        "end": 96000,
+        "unit": "samples",
+        "repeats": -1
+      },
+      "fade": 0.12,
+      "curve": "equal-power",
+      "gain": 0.75,
+      "ambience": "wind"
+    }
+  },
+  "effects": [
+    {
+      "id": "attack",
+      "asset": "attack",
+      "source": {
+        "region": "cpu-ram",
+        "offset": 1056,
+        "width": 1,
+        "verified": true,
+        "evidence": "docs/AudioHomebrew.md and homebrew/audio-demo/demo.s AU21 source-owned packet offset 32; exact content binding"
+      },
+      "maxInstances": 4,
+      "cooldownFrames": 0,
+      "gain": 0.8,
+      "pitch": 1,
+      "priority": 3,
+      "spatial": {
+        "enabled": true,
+        "minimumDistance": 1,
+        "maximumDistance": 30,
+        "rolloff": 1,
+        "space": "screen"
+      },
+      "positionSource": {
+        "x": {
+          "region": "cpu-ram",
+          "offset": 1032,
+          "width": 1,
+          "verified": true,
+          "evidence": "docs/AudioHomebrew.md; exact AU21 player coordinate at packet offset 8; presentation transform only"
+        },
+        "y": {
+          "region": "cpu-ram",
+          "offset": 1033,
+          "width": 1,
+          "verified": true,
+          "evidence": "docs/AudioHomebrew.md; exact AU21 player coordinate at packet offset 9; presentation transform only"
+        },
+        "scale": [
+          0.0078125,
+          -0.008333333333333333,
+          1
+        ],
+        "origin": [
+          -1,
+          1,
+          0
+        ],
+        "subtractX": {
+          "region": "cpu-ram",
+          "offset": 1043,
+          "width": 1,
+          "verified": true,
+          "evidence": "docs/AudioHomebrew.md and original AU21 ScrollX at packet offset 19; source-owned screen translation"
+        }
+      }
+    },
+    {
+      "id": "jump",
+      "asset": "jump",
+      "source": {
+        "region": "cpu-ram",
+        "offset": 1057,
+        "width": 1,
+        "verified": true,
+        "evidence": "docs/AudioHomebrew.md and homebrew/audio-demo/demo.s AU21 source-owned packet offset 33; exact content binding"
+      },
+      "maxInstances": 4,
+      "cooldownFrames": 0,
+      "gain": 0.8,
+      "pitch": 1,
+      "priority": 1,
+      "spatial": {
+        "enabled": true,
+        "minimumDistance": 1,
+        "maximumDistance": 30,
+        "rolloff": 1,
+        "space": "screen"
+      },
+      "positionSource": {
+        "x": {
+          "region": "cpu-ram",
+          "offset": 1032,
+          "width": 1,
+          "verified": true,
+          "evidence": "docs/AudioHomebrew.md; exact AU21 player coordinate at packet offset 8; presentation transform only"
+        },
+        "y": {
+          "region": "cpu-ram",
+          "offset": 1033,
+          "width": 1,
+          "verified": true,
+          "evidence": "docs/AudioHomebrew.md; exact AU21 player coordinate at packet offset 9; presentation transform only"
+        },
+        "scale": [
+          0.0078125,
+          -0.008333333333333333,
+          1
+        ],
+        "origin": [
+          -1,
+          1,
+          0
+        ],
+        "subtractX": {
+          "region": "cpu-ram",
+          "offset": 1043,
+          "width": 1,
+          "verified": true,
+          "evidence": "docs/AudioHomebrew.md and original AU21 ScrollX at packet offset 19; source-owned screen translation"
+        }
+      }
+    },
+    {
+      "id": "damage",
+      "asset": "damage",
+      "source": {
+        "region": "cpu-ram",
+        "offset": 1052,
+        "width": 1,
+        "verified": true,
+        "evidence": "docs/AudioHomebrew.md and homebrew/audio-demo/demo.s AU21 source-owned packet offset 28; exact content binding"
+      },
+      "maxInstances": 4,
+      "cooldownFrames": 0,
+      "gain": 0.8,
+      "pitch": 1,
+      "priority": 5,
+      "spatial": {
+        "enabled": true,
+        "minimumDistance": 1,
+        "maximumDistance": 30,
+        "rolloff": 1,
+        "space": "screen"
+      },
+      "positionSource": {
+        "x": {
+          "region": "cpu-ram",
+          "offset": 1032,
+          "width": 1,
+          "verified": true,
+          "evidence": "docs/AudioHomebrew.md; exact AU21 player coordinate at packet offset 8; presentation transform only"
+        },
+        "y": {
+          "region": "cpu-ram",
+          "offset": 1033,
+          "width": 1,
+          "verified": true,
+          "evidence": "docs/AudioHomebrew.md; exact AU21 player coordinate at packet offset 9; presentation transform only"
+        },
+        "scale": [
+          0.0078125,
+          -0.008333333333333333,
+          1
+        ],
+        "origin": [
+          -1,
+          1,
+          0
+        ],
+        "subtractX": {
+          "region": "cpu-ram",
+          "offset": 1043,
+          "width": 1,
+          "verified": true,
+          "evidence": "docs/AudioHomebrew.md and original AU21 ScrollX at packet offset 19; source-owned screen translation"
+        }
+      }
+    },
+    {
+      "id": "pickup",
+      "asset": "pickup",
+      "source": {
+        "region": "cpu-ram",
+        "offset": 1059,
+        "width": 1,
+        "verified": true,
+        "evidence": "docs/AudioHomebrew.md and homebrew/audio-demo/demo.s AU21 source-owned packet offset 35; exact content binding"
+      },
+      "maxInstances": 4,
+      "cooldownFrames": 0,
+      "gain": 0.8,
+      "pitch": 1,
+      "priority": 4,
+      "bus": "ui"
+    },
+    {
+      "id": "menu",
+      "asset": "menu",
+      "source": {
+        "region": "cpu-ram",
+        "offset": 1058,
+        "width": 1,
+        "verified": true,
+        "evidence": "docs/AudioHomebrew.md and homebrew/audio-demo/demo.s AU21 source-owned packet offset 34; exact content binding"
+      },
+      "maxInstances": 4,
+      "cooldownFrames": 0,
+      "gain": 0.8,
+      "pitch": 1,
+      "priority": 2,
+      "bus": "ui"
+    }
+  ],
+  "gains": {
+    "original": 1,
+    "music": 1,
+    "effects": 1,
+    "ambience": 0.15,
+    "ui": 1,
+    "master": 1
+  },
+  "listener": "authored",
+  "ambience": "forest",
+  "environment": {
+    "lowpass": 1,
+    "reverb": 0
+  },
+  "guard": {
+    "region": "cpu-ram",
+    "offset": 1024,
+    "bytes": [
+      65,
+      85,
+      50,
+      49,
+      1,
+      64
+    ]
+  }
+}

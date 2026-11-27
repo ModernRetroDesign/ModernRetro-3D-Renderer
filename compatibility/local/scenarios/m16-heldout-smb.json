@@ -1,0 +1,175 @@
+{
+  "format": "mrr-compatibility-test",
+  "version": 1,
+  "id": "m16-heldout-smb",
+  "title": "Super Mario Bros. (World)",
+  "system": "nes-ntsc",
+  "sha256": "0b3d9e1f01ed1668205bab34d6c82b0e281456e137352e4f36a9b2cfa3b66dea",
+  "backend": "ares",
+  "backendVersion": "v148",
+  "backendCommit": "0aafd85789215e84e1e43415c07d4c88461b7899",
+  "gameProfile": "",
+  "visualProfile": "",
+  "content": "",
+  "initial": "cold-load",
+  "configuration": "cold-load-no-persistent-save",
+  "mode": "extraction",
+  "warmup": 180,
+  "repeat": 2,
+  "width": 256,
+  "height": 240,
+  "inputs": [
+    {
+      "frames": 2,
+      "input": {
+        "start": true
+      },
+      "label": "start"
+    },
+    {
+      "frames": 180,
+      "input": {},
+      "label": "settle"
+    },
+    {
+      "frames": 24,
+      "input": {
+        "right": true
+      },
+      "label": "short-right"
+    },
+    {
+      "frames": 20,
+      "input": {
+        "right": true,
+        "primary": true
+      },
+      "label": "jump-short"
+    },
+    {
+      "frames": 14,
+      "input": {
+        "right": true
+      },
+      "label": "release"
+    },
+    {
+      "frames": 10,
+      "input": {},
+      "label": "coast"
+    },
+    {
+      "frames": 22,
+      "input": {
+        "left": true
+      },
+      "label": "reverse-longer"
+    },
+    {
+      "frames": 8,
+      "input": {},
+      "label": "settle-reverse"
+    },
+    {
+      "frames": 16,
+      "input": {
+        "left": true,
+        "primary": true
+      },
+      "label": "left-jump"
+    },
+    {
+      "frames": 28,
+      "input": {
+        "right": true
+      },
+      "label": "turn-airborne"
+    },
+    {
+      "frames": 18,
+      "input": {
+        "right": true,
+        "secondary": true,
+        "primary": true
+      },
+      "label": "running-jump"
+    },
+    {
+      "frames": 36,
+      "input": {
+        "right": true,
+        "secondary": true
+      },
+      "label": "run-release"
+    },
+    {
+      "frames": 22,
+      "input": {},
+      "label": "running-coast"
+    },
+    {
+      "frames": 12,
+      "input": {
+        "right": true,
+        "primary": true
+      },
+      "label": "final-jump"
+    },
+    {
+      "frames": 26,
+      "input": {
+        "right": true
+      },
+      "label": "advance"
+    },
+    {
+      "frames": 26,
+      "input": {},
+      "label": "finish"
+    }
+  ],
+  "checkpoints": [
+    406,
+    452,
+    504,
+    558,
+    618,
+    644
+  ],
+  "memory": [
+    {
+      "region": "cpu-ram",
+      "offset": 0,
+      "size": 2048,
+      "bank": null
+    }
+  ],
+  "bindings": [],
+  "required": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "cameraOffset": [
+    0,
+    1.6,
+    1.2
+  ],
+  "cameraProjection": 0,
+  "cameraFov": 0.71,
+  "cameraHeight": 15,
+  "allowSourceFallback": true,
+  "captureImages": false,
+  "notes": "M16 held-out walking/jumping scenario from M15. Native/extraction and candidate geometry evidence only; independent pixel references remain private, semantic identity is unverified.",
+  "memoryRules": [],
+  "performance": [],
+  "backendBinaryDigest": "c09495c5da7dcc9edad31f845c72a9c083c809b3a34ede4d47de50ae26ecb63e",
+  "gameRevision": "",
+  "visualRevision": "",
+  "comparisonStart": 181,
+  "comparisonReason": "Compare post-boot observations; startup remains recorded",
+  "references": []
+}

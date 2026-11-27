@@ -10,18 +10,20 @@ p.add_argument('--objcopy', required=True, type=Path)
 p.add_argument('--lld', required=True, type=Path)
 p.add_argument('--out', required=True, type=Path)
 p.add_argument('--digest', help='Expected SHA-256 for an ordinary packaged build')
+p.add_argument('--controllers', action='store_true',help='Separate original four-controller fixture; ordinary fixture bytes stay unchanged')
 a = p.parse_args()
 if subprocess.check_output([str(a.zig), 'version'], text=True).strip() != '0.14.1':
     raise SystemExit('Use pinned Zig 0.14.1')
 src = Path(__file__).parent / 'n64-demo'
 a.out.mkdir(parents=True, exist_ok=True)
 objects = []
+extra=['-DMRR_MULTI_CONTROLLER_FIXTURE=1'] if a.controllers else []
 for name in ('start.S', 'demo.c'):
     obj = a.out / (name + '.o')
     subprocess.run([str(a.zig), 'cc', '-target', 'mips-freestanding-none', '-mcpu=mips2+soft_float+noabicalls',
                     '-mabi=32', '-msoft-float', '-mno-abicalls', '-fno-pic', '-G0',
                     '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-O2',
-                    '-c', str(src / name), '-o', str(obj)], check=True)
+                    *extra,'-c', str(src / name), '-o', str(obj)], check=True)
     objects.append(obj)
 elf = a.out / 'demo.elf'
 subprocess.run([str(a.lld), '-m', 'elf32btsmip', '-T', str(src / 'cartridge.ld'),

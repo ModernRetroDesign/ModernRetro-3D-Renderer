@@ -1,5 +1,7 @@
 # F10 reconstruction workspace
 
+Milestone 16 adds **Last source / replacement decisions** for the active presentation: decoded source ID, retain/replace/hide action, selecting rule, asset and fallback/suppression reason. Missing, zero and duplicate IDs retain source and emit no replacement; a later unique valid ID resumes normal profile evaluation. This diagnostic reports profile decisions, not independent semantic verification. Visual tracks start a new continuity epoch when content or an explicit scene changes, and retired tracks remain untracked.
+
 Load a cartridge, open F10 and collect observations. Source Graphics shows native video, frame timeline, sprite/map/geometry/camera capability, retained bytes and configurable analysis counts. Analysis uses immutable snapshots with cancellation/progress; emulator and GPU stay on their owner thread.
 
 The selected source frame shows complete, first-tile-only and address-only sprite descriptor counts, plus coverage for each primitive. Complete coverage means the qualified source indices and orientation are represented; it does not verify semantic identity or reconstructed world coordinates. First-tile-only descriptors are partial and address-only descriptors have no source pixels. Detected Objects names the analysis frame and worker duration separately from the selected source-history frame. F10 follows F11's bounded display scaling on larger render surfaces.

@@ -1,0 +1,44 @@
+{
+  "format": "mrr-profile-template",
+  "version": 1,
+  "id": "original-animation",
+  "kind": "animation",
+  "author": "ModernRetro3dRenderer contributors",
+  "license": "MIT",
+  "systems": [
+    "nes-ntsc",
+    "nes-pal",
+    "snes",
+    "genesis",
+    "gba",
+    "master-system",
+    "gameboy",
+    "gameboy-color"
+  ],
+  "limitations": "Presentation recipe and unbound hints only. No source addresses, semantic identities, collisions or native camera ownership are transferred.",
+  "rules": [
+    {
+      "id": "reviewed-recipe",
+      "target": "animation-slots",
+      "value": {
+        "clip": "walk",
+        "action": 1,
+        "rate": 1,
+        "directions": 8,
+        "loop": true,
+        "oneShot": false,
+        "when": []
+      },
+      "capabilities": [
+        "animation"
+      ],
+      "observations": [
+        "gameplay"
+      ],
+      "verification": [
+        "Verify source applicability and original/replacement alignment for this exact game revision.",
+        "Run target-game input, transition and replacement regression scenarios."
+      ]
+    }
+  ]
+}

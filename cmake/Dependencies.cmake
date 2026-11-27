@@ -41,10 +41,16 @@ if(MRR_BUILD_APP)
             DIALOG POWER TRAY DIRECTX OPENGL OPENGLES)
         set(SDL_${subsystem} OFF)
     endforeach()
-    if(MRR_SAMEBOY_ROOT OR MRR_ARES_SDK)
-        set(SDL_AUDIO ON)
-    endif()
+    # Audio remastering/preview also works without a native emulator SDK.
+    set(SDL_AUDIO ON)
     FetchContent_MakeAvailable(SDL3 VulkanHeaders Volk ImGui)
+
+    # Effective FetchContent locations may be shared source overrides outside
+    # this build's _deps directory. Pass each actual source, never fabricate a tree.
+    set(mrr_notice_source_arguments
+        --json-source "${json_SOURCE_DIR}" --sdl3-source "${sdl3_SOURCE_DIR}"
+        --vulkanheaders-source "${vulkanheaders_SOURCE_DIR}"
+        --volk-source "${volk_SOURCE_DIR}" --imgui-source "${imgui_SOURCE_DIR}")
 
     add_library(mrr_volk STATIC "${volk_SOURCE_DIR}/volk.c")
     target_include_directories(mrr_volk SYSTEM PUBLIC "${volk_SOURCE_DIR}")

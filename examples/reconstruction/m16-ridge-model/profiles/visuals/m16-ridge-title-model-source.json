@@ -1,0 +1,38 @@
+{
+  "type": "visual",
+  "version": 1,
+  "id": "m16-ridge-title-model-source",
+  "name": "Ridge title - captured selected model",
+  "game": "m16-ridge-title-model",
+  "system": "ps1",
+  "fallback": "original",
+  "rendering": {
+    "mode": "retro3d",
+    "characters": "mixed",
+    "world": "original",
+    "background": [
+      0.0094,
+      0.0094,
+      0.0094
+    ],
+    "lighting": 0,
+    "shadows": false
+  },
+  "camera": {
+    "mode": "decoded",
+    "projection": "perspective",
+    "fov": 0.927295218
+  },
+  "pixels": {
+    "lowResolution": false,
+    "resolution": [
+      320,
+      240
+    ],
+    "preserveAspect": true,
+    "integerScale": false
+  },
+  "assets": [],
+  "materials": [],
+  "rules": []
+}

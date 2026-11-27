@@ -6,6 +6,9 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_MSVC_RUNTIME_LIBRARY MultiThreadedDLL)
 set(CMAKE_CXX_EXTENSIONS ON)
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/mrr-state-interface.txt" "mrr-ares-native-state-2\nares-v148-0aafd85789215e84e1e43415c07d4c88461b7899\n")
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/mrr-progress-interface.txt" "mrr-ares-progress-3\nares-v148-0aafd85789215e84e1e43415c07d4c88461b7899\n")
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/mrr-presentation-interface.txt" "mrr-ares-presentation-1\nares-v148-0aafd85789215e84e1e43415c07d4c88461b7899\n")
 
 cmake_path(CONVERT "${ARES_SOURCE}" TO_CMAKE_PATH_LIST tree NORMALIZE)
 cmake_path(CONVERT "${CC65_SOURCE}" TO_CMAKE_PATH_LIST CC65_SOURCE NORMALIZE)
@@ -108,6 +111,7 @@ configure_file("${tree}/ares/ares/ares.cpp.in" "${CMAKE_CURRENT_BINARY_DIR}/ares
 file(GLOB ymfm CONFIGURE_DEPENDS "${tree}/thirdparty/ymfm/src/*.cpp")
 add_library(mrr_ares_native SHARED
     "${MRR_SOURCE}/adapters/ares/AresBridge.cpp"
+    "${MRR_SOURCE}/adapters/ares/NativeState.cpp"
     "${MRR_SOURCE}/adapters/ares/NativeNes.cpp"
     "${MRR_SOURCE}/adapters/ares/NativeMasterSystem.cpp"
     "${MRR_SOURCE}/adapters/ares/NativeGenesis.cpp"
@@ -151,7 +155,75 @@ target_compile_definitions(mrr_ares_native PRIVATE MRR_ARES_EXPORTS MRR_NATIVE_S
 target_compile_options(mrr_ares_native PRIVATE /clang:-Wno-deprecated-declarations /clang:-Wno-deprecated-literal-operator)
 target_link_libraries(mrr_ares_native PRIVATE ws2_32 shlwapi winmm)
 
+# Metadata only: verbatim pinned MIA analysis, excluding all file/patch/firmware loading.
+set(snesMediaSource "${tree}/mia/medium/super-famicom.cpp")
+set(snesBoardsSource "${tree}/mia/Database/Super Famicom Boards.bml")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${snesMediaSource}" "${snesBoardsSource}")
+file(READ "${snesMediaSource}" snesMediaCode)
+string(FIND "${snesMediaCode}" "protected:" snesDeclFirst)
+string(FIND "${snesMediaCode}" "\n};" snesDeclLast)
+string(FIND "${snesMediaCode}" "auto SuperFamicom::analyze(" snesBodyFirst)
+if(snesDeclFirst LESS 0 OR snesDeclLast LESS snesDeclFirst OR snesBodyFirst LESS snesDeclLast)
+    message(FATAL_ERROR "Pinned SNES media analyzer boundaries differ")
+endif()
+math(EXPR snesDeclFirst "${snesDeclFirst}+10")
+math(EXPR snesDeclLength "${snesDeclLast}-${snesDeclFirst}")
+string(SUBSTRING "${snesMediaCode}" ${snesDeclFirst} ${snesDeclLength} snesDeclarations)
+string(SUBSTRING "${snesMediaCode}" ${snesBodyFirst} -1 snesBodies)
+file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/retail-media")
+file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/retail-media/MrrSnesMediaDecl.inc" CONTENT "${snesDeclarations}" @ONLY)
+file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/retail-media/MrrSnesMedia.inc" CONTENT "${snesBodies}" @ONLY)
+file(READ "${snesBoardsSource}" snesBoardData)
+file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/retail-media/MrrSnesBoards.inc" CONTENT "constexpr std::string_view mrrSnesBoards=R\"MRRSNES(${snesBoardData})MRRSNES\";" @ONLY)
+set_source_files_properties("${MRR_SOURCE}/adapters/ares/SnesMedia.cpp" PROPERTIES INCLUDE_DIRECTORIES "${CMAKE_CURRENT_BINARY_DIR}/retail-media")
+target_sources(mrr_ares_native PRIVATE "${MRR_SOURCE}/adapters/ares/SnesMedia.cpp")
+
+# Verbatim metadata-only functions. The MD copy-protection routine (which can
+# patch a ROM) is deliberately never extracted or invoked by this integration.
+file(READ "${tree}/mia/medium/mega-drive.cpp" mdMediaCode)
+string(FIND "${mdMediaCode}" "  string board;" mdDeclFirst)
+string(FIND "${mdMediaCode}" "\n};" mdDeclLast)
+string(FIND "${mdMediaCode}" "auto MegaDrive::analyzeStorage(" mdBodyFirst)
+string(FIND "${mdMediaCode}" "auto MegaDrive::analyzePeripherals(" mdBodyLast)
+if(mdDeclFirst LESS 0 OR mdDeclLast LESS mdDeclFirst OR mdBodyFirst LESS 0 OR mdBodyLast LESS mdBodyFirst)
+    message(FATAL_ERROR "Pinned MD storage metadata boundaries differ")
+endif()
+math(EXPR mdDeclLength "${mdDeclLast}-${mdDeclFirst}")
+math(EXPR mdBodyLength "${mdBodyLast}-${mdBodyFirst}")
+string(SUBSTRING "${mdMediaCode}" ${mdDeclFirst} ${mdDeclLength} mdDeclarations)
+string(SUBSTRING "${mdMediaCode}" ${mdBodyFirst} ${mdBodyLength} mdStorage)
+file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/retail-media/MrrMegaDriveStorageDecl.inc" CONTENT "${mdDeclarations}" @ONLY)
+file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/retail-media/MrrMegaDriveStorage.inc" CONTENT "${mdStorage}" @ONLY)
+file(READ "${tree}/mia/medium/game-boy-advance.cpp" gbaMediaCode)
+string(FIND "${gbaMediaCode}" "auto GameBoyAdvance::analyze(" gbaBodyFirst)
+if(gbaBodyFirst LESS 0)
+    message(FATAL_ERROR "Pinned GBA metadata boundaries differ")
+endif()
+string(SUBSTRING "${gbaMediaCode}" ${gbaBodyFirst} -1 gbaMetadata)
+file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/retail-media/MrrGbaMedia.inc" CONTENT "${gbaMetadata}" @ONLY)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${tree}/mia/medium/mega-drive.cpp" "${tree}/mia/medium/game-boy-advance.cpp")
+set_source_files_properties("${MRR_SOURCE}/adapters/ares/CartridgeProgress.cpp" PROPERTIES INCLUDE_DIRECTORIES "${CMAKE_CURRENT_BINARY_DIR}/retail-media")
+target_sources(mrr_ares_native PRIVATE "${MRR_SOURCE}/adapters/ares/CartridgeProgress.cpp")
+
 if(MRR_NATIVE_N64)
+    # Reuse unmodified upstream cartridge metadata, without MIA's automatic
+    # IPS/BPS patching, firmware bundling, GUI or save-file writes.
+    set(mediaSource "${tree}/mia/medium/nintendo-64.cpp")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${mediaSource}")
+    file(READ "${mediaSource}" mediaCode)
+    string(FIND "${mediaCode}" "auto Nintendo64::ipl2checksum(" first)
+    string(FIND "${mediaCode}" "auto Nintendo64::load(" last)
+    string(FIND "${mediaCode}" "auto Nintendo64::cic_detect(" rest)
+    if(first LESS 0 OR last LESS first OR rest LESS last)
+        message(FATAL_ERROR "Pinned N64 media analyzer boundaries differ")
+    endif()
+    math(EXPR mediaLength "${last}-${first}")
+    string(SUBSTRING "${mediaCode}" ${first} ${mediaLength} checksumCode)
+    string(SUBSTRING "${mediaCode}" ${rest} -1 analyzerCode)
+    file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/retail-media")
+    file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/retail-media/MrrN64Media.inc" CONTENT "${checksumCode}${analyzerCode}" @ONLY)
+    set_source_files_properties("${MRR_SOURCE}/adapters/ares/N64Media.cpp" PROPERTIES INCLUDE_DIRECTORIES "${CMAKE_CURRENT_BINARY_DIR}/retail-media")
+    target_sources(mrr_ares_native PRIVATE "${MRR_SOURCE}/adapters/ares/N64Media.cpp")
     mrr_observe(n64/vi/vi.cpp "        refreshed = true;\n        screen->frame();" "        platform->event(Event::Step);")
     mrr_observe(n64/rsp/rsp.cpp "#include \"dma.cpp\"" "// Observe actual RSP transfers through the pinned DMA implementation.")
     mrr_observe(n64/rsp/dma.cpp "  if(dma.busy.read) {"
@@ -183,6 +255,13 @@ if(MRR_NATIVE_N64)
     foreach(dir IN ITEMS parallel-rdp volk vulkan vulkan-headers/include util)
         target_include_directories(mrr_ares_native PRIVATE "${tree}/ares/n64/vulkan/parallel-rdp/${dir}")
     endforeach()
+endif()
+
+# Keep the previous SDK DLL/import library intact when qualifying a new host
+# integration against the same upstream revision.
+set(MRR_NATIVE_OUTPUT_DIRECTORY "" CACHE PATH "Separate native integration output")
+if(MRR_NATIVE_OUTPUT_DIRECTORY)
+    set_target_properties(mrr_ares_native PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${MRR_NATIVE_OUTPUT_DIRECTORY}" ARCHIVE_OUTPUT_DIRECTORY "${MRR_NATIVE_OUTPUT_DIRECTORY}")
 endif()
 
 if(MRR_NATIVE_PS1)

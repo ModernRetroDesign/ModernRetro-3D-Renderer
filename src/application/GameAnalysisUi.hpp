@@ -1,5 +1,7 @@
 #pragma once
 #include <ModernRetro3dRenderer/DeclarativeDecoder.hpp>
+#include <ModernRetro3dRenderer/ProfileWizard.hpp>
+#include <ModernRetro3dRenderer/ProfileExchange.hpp>
 #include <array>
 
 namespace mrr {
@@ -8,11 +10,15 @@ class GameAnalysisUi {
   public:
     using Graphics = std::function<std::vector<analysis::GraphicsReference>()>;
     bool visible{}, timelineChanged{};
+    bool requestCompatibility{};
     void selectTab(unsigned index) {
         requestedTab_ = index;
     }
     analysis::DecoderProgram draft;
+    std::string projectDraft() const;
+    void restoreProjectDraft(std::string_view);
     void bind(analysis::Context);
+    void discontinuity();
     void update(ICartridgeBackend &, const std::filesystem::path &, const Graphics &,
                 const std::function<void(const analysis::AuthoringBundle &)> &activate,
                 const std::function<void(InputState)> &step,
@@ -72,7 +78,17 @@ class GameAnalysisUi {
     std::optional<unsigned> requestedTab_;
     analysis::Mapping fieldDraft_;
     std::string selectedField_ = "x";
+    std::string globalRole_="scene";
     bool cameraMapping_{};
+    bool reconsiderVerified_{};
+    authoring::WizardProgress wizard_;
+    bool saveWizard_{},loadWizard_{};
+    std::string wizardFile_="analysis/profile-wizard.json";
+    bool packageExport_{},packageImport_{},revisionHead_{},revisionSave_{},revisionRestore_{},revisionExport_{},revisionCompare_{};
+    bool redistribution_{},originalAssets_{};
+    std::string exchangeVisual_,exchangeAuthor_,exchangeLicense_="MIT",exchangeSource_,exchangeAttribution_,
+        exchangeFile_="analysis/community-package.json",quarantine_="community-quarantine",revisionId_,otherRevision_,revisionHeadBytes_;
+    std::vector<std::string> revisionChanges_;
     void captureObservation(ICartridgeBackend &, const Graphics &);
     void checkpoint();
 };

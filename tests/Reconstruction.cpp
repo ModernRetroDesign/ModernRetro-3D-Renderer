@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <ModernRetro3dRenderer/ReconstructionProject.hpp>
 #include <ModernRetro3dRenderer/Profiles.hpp>
+#include <ModernRetro3dRenderer/ProfilePresentation.hpp>
 #include <ModernRetro3dRenderer/AnalysisStorage.hpp>
 #include <nlohmann/json.hpp>
 #include <fstream>
@@ -216,6 +217,49 @@ TEST_CASE("Visual tracking handles temporary absence and preserves duplicate-ins
     tracker.update(o, groupSprites(std::span(&o, 1)));
     CHECK(tracker.tracks().size() == 2);
 }
+TEST_CASE("M16 grouping cannot bridge distinct verified objects through unlabelled parts") {
+    auto o = sample(1);
+    o.sprites = {sprite("actor-a", 0, 0), sprite("unlabelled", 8, 0), sprite("actor-b", 16, 0)};
+    o.sprites[0].verifiedObject = 1;
+    o.sprites[2].verifiedObject = 2;
+    const auto groups = groupSprites(std::span(&o, 1));
+    CHECK(groups.size() >= 2);
+    for (const auto& group : groups) {
+        const bool hasA = std::ranges::find(group.members, "actor-a") != group.members.end();
+        const bool hasB = std::ranges::find(group.members, "actor-b") != group.members.end();
+        CHECK_FALSE((hasA && hasB));
+    }
+}
+TEST_CASE("M16 retired verified visual tracks are untracked rather than verified") {
+    auto o = sample(1);
+    auto s = sprite("a", 0, 0);
+    s.verifiedObject = 7;
+    o.sprites = {s};
+    VisualTracker tracker;
+    tracker.update(o, groupSprites(std::span(&o, 1)));
+    o.frame = 2;
+    tracker.update(o, {}, 32, 0);
+    REQUIRE(tracker.tracks().size() == 1);
+    REQUIRE(tracker.tracks()[0].track.removed);
+    CHECK(tracker.tracks()[0].identity == Identity::untracked);
+}
+TEST_CASE("M16 visual continuity does not cross content or explicit scene boundaries") {
+    auto o = sample(1);
+    o.scene = "first-room";
+    o.sprites = {sprite("slot-reused", 0, 0)};
+    VisualTracker tracker;
+    tracker.update(o, groupSprites(std::span(&o, 1)));
+    o.frame = 2;
+    o.scene = "second-room";
+    tracker.update(o, groupSprites(std::span(&o, 1)));
+    REQUIRE(tracker.tracks().size() == 1);
+    CHECK(tracker.tracks()[0].track.first == 2);
+    o.context.romHash = std::string(64, '1');
+    o.frame = 3;
+    tracker.update(o, groupSprites(std::span(&o, 1)));
+    REQUIRE(tracker.tracks().size() == 1);
+    CHECK(tracker.tracks()[0].track.first == 3);
+}
 TEST_CASE("Topology descriptors ignore ordering and scale while keeping dimensions explicit") {
     auto m = triangle();
     const auto a = geometrySignature(m);
@@ -362,6 +406,10 @@ TEST_CASE("Rule packs produce reviewed geometry, connected regions, authored dep
     CHECK(initial.modules[1].transform.scale.y == .25F);
     CHECK(initial.modules[0].edges > 0);
     CHECK(initial.unknown == 6);
+    auto conflicting=pack;auto competing=ground;competing.id="overlapping-second-ground";competing.depth=9;conflicting.rules.push_back(competing);
+    CHECK(ruleConflicts(conflicting).size()==1);SceneReconstructor conflictEngine;const auto conflictScene=conflictEngine.update(o,conflicting);
+    CHECK(std::ranges::any_of(conflictScene.issues,[](const auto& issue){return issue.starts_with("Overlapping environment rules");}));
+    CHECK(conflictScene.modules.front().transform.scale.z==3); // Existing first accepted rule precedence is preserved.
     o.frame = 2;
     o.maps[0].scrollOffset = {-2, 0, 0};
     const auto scrolled = engine.update(o, pack);
@@ -647,6 +695,55 @@ TEST_CASE("Source GPU caching reuses rigid transforms and distinguishes changed 
     }
     CHECK(renderer.meshUploads == renderer.meshReleases);
     CHECK(renderer.textureUploads == renderer.textureReleases);
+}
+TEST_CASE("M16 suppression never treats absent source identity as a replacement instance") {
+    CacheRenderer renderer;
+    GeometryPresentation cache(renderer);
+    Graphics3DFrame frame;
+    frame.confidence = GraphicsConfidence::verified;
+    GeometryDraw unknown, replaced, retained;
+    unknown.mesh = replaced.mesh = retained.mesh = triangle();
+    unknown.geometry = "shared";
+    replaced.geometry = retained.geometry = "shared";
+    replaced.source = 1;
+    retained.source = 2;
+    frame.draws = frame.sourceOrderDraws = {unknown, replaced, retained};
+    const std::array<ObjectId,2> ids{0,1};
+    for (bool ordered : {false,true}) {
+        RenderScene scene;
+        cache.append(scene, frame, ids, ordered);
+        REQUIRE(scene.meshes.size() == 2);
+        CHECK(scene.meshes[0].source == 0);
+        CHECK(scene.meshes[1].source == 2);
+    }
+}
+TEST_CASE("M16 duplicate decoded identities preserve source without duplicate replacements") {
+    auto profile = std::make_shared<PreparedProfile>();
+    Appearance appearance;
+    appearance.kind = AppearanceKind::mesh;
+    profile->defaults = appearance;
+    ProfilePresentation presentation(profile, {}, nullptr, 0);
+    FrameState frame;
+    ObjectState object;
+    object.id = 7;
+    object.type = ObjectType::enemy;
+    frame.objects = {object, object};
+    RenderScene scene;
+    MeshInstance native;
+    native.source = 7;
+    scene.meshes = {native};
+    presentation.apply(scene, frame, frame, 1);
+    REQUIRE(scene.meshes.size() == 1);
+    CHECK(scene.meshes[0].source == 7);
+    REQUIRE(presentation.replacementDecisions().size() == 2);
+    CHECK(presentation.replacementDecisions()[0].action == "retain");
+    CHECK(presentation.replacementDecisions()[0].reason.find("duplicate") != std::string::npos);
+    frame.objects.resize(1);
+    scene.meshes = {native};
+    presentation.apply(scene, frame, frame, 1);
+    REQUIRE(scene.meshes.size() == 1);
+    REQUIRE(presentation.replacementDecisions().size() == 1);
+    CHECK(presentation.replacementDecisions()[0].action == "replace");
 }
 TEST_CASE("Baker source roundtrip preserves opacity and CPU texture and rejects invisible outputs") {
     auto model = originalRobotModel();

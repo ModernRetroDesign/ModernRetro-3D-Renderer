@@ -1,5 +1,6 @@
 #include <ModernRetro3dRenderer/AnalysisStorage.hpp>
 #include "AnalysisJson.hpp"
+#include "LocalPath.hpp"
 #include <algorithm>
 #include <atomic>
 #include <chrono>
@@ -15,18 +16,6 @@
 namespace mrr::analysis {
 using namespace detail;
 namespace {
-std::filesystem::path nativeLocalPath(const std::filesystem::path &path) {
-#ifdef _WIN32
-    auto absolute=std::filesystem::absolute(path);
-    absolute.make_preferred();
-    const auto text=absolute.native();
-    if(text.starts_with(L"\\\\?\\"))return absolute;
-    if(text.starts_with(L"\\\\"))return std::filesystem::path(std::wstring(L"\\\\?\\UNC\\")+text.substr(2));
-    return std::filesystem::path(std::wstring(L"\\\\?\\")+text);
-#else
-    return path;
-#endif
-}
 Json graphicsJson(const GraphicsReference &g) {
     return Json{{"kind", unsigned(g.kind)},
                 {"id", g.identity},
@@ -87,7 +76,7 @@ FrameState decoded(const Json &j) {
     frame.number = unsignedValue(j.at("number"));
     frame.simulationSeconds = j.at("seconds").get<double>();
     demand(std::isfinite(frame.simulationSeconds) && frame.simulationSeconds >= 0, "Invalid decoded time");
-    frame.sceneId = text(j, "scene", 64);
+    frame.sceneId = text(j, "scene", 128);
     demand(j.at("objects").is_array() && j.at("objects").size() <= 256 && j.at("events").is_array() &&
                j.at("events").size() <= 256,
            "Decoded metadata limit exceeded");

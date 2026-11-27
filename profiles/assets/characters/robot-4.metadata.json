@@ -1,0 +1,1368 @@
+{
+  "alphaThreshold": 128,
+  "ambient": 0.3499999940395355,
+  "author": "ModernRetro3dRenderer contributors",
+  "cacheKey": 10344600996584182035,
+  "cleanEdges": false,
+  "clipDurations": {
+    "attack": 0.5,
+    "idle": 1.0,
+    "jump": 0.699999988079071,
+    "walk": 0.800000011920929
+  },
+  "convention": "direction 0 starts at startAngle from +Z toward +X; native actor directionOffsetDegrees preserves that mapping",
+  "digest": 9568945404109665024,
+  "directions": 4,
+  "dither": true,
+  "durationMs": 400,
+  "elevation": 0.18000000715255737,
+  "endSeconds": 0.0,
+  "format": "mrr-baked-sprites",
+  "frameMetadata": [
+    {
+      "clip": "idle",
+      "direction": 0,
+      "durationMs": 250,
+      "frame": 0,
+      "padding": 1,
+      "rect": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.0,
+      "visibleBounds": [
+        2,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "idle",
+      "direction": 0,
+      "durationMs": 250,
+      "frame": 1,
+      "padding": 1,
+      "rect": [
+        32,
+        0,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.25,
+      "visibleBounds": [
+        2,
+        4,
+        19,
+        24
+      ]
+    },
+    {
+      "clip": "idle",
+      "direction": 0,
+      "durationMs": 250,
+      "frame": 2,
+      "padding": 1,
+      "rect": [
+        64,
+        0,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.5,
+      "visibleBounds": [
+        2,
+        4,
+        19,
+        24
+      ]
+    },
+    {
+      "clip": "idle",
+      "direction": 0,
+      "durationMs": 250,
+      "frame": 3,
+      "padding": 1,
+      "rect": [
+        96,
+        0,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.75,
+      "visibleBounds": [
+        2,
+        4,
+        19,
+        24
+      ]
+    },
+    {
+      "clip": "idle",
+      "direction": 1,
+      "durationMs": 250,
+      "frame": 4,
+      "padding": 1,
+      "rect": [
+        128,
+        0,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.0,
+      "visibleBounds": [
+        13,
+        4,
+        6,
+        24
+      ]
+    },
+    {
+      "clip": "idle",
+      "direction": 1,
+      "durationMs": 250,
+      "frame": 5,
+      "padding": 1,
+      "rect": [
+        160,
+        0,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.25,
+      "visibleBounds": [
+        13,
+        4,
+        6,
+        24
+      ]
+    },
+    {
+      "clip": "idle",
+      "direction": 1,
+      "durationMs": 250,
+      "frame": 6,
+      "padding": 1,
+      "rect": [
+        192,
+        0,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.5,
+      "visibleBounds": [
+        13,
+        4,
+        6,
+        24
+      ]
+    },
+    {
+      "clip": "idle",
+      "direction": 1,
+      "durationMs": 250,
+      "frame": 7,
+      "padding": 1,
+      "rect": [
+        224,
+        0,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.75,
+      "visibleBounds": [
+        13,
+        4,
+        6,
+        24
+      ]
+    },
+    {
+      "clip": "idle",
+      "direction": 2,
+      "durationMs": 250,
+      "frame": 8,
+      "padding": 1,
+      "rect": [
+        0,
+        32,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.0,
+      "visibleBounds": [
+        11,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "idle",
+      "direction": 2,
+      "durationMs": 250,
+      "frame": 9,
+      "padding": 1,
+      "rect": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.25,
+      "visibleBounds": [
+        11,
+        4,
+        19,
+        24
+      ]
+    },
+    {
+      "clip": "idle",
+      "direction": 2,
+      "durationMs": 250,
+      "frame": 10,
+      "padding": 1,
+      "rect": [
+        64,
+        32,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.5,
+      "visibleBounds": [
+        11,
+        4,
+        19,
+        24
+      ]
+    },
+    {
+      "clip": "idle",
+      "direction": 2,
+      "durationMs": 250,
+      "frame": 11,
+      "padding": 1,
+      "rect": [
+        96,
+        32,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.75,
+      "visibleBounds": [
+        11,
+        4,
+        19,
+        24
+      ]
+    },
+    {
+      "clip": "idle",
+      "direction": 3,
+      "durationMs": 250,
+      "frame": 12,
+      "padding": 1,
+      "rect": [
+        128,
+        32,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.0,
+      "visibleBounds": [
+        13,
+        4,
+        6,
+        24
+      ]
+    },
+    {
+      "clip": "idle",
+      "direction": 3,
+      "durationMs": 250,
+      "frame": 13,
+      "padding": 1,
+      "rect": [
+        160,
+        32,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.25,
+      "visibleBounds": [
+        13,
+        4,
+        6,
+        24
+      ]
+    },
+    {
+      "clip": "idle",
+      "direction": 3,
+      "durationMs": 250,
+      "frame": 14,
+      "padding": 1,
+      "rect": [
+        192,
+        32,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.5,
+      "visibleBounds": [
+        13,
+        4,
+        6,
+        24
+      ]
+    },
+    {
+      "clip": "idle",
+      "direction": 3,
+      "durationMs": 250,
+      "frame": 15,
+      "padding": 1,
+      "rect": [
+        224,
+        32,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.75,
+      "visibleBounds": [
+        13,
+        4,
+        6,
+        24
+      ]
+    },
+    {
+      "clip": "walk",
+      "direction": 0,
+      "durationMs": 200,
+      "frame": 16,
+      "padding": 1,
+      "rect": [
+        0,
+        64,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.0,
+      "visibleBounds": [
+        2,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "walk",
+      "direction": 0,
+      "durationMs": 200,
+      "frame": 17,
+      "padding": 1,
+      "rect": [
+        32,
+        64,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.20000000298023224,
+      "visibleBounds": [
+        2,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "walk",
+      "direction": 0,
+      "durationMs": 200,
+      "frame": 18,
+      "padding": 1,
+      "rect": [
+        64,
+        64,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.4000000059604645,
+      "visibleBounds": [
+        2,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "walk",
+      "direction": 0,
+      "durationMs": 200,
+      "frame": 19,
+      "padding": 1,
+      "rect": [
+        96,
+        64,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.6000000089406967,
+      "visibleBounds": [
+        2,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "walk",
+      "direction": 1,
+      "durationMs": 200,
+      "frame": 20,
+      "padding": 1,
+      "rect": [
+        128,
+        64,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.0,
+      "visibleBounds": [
+        13,
+        4,
+        6,
+        24
+      ]
+    },
+    {
+      "clip": "walk",
+      "direction": 1,
+      "durationMs": 200,
+      "frame": 21,
+      "padding": 1,
+      "rect": [
+        160,
+        64,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.20000000298023224,
+      "visibleBounds": [
+        12,
+        4,
+        8,
+        24
+      ]
+    },
+    {
+      "clip": "walk",
+      "direction": 1,
+      "durationMs": 200,
+      "frame": 22,
+      "padding": 1,
+      "rect": [
+        192,
+        64,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.4000000059604645,
+      "visibleBounds": [
+        11,
+        4,
+        10,
+        24
+      ]
+    },
+    {
+      "clip": "walk",
+      "direction": 1,
+      "durationMs": 200,
+      "frame": 23,
+      "padding": 1,
+      "rect": [
+        224,
+        64,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.6000000089406967,
+      "visibleBounds": [
+        12,
+        4,
+        8,
+        24
+      ]
+    },
+    {
+      "clip": "walk",
+      "direction": 2,
+      "durationMs": 200,
+      "frame": 24,
+      "padding": 1,
+      "rect": [
+        0,
+        96,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.0,
+      "visibleBounds": [
+        11,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "walk",
+      "direction": 2,
+      "durationMs": 200,
+      "frame": 25,
+      "padding": 1,
+      "rect": [
+        32,
+        96,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.20000000298023224,
+      "visibleBounds": [
+        11,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "walk",
+      "direction": 2,
+      "durationMs": 200,
+      "frame": 26,
+      "padding": 1,
+      "rect": [
+        64,
+        96,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.4000000059604645,
+      "visibleBounds": [
+        11,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "walk",
+      "direction": 2,
+      "durationMs": 200,
+      "frame": 27,
+      "padding": 1,
+      "rect": [
+        96,
+        96,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.6000000089406967,
+      "visibleBounds": [
+        11,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "walk",
+      "direction": 3,
+      "durationMs": 200,
+      "frame": 28,
+      "padding": 1,
+      "rect": [
+        128,
+        96,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.0,
+      "visibleBounds": [
+        13,
+        4,
+        6,
+        24
+      ]
+    },
+    {
+      "clip": "walk",
+      "direction": 3,
+      "durationMs": 200,
+      "frame": 29,
+      "padding": 1,
+      "rect": [
+        160,
+        96,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.20000000298023224,
+      "visibleBounds": [
+        12,
+        4,
+        8,
+        24
+      ]
+    },
+    {
+      "clip": "walk",
+      "direction": 3,
+      "durationMs": 200,
+      "frame": 30,
+      "padding": 1,
+      "rect": [
+        192,
+        96,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.4000000059604645,
+      "visibleBounds": [
+        11,
+        4,
+        10,
+        24
+      ]
+    },
+    {
+      "clip": "walk",
+      "direction": 3,
+      "durationMs": 200,
+      "frame": 31,
+      "padding": 1,
+      "rect": [
+        224,
+        96,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.6000000089406967,
+      "visibleBounds": [
+        12,
+        4,
+        8,
+        24
+      ]
+    },
+    {
+      "clip": "jump",
+      "direction": 0,
+      "durationMs": 233,
+      "frame": 32,
+      "padding": 1,
+      "rect": [
+        0,
+        128,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.0,
+      "visibleBounds": [
+        2,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "jump",
+      "direction": 0,
+      "durationMs": 234,
+      "frame": 33,
+      "padding": 1,
+      "rect": [
+        32,
+        128,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.23333332935969034,
+      "visibleBounds": [
+        2,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "jump",
+      "direction": 0,
+      "durationMs": 232,
+      "frame": 34,
+      "padding": 1,
+      "rect": [
+        64,
+        128,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.4666666587193807,
+      "visibleBounds": [
+        2,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "jump",
+      "direction": 0,
+      "durationMs": 1,
+      "frame": 35,
+      "padding": 1,
+      "rect": [
+        96,
+        128,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.699999988079071,
+      "visibleBounds": [
+        2,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "jump",
+      "direction": 1,
+      "durationMs": 233,
+      "frame": 36,
+      "padding": 1,
+      "rect": [
+        128,
+        128,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.0,
+      "visibleBounds": [
+        13,
+        4,
+        6,
+        24
+      ]
+    },
+    {
+      "clip": "jump",
+      "direction": 1,
+      "durationMs": 234,
+      "frame": 37,
+      "padding": 1,
+      "rect": [
+        160,
+        128,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.23333332935969034,
+      "visibleBounds": [
+        11,
+        4,
+        10,
+        24
+      ]
+    },
+    {
+      "clip": "jump",
+      "direction": 1,
+      "durationMs": 232,
+      "frame": 38,
+      "padding": 1,
+      "rect": [
+        192,
+        128,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.4666666587193807,
+      "visibleBounds": [
+        11,
+        4,
+        10,
+        24
+      ]
+    },
+    {
+      "clip": "jump",
+      "direction": 1,
+      "durationMs": 1,
+      "frame": 39,
+      "padding": 1,
+      "rect": [
+        224,
+        128,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.699999988079071,
+      "visibleBounds": [
+        13,
+        4,
+        6,
+        24
+      ]
+    },
+    {
+      "clip": "jump",
+      "direction": 2,
+      "durationMs": 233,
+      "frame": 40,
+      "padding": 1,
+      "rect": [
+        0,
+        160,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.0,
+      "visibleBounds": [
+        11,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "jump",
+      "direction": 2,
+      "durationMs": 234,
+      "frame": 41,
+      "padding": 1,
+      "rect": [
+        32,
+        160,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.23333332935969034,
+      "visibleBounds": [
+        11,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "jump",
+      "direction": 2,
+      "durationMs": 232,
+      "frame": 42,
+      "padding": 1,
+      "rect": [
+        64,
+        160,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.4666666587193807,
+      "visibleBounds": [
+        11,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "jump",
+      "direction": 2,
+      "durationMs": 1,
+      "frame": 43,
+      "padding": 1,
+      "rect": [
+        96,
+        160,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.699999988079071,
+      "visibleBounds": [
+        11,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "jump",
+      "direction": 3,
+      "durationMs": 233,
+      "frame": 44,
+      "padding": 1,
+      "rect": [
+        128,
+        160,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.0,
+      "visibleBounds": [
+        13,
+        4,
+        6,
+        24
+      ]
+    },
+    {
+      "clip": "jump",
+      "direction": 3,
+      "durationMs": 234,
+      "frame": 45,
+      "padding": 1,
+      "rect": [
+        160,
+        160,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.23333332935969034,
+      "visibleBounds": [
+        11,
+        4,
+        10,
+        24
+      ]
+    },
+    {
+      "clip": "jump",
+      "direction": 3,
+      "durationMs": 232,
+      "frame": 46,
+      "padding": 1,
+      "rect": [
+        192,
+        160,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.4666666587193807,
+      "visibleBounds": [
+        11,
+        4,
+        10,
+        24
+      ]
+    },
+    {
+      "clip": "jump",
+      "direction": 3,
+      "durationMs": 1,
+      "frame": 47,
+      "padding": 1,
+      "rect": [
+        224,
+        160,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.699999988079071,
+      "visibleBounds": [
+        13,
+        4,
+        6,
+        24
+      ]
+    },
+    {
+      "clip": "attack",
+      "direction": 0,
+      "durationMs": 167,
+      "frame": 48,
+      "padding": 1,
+      "rect": [
+        0,
+        192,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.0,
+      "visibleBounds": [
+        2,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "attack",
+      "direction": 0,
+      "durationMs": 166,
+      "frame": 49,
+      "padding": 1,
+      "rect": [
+        32,
+        192,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.16666666666666666,
+      "visibleBounds": [
+        2,
+        4,
+        19,
+        22
+      ]
+    },
+    {
+      "clip": "attack",
+      "direction": 0,
+      "durationMs": 166,
+      "frame": 50,
+      "padding": 1,
+      "rect": [
+        64,
+        192,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.3333333333333333,
+      "visibleBounds": [
+        2,
+        4,
+        19,
+        22
+      ]
+    },
+    {
+      "clip": "attack",
+      "direction": 0,
+      "durationMs": 1,
+      "frame": 51,
+      "padding": 1,
+      "rect": [
+        96,
+        192,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.5,
+      "visibleBounds": [
+        2,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "attack",
+      "direction": 1,
+      "durationMs": 167,
+      "frame": 52,
+      "padding": 1,
+      "rect": [
+        128,
+        192,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.0,
+      "visibleBounds": [
+        13,
+        4,
+        6,
+        24
+      ]
+    },
+    {
+      "clip": "attack",
+      "direction": 1,
+      "durationMs": 166,
+      "frame": 53,
+      "padding": 1,
+      "rect": [
+        160,
+        192,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.16666666666666666,
+      "visibleBounds": [
+        9,
+        4,
+        14,
+        22
+      ]
+    },
+    {
+      "clip": "attack",
+      "direction": 1,
+      "durationMs": 166,
+      "frame": 54,
+      "padding": 1,
+      "rect": [
+        192,
+        192,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.3333333333333333,
+      "visibleBounds": [
+        9,
+        4,
+        14,
+        22
+      ]
+    },
+    {
+      "clip": "attack",
+      "direction": 1,
+      "durationMs": 1,
+      "frame": 55,
+      "padding": 1,
+      "rect": [
+        224,
+        192,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.5,
+      "visibleBounds": [
+        13,
+        4,
+        6,
+        24
+      ]
+    },
+    {
+      "clip": "attack",
+      "direction": 2,
+      "durationMs": 167,
+      "frame": 56,
+      "padding": 1,
+      "rect": [
+        0,
+        224,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.0,
+      "visibleBounds": [
+        11,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "attack",
+      "direction": 2,
+      "durationMs": 166,
+      "frame": 57,
+      "padding": 1,
+      "rect": [
+        32,
+        224,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.16666666666666666,
+      "visibleBounds": [
+        11,
+        4,
+        19,
+        22
+      ]
+    },
+    {
+      "clip": "attack",
+      "direction": 2,
+      "durationMs": 166,
+      "frame": 58,
+      "padding": 1,
+      "rect": [
+        64,
+        224,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.3333333333333333,
+      "visibleBounds": [
+        11,
+        4,
+        19,
+        22
+      ]
+    },
+    {
+      "clip": "attack",
+      "direction": 2,
+      "durationMs": 1,
+      "frame": 59,
+      "padding": 1,
+      "rect": [
+        96,
+        224,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.5,
+      "visibleBounds": [
+        11,
+        4,
+        19,
+        23
+      ]
+    },
+    {
+      "clip": "attack",
+      "direction": 3,
+      "durationMs": 167,
+      "frame": 60,
+      "padding": 1,
+      "rect": [
+        128,
+        224,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.0,
+      "visibleBounds": [
+        13,
+        4,
+        6,
+        24
+      ]
+    },
+    {
+      "clip": "attack",
+      "direction": 3,
+      "durationMs": 166,
+      "frame": 61,
+      "padding": 1,
+      "rect": [
+        160,
+        224,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.16666666666666666,
+      "visibleBounds": [
+        9,
+        4,
+        14,
+        22
+      ]
+    },
+    {
+      "clip": "attack",
+      "direction": 3,
+      "durationMs": 166,
+      "frame": 62,
+      "padding": 1,
+      "rect": [
+        192,
+        224,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.3333333333333333,
+      "visibleBounds": [
+        9,
+        4,
+        14,
+        22
+      ]
+    },
+    {
+      "clip": "attack",
+      "direction": 3,
+      "durationMs": 1,
+      "frame": 63,
+      "padding": 1,
+      "rect": [
+        224,
+        224,
+        32,
+        32
+      ],
+      "sourceSeconds": 0.5,
+      "visibleBounds": [
+        13,
+        4,
+        6,
+        24
+      ]
+    }
+  ],
+  "frames": 64,
+  "keyframeAligned": false,
+  "license": "MIT",
+  "light": [
+    0.5,
+    1.0,
+    1.0
+  ],
+  "margin": 0.15000000596046448,
+  "model": "articulated-robot",
+  "outline": true,
+  "outlineColor": [
+    16,
+    16,
+    24
+  ],
+  "palette": [
+    [
+      15,
+      20,
+      30
+    ],
+    [
+      40,
+      80,
+      120
+    ],
+    [
+      65,
+      155,
+      200
+    ],
+    [
+      230,
+      120,
+      40
+    ],
+    [
+      250,
+      225,
+      165
+    ],
+    [
+      240,
+      245,
+      245
+    ]
+  ],
+  "pivot": [
+    0.5,
+    0.8223568201065063
+  ],
+  "quantizationLevels": 4,
+  "resolution": 32,
+  "sampleFps": 0.0,
+  "samplesPerDirection": 4,
+  "sampling": "exact CPU skeletal evaluation at each requested source time",
+  "shadingBands": 4,
+  "source": "original articulated robot fixture",
+  "sourceCapability": "validated skeletal clips evaluated by CPU reference",
+  "startAngle": 0.0,
+  "startSeconds": 0.0,
+  "upscale": 1,
+  "version": 1,
+  "worldFrameHeight": 2.3552000522613525
+}

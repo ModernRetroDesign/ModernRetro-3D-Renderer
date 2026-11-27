@@ -2,6 +2,7 @@
 #include <ModernRetro3dRenderer/Graphics3D.hpp>
 #include <ModernRetro3dRenderer/CartridgeBackend.hpp>
 #include <ModernRetro3dRenderer/GameStateDecoder.hpp>
+#include <deque>
 
 namespace mrr {
 inline constexpr std::string_view ps1DecoderId="mrr-ps1-demo";
@@ -20,13 +21,35 @@ struct Ps1Capture {
 };
 std::optional<Ps1Capture> readPs1Capture(const IEmulatorBackend&);
 struct Ps1Texture { RgbaImage image; Vec2 minimumUV; bool semiTransparent{}; };
-std::optional<Ps1Texture> decodePs1Texture(std::span<const std::byte> vram,const SourcePrimitive&);
+std::optional<Ps1Texture> decodePs1Texture(std::span<const std::byte> vram,const SourcePrimitive&,bool wholePage=false);
+// Keeps at most five copied GTE intervals. Future operations and contradictory
+// coordinate candidates never become a qualified source/world binding.
+class Ps1ProjectionAssociator {
+public:
+    std::shared_ptr<const SourceProjectionEvidence> observe(std::uint64_t frame, std::string_view context,
+                                                          const Ps1Capture&);
+    void clear() noexcept;
+private:
+    struct Interval {
+        std::uint64_t frame{};
+        unsigned serial{}, dropped{};
+        std::vector<Ps1GteObservation> transforms;
+    };
+    std::deque<Interval> history_;
+    std::string context_;
+    std::shared_ptr<const SourceProjectionEvidence> cached_;
+    std::optional<std::uint64_t> frame_;
+    unsigned serial_{};
+};
 class Ps1GraphicsExtractor final : public IGraphics3DExtractor {
 public:
     std::shared_ptr<const Graphics3DFrame> extract(const IEmulatorBackend&) const override;
     std::span<const Graphics3DCapability> capabilities() const noexcept override;
 private:
     mutable std::map<std::string,RgbaImage> textureCache_;
+    mutable Ps1ProjectionAssociator projectionAssociator_;
+    mutable const IEmulatorBackend* sourceBackend_{};
+    mutable std::string sourceContext_;
 };
 class Ps1DemoDecoder final : public IGameStateDecoder {
 public:

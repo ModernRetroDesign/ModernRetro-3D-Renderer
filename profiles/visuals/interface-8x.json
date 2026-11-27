@@ -1,0 +1,759 @@
+{
+  "type": "visual",
+  "version": 2,
+  "id": "interface-8x",
+  "name": "Signal Interface \u00b7 8x texture, unchanged logical size",
+  "game": "signal-interface",
+  "system": "nes-ntsc",
+  "rendering": {
+    "mode": "enhanced2d",
+    "characters": "sprites",
+    "world": "mapped",
+    "lighting": 0.25,
+    "background": [
+      0.025,
+      0.045,
+      0.09
+    ],
+    "filter": "nearest",
+    "shadows": false
+  },
+  "camera": {
+    "mode": "decoded",
+    "projection": "orthographic",
+    "orthoHeight": 15,
+    "fov": 0.71,
+    "offset": [
+      0,
+      0,
+      0
+    ]
+  },
+  "pixels": {
+    "lowResolution": false,
+    "resolution": [
+      256,
+      240
+    ],
+    "preserveAspect": true,
+    "integerScale": false
+  },
+  "fallback": "original",
+  "assets": [
+    {
+      "id": "oversized",
+      "kind": "atlas",
+      "file": "assets/enhanced2d/oversized.json"
+    },
+    {
+      "id": "font-hd",
+      "kind": "atlas",
+      "file": "assets/enhanced2d/font-hd.json"
+    },
+    {
+      "id": "font-symbols",
+      "kind": "atlas",
+      "file": "assets/enhanced2d/font-symbols.json"
+    },
+    {
+      "id": "panels",
+      "kind": "atlas",
+      "file": "assets/enhanced2d/panels.json"
+    },
+    {
+      "id": "portrait",
+      "kind": "texture",
+      "file": "assets/enhanced2d/portrait.rgba",
+      "dimensions": [
+        128,
+        128
+      ],
+      "mipmaps": true
+    }
+  ],
+  "materials": [
+    {
+      "id": "base",
+      "value": {
+        "color": [
+          0.1,
+          0.24,
+          0.4
+        ],
+        "pattern": 0.17
+      }
+    },
+    {
+      "id": "dock",
+      "value": {
+        "color": [
+          0.88,
+          0.44,
+          0.15
+        ],
+        "pattern": 0.17,
+        "emission": 0.16
+      }
+    },
+    {
+      "id": "spark",
+      "value": {
+        "color": [
+          0.67,
+          0.84,
+          0.98
+        ],
+        "emission": 0.86
+      }
+    },
+    {
+      "id": "crystal-glow",
+      "value": {
+        "color": [
+          0.95,
+          0.71,
+          0.2
+        ],
+        "emission": 0.9
+      }
+    },
+    {
+      "id": "beacon-steel",
+      "value": {
+        "color": [
+          0.29,
+          0.39,
+          0.6
+        ],
+        "pattern": 0.25,
+        "emission": 0.09
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "pilot",
+      "scope": "instance",
+      "match": {
+        "instance": 1
+      },
+      "requires": [
+        "instance"
+      ],
+      "appearance": {
+        "kind": "sprite",
+        "asset": "oversized",
+        "actor": "scale-4",
+        "billboard": "upright"
+      }
+    },
+    {
+      "id": "boss",
+      "scope": "instance",
+      "match": {
+        "instance": 2
+      },
+      "requires": [
+        "instance"
+      ],
+      "appearance": {
+        "kind": "sprite",
+        "asset": "oversized",
+        "actor": "boss",
+        "billboard": "upright"
+      }
+    },
+    {
+      "id": "floor",
+      "scope": "scene",
+      "match": {
+        "scene": "signal-interface",
+        "tile": "floor"
+      },
+      "appearance": {
+        "kind": "mesh",
+        "material": "base",
+        "scale": [
+          1,
+          1,
+          0.25
+        ]
+      }
+    }
+  ],
+  "effects": [],
+  "ui": {
+    "version": 1,
+    "logicalSize": [
+      640,
+      480
+    ],
+    "safeMargins": [
+      16,
+      16,
+      16,
+      16
+    ],
+    "scale": 1,
+    "textScale": 1,
+    "aspect": "window",
+    "fontFallback": [
+      "font-hd",
+      "font-symbols"
+    ],
+    "reducedFlashing": true,
+    "reducedBloom": true,
+    "messages": {
+      "message-1": "THE GATE IS OPEN.",
+      "message-2": "KEEP YOUR FEET HERE.",
+      "message-3": "END OF MESSAGE."
+    },
+    "bindings": [
+      {
+        "id": "health-panel",
+        "source": "health",
+        "kind": "panel",
+        "bounds": [
+          0,
+          0,
+          190,
+          62
+        ],
+        "layer": 20,
+        "anchor": [
+          0,
+          0
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "asset": "panels",
+        "frame": 0,
+        "nineSlice": 6,
+        "sourceCover": [
+          0.025,
+          0.045,
+          0.09,
+          1
+        ]
+      },
+      {
+        "id": "health-label",
+        "source": "health",
+        "kind": "text",
+        "bounds": [
+          8,
+          4,
+          140,
+          22
+        ],
+        "layer": 20,
+        "font": "font-hd",
+        "fontSize": 20,
+        "outlineWidth": 1,
+        "anchor": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "health-value",
+        "source": "health",
+        "kind": "text",
+        "bounds": [
+          148,
+          4,
+          35,
+          22
+        ],
+        "layer": 20,
+        "font": "font-hd",
+        "fontSize": 20,
+        "outlineWidth": 1,
+        "anchor": [
+          0,
+          0
+        ],
+        "textMode": "value",
+        "alignment": "right"
+      },
+      {
+        "id": "health-bar",
+        "source": "health",
+        "kind": "bar",
+        "bounds": [
+          8,
+          34,
+          174,
+          14
+        ],
+        "layer": 20,
+        "anchor": [
+          0,
+          0
+        ],
+        "color": [
+          0.2,
+          0.9,
+          0.5,
+          1
+        ],
+        "background": [
+          0.08,
+          0.09,
+          0.12,
+          1
+        ]
+      },
+      {
+        "id": "ammo-panel",
+        "source": "ammo",
+        "kind": "panel",
+        "bounds": [
+          0,
+          0,
+          190,
+          62
+        ],
+        "layer": 20,
+        "anchor": [
+          1,
+          0
+        ],
+        "pivot": [
+          1,
+          0
+        ],
+        "asset": "panels",
+        "frame": 0,
+        "nineSlice": 6,
+        "sourceCover": [
+          0.025,
+          0.045,
+          0.09,
+          1
+        ]
+      },
+      {
+        "id": "ammo-label",
+        "source": "ammo",
+        "kind": "text",
+        "bounds": [
+          -182,
+          4,
+          140,
+          22
+        ],
+        "layer": 20,
+        "font": "font-hd",
+        "fontSize": 20,
+        "outlineWidth": 1,
+        "anchor": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "ammo-value",
+        "source": "ammo",
+        "kind": "text",
+        "bounds": [
+          -42,
+          4,
+          35,
+          22
+        ],
+        "layer": 20,
+        "font": "font-hd",
+        "fontSize": 20,
+        "outlineWidth": 1,
+        "anchor": [
+          1,
+          0
+        ],
+        "textMode": "value",
+        "alignment": "right"
+      },
+      {
+        "id": "ammo-bar",
+        "source": "ammo",
+        "kind": "bar",
+        "bounds": [
+          -182,
+          34,
+          174,
+          14
+        ],
+        "layer": 20,
+        "anchor": [
+          1,
+          0
+        ],
+        "color": [
+          0.9,
+          0.7,
+          0.2,
+          1
+        ],
+        "background": [
+          0.08,
+          0.09,
+          0.12,
+          1
+        ]
+      },
+      {
+        "id": "menu-panel",
+        "source": "menu",
+        "kind": "panel",
+        "bounds": [
+          -200,
+          -100,
+          400,
+          230
+        ],
+        "layer": 20,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "asset": "panels",
+        "frame": 0,
+        "nineSlice": 6,
+        "sourceCover": [
+          0.025,
+          0.045,
+          0.09,
+          1
+        ]
+      },
+      {
+        "id": "menu-title",
+        "source": "menu",
+        "kind": "text",
+        "bounds": [
+          -180,
+          -84,
+          360,
+          30
+        ],
+        "layer": 20,
+        "font": "font-hd",
+        "fontSize": 20,
+        "outlineWidth": 1,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "alignment": "center",
+        "color": [
+          0.5,
+          0.9,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "menu-0-selection",
+        "source": "menu-0",
+        "kind": "selection",
+        "bounds": [
+          -170,
+          -38,
+          340,
+          38
+        ],
+        "layer": 20,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "selectedOnly": true,
+        "color": [
+          0.08,
+          0.3,
+          0.44,
+          1
+        ],
+        "sourceCover": [
+          0.025,
+          0.045,
+          0.09,
+          1
+        ]
+      },
+      {
+        "id": "menu-0-text",
+        "source": "menu-0",
+        "kind": "text",
+        "bounds": [
+          -158,
+          -35,
+          316,
+          32
+        ],
+        "layer": 20,
+        "font": "font-hd",
+        "fontSize": 20,
+        "outlineWidth": 1,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "alignment": "center",
+        "sourceCover": [
+          0.025,
+          0.045,
+          0.09,
+          1
+        ]
+      },
+      {
+        "id": "menu-1-selection",
+        "source": "menu-1",
+        "kind": "selection",
+        "bounds": [
+          -170,
+          10,
+          340,
+          38
+        ],
+        "layer": 20,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "selectedOnly": true,
+        "color": [
+          0.08,
+          0.3,
+          0.44,
+          1
+        ],
+        "sourceCover": [
+          0.025,
+          0.045,
+          0.09,
+          1
+        ]
+      },
+      {
+        "id": "menu-1-text",
+        "source": "menu-1",
+        "kind": "text",
+        "bounds": [
+          -158,
+          13,
+          316,
+          32
+        ],
+        "layer": 20,
+        "font": "font-hd",
+        "fontSize": 20,
+        "outlineWidth": 1,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "alignment": "center",
+        "sourceCover": [
+          0.025,
+          0.045,
+          0.09,
+          1
+        ]
+      },
+      {
+        "id": "menu-2-selection",
+        "source": "menu-2",
+        "kind": "selection",
+        "bounds": [
+          -170,
+          58,
+          340,
+          38
+        ],
+        "layer": 20,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "selectedOnly": true,
+        "color": [
+          0.08,
+          0.3,
+          0.44,
+          1
+        ],
+        "sourceCover": [
+          0.025,
+          0.045,
+          0.09,
+          1
+        ]
+      },
+      {
+        "id": "menu-2-text",
+        "source": "menu-2",
+        "kind": "text",
+        "bounds": [
+          -158,
+          61,
+          316,
+          32
+        ],
+        "layer": 20,
+        "font": "font-hd",
+        "fontSize": 20,
+        "outlineWidth": 1,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "alignment": "center",
+        "sourceCover": [
+          0.025,
+          0.045,
+          0.09,
+          1
+        ]
+      },
+      {
+        "id": "dialogue-panel",
+        "source": "dialogue",
+        "kind": "panel",
+        "bounds": [
+          0,
+          -102,
+          608,
+          102
+        ],
+        "layer": 20,
+        "anchor": [
+          0,
+          1
+        ],
+        "asset": "panels",
+        "frame": 0,
+        "nineSlice": 6,
+        "sourceCover": [
+          0.025,
+          0.045,
+          0.09,
+          1
+        ]
+      },
+      {
+        "id": "dialogue-text",
+        "source": "dialogue",
+        "kind": "text",
+        "bounds": [
+          94,
+          -84,
+          492,
+          76
+        ],
+        "layer": 20,
+        "font": "font-hd",
+        "fontSize": 20,
+        "outlineWidth": 1,
+        "anchor": [
+          0,
+          1
+        ],
+        "textMode": "message"
+      },
+      {
+        "id": "portrait",
+        "source": "portrait",
+        "kind": "image",
+        "bounds": [
+          12,
+          -90,
+          68,
+          76
+        ],
+        "layer": 20,
+        "anchor": [
+          0,
+          1
+        ],
+        "asset": "portrait",
+        "filter": "linear",
+        "sourceCover": [
+          0.025,
+          0.045,
+          0.09,
+          1
+        ]
+      },
+      {
+        "id": "inventory-panel",
+        "source": "inventory",
+        "kind": "panel",
+        "bounds": [
+          0,
+          -65,
+          608,
+          65
+        ],
+        "layer": 20,
+        "anchor": [
+          0,
+          1
+        ],
+        "asset": "panels",
+        "frame": 0,
+        "nineSlice": 6,
+        "sourceCover": [
+          0.025,
+          0.045,
+          0.09,
+          1
+        ]
+      },
+      {
+        "id": "inventory-text",
+        "source": "inventory",
+        "kind": "text",
+        "bounds": [
+          14,
+          -50,
+          580,
+          38
+        ],
+        "layer": 20,
+        "font": "font-hd",
+        "fontSize": 20,
+        "outlineWidth": 1,
+        "anchor": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "menu-transition",
+        "source": "transition",
+        "kind": "transition",
+        "bounds": [
+          -200,
+          -100,
+          400,
+          230
+        ],
+        "layer": 40,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "color": [
+          0.025,
+          0.045,
+          0.09,
+          0.65
+        ]
+      }
+    ]
+  }
+}
