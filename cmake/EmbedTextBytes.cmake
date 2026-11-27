@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Generate C++ string-literal chunks without CMake's text-mode CRLF conversion.
+function(mrr_embed_text_bytes path result)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${path}")
+    file(READ "${path}" bytes HEX)
+    string(LENGTH "${bytes}" length)
+    set(position 0)
+    set(chunks "")
+    while(position LESS length)
+        # 1024 data bytes per literal also bounds escaped MSVC source literals.
+        string(SUBSTRING "${bytes}" ${position} 2048 chunk)
+        string(REGEX REPLACE "(..)" "\\\\x\\1" escaped "${chunk}")
+        string(APPEND chunks "\"${escaped}\",\n")
+        math(EXPR position "${position} + 2048")
+    endwhile()
+    if(length EQUAL 0)
+        set(chunks "\"\",\n")
+    endif()
+    set(${result} "${chunks}" PARENT_SCOPE)
+endfunction()

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "RemasterFixture.hpp"
+#include "EmbeddedLicenseFixtures.hpp"
 #include "../src/project/ProjectIo.hpp"
 #include <ModernRetro3dRenderer/Media.hpp>
 #include <ModernRetro3dRenderer/RemasterPackage.hpp>
@@ -56,6 +57,18 @@ TEST_CASE("Shared validation rules preserve portable grammar and independent con
         }}catch(...){good=false;}
     });
     for(auto &worker:workers)worker.join();CHECK(good.load());
+}
+TEST_CASE("Build-time notice embedding preserves exact text bytes and chunk boundaries") {
+    const auto joined = [](const auto& chunks) {
+        std::string result;
+        for (const auto* chunk : chunks) result += chunk;
+        return result;
+    };
+    CHECK(joined(license_fixture::lf) == "First\nSecond\n");
+    CHECK(joined(license_fixture::crlf) == "First\r\nSecond\r\n");
+    CHECK(joined(license_fixture::mixed) == "Quotes \" and backslash \\; UTF-8: \xc3\xb1\nSecond\r\n");
+    CHECK(joined(license_fixture::boundary) == std::string(1100, 'x') + "\r\nEnd\n");
+    CHECK(joined(license_fixture::empty).empty());
 }
 TEST_CASE("SHA-256 known vectors and streaming integrity") {
     CHECK(projectLicenseNotices().at("MIT") ==

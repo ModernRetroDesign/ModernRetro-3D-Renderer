@@ -12,7 +12,12 @@ permissions:
   contents: read
 jobs:
   core:
+    name: Public core (${{ matrix.configuration }})
     runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [Release, Debug]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -20,9 +25,17 @@ jobs:
       - name: Configure app-free public core
         run: cmake -S . -B out/ci-core -DMRR_BUILD_APP=OFF -DBUILD_TESTING=ON
       - name: Build
-        run: cmake --build out/ci-core --config Release --parallel 1
+        run: cmake --build out/ci-core --config ${{ matrix.configuration }} --parallel 1
       - name: Verify core and compatibility
-        run: ctest --test-dir out/ci-core -C Release --output-on-failure
+        shell: pwsh
+        run: |
+          python tools/regression.py --build-dir out/ci-core --config ${{ matrix.configuration }} --level full --jobs 1 --reason 'Verify byte-exact notice embedding and canonical profile paths across the complete applicable public-core configuration' --run
+          $mrrTestExit = $LASTEXITCODE
+          # Preserve the wrapper's exact CTest transcript in the GitHub job log.
+          # This checkout contains public owned fixtures only, no local user data.
+          Get-ChildItem test-results/regression-workflow -Recurse -Filter '*.log' |
+            Sort-Object FullName | ForEach-Object { Get-Content -LiteralPath $_.FullName }
+          exit $mrrTestExit
   native:
     if: github.event_name == 'workflow_dispatch' && inputs.prepared_native
     runs-on: [self-hosted, Windows, X64, mrr-native]

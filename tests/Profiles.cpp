@@ -311,6 +311,37 @@ TEST_CASE("schema, semantic references, and asset path restrictions reject inval
     CHECK_THROWS_WITH_AS(manager.prepare("arena-hybrid"), doctest::Contains("Duplicate profile ID"), std::runtime_error);
 }
 
+TEST_CASE("validation scans alternate Windows drive spelling once and still rejects distinct duplicate profiles") {
+    Fixture fixture;
+    ProfileManager manager(fixture.root);
+    const auto file = fixture.visual("arena-hybrid");
+    auto alternate = file;
+#ifdef _WIN32
+    auto spelling = fs::absolute(file).native();
+    REQUIRE(spelling.size() > 2);
+    REQUIRE(spelling[1] == L':');
+    spelling[0] = spelling[0] >= L'A' && spelling[0] <= L'Z'
+        ? wchar_t(spelling[0] + (L'a' - L'A')) : wchar_t(spelling[0] - (L'a' - L'A'));
+    alternate = spelling;
+    REQUIRE(alternate != file);
+    REQUIRE(fs::equivalent(alternate, file));
+#else
+    alternate = file.parent_path() / "." / file.filename();
+#endif
+    std::ostringstream report;
+    CHECK_NOTHROW(manager.validate(alternate, report));
+    const auto original = jsonFile(file);
+    auto bad = original;
+    bad["game"] = "platformer";
+    write(file, bad.dump());
+    CHECK_THROWS_WITH_AS(manager.validate(alternate, report),
+        doctest::Contains("Visual system does not match"), std::runtime_error);
+    write(file, original.dump());
+    write(fixture.visual("distinct-duplicate"), original.dump());
+    CHECK_THROWS_WITH_AS(manager.validate(alternate, report),
+        doctest::Contains("Duplicate profile ID"), std::runtime_error);
+}
+
 TEST_CASE("registry precedence uses identity, capability evidence and a deterministic tie") {
     Fixture fixture;
     const auto path = fixture.visual("arena-original");

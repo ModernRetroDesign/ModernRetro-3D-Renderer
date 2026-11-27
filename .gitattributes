@@ -1,0 +1,4 @@
+# Keep the canonical project notice bytes stable across Windows checkouts.
+# Existing project packages store the exact embedded notice, not normalized text.
+/LICENSE -text
+/tests/fixtures/notices/* -text

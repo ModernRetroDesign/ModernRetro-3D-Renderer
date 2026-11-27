@@ -72,10 +72,12 @@ existing evidence-preserving wrapper in its supported environment.
 
 ## Current evidence
 
-The new Debug workflow is prepared locally and is **not yet verified on GitHub**.
-No new Debug compilation or regression pass is claimed by its read-only local
-plan/parser checks. It must be pushed and observed before automated Debug
-building is described as working.
+The first [hosted Debug run](https://github.com/ModernRetroDesign/ModernRetro-3D-Renderer/actions/runs/46033745329)
+passed on commit `60d51c4`: MSVC 19.44.35230.0, successful `/MDd /Zi /FS` compiler
+and linker PDB checks, and successful application/Captured Scene Viewer links in
+about eight minutes. There was no C1902. Non-fatal compiler warnings remain.
+This verifies the hosted public configuration's compilation, not its tests or the
+prepared-native configuration; the native job was skipped.
 
 The earlier [Compatibility run](https://github.com/ModernRetroDesign/ModernRetro-3D-Renderer/actions/runs/45942561417)
 successfully configured and built the app-free **Release** configuration. It ran
@@ -85,6 +87,35 @@ of several expected validation errors. These remain failures, not exclusions or
 proof of a compiler error. No test assertion or project code was changed to hide
 them. Its original job log and source identity are preserved locally under
 `test-results/github-debug-ci-20261127-01/`.
+
+The same two failures recur in [the second Release run](https://github.com/ModernRetroDesign/ModernRetro-3D-Renderer/actions/runs/46033745316).
+Their project-side causes are isolated without modifying emulator code:
+
+- CMake's ordinary text read converts CRLF to LF. Project notices now use a
+  hexadecimal read and escaped C++ literal chunks, preserving exact source bytes.
+  Git attributes retain the canonical `LICENSE` blob bytes across checkouts, so
+  existing package notices do not vary with Windows checkout conversion. The
+  license itself and the original exact-equality assertion are unchanged.
+- A primary profile's lexical Windows path could differ from the catalog's
+  canonical spelling. The same file was then counted twice. Validation now uses
+  the existing canonical confinement result for the primary path too. Distinct
+  duplicate IDs are still rejected. A drive-case regression reproduces the old
+  duplicate error and verifies the correction and continued duplicate rejection.
+
+Owned exact-byte fixtures cover LF, CRLF, mixed newlines, UTF-8/quotes/backslashes,
+empty text and literal chunk boundaries through the production embedding helper.
+The two affected CTest cases pass locally in Release; original cloud failures,
+the pre-fix regression and an intermediate synthetic-input writer failure remain
+preserved under `test-results/github-regression-fixes-20261127-01/` and the
+immutable regression-wrapper results. No existing assertion, timeout, workload,
+emulator revision or compatibility restriction is relaxed.
+
+The Compatibility workflow now verifies the complete applicable public-core
+catalog in separate Release and Debug jobs using the serial evidence-preserving
+wrapper. Its exact CTest transcript is retained in each GitHub job log. CI checks
+on the fix commit establish the actual result; targeted local success alone is
+not a full gate. This core-only catalog is smaller than the native/GPU desktop
+configuration and cannot qualify the full milestone.
 
 The latest full local Debug gate remains 166/169, independently of build-only CI.
 See [local-only verification](LocalOnlyVerification.md) and

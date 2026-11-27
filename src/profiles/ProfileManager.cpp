@@ -1030,8 +1030,10 @@ std::shared_ptr<const PreparedProfile> ProfileManager::prepare(std::string_view 
     return state_->prepare(requireProfile(docs, id, "visual"), docs);
 }
 void ProfileManager::validate(const fs::path& file, std::ostream& report) {
-    const auto path = fs::absolute(file).lexically_normal();
-    if(!within(root(),fs::weakly_canonical(path)))fail("Profile path escapes the configured root");
+    // Use the same canonical spelling as the catalog root. Windows drive-case
+    // aliases otherwise append the primary file again during the catalog scan.
+    const auto path = fs::weakly_canonical(fs::absolute(file));
+    if(!within(root(),path))fail("Profile path escapes the configured root");
     const auto audioDocument=parse(readFile(path,jsonLimit));
     if(audioDocument.value("type",std::string{})=="cinematic") {
         const auto profile=cinematic::loadProfile(root(),path);
