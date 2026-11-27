@@ -1,0 +1,98 @@
+name: Windows Debug build
+
+on:
+  push:
+    paths:
+      - '.github/workflows/windows-debug.yml'
+      - 'CMake*'
+      - 'cmake/**'
+      - 'src/**'
+      - 'include/**'
+      - 'adapters/**'
+      - 'shaders/**'
+      - 'assets/**'
+      - 'profiles/**'
+      - 'third_party/**'
+      - 'homebrew/**'
+      - 'tests/**'
+      - 'tools/**'
+  pull_request:
+    paths:
+      - '.github/workflows/windows-debug.yml'
+      - 'CMake*'
+      - 'cmake/**'
+      - 'src/**'
+      - 'include/**'
+      - 'adapters/**'
+      - 'shaders/**'
+      - 'assets/**'
+      - 'profiles/**'
+      - 'third_party/**'
+      - 'homebrew/**'
+      - 'tests/**'
+      - 'tools/**'
+  workflow_dispatch:
+    inputs:
+      prepared_native:
+        description: Also compile on an already prepared private mrr-native runner
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  hosted-debug:
+    name: Debug application and shared code (public configuration)
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          clean: false
+          path: ci-source-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Compile genuine MSVC Debug and verify compiler PDB generation
+        shell: pwsh
+        working-directory: ci-source-${{ github.run_id }}-${{ github.run_attempt }}
+        run: ./tools/ci_windows_debug.ps1
+      - name: Report scope
+        if: always()
+        shell: pwsh
+        run: |
+          @'
+          ## Hosted Debug build scope
+          Compiles the application, captured-scene viewer, shared libraries and applicable test executables with the pinned project dependencies and normal MSVC Debug flags.
+          This configuration has no ares/SameBoy SDK or optional FFmpeg decoder. It does not verify native adapter branches or replace the complete Release/Debug desktop regression gates.
+          No application tests, games or native-disc investigation run here. No binaries, media, caches, private data or test evidence are uploaded as artifacts.
+          '@ >> $env:GITHUB_STEP_SUMMARY
+
+  prepared-native-debug:
+    name: Debug compilation with prepared pinned native SDKs
+    if: >-
+      github.repository == 'ModernRetroDesign/ModernRetro-3D-Renderer' &&
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.prepared_native) ||
+       (github.event_name == 'push' && vars.MRR_NATIVE_DEBUG_AUTOMATIC == 'true'))
+    runs-on: [self-hosted, Windows, X64, mrr-native]
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          clean: false
+          path: ci-source-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Compile using private runner environment and existing SDKs
+        shell: pwsh
+        working-directory: ci-source-${{ github.run_id }}-${{ github.run_attempt }}
+        run: ./tools/ci_windows_debug.ps1 -PreparedNative
+      - name: Report scope
+        if: always()
+        shell: pwsh
+        run: |
+          @'
+          ## Prepared native Debug build scope
+          Build only, using the runner's existing pinned SDK/tool environment. No emulator tests, games, commercial media or M27.5 crash investigation are executed.
+          SDK paths stay in the runner environment rather than workflow/repository variables and are masked before child-process output. No build products or private logs are uploaded as artifacts.
+          Native/GPU/physical-device regression qualification remains a separate evidence-preserving operation.
+          '@ >> $env:GITHUB_STEP_SUMMARY

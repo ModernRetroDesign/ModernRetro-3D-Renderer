@@ -4,6 +4,15 @@ The installed application is [local-only](LocalOnly.md). CMake/developer depende
 downloads described here occur during development, not application operation.
 Use local pinned archives/source overrides to build without internet access.
 
+## Automatic Debug compilation
+
+The prepared [Windows Debug Actions workflow](GitHubDebugBuilds.md) uses genuine
+MSVC Debug/PDB options on a hosted Windows runner. Its public configuration builds
+the application/shared code without native SDKs; a separately prepared runner
+supports automatic emulator-enabled compilation. It is build-only and does not
+replace Release/Debug regression or Vulkan qualification. GitHub execution remains
+unverified until the workflow is published and its actual result is observed.
+
 ## Reviewed release packages
 
 Build `mrr_release` with `--config Release` to create a fresh local Windows runtime directory and ZIP with full notices, an explicit public-file allowlist and a SHA-256 manifest. Use the printed archive path; the shared developer output directory may retain private authoring data and tests. Existing private files are preserved and never collected by the release target. See [release packaging and verification](ReleasePackaging.md). No emulator/dependency version or existing license changes are involved.
