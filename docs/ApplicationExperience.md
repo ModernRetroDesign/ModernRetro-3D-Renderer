@@ -4,7 +4,8 @@ This interface is under qualification. It is not a release-ready build. See
 [the current evidence](Milestone29Verification.md) and
 [accessibility limits](Accessibility.md).
 
-Normal application and Captured Scene Viewer launches show Home or first-run setup.
+Normal application and Captured Scene Viewer launches show Home. Setup is optional;
+no library configuration or folder scan is needed to open a game.
 Existing smoke/qualification commands keep their original UI path. No accounts,
 network service or commercial game media are required for setup. Game Mode and
 the Captured Scene Editor are both entirely local; there is no connectivity-mode
@@ -44,37 +45,69 @@ location for controlled local testing; its parent must already be a safe directo
 Neither choice changes save/card/project ownership. Interface JSON is private and
 is excluded from runtime packages even if renamed as a public asset.
 
-First-run setup may be reopened from Home. Next, Skip and Back record only the
-stage reached. Other settings and optional paths remain drafts until Finish.
-Cancel retains the previous settings and the separately recorded progress.
-Optional paths prefill existing library/new-project controls; setup does not scan,
-create, move, migrate or load their contents. Graphics/audio/presentation stages
-explain the existing workspaces and restrictions; setup is not a new device
-selector, audio engine or six-mode renderer.
+## Open a game, project or captured scene
 
-The native application's menu reuses the existing library, preflight, projects,
-controller and presentation workspaces. Unavailable actions remain disabled.
-The library entry starts without an implicit game load. Existing exact-media
-preflight, project activation, save/card and disc restrictions still govern launch.
-In **Game library**, enter the game folder and a separate **Library results
-folder**, then choose **Scan library**. Select a game in the resulting list and
-choose **Review selected game for launch** to open the existing preflight.
-Scanning does not start gameplay. The optional **Advanced compatibility tests**
-section contains bounded batch selection, observation analysis, timeouts and
-scenario-runner controls; it is collapsed initially. These diagnostic controls
-are not prerequisites for reviewing one game.
-Opening the library closes the previous demo workspace first. If its project
-has unsaved edits, the existing save/discard/cancel choice governs the transition.
-Cancel keeps that project open. Ctrl+F1 reopens Home from an authoring workspace.
-The rebuilt Release library/preflight/input/handoff selection passes seven
-targeted checks. Historical full gates do not qualify the current source; the
-latest layout change has not been Debug-built. A complete welcome-to-game
-keyboard/gamepad journey remains pending. Automated typing has not established
-reliable activation of text editing in the desktop check; it does not establish
-an application input defect.
-The Captured Scene Viewer is launched as the installed separate executable, without
-media arguments or emulator execution; actual installed-launch qualification is
-still pending. A menu button alone is not evidence of a completed workflow.
+Home presents **Open Game**, **Open Remaster Project** and **Scene Editor**.
+The three main menu sections are **Play**, **Remaster** and **Scene Editor**;
+advanced diagnostics and authoring workspaces remain available under **Tools**.
+Use **File → Open Game**, **Ctrl+O**, the Home button or a dropped supported local
+file. Select the CUE for related disc tracks; existing media/firmware/preflight
+rules still apply. Normal startup neither loads an implicit game nor scans folders.
+The selected file can be on any supported local directory/drive. It does not need
+to belong to a configured library. Remote references remain rejected.
+
+Ready files use the ordinary identity, backend, firmware, controller/save and
+remaster checks without an extra confirmation. Original presentation is available
+without a remaster project. Compatible installed replacements retain their normal
+identity/validation gates; missing firmware or invalid media leaves findings and
+local selection controls. **F7** retains the original/remastered comparison.
+Wrong-target projects are never forced to match a game.
+
+Recent Games and Projects store bounded private local references and metadata.
+Selecting one revalidates its path and content; a missing/moved file reports the
+problem without searching other directories. Startup does not probe recent media.
+When changing an active dirty project, the existing save/discard/cancel guard
+applies; Cancel keeps the current project and game. Exiting still uses the window
+close control or Alt+F4. Escape never quits normal interactive sessions.
+
+The Captured Scene Editor opens captured presentation data without running an
+emulator. In the native application it is an installed sibling executable launched
+without media arguments. The parent retains Home when the child closes; in-process
+viewer focus transfer remains supported. This local editor is not a connectivity
+mode. Normal desktop opening before a game and parent return are observed; this
+does not qualify every editor action or native accessibility integration.
+
+Actual normal recent activation, original/compatible remaster display, Scene Editor
+handoff and owned preflight/native input tests pass in their documented scopes.
+Ctrl+O displays the real native Windows picker and cancellation works. Supported
+desktop automation still cannot complete filename entry: typing did not populate
+it, and an editable-field request returned **Cannot set a value for an element that
+is not settable**. Successful native selection/firmware correction and physical
+drag/controller/full keyboard journeys remain unverified. This is not evidence of
+a loader, SDL or Windows-permission defect. See [direct-opening qualification](DirectGameOpening.md).
+
+## Optional setup and game library
+
+Reopen setup or game-library indexing through **Tools**. Next, Skip and Back record
+only the setup stage reached. Other settings and optional paths remain drafts until
+Finish. Cancel retains previous settings and separately recorded progress. Setup
+does not scan/load media, create projects, move saves or change system HDR settings.
+Graphics/audio/presentation stages guide to existing workspaces; they do not create
+a new device selector, audio engine or rendering mode. No account or internet access
+is required and commercial media is not needed to complete setup.
+
+In **Game library**, select a game folder and a separate **Library results folder**,
+then explicitly choose **Scan library**. Review a selected game through the existing
+preflight; scanning itself does not start gameplay. **Advanced compatibility tests**
+contains optional bounded batches/scenarios and is initially collapsed. These tools
+are not prerequisites for direct opening. Starting the library from the renderer
+demonstration releases the previous workspace first, through the existing dirty-
+project guard. No game loads just because the library opens.
+
+The actual final-source full Release/Debug milestone gates remain incomplete.
+Historical CI/full passes do not qualify newer integration changes. Current
+Release **4/4** UI/navigation/Vulkan/direct-opening checks and **5/5** production portable
+checks are scoped evidence, not whole-project qualification.
 
 English covers the new primary shell. Spanish is a provisional, unreviewed draft;
 many existing workspaces remain English. [Localization](Localization.md) explains

@@ -7,8 +7,8 @@ external font. Catalog/source identities participate in the renderer build hash.
 Changing a catalog requires a rebuild; runtime language selection does not.
 
 English is the baseline. Spanish is explicitly `provisional-unreviewed` and is
-labelled as a draft in the interface. The current 118-key scope covers the shell,
-Settings, setup/help and privacy/export controls. Existing native, project and
+labelled as a draft in the interface. The current 131-key scope covers the shell, Play/Remaster/Scene Editor navigation,
+direct opening/recent-file actions, Settings, setup/help and privacy/export controls. Existing native, project and
 specialist authoring panels are not completely translated. No professional or
 human-reviewed Spanish qualification is claimed.
 
@@ -22,8 +22,10 @@ by tests. This is not a universal CLDR/RTL/IME implementation.
 The single built-in font atlas contains every glyph used by both bundled primary
 catalogs without fallback substitution. That verifies this Latin-1 resource set,
 not arbitrary Unicode, right-to-left text or every script. Layout tests cover
-larger translated labels and scrolling; actual Vulkan/desktop language selection
-and persistence still require broader manual qualification.
+larger translated labels and scrolling. Actual 16-case Vulkan checks cover
+edit/restart behavior, and the corrected production desktop Apply/restart displays
+Spanish accents with 1.24x/high-contrast-dark saved. These scoped checks do not
+qualify arbitrary Unicode, all translated layouts or human linguistic quality.
 
 Human review should assess meaning, terminology, grammar, accents, keyboard
 instructions, truncation and consistency in the actual interface. Record the
@@ -31,13 +33,22 @@ reviewed catalog SHA-256, reviewer confirmation/date and any unreviewed scope
 before changing its review classification. An offer to arrange review is not
 evidence that the final catalog has been reviewed.
 
-For the current primary-shell review, the paired 118-entry English/Spanish HTML
-is available privately at
-`test-results/milestone29/20261224-resume-01/spanish-review-current.html`, alongside
-its identity record. The current Spanish catalog SHA-256 is
-`2ddf94ea743642cdd69c6da18e543bed697057cbdeb1ede8c7527e7b85a18a36`.
-The user reconfirmed on resumption that review has not been completed. The older
-phase-2 table and its `c412355d...` identity remain historical and cannot qualify
-the changed catalog. Completion, reviewer identifier/date, actual-screen scope
-and any corrections must be recorded before promoting the catalog's metadata.
+For the current primary-shell review, use the paired 131-entry English/Spanish HTML:
+`test-results/milestone29/20261225-portable-followup-01/spanish-review-131-encoding-fixed.html`.
+Current Spanish catalog SHA-256:
+`b835278fc6b4aaab989d87efa8682ead60a3eaa200f12e25ed003d1e86c9850e`.
+The user has offered to arrange review, but no completed review, reviewer identifier
+or review date has been received. Earlier 118-entry tables and the first 131-entry
+table remain historical; they cannot qualify this encoding-corrected identity.
 Later string changes need renewed review and a rebuild.
+
+The December25 production inspection exposed 47 doubly encoded resource values.
+43 restore exact earlier text and four newer direct-opening labels regain intended
+accents. Word choices, keys, placeholders and provisional status are unchanged.
+The JSON now spells non-ASCII characters with standard Unicode escapes. It remains
+UTF-8 JSON and decodes to the intended Unicode; it is not an ASCII-only UI.
+Five exact bundled-string regressions fail before the correction and pass after it.
+Two corrupted owned UTF-8 test literals were restored too. Matching keys and font
+glyph availability alone had not established correct text: both can pass for
+mojibake. Keep semantic Unicode checks and actual rendered inspection alongside
+catalog/schema validation. See [the measured evidence](Milestone29Verification.md).

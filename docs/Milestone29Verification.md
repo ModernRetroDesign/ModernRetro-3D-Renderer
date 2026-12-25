@@ -1,5 +1,27 @@
 # Milestone 29 verification — phased, incomplete
 
+## December25 bounded native-picker automation follow-up
+
+The same independently verified owned NES remains outside the repository in its
+existing path containing spaces. The corrected extracted production app starts
+with fresh empty preferences, no configured library and no media. Ctrl+O displays
+the native Windows picker. Although its accessibility tree marks the filename
+field editable, one documented desktop `set_value` request fails with
+`Cannot set a value for an element that is not settable`; the field stays empty.
+An indexed Cancel action also does not close the popup; the visible coordinate
+Cancel does. The exact tool-mapping cause is unconfirmed. The application then
+closes normally with exit0. No recent entry or preferences file is created;
+original ROM bytes, filesystem identity and package executable remain unchanged.
+
+Evidence: `test-results/milestone29/20261225-native-selection-01/native-picker-observation.private.json`
+and `desktop-result.private.json` in the same directory. This is incomplete
+native-selection qualification and specific supported-automation failure evidence,
+not proof of a project/SDL/loader/permission defect. No repeated equivalent input
+attempt, security workaround, emulator change or full regression run follows.
+The current guides now describe direct opening, optional setup/library and the
+encoding-corrected131-entry Spanish review identity; stale118-entry/current-library
+instructions are removed from those living guides. Historical reports stay intact.
+
 ## December25 production package, installed-project migration and encoding correction
 
 The existing documented production Release tree now configures and builds with

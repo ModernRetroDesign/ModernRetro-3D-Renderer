@@ -44,9 +44,10 @@
         "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
         "test-results/regression-workflow/20261126T153919Z-Release-0964d2eee7fd/result.json",
         "test-results/regression-workflow/20261225T164557Z-Release-93d4fd75af97/result.json",
-        "docs/DirectGameOpening.md"
+        "docs/DirectGameOpening.md",
+        "test-results/milestone29/20261225-native-selection-01/native-picker-observation.private.json"
       ],
-      "note": "Settings/setup/export model passes. Existing project acceptance now also verifies request-exit/Cancel preserves exact dirty editor data and the open project. Broader actual popup navigation remains pending. Direct-game native picker is displayed and cancellation works after enabling the existing SDL dialog module. Automated text entry did not populate the filename, including a bounded focus retry; successful native selection remains unverified and its cause unconfirmed."
+      "note": "Settings/setup/export model passes. Existing project acceptance now also verifies request-exit/Cancel preserves exact dirty editor data and the open project. Broader actual popup navigation remains pending. Direct-game native picker is displayed and cancellation works after enabling the existing SDL dialog module. Automated text entry did not populate the filename, including a bounded focus retry; successful native selection remains unverified and its cause unconfirmed. December25 supported native editable-field attempt returns Cannot set a value for an element that is not settable despite editable metadata. Coordinate cancellation succeeds; normal exit0 and no recents/settings/media activation. Native selection remains unverified; exact automation-target cause unconfirmed. No permission or project defect inferred."
     },
     {
       "id": 4,

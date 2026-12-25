@@ -1,13 +1,25 @@
+# Milestone29 native-picker check — qualification still partial
+
+A bounded supported-automation check on the current production package confirms
+Ctrl+O/picker opening and cancellation. The editable-field operation fails with
+`Cannot set a value for an element that is not settable`; filename entry and actual
+selection remain unverified. Normal exit0 creates no preferences/recent file;
+the same owned ROM and executable stay unchanged. No application/security change
+is inferred. The living interface/localization guides now match direct opening,
+optional library/setup and the corrected 131-entry provisional catalog. Full gates,
+human review and physical qualification remain pending. See
+[the exact evidence](docs/Milestone29Verification.md). Nothing is uploaded.
+
 # Milestone29 production-package follow-up — still NOT_RELEASE_READY
 
 The existing production Release configuration now builds successfully with
 BUILD_TESTING=OFF. A new ROM-free400-payload package passes independent integrity,
-notice and privacy checks and5/5 bounded portable tests. The historical installed
+notice and privacy checks and **5/5** bounded portable tests. The historical installed
 M26 owned NES registry/package reopens and activates through normal production
 loading on independent copies; original data remains unchanged. This is scoped
 migration evidence, not all-system save or project qualification.
 
-Packaged GUI inspection exposed47 corrupted Spanish strings. The source catalog
+Packaged GUI inspection exposed 47 corrupted Spanish strings. The source catalog
 is corrected without changing keys, words or provisional status. Five exact
 bundled Unicode assertions fail before the correction; rebuilt UI/navigation/
 Vulkan/direct-opening checks pass4/4. The corrected production package repeats

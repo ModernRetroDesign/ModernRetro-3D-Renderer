@@ -1,5 +1,13 @@
 # Milestone 29: application accessibility, localization and release qualification
 
+The later direct-opening request supersedes the original library-first primary
+journey. Qualify Home/Settings → Open Game → ordinary media/firmware/preflight →
+original or compatible remaster presentation → menu return. Library indexing and
+setup remain optional under Tools. This does not remove any original authoring,
+input, privacy, migration, package or Release/Debug requirement. See
+[the current interface](ApplicationExperience.md) and
+[direct-opening acceptance](DirectGameOpening.md).
+
 Work is in progress, not release qualified. The frozen pre-change repository is
 bddace8792a9e1386b77d8fd4c9fc3acf229eb43 plus the preserved dirty workspace.
 The private baseline checkpoints 1,382 source/configuration/report files and all
