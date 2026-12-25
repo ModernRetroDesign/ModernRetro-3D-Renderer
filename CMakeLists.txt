@@ -132,7 +132,7 @@ target_link_libraries(mrr_projects PUBLIC mrr_core nlohmann_json::nlohmann_json)
 target_link_libraries(mrr_projects PRIVATE mrr_file_publication)
 target_include_directories(mrr_projects PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
 mrr_warnings(mrr_projects)
-add_library(mrr_experience STATIC src/experience/UiPreferences.cpp src/experience/Localization.cpp src/experience/LocalDiagnostics.cpp)
+add_library(mrr_experience STATIC src/experience/UiPreferences.cpp src/experience/Localization.cpp src/experience/LocalDiagnostics.cpp src/experience/RecentFiles.cpp)
 target_include_directories(mrr_experience PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
 target_link_libraries(mrr_experience PUBLIC mrr_projects)
 mrr_warnings(mrr_experience)
@@ -370,8 +370,8 @@ if(MRR_BUILD_APP)
     target_link_libraries(mrr_application_ui PUBLIC mrr_experience SDL3::SDL3 mrr_imgui)
     mrr_warnings(mrr_application_ui)
     if(BUILD_TESTING)
-        add_executable(mrr_ui_navigation_tests tests/UiNavigation.cpp)
-        target_link_libraries(mrr_ui_navigation_tests PRIVATE mrr_application_ui doctest::doctest)
+        add_executable(mrr_ui_navigation_tests tests/UiNavigation.cpp src/application/ProjectWorkspace.cpp)
+        target_link_libraries(mrr_ui_navigation_tests PRIVATE mrr_application_ui mrr_scene_capture doctest::doctest)
         mrr_warnings(mrr_ui_navigation_tests)
         add_test(NAME ui_navigation COMMAND mrr_ui_navigation_tests)
         set_tests_properties(ui_navigation PROPERTIES LABELS "ui;input;accessibility;sdl;m29" TIMEOUT 60)
@@ -1054,6 +1054,14 @@ if(BUILD_TESTING)
         set_tests_properties(vulkan_smoke vulkan_sprites vulkan_arena vulkan_profiles vulkan_graphics PROPERTIES LABELS gpu TIMEOUT 60 RUN_SERIAL TRUE
             ENVIRONMENT "VK_LOADER_LAYERS_DISABLE=~implicit~;SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1"
             FAIL_REGULAR_EXPRESSION "Vulkan validation error")
+        if(TARGET mrr_ares AND Python3_Interpreter_FOUND)
+            add_test(NAME renderer_direct_opening COMMAND "${Python3_EXECUTABLE}"
+                "${CMAKE_CURRENT_SOURCE_DIR}/tests/DirectOpening.py" --app "$<TARGET_FILE:ModernRetro3dRenderer>"
+                --rom "${nes_rom}" --work "${CMAKE_CURRENT_SOURCE_DIR}/out/direct-opening")
+            set_tests_properties(renderer_direct_opening PROPERTIES LABELS "gpu;native;ui;launch;privacy" TIMEOUT 120 RUN_SERIAL TRUE
+                ENVIRONMENT "VK_LOADER_LAYERS_DISABLE=~implicit~"
+                FAIL_REGULAR_EXPRESSION "Vulkan validation error")
+        endif()
         if(TARGET mrr_sameboy)
             add_test(NAME vulkan_sameboy COMMAND ModernRetro3dRenderer --gb-smoke)
             set_tests_properties(vulkan_sameboy PROPERTIES LABELS gpu TIMEOUT 35 RUN_SERIAL TRUE

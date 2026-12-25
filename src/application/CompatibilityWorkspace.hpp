@@ -33,6 +33,7 @@ class CompatibilityWorkspace {
     void showLibrary(){visible=true;selectLibrary_=true;}
     void startingLibrary(std::string path){if(!path.empty())libraryPath_=std::move(path);} // No scan or native execution.
     void mediaRoot(std::filesystem::path path){mediaRoot_=std::move(path);}
+    unsigned scanRequests() const noexcept {return scanRequests_;} // Frontend observation, not emulator state.
 
   private:
     IRenderer &renderer_;
@@ -62,6 +63,7 @@ class CompatibilityWorkspace {
     std::future<int> libraryJob_;
     std::atomic_bool libraryStop_{};
     bool scanLibrary_{}, runLibrary_{};
+    unsigned scanRequests_{};
     int libraryMaximum_ = 5, libraryTimeout_ = 90;
     bool resumeLibrary_ = true;
     bool analyzeLibraryProfiles_{};

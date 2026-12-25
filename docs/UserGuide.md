@@ -38,18 +38,18 @@ child executable search path, on one Windows installation and RTX5080. That does
 not establish support for every Windows version or GPU. The renderer checks
 available Vulkan features; HDR is optional and SDR remains the default.
 
-Run `ModernRetro3dRenderer.exe`. First-run setup records progress and optional
-library/project starting folders, with guidance for the existing graphics,
-display, audio and controller controls. Open **Home → Settings** for interface
-scale, contrast, reduced cursor blinking and language; cancel setup first if
-needed and reopen it later. Minimal local session markers are enabled by default
+Run `ModernRetro3dRenderer.exe` and choose **Open Game**, **Open Remaster Project**
+or **Scene Editor**. First-run setup and library indexing are optional, under
+**Tools**. Open **Home → Settings** for interface scale, contrast, reduced cursor
+blinking and language. Minimal local session markers are enabled by default
 and may be disabled in Settings; report export still requires explicit review
 and consent and never uploads automatically.
 Next/Back/Skip retain progress; Finish applies the draft settings. Cancel leaves
 the previously saved settings intact. Setup does not scan or load games, create a
 project in a starting folder, move saves or change Windows HDR settings.
 
-The built-in presentation demonstration needs no game media. Native-console demo
+The built-in presentation demonstration (`ModernRetro3dRenderer.exe --renderer-demo`)
+needs no game media. Native-console demo
 files may be omitted from a portable package. Missing optional media must be
 reported; it is not a reason to download an unknown game or BIOS.
 
@@ -87,8 +87,12 @@ integrations cover the Game Boy/Color, NES, Master System, Mega Drive/Genesis,
 SNES, Game Boy Advance, Nintendo 64 and PlayStation families with per-system,
 board, media, peripheral and game limitations.
 
-Open **Game library** from Home and explicitly select a library or media entry.
-Read the launch preflight before starting. Unknown identity, missing firmware,
+Choose **Open Game**, **File → Open Game**, **Ctrl+O**, or drop a supported local
+game file onto the application. Choose the CUE for a multi-file disc; the existing
+loader validates its related tracks. A configured library and folder scan are
+not required. Ready files use the existing preflight and normal loader without
+an additional confirmation. Missing BIOS/media or incompatible configuration
+shows findings and local selection controls. Unknown identity, missing firmware,
 unsupported media layout, missing assets and unverified behavior must remain
 visible. A recognized title is not proof of complete compatibility. Keep exact
 regional/revision identity when selecting profiles and saves.
@@ -97,6 +101,10 @@ Opening the library from the presentation demonstration closes its previous
 authoring workspace first. Unsaved projects use the existing save/discard/cancel
 choice. Cancel keeps the project open. No game loads merely because the library
 window opens. See [launch preflight](LaunchPreflight.md).
+The library is an optional, user-initiated tool. Recent Games and Projects retain
+local references only; choosing a missing file reports the issue without searching
+other directories. The redesigned workflow remains under qualification; see
+[direct-opening evidence and limits](DirectGameOpening.md).
 
 The pinned PlayStation backend remains experimental. Production N64 and
 retail/disc PlayStation machine save states remain disabled. PlayStation disc

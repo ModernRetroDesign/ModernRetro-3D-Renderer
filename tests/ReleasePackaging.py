@@ -24,7 +24,7 @@ class ReleaseBoundary(unittest.TestCase):
         wanted={'README.md','docs/UserGuide.md','docs/ApplicationExperience.md','docs/Accessibility.md','docs/Localization.md',
                 'docs/LocalDiagnostics.md','docs/Upgrading.md','docs/Milestone29ReleaseNotes.md',
                 'docs/Milestone29Development.md','docs/Milestone29Verification.md',
-                'docs/Milestone29ScopeReview.md','docs/Milestone29Plan.md','compatibility/experience-m29-acceptance.json'}
+                'docs/Milestone29ScopeReview.md','docs/Milestone29Plan.md','docs/DirectGameOpening.md','compatibility/experience-m29-acceptance.json'}
         actual=set(release.public_files(args.source/'cmake/ReleaseFiles.txt'))
         self.assertTrue(wanted<=actual)
         self.assertIn('AI agent under human supervision and direction',
@@ -41,7 +41,7 @@ class ReleaseBoundary(unittest.TestCase):
             self.assertEqual((development/name).read_bytes(),(self.source/name).read_bytes())
     def test_private_interface_and_diagnostic_formats_are_rejected_under_every_suffix(self):
         import json
-        for fmt in ['mrr-ui-preferences','mrr-session-marker','mrr-local-diagnostic-bundle',
+        for fmt in ['mrr-ui-preferences','mrr-recent-files','mrr-session-marker','mrr-local-diagnostic-bundle',
                     'mrr-diagnostic-summary','mrr-diagnostic-process-evidence']:
             for suffix in ['json','bin','png']:
                 name=f'profiles/assets/renamed-interface.{suffix}'
@@ -59,7 +59,7 @@ class ReleaseBoundary(unittest.TestCase):
                 self.assertNotEqual(staged.returncode,0)
                 self.assertIn(b'Private progress/input',staged.stderr)
                 self.assertFalse((development/name).exists(),'CMake runtime copy must also exclude private UI/diagnostic JSON')
-        for name in ['profiles/assets/session.lock','profiles/assets/ui.lock','profiles/assets/.mrr-diagnostic-123/report.tmp']:
+        for name in ['profiles/assets/session.lock','profiles/assets/ui.lock','profiles/assets/recent-files.lock','profiles/assets/recent-files.json','profiles/assets/.mrr-diagnostic-123/report.tmp']:
             with self.subTest(name=name),self.assertRaisesRegex(ValueError,'Private application'):release.relative(name)
     def test_private_recording_marker_is_rejected_only_in_avi_container(self):
         for name in ['profiles/assets/local.bin','assets/demo/movie.webm']:

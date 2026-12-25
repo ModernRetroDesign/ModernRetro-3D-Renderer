@@ -21,8 +21,10 @@ struct ConsoleRunOptions {
     std::filesystem::path projectRoot,launchReport,launchAcceptance;
     std::filesystem::path experienceReport; // Owned test mode only; no production state/serialization capability.
     std::filesystem::path experienceLibraryReport;
+    std::filesystem::path directOpeningCase; // Owned UI/drop qualification only.
     bool noSaves{};
     bool openLibrary{}; // Menu-only entry; does not initialize native media.
+    bool openHome{}; // Normal start screen; no implicit demo, game or library scan.
     std::string gameProfile, backend, system, relayDemo, reconstructionSmoke;
     std::string stateSmoke;
     bool smoke{}, nesDemo{}, analysisSmoke{}, characterSmoke{},audioSmoke{},audioDemo{};

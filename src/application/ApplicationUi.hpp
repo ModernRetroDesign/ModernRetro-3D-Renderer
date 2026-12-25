@@ -3,6 +3,7 @@
 #include <ModernRetro3dRenderer/UiPreferences.hpp>
 #include <ModernRetro3dRenderer/UiInputOwnership.hpp>
 #include <ModernRetro3dRenderer/LocalDiagnostics.hpp>
+#include <ModernRetro3dRenderer/RecentFiles.hpp>
 #include <SDL3/SDL.h>
 #include <initializer_list>
 #include <memory>
@@ -12,7 +13,7 @@
 
 namespace mrr::ui {
 enum class Action { library, projects, graphics, profiles, analysis, reconstruction, audio,
-                    cinematics, environment, art, capture, controllers, preflight, recording };
+                    cinematics, environment, art, capture, controllers, preflight, recording, openGame, openProject };
 enum class ControlRole { button, menuItem, slider, checkbox, choice, text };
 struct ControlObservation {
     std::string key,label,value;
@@ -35,6 +36,11 @@ public:
     void actions(std::initializer_list<Action>);
     void actionAvailable(Action,bool);
     std::optional<Action> takeAction();
+    void chooseFile(FileKind);
+    std::optional<RecentFile> takeSelectedFile();
+    void openedFile(const RecentFile&);
+    void gameActive(bool);
+    void home(std::string message={});
     void focusWorkspace(std::string);
     void diagnosticSummary(diagnostics::Summary);
     void diagnosticEvent(diagnostics::Stage,diagnostics::Error=diagnostics::Error::none);
@@ -43,6 +49,7 @@ public:
     void mappingCapture(bool);
     float scale()const noexcept;
     const Preferences& preferences()const noexcept;
+    std::filesystem::path preferenceRoot()const;
     // Main-thread snapshot of actual ImGui items, valid until the next draw.
     // This is not a native accessibility provider or a screen-reader claim.
     std::span<const ControlObservation> controls()const noexcept;
@@ -60,6 +67,11 @@ void applicationMappingCapture(bool);
 void applicationActions(std::initializer_list<Action>);
 void applicationActionAvailable(Action,bool);
 std::optional<Action> takeApplicationAction();
+void chooseApplicationFile(FileKind);
+std::optional<RecentFile> takeApplicationFile();
+void applicationOpenedFile(const RecentFile&);
+void applicationGameActive(bool);
+void applicationHome(std::string message={});
 std::optional<Preferences> applicationPreferences();
 std::span<const ControlObservation> applicationControls() noexcept;
 float applicationUiScale() noexcept;

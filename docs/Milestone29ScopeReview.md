@@ -238,3 +238,38 @@ native-disc investigation. No regression selection policy, assertion or deadline
 was weakened. New-source Debug, complete final gates, physical gamepad and human
 translation review remain unqualified. No emulator/SDK/serializer/timing, save-
 state gate, PS1 disc restriction or M27.5 investigation changed.
+
+## Direct-opening addendum — December 25
+
+Open Game/Ctrl+O/drop routing, optional-library Home, private bounded recent
+references and scaled captured-editor startup are A presentation/interface work.
+The native dialog callback copies bounded local path text into a shared owned
+inbox; it never accesses ImGui, a renderer or an emulator. The owner thread alone
+reuses normal preflight/loading, exact backend/media identity, controller/card
+preferences and installed-remaster validation. This is B frontend integration,
+with no new upstream hook. Different full media/system/backend/version/commit
+project targets retain the existing dirty-close/save/discard/cancel protection.
+
+The scan-request counter reads/writes frontend request bookkeeping only. Owned
+qualification uses ordinary existing NES load/ticks and read-only exposed RAM,
+native video/frame and Vulkan readbacks. Its structural CUE missing-BIOS case
+stops at preflight, while NES stays loaded; it never starts PS1 execution.
+No state API is exercised by that direct-opening case. The separate existing
+regressions retain their previous controlled-fixture scope.
+
+The project explicitly disabled SDL DIALOG and linked its unavailable stub.
+Enabling the existing pinned native module corrects configuration without any
+upstream source/revision, compiler-flag or security change. Alias-setup denials
+are not bypassed. The parent capture handoff retains Home until an in-process
+owner explicitly transfers focus; the before-fix regression and after-fix desktop
+and targeted evidence are recorded in [the direct-opening report](DirectGameOpening.md).
+
+RecentStore lives in the existing experience layer, already dependent on projects;
+no reverse dependency is added to core. It stores references/metadata only and
+uses the existing exclusive lease and atomic JSON utility. Existing project and
+preference formats remain unchanged. Packaging rejects the new private format,
+including renamed suffixes. No runtime network package, telemetry, download,
+account or upload is introduced. Emulator pins/overlays/hardware, production N64
+and retail/disc PS1 state gates, PS1 disc restrictions and README attribution remain
+unchanged. The M27.5 native crash investigation is not resumed. Native OS selection
+and final current Release/Debug qualification remain incomplete.

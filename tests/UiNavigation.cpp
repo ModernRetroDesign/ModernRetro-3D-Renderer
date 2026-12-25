@@ -3,6 +3,7 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include <doctest/doctest.h>
 #include "../src/application/ApplicationUi.hpp"
+#include "../src/application/ProjectWorkspace.hpp"
 #include "../src/project/ProjectIo.hpp"
 #include <ModernRetro3dRenderer/Localization.hpp>
 #include <SDL3/SDL_main.h>
@@ -10,6 +11,8 @@
 #include <imgui.h>
 #include <chrono>
 #include <algorithm>
+#include <atomic>
+#include <thread>
 #include <filesystem>
 using namespace mrr::ui;
 namespace {
@@ -28,6 +31,9 @@ struct UiFixture {
         p.setupComplete=completed;
         PreferenceStore prefs(root/"preferences");static_cast<void>(prefs.load());prefs.save(p);
         shell=std::make_unique<Shell>(*window,true,root/"preferences");
+        // Existing isolation cases model returning to an already loaded game.
+        // The new first-run case below explicitly tests the no-game Home state.
+        shell->gameActive(true);
         // Owned keyboard-only model. This selects no physical gamepad; it does
         // not disable devices or change production routing/identity policy.
         ImGui_ImplSDL3_SetGamepadMode(ImGui_ImplSDL3_GamepadMode_Manual,nullptr,0);
@@ -68,8 +74,14 @@ struct UiFixture {
         for(const auto& item:shell->controls())if(item.key==key)return &item;
         return nullptr;
     }
+    void seek(std::string_view key) {
+        for(unsigned n=0;n<32&&focus()!=key;++n)press(SDL_SCANCODE_TAB);
+        REQUIRE(focus()==key);
+    }
+    void tools() {seek("menu.tools");press(SDL_SCANCODE_RETURN);REQUIRE(focus()=="action.return");}
+    void setup() {tools();seek("setup.title");press(SDL_SCANCODE_RETURN);REQUIRE(focus()=="action.cancel");}
     void settings() {
-        REQUIRE(focus()=="action.return");press(SDL_SCANCODE_TAB);REQUIRE(focus()=="menu.settings");
+        seek("menu.settings");
         press(SDL_SCANCODE_RETURN);REQUIRE(focus()=="action.apply");
     }
 };
@@ -97,6 +109,115 @@ TEST_CASE("Escape returns to primary navigation without reaching the host quit s
     // protection. Escape is not a replacement for that explicit close action.
     SDL_Event close{};close.type=SDL_EVENT_WINDOW_CLOSE_REQUESTED;
     CHECK_FALSE(ui.shell->event(close));
+}
+TEST_CASE("First-run Home opens files without a library or mandatory setup") {
+    UiFixture ui({},false);ui.shell->gameActive(false);
+    ui.shell->actions({Action::openGame,Action::openProject,Action::capture});ui.shell->home();ui.frame();ui.frame();
+    REQUIRE(ui.focus()=="open.game");CHECK(ui.find("action.return")==nullptr);
+    REQUIRE(ui.find("open.game"));
+    CHECK(ui.find("open.game")->rectangle[2]-ui.find("open.game")->rectangle[0]>300);
+    CHECK(ui.find("open.game")->rectangle[3]-ui.find("open.game")->rectangle[1]>=44);
+    CHECK(ui.find("menu.library")==nullptr);CHECK(ui.find("diagnostics.title")==nullptr);
+    CHECK(ui.shell->preferences().libraryDirectory.empty());CHECK_FALSE(ui.shell->preferences().setupComplete);
+    CHECK(ui.press(SDL_SCANCODE_O,SDL_KMOD_CTRL));CHECK(ui.shell->takeAction()==Action::openGame);
+    CHECK(ui.shell->blocksGame());
+    // Mapping capture retains priority over the application shortcut.
+    SDL_Event captured{};captured.type=SDL_EVENT_KEY_DOWN;captured.key.scancode=SDL_SCANCODE_O;captured.key.mod=SDL_KMOD_CTRL;
+    CHECK_FALSE(ui.shell->event(captured,true));CHECK_FALSE(ui.shell->takeAction());
+    ui.press(SDL_SCANCODE_O); // Release the owned key before the next action.
+    ui.shell->home();ui.frame();ui.frame();
+    ui.press(SDL_SCANCODE_RETURN);CHECK(ui.shell->takeAction()==Action::openGame);
+    ui.shell->home();ui.frame();ui.frame();ui.seek("open.project");ui.press(SDL_SCANCODE_RETURN);
+    CHECK(ui.shell->takeAction()==Action::openProject);
+}
+TEST_CASE("Scene Editor handoff retains Home until an in-process workspace takes focus") {
+    for(const bool playing:{false,true}) {
+        UiFixture ui;ui.shell->gameActive(playing);
+        ui.shell->actions({Action::openGame,Action::capture});ui.shell->home();ui.frame();ui.frame();
+        ui.seek("section.scene");ui.press(SDL_SCANCODE_RETURN);
+        CHECK(ui.shell->takeAction()==Action::capture);
+        REQUIRE(ui.find("open.game"));CHECK(ui.find("open.game")->visible);
+        CHECK(ui.shell->blocksGame());
+        CHECK((ui.find("action.return")!=nullptr)==playing);
+        // A viewer that handles this action in-process can still transfer focus
+        // through the existing owner API. External-child closure needs no hook.
+        ui.shell->focusWorkspace("Owned scene workspace");ui.frame();
+        CHECK(ui.find("open.game")==nullptr);
+    }
+}
+TEST_CASE("Native file-dialog API validates filters instead of using the unavailable stub") {
+    // Invalid filters are rejected by SDL before any OS dialog is created.
+    // This checks the linked implementation without opening a chooser in CI.
+    struct Result {std::atomic_bool done{};bool selected{};std::string error;};
+    auto result=std::make_shared<Result>();
+    auto* context=new std::shared_ptr<Result>(result);
+    const SDL_DialogFileFilter invalid[]{ {"Owned invalid filter","bad/extension"} };
+    SDL_ShowOpenFileDialog([](void* data,const char*const* files,int) {
+        std::unique_ptr<std::shared_ptr<Result>> held(static_cast<std::shared_ptr<Result>*>(data));
+        auto state=*held;
+        try{state->selected=files&&files[0];state->error=SDL_GetError();}catch(...){state->selected=true;}
+        state->done=true;
+    },context,nullptr,invalid,1,nullptr,false);
+    const auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(2);
+    while(!result->done&&std::chrono::steady_clock::now()<deadline)std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    REQUIRE(result->done);CHECK_FALSE(result->selected);INFO(result->error);
+    CHECK(result->error.starts_with("Invalid dialog file filters:"));
+}
+TEST_CASE("Dropped local files are queued for owner-thread preflight without scanning") {
+    UiFixture ui;ui.shell->actions({Action::openGame});ui.frame();
+    const auto path=(ui.root/"arbitrary folder"/"owned.nes").u8string();const std::string bytes(path.begin(),path.end());
+    SDL_Event drop{};drop.type=SDL_EVENT_DROP_FILE;drop.drop.data=bytes.c_str();
+    CHECK(ui.shell->event(drop));auto file=ui.shell->takeSelectedFile();REQUIRE(file);CHECK(file->path==ui.root/"arbitrary folder/owned.nes");
+    CHECK_FALSE(std::filesystem::exists(file->path.parent_path()));CHECK(file->sha256.empty());CHECK(ui.shell->blocksGame());
+    const std::string remote="https://example.invalid/owned.nes";drop.drop.data=remote.c_str();CHECK(ui.shell->event(drop));CHECK_FALSE(ui.shell->takeSelectedFile());
+    SDL_Event begin{};begin.type=SDL_EVENT_DROP_BEGIN;CHECK(ui.shell->event(begin));
+    const auto cue=(ui.root/"owned.cue").u8string(),track=(ui.root/"owned.bin").u8string();
+    const std::string cueText(cue.begin(),cue.end()),trackText(track.begin(),track.end());
+    drop.drop.data=trackText.c_str();CHECK(ui.shell->event(drop));drop.drop.data=cueText.c_str();CHECK(ui.shell->event(drop));
+    SDL_Event end{};end.type=SDL_EVENT_DROP_COMPLETE;CHECK(ui.shell->event(end));file=ui.shell->takeSelectedFile();REQUIRE(file);CHECK(file->path==ui.root/"owned.cue");
+}
+TEST_CASE("Game navigation preserves dirty project edits on Cancel and saves without exiting") {
+    // Owned frontend/project workflow only: no emulator, renderer or user data.
+    UiFixture ui;
+    mrr::ProjectWorkspace workspace(ui.root,true,ui.root/"authoring");
+    REQUIRE(workspace.storageReady());
+    std::string draft="original owned draft";
+    workspace.editor({"owned-editor",[&]{return draft;},[&](std::string_view text){draft=text;},{}});
+    mrr::project::Document document;
+    document.id="navigation-owned";document.name="Owned navigation project";document.creator="MRR tests";
+    document.target={"nes","ares","v148","0aafd85789215e84e1e43415c07d4c88461b7899",{std::string(64,'a')}};
+    workspace.target(document.target);
+    const auto path=ui.root/"owned-project";
+    const auto settle=[&] {
+        const auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(10);
+        do{workspace.update();if(workspace.busy())std::this_thread::sleep_for(std::chrono::milliseconds(1));}
+        while(workspace.busy()&&std::chrono::steady_clock::now()<deadline);
+        REQUIRE_FALSE(workspace.busy());
+        for(unsigned n=0;n<4;++n)workspace.update();
+    };
+    workspace.createProject(path,document);settle();REQUIRE(workspace.currentProject());
+    workspace.configureAutosave(false,60,3);
+    const auto head=mrr::project::readFile(path/"head.json",4096);
+    draft="unsaved owned edit";workspace.update();
+    REQUIRE(workspace.currentProject()->dirty());
+    const auto edited=workspace.currentProject()->document();
+    CHECK_FALSE(workspace.requestCloseForNavigation());
+    CHECK(workspace.closePending());CHECK_FALSE(workspace.exitPending());
+    CHECK_FALSE(workspace.exitReady());
+    workspace.closeProject(mrr::project::Close::cancel);settle();
+    REQUIRE(workspace.currentProject());CHECK_FALSE(workspace.closePending());
+    CHECK_FALSE(workspace.exitPending());CHECK(workspace.currentProject()->document()==edited);
+    CHECK(draft=="unsaved owned edit");CHECK(mrr::project::readFile(path/"head.json",4096)==head);
+    CHECK_FALSE(workspace.requestCloseForNavigation());
+    workspace.closeProject(mrr::project::Close::save);settle();
+    CHECK(workspace.currentProject()==nullptr);CHECK_FALSE(workspace.exitPending());
+    CHECK_FALSE(workspace.exitReady());
+    CHECK(mrr::project::readFile(path/"head.json",4096)!=head);
+    draft="different transient draft";workspace.openProject(path);settle();
+    REQUIRE(workspace.currentProject());CHECK(workspace.lastProjectOpenSucceeded());
+    CHECK(draft=="unsaved owned edit");CHECK_FALSE(workspace.currentProject()->dirty());
+    CHECK(workspace.requestCloseForNavigation());CHECK_FALSE(workspace.exitPending());
+    CHECK(workspace.currentProject()==nullptr);
 }
 struct OwnedGamepad {
     SDL_JoystickID id{};SDL_Gamepad* pad{};SDL_Joystick* joystick{};
@@ -136,7 +257,7 @@ TEST_CASE("Owned virtual gamepad navigates UI and returning to game waits for re
     CHECK_FALSE(ui.shell->event(captured,true));CHECK_FALSE(ui.shell->blocksGame());
     captured.type=SDL_EVENT_GAMEPAD_BUTTON_UP;ui.shell->event(captured,true);
     pad.press(ui,SDL_GAMEPAD_BUTTON_GUIDE);CHECK(ui.shell->blocksGame());REQUIRE(ui.focus()=="action.return");
-    pad.press(ui,SDL_GAMEPAD_BUTTON_DPAD_RIGHT);REQUIRE(ui.focus()=="menu.settings");
+    pad.press(ui,SDL_GAMEPAD_BUTTON_DPAD_DOWN);REQUIRE(ui.focus()=="menu.settings");
     pad.press(ui,SDL_GAMEPAD_BUTTON_SOUTH);REQUIRE(ui.focus()=="action.apply");
     pad.press(ui,SDL_GAMEPAD_BUTTON_EAST);REQUIRE(ui.focus()=="action.return");
     ui.shell->mappingCapture(true);ui.frame();
@@ -177,7 +298,7 @@ TEST_CASE("UI releases disconnected held buttons and waits for a reconnected hel
 }
 TEST_CASE("Onboarding preserves drafts on cancel and records only explicit progress or completion") {
     Preferences original;original.scale=1.5F;original.libraryDirectory="C:/Synthetic/Original";
-    UiFixture ui(original,false);INFO(ui.root.string());
+    UiFixture ui(original,false);INFO(ui.root.string());ui.setup();
     REQUIRE(ui.focus()=="action.cancel");
     ui.press(SDL_SCANCODE_TAB);REQUIRE(ui.focus()=="action.next");ui.press(SDL_SCANCODE_RETURN);
     PreferenceStore stored(ui.root/"preferences");auto progress=stored.load();
@@ -189,8 +310,7 @@ TEST_CASE("Onboarding preserves drafts on cancel and records only explicit progr
     CHECK(stored.load().setupStep==1);
     // Cancel keeps the pre-existing settings; reopening resumes recorded progress.
     ui.press(SDL_SCANCODE_RETURN);REQUIRE(ui.focus()=="action.return");
-    ui.press(SDL_SCANCODE_TAB);ui.press(SDL_SCANCODE_TAB);REQUIRE(ui.focus()=="setup.title");
-    ui.press(SDL_SCANCODE_RETURN);REQUIRE(ui.focus()=="action.cancel");
+    ui.setup();
     for(unsigned step=1;step<=9;++step) {
         ui.press(SDL_SCANCODE_TAB);REQUIRE(ui.focus()=="action.back");ui.press(SDL_SCANCODE_TAB);
         REQUIRE(ui.focus()==(step==9?"action.finish":"action.next"));ui.press(SDL_SCANCODE_RETURN);
@@ -201,8 +321,7 @@ TEST_CASE("Onboarding preserves drafts on cancel and records only explicit progr
 TEST_CASE("Diagnostic UI exports only an explicitly reviewed preview through keyboard controls") {
     UiFixture ui;INFO(ui.root.string());mrr::diagnostics::Summary summary;summary.buildSha256=std::string(64,'d');summary.applicationVersion="0.14.0";
     ui.shell->diagnosticSummary(summary);
-    ui.press(SDL_SCANCODE_TAB);ui.press(SDL_SCANCODE_TAB);ui.press(SDL_SCANCODE_TAB);
-    REQUIRE(ui.focus()=="diagnostics.title");ui.press(SDL_SCANCODE_RETURN);REQUIRE(ui.focus()=="action.cancel");
+    ui.tools();ui.seek("diagnostics.title");ui.press(SDL_SCANCODE_RETURN);REQUIRE(ui.focus()=="action.cancel");
     ui.press(SDL_SCANCODE_TAB);REQUIRE(ui.focus()=="diagnostics.preview");ui.press(SDL_SCANCODE_RETURN);
     ui.press(SDL_SCANCODE_TAB);REQUIRE(ui.focus()=="diagnostics.consent");ui.press(SDL_SCANCODE_SPACE);
     ui.press(SDL_SCANCODE_TAB);REQUIRE(ui.focus()=="diagnostics.destination");
@@ -245,9 +364,7 @@ TEST_CASE("Application menu preserves existing performance and game Start shortc
 }
 TEST_CASE("One menu shortcut returns from an authoring workspace without releasing input to gameplay") {
     UiFixture ui;ui.shell->actions({Action::library});ui.frame();
-    for(const auto* key:{"menu.settings","setup.title","diagnostics.title","menu.library"}) {
-        ui.press(SDL_SCANCODE_TAB);REQUIRE(ui.focus()==key);
-    }
+    ui.tools();ui.seek("menu.library");
     ui.press(SDL_SCANCODE_RETURN);REQUIRE(ui.shell->takeAction()==Action::library);
     CHECK(ui.shell->blocksGame());CHECK(ui.find("action.return")==nullptr);
     ui.press(SDL_SCANCODE_F1,SDL_KMOD_CTRL);
@@ -255,9 +372,7 @@ TEST_CASE("One menu shortcut returns from an authoring workspace without releasi
 }
 TEST_CASE("Local recording is an actual queued primary action with gameplay input withheld") {
     UiFixture ui;ui.shell->actions({Action::recording});ui.frame();
-    for(const auto* key:{"menu.settings","setup.title","diagnostics.title","menu.recording"}) {
-        ui.press(SDL_SCANCODE_TAB);REQUIRE(ui.focus()==key);
-    }
+    ui.tools();ui.seek("menu.recording");
     ui.press(SDL_SCANCODE_RETURN);CHECK(ui.shell->takeAction()==Action::recording);
     CHECK(ui.shell->blocksGame());CHECK(ui.find("action.return")==nullptr);
     ui.press(SDL_SCANCODE_F1,SDL_KMOD_CTRL);CHECK(ui.focus()=="action.return");

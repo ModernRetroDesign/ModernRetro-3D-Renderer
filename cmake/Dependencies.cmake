@@ -38,11 +38,14 @@ if(MRR_BUILD_APP)
     set(SDL_HIDAPI ON)
     set(SDL_HIDAPI_LIBUSB OFF)
     foreach(subsystem IN ITEMS AUDIO GPU RENDER CAMERA HAPTIC SENSOR
-            DIALOG POWER TRAY DIRECTX OPENGL OPENGLES)
+            POWER TRAY DIRECTX OPENGL OPENGLES)
         set(SDL_${subsystem} OFF)
     endforeach()
     # Audio remastering/preview also works without a native emulator SDK.
     set(SDL_AUDIO ON)
+    # Direct local game/project/firmware selection uses the pinned SDL native
+    # dialog API. Do not link its unavailable stub into the application.
+    set(SDL_DIALOG ON)
     FetchContent_MakeAvailable(SDL3 VulkanHeaders Volk ImGui)
 
     # Effective FetchContent locations may be shared source overrides outside

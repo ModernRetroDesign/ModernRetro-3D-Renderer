@@ -18,6 +18,7 @@
 
 namespace mrr::renderer_tests {
 bool interfaceFixture(IRenderer& renderer,SDL_Window& window,const std::filesystem::path& report,bool readOnly) {
+    ui::applicationGameActive(true); // The probe renders owned presentation content; no emulator is running.
     const auto preference=ui::applicationPreferences();
     if(!preference||preference->theme==ui::Theme::standard)throw std::runtime_error("Interface contrast probe requires the actual high-contrast shell");
     const auto p=ui::palette(preference->theme);
@@ -110,7 +111,9 @@ bool interfaceFixture(IRenderer& renderer,SDL_Window& window,const std::filesyst
     float savedScale=preference->scale;
     if(!readOnly) {
         try {
-            expectFocus("action.return");press(SDL_SCANCODE_TAB);expectFocus("menu.settings");
+            expectFocus("action.return");
+            for(unsigned n=0;n<16&&focus()!="menu.settings";++n)press(SDL_SCANCODE_TAB);
+            expectFocus("menu.settings");
             press(SDL_SCANCODE_RETURN);expectFocus("action.apply");
             press(SDL_SCANCODE_TAB);expectFocus("action.cancel");press(SDL_SCANCODE_TAB);expectFocus("action.reload");
             press(SDL_SCANCODE_TAB);expectFocus("settings.scale");

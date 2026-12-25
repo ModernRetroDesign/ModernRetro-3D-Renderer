@@ -14,14 +14,42 @@
 #include <sstream>
 #include <cstdio>
 #include <exception>
+#include <atomic>
+#include <cctype>
+#include <mutex>
 #include <SDL3/SDL_process.h>
 
 namespace mrr::ui {
-namespace { Shell* active{}; }
+namespace {
+Shell* active{};
+struct FileInbox {
+    std::mutex mutex;
+    std::optional<RecentFile> selected;
+    std::string error;
+    std::atomic_bool pending{},complete{},failed{};
+};
+struct FileContext {std::shared_ptr<FileInbox> inbox;FileKind kind;};
+void SDLCALL selectedFile(void* data,const char* const* files,int) {
+    std::unique_ptr<FileContext> context(static_cast<FileContext*>(data));
+    const auto inbox=context->inbox;
+    try {
+        if(!files){std::lock_guard lock(inbox->mutex);inbox->error=std::string(SDL_GetError()).substr(0,512);inbox->failed=true;}
+        else if(files[0]) {
+            std::size_t size{};while(files[0][size]&&size<=2048)++size;
+            if(size>2048)throw std::runtime_error("Selected path exceeds bound");
+            const std::string text(files[0],size);
+            RecentFile chosen;chosen.kind=context->kind;chosen.path=std::filesystem::path(std::u8string(text.begin(),text.end()));
+            validateLocalReference(chosen.path);
+            std::lock_guard lock(inbox->mutex);inbox->selected=std::move(chosen);
+        }
+    }catch(...){inbox->failed=true;} // Never throw across the native callback ABI.
+    inbox->pending=false;inbox->complete=true;
+}
+}
 struct Shell::State {
     SDL_Window& window;
     bool enabled{},visible=true,focus=true,focusFirstItem{};
-    enum class Page {home,settings,help,setup,diagnostics};Page page=Page::home;
+    enum class Page {home,tools,settings,help,setup,diagnostics};Page page=Page::home;
     InputOwnership ownership;
     Preferences prefs,draft;
     std::unique_ptr<PreferenceStore> store;
@@ -33,6 +61,13 @@ struct Shell::State {
     std::string pendingWorkspaceFocus;
     std::set<Action> available;
     std::optional<Action> requested;
+    std::shared_ptr<FileInbox> fileInbox=std::make_shared<FileInbox>();
+    std::optional<RecentFile> selected;
+    std::unique_ptr<RecentStore> recentStore;
+    std::vector<RecentFile> recent;
+    std::vector<std::filesystem::path> dropped;
+    bool dropping{},gameActive{};
+    FileKind dialogKind=FileKind::game;
     std::vector<SDL_JoystickID> gamepads;
     std::bitset<SDL_SCANCODE_COUNT> heldKeys;
     std::map<SDL_JoystickID,std::bitset<SDL_GAMEPAD_BUTTON_COUNT>> heldButtons;
@@ -96,25 +131,33 @@ struct Shell::State {
         std::snprintf(libraryPath.data(),libraryPath.size(),"%s",draft.libraryDirectory.c_str());
         std::snprintf(projectPath.data(),projectPath.size(),"%s",draft.projectDirectory.c_str());
     }
-    void resume() {visible=false;ownership.resume();focus=false;focusFirstItem=false;ImGui::SetWindowFocus(nullptr);}
+    void resume() {if(!gameActive){open(Page::home);return;}visible=false;ownership.resume();focus=false;focusFirstItem=false;ImGui::SetWindowFocus(nullptr);}
     void track(std::string_view key,ControlRole role,std::string value={},bool controlEnabled=true) {
         if(controls.size()>=64){controlsComplete=false;return;}
         const auto a=ImGui::GetItemRectMin(),b=ImGui::GetItemRectMax();
         controls.push_back({std::string(key),language.text(key),std::move(value),role,{a.x,a.y,b.x,b.y},
             ImGui::IsItemFocused(),ImGui::IsItemVisible(),controlEnabled,ImGui::IsItemActive()});
     }
-    bool button(std::string_view key,bool controlEnabled=true,float width=0) {
+    bool button(std::string_view key,bool controlEnabled=true,float width=0,float height=0) {
         if(focusFirstItem){ImGui::SetKeyboardFocusHere();focusFirstItem=false;}
         const auto caption=wrappedLabel(key,std::max(1.F,(width>0?width:ImGui::GetContentRegionAvail().x)-ImGui::GetStyle().FramePadding.x*2));
-        const bool pressed=ImGui::Button(caption.c_str(),{width,0});track(key,ControlRole::button,{},controlEnabled);return pressed;
+        const bool pressed=ImGui::Button(caption.c_str(),{width,height});track(key,ControlRole::button,{},controlEnabled);return pressed;
     }
     void checkbox(std::string_view key,bool& value) {
         const auto caption=wrappedLabel(key,std::max(1.F,ImGui::GetContentRegionAvail().x-ImGui::GetFrameHeight()-ImGui::GetStyle().ItemInnerSpacing.x));
         ImGui::Checkbox(caption.c_str(),&value);track(key,ControlRole::checkbox,value?"true":"false");
     }
-    void action(std::string_view key,Action action) {
+    void captureRequested() {
+        requested=Action::capture;open(Page::home);
+        // The native host opens a separate editor process. Keep a navigable
+        // parent behind it; an in-process viewer can transfer focus explicitly.
+    }
+    void action(std::string_view key,Action action,float width=0,float height=0) {
         const bool can=available.contains(action);ImGui::BeginDisabled(!can);
-        if(button(key,can)){requested=action;visible=false;focus=false;ImGui::SetWindowFocus(nullptr);}
+        if(button(key,can,width,height)) {
+            if(action==Action::capture)captureRequested();
+            else {requested=action;visible=false;focus=false;ImGui::SetWindowFocus(nullptr);}
+        }
         ImGui::EndDisabled();
     }
     void settings() {
@@ -259,7 +302,9 @@ Shell::Shell(SDL_Window& window,bool enabled,std::filesystem::path preferenceRoo
         s.store=std::make_unique<PreferenceStore>(preferenceRoot);s.prefs=s.store->load();s.settingsReady=true;
     } catch(const std::exception&) {s.diagnosticInfo.error=diagnostics::Error::settingsUnavailable;s.message=s.language.text("settings.invalid");}
     s.draft=s.prefs;s.language.language(s.prefs.locale);s.ownership.open();s.devices();
-    if(!s.prefs.setupComplete)s.open(State::Page::setup);
+    // Setup remains optional and reopenable. A new user can open a file first.
+    try {if(s.store){s.recentStore=std::make_unique<RecentStore>(s.store->root());s.recent=s.recentStore->load();}}
+    catch(const std::exception&){s.message=s.language.text("recent.unavailable");}
     s.diagnosticsPreference();
     auto& io=ImGui::GetIO();
     // One bounded Latin-1 atlas covers common high-DPI settings without font
@@ -276,6 +321,16 @@ Shell::~Shell(){
 }
 void Shell::frame() {
     auto& s=*state_;if(!s.enabled)return;
+    if(s.fileInbox->complete.exchange(false)) {
+        std::lock_guard lock(s.fileInbox->mutex);
+        if(s.fileInbox->failed.exchange(false)) {
+            s.message=s.language.text("file.failed");
+            if(!s.fileInbox->error.empty())s.message+=" ("+std::exchange(s.fileInbox->error,{})+")";
+        }
+        if(s.fileInbox->selected)s.selected=std::exchange(s.fileInbox->selected,{});
+        else if(s.dialogKind==FileKind::firmware){s.visible=false;s.focus=false;s.pendingWorkspaceFocus="Launch preflight";}
+        else s.open(State::Page::home); // Native dialog cancellation changes no game/project.
+    }
     s.ownership.neutral(s.neutral());
     if(!s.mapping&&s.neutral())s.mappingRelease=false;
     const auto& preference=s.visible&&(s.page==State::Page::settings||s.page==State::Page::setup)?s.draft:s.prefs;
@@ -316,6 +371,23 @@ void Shell::draw() {
     const auto padding=ImGui::GetStyle().FramePadding;
     ImGui::PushStyleVar(ImGuiStyleVar_FramePadding,ImVec2{std::min(padding.x,8.F),std::min(padding.y,8.F)});
     if(ImGui::BeginMainMenuBar()) {
+        if(ImGui::BeginMenu(s.label("menu.file").c_str())) {
+            if(ImGui::MenuItem(s.label("open.game").c_str(),"Ctrl+O",false,s.available.contains(Action::openGame)))s.requested=Action::openGame;
+            if(ImGui::MenuItem(s.label("open.project").c_str(),nullptr,false,s.available.contains(Action::openProject)))s.requested=Action::openProject;
+            ImGui::EndMenu();
+        }
+        if(ImGui::BeginMenu(s.label("section.play").c_str())) {
+            for(auto [key,action]:{std::pair{"open.game",Action::openGame},{"menu.graphics",Action::graphics},{"menu.projects",Action::projects},{"menu.controllers",Action::controllers}})
+                if(ImGui::MenuItem(s.label(key).c_str(),nullptr,false,s.available.contains(action)))s.requested=action;
+            ImGui::EndMenu();
+        }
+        if(ImGui::BeginMenu(s.label("section.remaster").c_str())) {
+            for(auto [key,action]:{std::pair{"open.project",Action::openProject},{"menu.projects",Action::projects},{"menu.profiles",Action::profiles},{"menu.reconstruction",Action::reconstruction},{"menu.audio",Action::audio},{"menu.cinematics",Action::cinematics},{"menu.environment",Action::environment},{"menu.art",Action::art}})
+                if(ImGui::MenuItem(s.label(key).c_str(),nullptr,false,s.available.contains(action)))s.requested=action;
+            ImGui::EndMenu();
+        }
+        if(ImGui::MenuItem(s.label("section.scene").c_str(),nullptr,false,s.available.contains(Action::capture)))s.captureRequested();
+        if(ImGui::MenuItem(s.label("menu.tools").c_str()))s.open(State::Page::tools);
         for(auto [key,page]:{std::pair{"menu.home",State::Page::home},{"menu.settings",State::Page::settings},{"menu.help",State::Page::help}}) {
             const bool selected=ImGui::MenuItem(s.label(key).c_str());
             s.track(key,ControlRole::menuItem);
@@ -344,6 +416,38 @@ void Shell::draw() {
         else if(s.page==State::Page::setup)s.setup();
         else if(s.page==State::Page::diagnostics)s.diagnosticsPage();
         else {
+            if(s.page==State::Page::home) {
+                if(s.gameActive&&s.button("action.return"))s.resume();
+                const float primaryWidth=ImGui::GetContentRegionAvail().x;
+                const float primaryHeight=std::max(ImGui::GetFrameHeight(),44.F*s.scale);
+                s.action("open.game",Action::openGame,primaryWidth,primaryHeight);
+                s.action("open.project",Action::openProject,primaryWidth,primaryHeight);
+                s.action("section.scene",Action::capture,primaryWidth,primaryHeight);
+                if(s.button("menu.settings"))s.open(State::Page::settings);
+                if(s.button("menu.tools"))s.open(State::Page::tools);
+                ImGui::TextWrapped("%s",s.language.text("open.hint").c_str());
+                if(!s.message.empty())ImGui::TextWrapped("%s",s.message.c_str());
+                if(s.abnormalNotice) {
+                    ImGui::TextWrapped("%s",s.language.text("diagnostics.abnormal").c_str());
+                    if(s.button("diagnostics.title"))s.open(State::Page::diagnostics);
+                    if(s.button("diagnostics.dismiss"))s.abnormalNotice=false;
+                }
+                if(!s.recent.empty()) {
+                    ImGui::SeparatorText(s.language.text("recent.title").c_str());
+                    for(std::size_t n=0;n<s.recent.size();++n) {
+                        const auto& entry=s.recent[n];const auto path=entry.path.u8string();const std::string text(path.begin(),path.end());
+                        const auto filename=entry.path.filename().u8string();std::string caption(filename.begin(),filename.end());
+                        if(!entry.system.empty())caption+=" ("+entry.system+")";
+                        const bool enabled=s.available.contains(entry.kind==FileKind::game?Action::openGame:Action::openProject);
+                        ImGui::PushID(int(n));ImGui::BeginDisabled(!enabled);
+                        if(ImGui::Button((caption+"###recent-entry").c_str(),{ImGui::GetContentRegionAvail().x,0})){s.selected=entry;s.ownership.open();}
+                        const auto a=ImGui::GetItemRectMin(),b=ImGui::GetItemRectMax();
+                        s.controls.push_back({"recent."+std::to_string(n),caption,text,ControlRole::button,{a.x,a.y,b.x,b.y},ImGui::IsItemFocused(),ImGui::IsItemVisible(),enabled,ImGui::IsItemActive()});
+                        if(ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))ImGui::SetTooltip("%s",text.c_str());
+                        ImGui::EndDisabled();ImGui::PopID();
+                    }
+                }
+            } else {
             if(s.button("action.return"))s.resume();
             s.besideIfFits("menu.settings");if(s.button("menu.settings"))s.open(State::Page::settings);
             s.besideIfFits("setup.title");if(s.button("setup.title"))s.open(State::Page::setup);
@@ -356,7 +460,7 @@ void Shell::draw() {
                 ImGui::TextWrapped("%s",s.language.text("diagnostics.abnormal").c_str());
                 if(s.button("diagnostics.dismiss"))s.abnormalNotice=false;
             }
-            if(s.page==State::Page::home) {
+            if(s.page==State::Page::tools) {
                 for(auto [key,action]:{std::pair{"menu.library",Action::library},{"menu.projects",Action::projects},
                     {"menu.graphics",Action::graphics},{"menu.recording",Action::recording},{"menu.controllers",Action::controllers},{"menu.profiles",Action::profiles},
                     {"menu.analysis",Action::analysis},{"menu.preflight",Action::preflight},{"menu.reconstruction",Action::reconstruction},{"menu.audio",Action::audio},
@@ -367,6 +471,7 @@ void Shell::draw() {
             ImGui::TextWrapped("%s",s.language.text("capabilities.ps1").c_str());
             ImGui::TextWrapped("%s",s.language.text("help.screenreader").c_str());
             ImGui::TextWrapped("%s",s.language.text("language.review").c_str());
+            }
         }
         ImGui::EndChild();
     }ImGui::End();
@@ -381,6 +486,37 @@ bool Shell::event(const SDL_Event& e,bool mappingOwnsEvent) {
        std::ranges::find(s.gamepads,e.gbutton.which)!=s.gamepads.end())
         s.heldButtons[e.gbutton.which].set(e.gbutton.button,e.type==SDL_EVENT_GAMEPAD_BUTTON_DOWN);
     if(mappingOwnsEvent)return false;
+    if(!s.available.contains(Action::openGame)&&
+       (e.type==SDL_EVENT_DROP_BEGIN||e.type==SDL_EVENT_DROP_FILE||e.type==SDL_EVENT_DROP_COMPLETE))return false;
+    if((s.mapping||s.mappingRelease||s.fileInbox->pending)&&
+       (e.type==SDL_EVENT_DROP_BEGIN||e.type==SDL_EVENT_DROP_FILE||e.type==SDL_EVENT_DROP_COMPLETE))return true;
+    if(e.type==SDL_EVENT_KEY_DOWN&&!e.key.repeat&&e.key.scancode==SDL_SCANCODE_O&&(e.key.mod&SDL_KMOD_CTRL)&&!(e.key.mod&SDL_KMOD_ALT)) {
+        s.open(State::Page::home);
+        if(s.available.contains(Action::openGame))s.requested=Action::openGame;
+        else s.message=s.language.text("open.unavailable");
+        return true;
+    }
+    if(e.type==SDL_EVENT_DROP_BEGIN){s.dropped.clear();s.dropping=true;s.open(State::Page::home);return true;}
+    if(e.type==SDL_EVENT_DROP_FILE&&e.drop.data) {
+        try {
+            if(!s.available.contains(Action::openGame)){s.message=s.language.text("open.unavailable");return true;}
+            std::size_t size{};while(e.drop.data[size]&&size<=2048)++size;
+            if(size>2048||s.dropped.size()>=16)throw std::runtime_error("Drop bound exceeded");
+            const std::string text(e.drop.data,size);const std::filesystem::path path(std::u8string(text.begin(),text.end()));validateLocalReference(path);
+            if(s.dropping)s.dropped.push_back(path);
+            else {RecentFile file;file.path=path;s.selected=std::move(file);s.open(State::Page::home);}
+        }catch(const std::exception&){s.message=s.language.text("file.failed");}
+        return true;
+    }
+    if(e.type==SDL_EVENT_DROP_COMPLETE) {
+        s.dropping=false;
+        if(!s.dropped.empty()) {
+            auto paths=s.dropped;
+            if(paths.size()>1)std::erase_if(paths,[](const auto& p){auto e=p.extension().string();std::ranges::transform(e,e.begin(),[](unsigned char c){return char(std::tolower(c));});return e!=".cue";});
+            if(paths.size()==1&&s.available.contains(Action::openGame)){RecentFile file;file.path=paths.front();s.selected=std::move(file);}
+            else s.message=s.language.text("drop.one");
+        }s.dropped.clear();return true;
+    }
     const bool toggle=applicationMenuShortcut(e,s.prefs);
     if(toggle){if(s.visible)s.resume();else s.open(State::Page::home);return true;}
     // Escape belongs to interactive navigation, including when the panel is
@@ -407,7 +543,33 @@ bool Shell::blocksGame()const noexcept{return state_->enabled&&(state_->ownershi
 void Shell::actions(std::initializer_list<Action> actions){state_->available=std::set<Action>(actions);}
 void Shell::actionAvailable(Action action,bool enabled){if(enabled)state_->available.insert(action);else state_->available.erase(action);}
 std::optional<Action> Shell::takeAction(){return std::exchange(state_->requested,{});}
-void Shell::focusWorkspace(std::string name){state_->pendingWorkspaceFocus=std::move(name);}
+void Shell::chooseFile(FileKind kind) {
+    auto& s=*state_;if(!s.enabled||s.mapping||s.mappingRelease||s.fileInbox->pending.exchange(true))return;
+    s.dialogKind=kind;
+    if(kind==FileKind::firmware){s.visible=false;s.focus=false;s.ownership.open();}else s.open(State::Page::home);
+    static constexpr SDL_DialogFileFilter games[]{{"Game files","gb;gbc;nes;sms;md;gen;sfc;smc;gba;z64;n64;v64;cue;exe"},{"All files","*"}};
+    static constexpr SDL_DialogFileFilter firmware[]{{"BIOS files","bin;rom"},{"All files","*"}};
+    try {
+        auto context=std::make_unique<FileContext>(FileContext{s.fileInbox,kind});
+        if(kind==FileKind::project)SDL_ShowOpenFolderDialog(selectedFile,context.release(),&s.window,nullptr,false);
+        else SDL_ShowOpenFileDialog(selectedFile,context.release(),&s.window,kind==FileKind::firmware?firmware:games,2,nullptr,false);
+    }catch(const std::exception&){s.fileInbox->pending=false;s.message=s.language.text("file.failed");}
+}
+std::optional<RecentFile> Shell::takeSelectedFile(){
+    auto selected=std::exchange(state_->selected,{});
+    try{if(selected){validateLocalSelection(selected->path);if(!selected->firmware.empty())validateLocalSelection(selected->firmware);}}
+    catch(const std::exception&){home(state_->language.text("file.failed"));return std::nullopt;}
+    return selected;
+}
+void Shell::openedFile(const RecentFile& file) {
+    auto& s=*state_;
+    try{if(s.recentStore){s.recentStore->remember(file);s.recent=s.recentStore->load();}}
+    catch(const std::exception&){s.message=s.language.text("recent.unavailable");}
+    if(file.kind==FileKind::game){s.gameActive=true;s.resume();}
+}
+void Shell::gameActive(bool value){state_->gameActive=value;}
+void Shell::home(std::string message){state_->open(State::Page::home);state_->message=std::move(message);}
+void Shell::focusWorkspace(std::string name){state_->visible=false;state_->focus=false;state_->pendingWorkspaceFocus=std::move(name);}
 void Shell::diagnosticSummary(diagnostics::Summary info){
     if(state_->diagnosticInfo.error!=diagnostics::Error::none)info.error=state_->diagnosticInfo.error;
     if(state_->diagnosticStage)info.stage=*state_->diagnosticStage;
@@ -422,6 +584,7 @@ void Shell::diagnosticDisplay(bool hdrEnabled){state_->diagnosticInfo.hdrEnabled
 void Shell::mappingCapture(bool capture){if(state_->mapping&&!capture)state_->mappingRelease=true;state_->mapping=capture;}
 float Shell::scale()const noexcept{return state_->enabled?state_->scale:1;}
 const Preferences& Shell::preferences()const noexcept{return state_->prefs;}
+std::filesystem::path Shell::preferenceRoot()const{return state_->store?state_->store->root():std::filesystem::path{};}
 std::span<const ControlObservation> Shell::controls()const noexcept{return state_->controls;}
 bool Shell::completeControlObservation()const noexcept{return state_->controlsComplete;}
 bool routeApplicationUi(const SDL_Event& e,bool mapping){return active&&active->event(e,mapping);}
@@ -437,6 +600,11 @@ void applicationMappingCapture(bool value){if(active)active->mappingCapture(valu
 void applicationActions(std::initializer_list<Action> a){if(active)active->actions(a);}
 void applicationActionAvailable(Action action,bool enabled){if(active)active->actionAvailable(action,enabled);}
 std::optional<Action> takeApplicationAction(){return active?active->takeAction():std::nullopt;}
+void chooseApplicationFile(FileKind kind){if(active)active->chooseFile(kind);}
+std::optional<RecentFile> takeApplicationFile(){return active?active->takeSelectedFile():std::nullopt;}
+void applicationOpenedFile(const RecentFile& file){if(active)active->openedFile(file);}
+void applicationGameActive(bool value){if(active)active->gameActive(value);}
+void applicationHome(std::string message){if(active)active->home(std::move(message));}
 std::optional<Preferences> applicationPreferences(){return active?std::optional<Preferences>(active->preferences()):std::nullopt;}
 std::span<const ControlObservation> applicationControls()noexcept{return active?active->controls():std::span<const ControlObservation>{};}
 float applicationUiScale()noexcept{return active?active->scale():1;}
@@ -452,7 +620,10 @@ bool launchOfflineInspector() {
         const auto file=std::filesystem::path(utf8)/"mrr_scene_viewer";
 #endif
         if(!std::filesystem::is_regular_file(file)||std::filesystem::is_symlink(std::filesystem::symlink_status(file)))return false;
-        const auto path=file.u8string();const std::string bytes(path.begin(),path.end());const char* args[]{bytes.c_str(),nullptr};
+        const auto path=file.u8string();const std::string bytes(path.begin(),path.end());
+        const auto preferenceRoot=active?active->preferenceRoot():std::filesystem::path{};
+        const auto preferenceUtf8=preferenceRoot.u8string();const std::string preference(preferenceUtf8.begin(),preferenceUtf8.end());
+        const char* args[]{bytes.c_str(),preference.empty()?nullptr:"--ui-preferences",preference.empty()?nullptr:preference.c_str(),nullptr};
         const auto properties=SDL_CreateProperties();if(!properties)return false;
         const bool configured=SDL_SetPointerProperty(properties,SDL_PROP_PROCESS_CREATE_ARGS_POINTER,args)&&
             SDL_SetBooleanProperty(properties,SDL_PROP_PROCESS_CREATE_BACKGROUND_BOOLEAN,true);

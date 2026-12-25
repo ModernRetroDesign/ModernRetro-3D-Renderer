@@ -174,6 +174,7 @@ void CompatibilityWorkspace::update(const std::function<void()> &releaseConsole)
             if(std::filesystem::is_regular_file(std::filesystem::path(libraryOutput_)/"database.json"))database_=Database::parse(analysis::readLocalJson(std::filesystem::path(libraryOutput_)/"database.json"));
         }
         const bool scanRequested=std::exchange(scanLibrary_,false),runRequested=std::exchange(runLibrary_,false);
+        if(scanRequested)++scanRequests_;
         if(scanRequested||runRequested) {
             if(libraryJob_.valid())throw std::runtime_error("A local library job is already active");
             std::vector<std::string> args={"--profiles",std::filesystem::absolute(root_).string(),"--output",libraryOutput_};

@@ -1,3 +1,36 @@
+# Direct game opening and primary UI simplification — implemented, partial qualification
+
+Open Game (File/Ctrl+O/Home/drop routing), optional library/setup, Play/Remaster/
+Scene Editor, and bounded private recent references are implemented. Existing
+identity, firmware, controller/progress and exact-remaster preflight remain in
+charge. Normal startup loads no implicit game and performs no library scan.
+Actual normal desktop recent activation works across two fresh processes; original
+and compatible remaster presentation work. Scene Editor opens before a game,
+starts at usable high-DPI size and leaves parent Home available when closed.
+
+Default Release build08 succeeds. Its broad run records **166/169 passed, 3 failed,
+0 skipped** in 1104.44 CTest seconds. Two failures explicitly deny intentional
+hardlink-alias setup; private_save_storage records CreateHardLinkW returning0
+without an OS error code. No production correction or security workaround is
+inferred. The prohibited disc_native_observation test remains unexecuted, so this
+is not a complete170-test gate. A later two-file parent-navigation correction
+passes **8/8 targeted** current Release checks; earlier failures remain preserved.
+
+Ctrl+O now displays a real native Windows picker after enabling the existing
+pinned SDL dialog module. Automated filename entry still inserts nothing; native
+selection and real-firmware selection remain unverified. Physical drag/controller
+qualification and full final-source Release/Debug gates remain incomplete.
+See [all 14 acceptance scopes and evidence](docs/DirectGameOpening.md).
+
+The approved baseline 82a4d0c separately passed hosted Debug application compilation
+and 38/38 public-core Release/Debug tests; native jobs were skipped. Those results
+do not qualify the newer direct-opening code. No current Debug run is claimed,
+and no C1902 environment investigation or manual compiler request was resumed.
+Current 131-entry Spanish remains provisional-unreviewed. Emulator code/pins,
+N64/retail-PS1 production-state gates, disc restrictions and README AI attribution
+are unchanged. M29 remains **NOT_RELEASE_READY**; historical checkpoints below
+retain their contemporaneous status and evidence.
+
 # Milestone 29 resumed — December 24, 2026
 
 Current Release historical-controller migration also passes **2/2** in a separate

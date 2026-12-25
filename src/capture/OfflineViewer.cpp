@@ -508,7 +508,13 @@ struct Editor {
     void draw() {
         if (!uiVisible)
             return;
-        ImGui::SetNextWindowSize({640, 700}, ImGuiCond_FirstUseEver);
+        if(ui::applicationUiEnabled()) {
+            const auto* viewport=ImGui::GetMainViewport();const float scale=ui::applicationUiScale();
+            ImGui::SetNextWindowPos(viewport->GetWorkCenter(),ImGuiCond_FirstUseEver,{.5F,.5F});
+            ImGui::SetNextWindowSize({std::min(viewport->WorkSize.x*.94F,640.F*scale),
+                                      std::min(viewport->WorkSize.y*.94F,700.F*scale)},ImGuiCond_FirstUseEver);
+            ImGui::SetNextWindowSizeConstraints({std::min(320.F,viewport->WorkSize.x),std::min(240.F,viewport->WorkSize.y)},viewport->WorkSize);
+        } else ImGui::SetNextWindowSize({640, 700}, ImGuiCond_FirstUseEver);
         const bool expanded = ImGui::Begin("Captured Scene Editor###Offline scene inspector", &uiVisible);
         EndScope window{ImGui::End};
         if (!expanded)
@@ -902,14 +908,18 @@ int viewerMain(int argc, char **argv) {
         struct Quit {
             ~Quit() { SDL_Quit(); }
         } quit;
+        rendererOptions.applicationInterface=interfaceProbe||!cacheProbe;
+        for(int n=1;n<argc;++n)if(std::string_view(argv[n])=="--qualify"||std::string_view(argv[n])=="--smoke"||std::string_view(argv[n])=="--render-frames")rendererOptions.applicationInterface=false;
+        const bool interactive=rendererOptions.applicationInterface&&!cacheProbe;
+        const auto flags=SDL_WINDOW_VULKAN|SDL_WINDOW_RESIZABLE|
+            (interactive?SDL_WINDOW_HIGH_PIXEL_DENSITY|SDL_WINDOW_MAXIMIZED:0);
         std::unique_ptr<SDL_Window, decltype(&SDL_DestroyWindow)> window(
-            SDL_CreateWindow("Captured Scene Viewer", 1100, 760, SDL_WINDOW_VULKAN | SDL_WINDOW_RESIZABLE),
+            SDL_CreateWindow("Captured Scene Viewer", 1100, 760, flags),
             SDL_DestroyWindow);
         if (!window)
             throw std::runtime_error(SDL_GetError());
+        if(interactive)SDL_SetWindowMinimumSize(window.get(),480,360);
         startup::timeline().interval("SDL video and window initialization",sdlBegin,startup::Clock::now(),false);
-        rendererOptions.applicationInterface=interfaceProbe||!cacheProbe;
-        for(int n=1;n<argc;++n)if(std::string_view(argv[n])=="--qualify"||std::string_view(argv[n])=="--smoke"||std::string_view(argv[n])=="--render-frames")rendererOptions.applicationInterface=false;
         auto renderer = makeVulkanRenderer(*window,rendererOptions);
         if(rendererOptions.applicationInterface)ui::applicationActions({ui::Action::capture,ui::Action::recording});
 #ifdef MRR_CAPTURE_TESTING
@@ -1040,9 +1050,11 @@ int viewerMain(int argc, char **argv) {
             }
             if(editor.photoDeletePending)editor.workspace->deleteBookmark(*editor.photoDeletePending);
         }
+        if(rendererOptions.applicationInterface&&!cacheProbe)ui::focusApplicationWorkspace("Captured Scene Editor###Offline scene inspector");
         bool running = true;
         if(!recordingFile.empty()&&!editor.workspace)throw std::runtime_error("Captured recording requires a loaded capture/project");
         while (running && (!limit || frames < limit)) {
+            ui::applicationGameActive(true); // Return to the scene editor, including its empty document; no emulator.
             SDL_Event event;
             while (SDL_PollEvent(&event)) {
                 ImGui_ImplSDL3_ProcessEvent(&event);
@@ -1060,7 +1072,7 @@ int viewerMain(int argc, char **argv) {
             }
             if(auto action=ui::takeApplicationAction()) {
                 if(*action==ui::Action::recording){renderer->showRecordingControls();ui::focusApplicationWorkspace("Local video recording");}
-                if(*action==ui::Action::capture){editor.uiVisible=true;ui::focusApplicationWorkspace("Offline scene inspector");}
+                if(*action==ui::Action::capture){editor.uiVisible=true;ui::focusApplicationWorkspace("Captured Scene Editor###Offline scene inspector");}
             }
             RenderScene scene;
             if (editor.openPending) {

@@ -134,7 +134,7 @@
     },
     {
       "key": "action.return",
-      "value": "Return to gameplay"
+      "value": "Return"
     },
     {
       "key": "action.launch",
@@ -475,6 +475,58 @@
     {
       "key": "diagnostics.retention",
       "value": "Session history is limited to 32 sessions (at most 64 KiB). Nothing is uploaded or automatically deleted. Exports are separate local files under your control. This report is a JSON bundle, not a crash dump."
+    },
+    {
+      "key": "menu.file",
+      "value": "File"
+    },
+    {
+      "key": "section.play",
+      "value": "Play"
+    },
+    {
+      "key": "section.remaster",
+      "value": "Remaster"
+    },
+    {
+      "key": "section.scene",
+      "value": "Scene Editor"
+    },
+    {
+      "key": "menu.tools",
+      "value": "Tools"
+    },
+    {
+      "key": "open.game",
+      "value": "Open Game"
+    },
+    {
+      "key": "open.project",
+      "value": "Open Remaster Project"
+    },
+    {
+      "key": "open.hint",
+      "value": "Choose a local game file or drop it here. A game library and setup are optional."
+    },
+    {
+      "key": "open.unavailable",
+      "value": "No supported emulator backend is included in this build."
+    },
+    {
+      "key": "recent.title",
+      "value": "Recent Games and Projects"
+    },
+    {
+      "key": "recent.unavailable",
+      "value": "Recent files could not be read or saved. Existing data was retained. You can still open a file."
+    },
+    {
+      "key": "file.failed",
+      "value": "File selection failed. Choose one supported file from a local drive. Existing game and project data are retained."
+    },
+    {
+      "key": "drop.one",
+      "value": "Drop one game file, or one CUE with its related tracks."
     }
   ]
 }

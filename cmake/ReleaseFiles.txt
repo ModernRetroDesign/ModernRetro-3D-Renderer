@@ -3,6 +3,7 @@ LICENSE
 README.md
 docs/UserGuide.md
 docs/ApplicationExperience.md
+docs/DirectGameOpening.md
 docs/Accessibility.md
 docs/Localization.md
 docs/LocalDiagnostics.md

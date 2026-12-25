@@ -997,12 +997,14 @@ void ProjectWorkspace::createProject(const Path &p, Document d) {
 void ProjectWorkspace::openProject(const Path &p) {
     if (busy() || session_)
         throw std::runtime_error("Close the current project before opening another");
+    projectOpenSucceeded_=false;
     launch("Open project", [this, p](const Operation &op) {
         session_ = Session::open(p, {}, op);
         prepareEditorAssets(op);
         restoreRequested_ = true;
         lastEditors_ = Json::object();
         analysis::writeLocalJson(privateRoot_, "recent-project.json", Json{{"path", utf8(p)}}.dump());
+        projectOpenSucceeded_=true; // Read by the owner only after the future completes.
     });
 }
 void ProjectWorkspace::saveProject() {

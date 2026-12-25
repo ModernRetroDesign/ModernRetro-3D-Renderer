@@ -43,6 +43,7 @@ class ProjectWorkspace {
     bool busy() const { return job_.valid() || bool(pendingJob_) || bool(transaction_) || previewPreparing_; }
     const project::Session *currentProject() const { return busy() ? nullptr : session_.get(); }
     const std::string &status() const { return message_; }
+    bool lastProjectOpenSucceeded() const {return !busy()&&projectOpenSucceeded_;}
     project::Preflight launchPreflight(const project::Target&) const;
     void createProject(const project::Path &, project::Document);
     void openProject(const project::Path &);
@@ -61,6 +62,11 @@ class ProjectWorkspace {
     void uninstallPackage(std::string);
     void cancelOperation() { cancel_ = true; }
     bool requestExit();
+    bool requestCloseForNavigation() {
+        if(quitRequested_)return false;
+        const bool ready=requestExit();quitRequested_=false;return ready;
+    }
+    bool closePending() const noexcept {return closeRequested_;}
     bool exitReady() const { return quitRequested_ && !busy() && !session_; }
     bool exitPending() const noexcept {return quitRequested_;}
     bool storageReady() const noexcept {return storageEnabled_&&bool(registry_);}
@@ -127,7 +133,7 @@ class ProjectWorkspace {
     std::vector<char> licenseNotice_ = std::vector<char>(32769);
     int componentKind_{};
     bool rightsReviewed_{}, rightsRedistribute_{}, rightsOriginal_{};
-    bool closeRequested_{}, restoreRequested_{}, storageEnabled_{};
+    bool closeRequested_{}, restoreRequested_{}, storageEnabled_{}, projectOpenSucceeded_{};
     unsigned settle_{};
     bool autosaveEnabled_ = true;
     int autosaveSeconds_ = 60, idleSeconds_ = 3;

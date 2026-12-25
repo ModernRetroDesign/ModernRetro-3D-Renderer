@@ -115,6 +115,7 @@ public:
           art_(renderer,profiles_.manager().root()),environment_(renderer,profiles_.manager().root()),cinematic_(renderer,profiles_.manager().root()),audio_(!options.smoke||options.audioSmoke||options.cinematicSmoke||options.artCinematicSmoke||options.environmentSmoke||!options.stateSmoke.empty(),profiles_.manager().root()),states_(profiles_.manager().root()), requestedGame_(options.gameProfile), backendChoice_(options.backend),
           systemChoice_(options.system), interpolate_(!options.smoke) {
         presentationAudioEnabled_=!options.smoke||options.audioSmoke||options.cinematicSmoke||options.artCinematicSmoke||options.environmentSmoke||!options.stateSmoke.empty();
+        if(options.openHome)show_=false;
         originalProfileRoot_=root;
         firmwareRoot_=options.firmwareRoot;
         if(!options.stateRoot.empty())states_.root(options.stateRoot);
@@ -226,7 +227,7 @@ public:
         try { if (original_) { renderer_.releaseSpriteTexture(original_); } }
         catch (const std::exception& error) { std::cerr << "Releasing console framebuffer: " << error.what() << '\n'; }
     }
-    bool requestExit(){return projects_->requestExit();}
+    bool requestExit(){directFile_.reset();return projects_->requestExit();}
     bool exitReady()const{return projects_->exitReady();}
     bool load(const std::filesystem::path& path, bool inspectionOnly=false, std::string_view expectedSha={}) {
         if(projects_->busy()){message_="Wait for project/package publication before changing games";return false;}
@@ -509,16 +510,19 @@ public:
         performanceFrame_={};
         ui::applicationMappingCapture(pad_.capturing());
         if(ui::applicationUiEnabled()) {
-            ui::applicationActions({ui::Action::library,ui::Action::projects,ui::Action::controllers,ui::Action::preflight});
+            ui::applicationGameActive(consoles_.active()&&core().cartridge());
+            ui::applicationActions({ui::Action::openGame,ui::Action::openProject,ui::Action::library,ui::Action::projects,ui::Action::controllers,ui::Action::preflight});
             if(consoles_.active()&&core().cartridge())ui::applicationActions({ui::Action::library,ui::Action::projects,
                 ui::Action::controllers,ui::Action::preflight,ui::Action::audio,ui::Action::cinematics,ui::Action::environment,
-                ui::Action::art,ui::Action::profiles,ui::Action::analysis,ui::Action::reconstruction});
+                ui::Action::art,ui::Action::profiles,ui::Action::analysis,ui::Action::reconstruction,ui::Action::openGame,ui::Action::openProject});
             ui::applicationActionAvailable(ui::Action::profiles,state_.has_value());
             ui::applicationActionAvailable(ui::Action::graphics,true);ui::applicationActionAvailable(ui::Action::capture,true);
             ui::applicationActionAvailable(ui::Action::recording,true);
             if(auto action=ui::takeApplicationAction()) {
-                show_=true;
+                if(*action!=ui::Action::openGame&&*action!=ui::Action::openProject&&*action!=ui::Action::capture)show_=true;
                 switch(*action) {
+                case ui::Action::openGame:ui::chooseApplicationFile(ui::FileKind::game);break;
+                case ui::Action::openProject:ui::chooseApplicationFile(ui::FileKind::project);break;
                 case ui::Action::library:compatibility_->showLibrary();ui::focusApplicationWorkspace("Compatibility workspace (F11)");break;
                 case ui::Action::projects:projects_->visible=true;ui::focusApplicationWorkspace("Project and Packages");break;
                 case ui::Action::controllers:showControllers_=true;ui::focusApplicationWorkspace("Controller settings");break;
@@ -532,6 +536,45 @@ public:
                 case ui::Action::audio:case ui::Action::cinematics:case ui::Action::environment:case ui::Action::art:
                     menuTool_=action;showMenuTool_=true;ui::focusApplicationWorkspace("Presentation tools");break;
                 default:break;
+                }
+            }
+            if(auto file=ui::takeApplicationFile()) {
+                if(file->kind==ui::FileKind::project) {
+                    try{projects_->openProject(file->path);openingProject_=file->path;projects_->visible=true;ui::focusApplicationWorkspace("Project and Packages");}
+                    catch(const std::exception& error){projects_->visible=true;ui::applicationHome(error.what());}
+                } else if(file->kind==ui::FileKind::firmware) {
+                    if(directRetry_){directFile_=directRetry_;directFile_->firmware=file->path.parent_path();directNeedsClose_=false;}
+                } else {directFile_=std::move(file);directNeedsClose_=false;}
+            }
+            if(!openingProject_.empty()&&!projects_->busy()) {
+                if(const auto* project=projects_->currentProject();projects_->lastProjectOpenSucceeded()&&project&&project->vault().root()==std::filesystem::weakly_canonical(openingProject_)){
+                    ui::RecentFile opened;opened.kind=ui::FileKind::project;opened.path=project->vault().root();ui::applicationOpenedFile(opened);
+                }
+                openingProject_.clear();
+            }
+            if(directFile_&&!projects_->busy()&&!projects_->exitPending()) {
+                if(directNeedsClose_&&projects_->currentProject()&&!projects_->closePending())directFile_.reset(); // Explicit Cancel.
+                else if(!directNeedsClose_||!projects_->currentProject()) {
+                    const auto candidate=*directFile_;
+                    launch::Request request;request.content=candidate.path;request.firmwareRoot=candidate.firmware.empty()?firmwareRoot_:candidate.firmware;
+                    request.backend=candidate.backend;request.system=candidate.system;request.expectedSha256=candidate.sha256;
+                    const auto* current=projects_->currentProject();
+                    const auto inspected=current?launch::preflight(request,consoleBackends()):launch::Report{};
+                    const project::Target inspectedTarget{inspected.system,inspected.backend,inspected.version,inspected.commit,{inspected.sha256}};
+                    if(inspected.ok()&&current&&current->document().target!=inspectedTarget) {
+                        directNeedsClose_=!projects_->requestCloseForNavigation();
+                    } else {
+                        const auto oldBackend=backendChoice_,oldSystem=systemChoice_,oldRequested=requestedGame_;const auto oldFirmware=firmwareRoot_;const auto oldPeripherals=peripherals_;
+                        backendChoice_=candidate.backend;systemChoice_=candidate.system;requestedGame_.clear();firmwareRoot_=request.firmwareRoot;peripherals_={};
+                        if(load(candidate.path,false,candidate.sha256)) {
+                            ui::RecentFile opened;opened.path=core().cartridge()->path;opened.firmware=firmwareRoot_;opened.backend=std::string(backendId());opened.system=std::string(core().systemInformation().systemId);opened.sha256=core().cartridge()->sha256;
+                            setDisplay(Display::original);ui::applicationOpenedFile(opened);show_=showPreflight_=false;directFile_.reset();directRetry_.reset();elapsed={};
+                        } else {
+                            backendChoice_=oldBackend;systemChoice_=oldSystem;requestedGame_=oldRequested;firmwareRoot_=oldFirmware;peripherals_=oldPeripherals;
+                            // Keep the selected file for an explicit BIOS correction, without repeated load attempts.
+                            directRetry_=*directFile_;directFile_.reset();ui::focusApplicationWorkspace("Launch preflight");
+                        }
+                    }
                 }
             }
         }
@@ -804,15 +847,35 @@ public:
         discs_.draw();
         if(showPreflight_){
             if(ImGui::Begin("Launch preflight",&showPreflight_)){
-                ImGui::Text("%s | %s | %s",launchReport_.status.c_str(),launchReport_.system.c_str(),launchReport_.backend.c_str());
-                ImGui::TextWrapped("Exact content %s",launchReport_.sha256.c_str());
-                ImGui::TextWrapped("Backend %s, revision %s",launchReport_.version.c_str(),launchReport_.commit.c_str());
-                ImGui::Text("Inspection %.2f ms",launchReport_.milliseconds);
+                if(directRetry_) {
+                    ImGui::TextWrapped("The selected game could not be opened.");
+                    bool missingFirmware{};
+                    for(const auto& finding:launchReport_.findings)if(finding.blocking) {
+                        ImGui::TextWrapped("%s",finding.message.c_str());
+                        if(finding.status=="MISSING_FIRMWARE") {
+                            missingFirmware=true;
+                            ImGui::TextWrapped("Required local BIOS filename: %s",finding.code.c_str());
+                        }
+                    }
+                    if(missingFirmware) {
+                        ImGui::TextWrapped("Select the required BIOS in its local folder. The existing loader still checks the supported filename and size; no files are copied or renamed.");
+                        if(ImGui::Button("Select BIOS file..."))ui::chooseApplicationFile(ui::FileKind::firmware);
+                    }
+                    if(ImGui::Button("Choose another game..."))ui::chooseApplicationFile(ui::FileKind::game);
+                    ImGui::TextWrapped("For a multi-file disc, select its complete supported CUE. No other folders are searched automatically.");
+                }
+                if(!directRetry_||ImGui::CollapsingHeader("Technical details")) {
+                    ImGui::Text("%s | %s | %s",launchReport_.status.c_str(),launchReport_.system.c_str(),launchReport_.backend.c_str());
+                    ImGui::TextWrapped("Exact content %s",launchReport_.sha256.c_str());
+                    ImGui::TextWrapped("Backend %s, revision %s",launchReport_.version.c_str(),launchReport_.commit.c_str());
+                    ImGui::Text("Inspection %.2f ms",launchReport_.milliseconds);
+                    if(!message_.empty())ImGui::TextWrapped("%s",message_.c_str());
+                    for(const auto&f:launchReport_.findings)ImGui::TextWrapped("%s / %s / %s: %s",f.status.c_str(),f.component.c_str(),f.code.c_str(),f.message.c_str());
+                    ImGui::TextWrapped("This report checks configuration. It is not a full-game compatibility certificate. Private device attachment/checkpoints remain validated by the normal loader and Game Saves workspace.");
+                }
                 if(reviewedLaunch_&&launchReport_.ok()&&ImGui::Button("Launch reviewed configuration")){
                     std::snprintf(path_.data(),path_.size(),"%s",utf8(*reviewedLaunch_).c_str());load_=approvedLaunch_=true;
                 }
-                for(const auto&f:launchReport_.findings)ImGui::TextWrapped("%s / %s / %s: %s",f.status.c_str(),f.component.c_str(),f.code.c_str(),f.message.c_str());
-                ImGui::TextWrapped("This report checks configuration. It is not a full-game compatibility certificate. Private device attachment/checkpoints remain validated by the normal loader and Game Saves workspace.");
             }ImGui::End();
         }
         if (state_) { profileUi_.inspector(profiles_, *state_); }
@@ -859,6 +922,65 @@ public:
     bool mappingCapturing()const noexcept{return pad_.capturing();}
     bool gameLoaded()const noexcept{return consoles_.active()&&core().cartridge();}
 #ifdef MRR_CAPTURE_TESTING
+    int qualifyDirectOpening(SDL_Window& window,const std::filesystem::path& root) {
+#ifdef MRR_HAS_ARES
+        require(!gameLoaded()&&compatibility_->scanRequests()==0,"Direct opening must start without a game or scan");
+        require(ui::applicationPreferences()&&ui::applicationPreferences()->libraryDirectory.empty(),"Owned direct-opening fixture must not configure a library");
+        const auto config=nlohmann::json::parse(project::readFile(root/"case.private.json",16384));
+        const auto text=config.at("game").get<std::string>();const auto file=utf8Path(text);
+        ui::validateLocalSelection(file);require(project::fileSha256(file,1024*1024)==signalYardSha256,"Exact original owned NES fixture required");
+        const auto originalHash=project::fileSha256(file,1024*1024);
+        for(unsigned n=0;n<3;++n){update({});require(renderer_.render(scene(),[&]{overlay();}),"Direct-opening Home render deferred");}
+        require(!gameLoaded()&&compatibility_->scanRequests()==0,"Home initialized a game or scan");
+        const auto drop=[&](const std::filesystem::path& path) {
+            const auto bytes=utf8(path);SDL_Event event{};event.type=SDL_EVENT_DROP_FILE;event.drop.windowID=SDL_GetWindowID(&window);event.drop.data=bytes.c_str();
+            ImGui_ImplSDL3_ProcessEvent(&event);require(keyboard(event),"Owned file drop was not handled by primary routing");update({});
+        };
+        drop(file);require(gameLoaded()&&core().cartridge()->sha256==signalYardSha256,"Direct file did not pass normal native loading: "+message_);
+        require(display_==Display::original,"Direct opening without a selected remaster must retain original presentation");
+        require(compatibility_->scanRequests()==0,"Direct opening requested a folder scan");
+        for(unsigned n=0;n<100;++n)tick({});
+        const auto number=std::get<std::uint64_t>(core().frameNumber());
+        std::array<std::byte,2048> before{},after{};require(success(core().readMemory("cpu-ram",0,before)),"Owned source RAM observation unavailable");
+        const auto video=std::get<VideoFrame>(core().videoFrame());const std::vector<std::byte> pixels(video.rgba8.begin(),video.rgba8.end());
+        auto capture=scene();capture.captureSceneOnly=true;RgbaImage image;
+        require(renderer_.render(capture,{},&image)&&!image.rgba.empty(),"Direct original presentation readback unavailable");
+        require(select("signal-yard-modern"),"Compatible owned remaster was not selectable: "+message_);
+        const auto selected=profiles_.active()->profile().id;
+        require(!select("not-a-compatible-remaster")&&profiles_.active()->profile().id==selected,"Invalid remaster selection changed the active profile");
+        setDisplay(Display::replacement);auto remastered=scene();remastered.captureSceneOnly=true;RgbaImage remasterImage;
+        require(renderer_.render(remastered,{},&remasterImage)&&remasterImage.rgba.size()==image.rgba.size()&&remasterImage.rgba!=image.rgba,
+                "Compatible owned remaster did not produce distinct actual presentation");
+        setDisplay(Display::original);
+        require(success(core().readMemory("cpu-ram",0,after))&&before==after&&number==std::get<std::uint64_t>(core().frameNumber()),"Rendering changed observed source RAM/frame");
+        require(std::ranges::equal(pixels,std::get<VideoFrame>(core().videoFrame()).rgba8),"Rendering changed native video");
+        const auto missing=root/"missing-local-file.nes";drop(missing);
+        require(launchReport_.status=="MISSING_REQUIRED_MEDIA"&&gameLoaded()&&core().cartridge()->sha256==signalYardSha256,"Missing local file was not rejected gracefully");
+        drop(root/"unsupported.txt");require(!launchReport_.ok()&&gameLoaded(),"Unsupported file replaced the current game");
+        drop(root/"missing-bios.cue");
+        require(!launchReport_.ok()&&std::ranges::any_of(launchReport_.findings,[](const auto& finding){
+                    return finding.blocking&&finding.status=="MISSING_FIRMWARE"&&finding.code=="PSX_3.0(A).bin";
+                })&&gameLoaded()&&core().cartridge()->sha256==signalYardSha256,
+                "Missing firmware did not stop the owned disc before native loading");
+        require(renderer_.render(scene(),[&]{overlay();}),"Missing firmware correction UI render deferred");
+        require(success(core().readMemory("cpu-ram",0,after))&&before==after&&number==std::get<std::uint64_t>(core().frameNumber()),"Rejected media changed observed native RAM/frame");
+        require(project::fileSha256(file,1024*1024)==originalHash&&compatibility_->scanRequests()==0,"Media changed or library was scanned");
+        const auto recent=ui::RecentStore(root/"interface").load();
+        require(recent.size()==1&&recent.front().path==file&&recent.front().sha256==signalYardSha256,"Successful direct open did not retain exact private reference");
+        project::atomicJson(root,"direct-opening.private.json",{{"format","mrr-private-startup-report"},{"version",1},
+            {"status","PASS"},{"noGameAtStartup",true},{"libraryConfigured",false},{"scanRequests",compatibility_->scanRequests()},
+            {"ownedRomSha256",originalHash},{"normalPreflightAndLoader",true},{"originalPresentationReadback",true},
+            {"compatibleOwnedRemasterReadbackDistinct",true},{"invalidRemasterRejected",true},
+            {"missingFirmwareRejectedBeforeNativeLoad",true},{"ps1ExecutionExercised",false},
+            {"missingAndUnsupportedRejected",true},{"ramBytesPerFrozenCheck",2048},{"sourceFrame",number},{"nativeVideoFrozen",true},
+            {"sourceAndCopyUnchanged",true},{"recentReferencePersisted",true},{"stateApisExercised",false},
+            {"validation",renderer_.validationEnabled()},
+            {"scope","Owned SDL drop -> primary UI queue -> unmodified preflight/loader and normal NES execution. Native OS picker, physical drag-and-drop, fresh-process recent activation and remaster-selection UI remain separate qualifications."}});
+        return 0;
+#else
+        static_cast<void>(window);static_cast<void>(root);throw std::runtime_error("Owned direct-opening case requires the existing ares NES backend");
+#endif
+    }
     bool inputFocused()const noexcept{return focused_;} // Existing frontend gate; read-only test observation.
 #endif
     const launch::Report& launchInspection()const{return launchReport_;}
@@ -1167,6 +1289,9 @@ private:
     PeripheralConfiguration peripherals_;
     launch::Report launchReport_;
     bool showPreflight_{};
+    std::optional<ui::RecentFile> directFile_,directRetry_;
+    bool directNeedsClose_{};
+    std::filesystem::path openingProject_;
     bool showControllers_{};
     bool showMenuTool_{};
     std::optional<ui::Action> menuTool_;
@@ -2484,9 +2609,11 @@ int runConsole(SDL_Window& window, IRenderer& renderer, const std::filesystem::p
         const auto set=media::parse(project::readFile(options.gameSet,64*1024));path=set.discs.at(set.current).path;
     }
     if(controllerCase)controllerCase->prepare(session.controllerWorkspace(),project::fileSha256(path,2*1024*1024));
-    const bool loaded = !options.openLibrary && session.load(path,!options.launchReport.empty());
+    const bool loaded = !options.openLibrary && !options.openHome && session.load(path,!options.launchReport.empty());
+    ui::applicationGameActive(loaded);
     if(options.openLibrary)session.showLibrary();
 #ifdef MRR_CAPTURE_TESTING
+    if(!options.directOpeningCase.empty())return session.qualifyDirectOpening(window,options.directOpeningCase);
     if(!options.experienceLibraryReport.empty()) {
         require(options.openLibrary&&options.noSaves&&!options.projectRoot.empty(),"Owned library-entry scope");
         for(unsigned n=0;n<3;++n){session.update({});require(renderer.render(session.scene(),[&]{session.overlay();}),"Owned library presentation deferred");}
@@ -2556,7 +2683,7 @@ int runConsole(SDL_Window& window, IRenderer& renderer, const std::filesystem::p
         if (options.relayDemo == "ps1") { return ps1GpuSmoke(session, renderer); }
         return gpuSmoke(session, renderer, options.nesDemo, relayProfile);
     }
-    if (!loaded&&!options.openLibrary) { std::cerr << "Could not load cartridge: " << session.message() << '\n'; }
+    if (!loaded&&!options.openLibrary&&!options.openHome) { std::cerr << "Could not load cartridge: " << session.message() << '\n'; }
     SDL_SetWindowTitle(&window, "ModernRetro3dRenderer | Console");
     bool running = true;
     auto last = Clock::now();

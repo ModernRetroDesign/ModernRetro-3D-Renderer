@@ -20,9 +20,11 @@
         "test-results/regression-workflow/20261126T202148Z-Debug-97dcba18f9e0/result.json",
         "test-results/regression-workflow/20261225T021902Z-Release-0c161192d442/result.json",
         "test-results/milestone29/20261224-primary-flow-01/layout-release-build.private.json",
-        "test-results/milestone29/20261224-primary-flow-01/desktop-observations.private.json"
+        "test-results/milestone29/20261224-primary-flow-01/desktop-observations.private.json",
+        "test-results/regression-workflow/20261225T164557Z-Release-93d4fd75af97/result.json",
+        "docs/DirectGameOpening.md"
       ],
-      "note": "Human original keyboard journey failed due accidental Escape exits, including after scan. Shared normal UI Escape route is corrected; new regression fails before/passes after, actual Release repeated Escape keeps app open. Current genuine Debug related selection passes11/11; whole human launch journey and final full current gates remain unqualified. December24 normal Release Tab/Enter reaches Home and Game library and toggles Advanced; seven related diagnostic checks pass. Full primary keyboard/gamepad journey remains unverified. Automated text editing was not reliably activated; user reports Space before typing. No input defect is established."
+      "note": "Human original keyboard journey failed due accidental Escape exits, including after scan. Shared normal UI Escape route is corrected; new regression fails before/passes after, actual Release repeated Escape keeps app open. Current genuine Debug related selection passes11/11; whole human launch journey and final full current gates remain unqualified. December24 normal Release Tab/Enter reaches Home and Game library and toggles Advanced; seven related diagnostic checks pass. Full primary keyboard/gamepad journey remains unverified. Automated text editing was not reliably activated; user reports Space before typing. No input defect is established. Direct-opening primary navigation now has owned keyboard/gamepad model and native input passes; desktop Ctrl+F1/F7/Escape and real recent activation work. Entire physical/native-dialog journey remains partial."
     },
     {
       "id": 2,
@@ -40,9 +42,11 @@
       "status": "PARTIAL",
       "evidence": [
         "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
-        "test-results/regression-workflow/20261126T153919Z-Release-0964d2eee7fd/result.json"
+        "test-results/regression-workflow/20261126T153919Z-Release-0964d2eee7fd/result.json",
+        "test-results/regression-workflow/20261225T164557Z-Release-93d4fd75af97/result.json",
+        "docs/DirectGameOpening.md"
       ],
-      "note": "Settings/setup/export model passes. Existing project acceptance now also verifies request-exit/Cancel preserves exact dirty editor data and the open project. Broader actual popup navigation remains pending."
+      "note": "Settings/setup/export model passes. Existing project acceptance now also verifies request-exit/Cancel preserves exact dirty editor data and the open project. Broader actual popup navigation remains pending. Direct-game native picker is displayed and cancellation works after enabling the existing SDL dialog module. Automated text entry did not populate the filename, including a bounded focus retry; successful native selection remains unverified and its cause unconfirmed."
     },
     {
       "id": 4,
@@ -133,9 +137,11 @@
       "requirement": "Confirmation/back works.",
       "status": "PARTIAL",
       "evidence": [
-        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log"
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
+        "test-results/regression-workflow/20261225T164557Z-Release-93d4fd75af97/result.json",
+        "docs/DirectGameOpening.md"
       ],
-      "note": "Keyboard and virtual-pad confirmation/back pass for shell; broader dialogs pending."
+      "note": "Keyboard and virtual-pad confirmation/back pass for shell; broader dialogs pending. Scene Editor external handoff retains parent Home; the new contract fails before/passes after, and actual child closure returns to visible Home. In-process owner focus transfer remains supported."
     },
     {
       "id": 11,
@@ -200,9 +206,11 @@
       "evidence": [
         "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log",
         "assets/ui/locales/en.json",
-        "assets/ui/locales/es.json"
+        "assets/ui/locales/es.json",
+        "test-results/regression-workflow/20261225T164557Z-Release-93d4fd75af97/result.json",
+        "docs/DirectGameOpening.md"
       ],
-      "note": "Strict UTF-8 catalogs contain118 primary-shell keys each."
+      "note": "Strict UTF-8 catalogs now contain 131 primary-shell keys each; updated Release catalog/key/glyph checks pass. Spanish remains provisional-unreviewed."
     },
     {
       "id": 17,
@@ -221,7 +229,9 @@
       "status": "IMPLEMENTED_AND_VERIFIED",
       "evidence": [
         "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log",
-        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log"
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
+        "test-results/regression-workflow/20261225T164557Z-Release-93d4fd75af97/result.json",
+        "docs/DirectGameOpening.md"
       ],
       "note": "Spanish draft loads with matching keys/placeholders and atlas glyphs. It has no human review and does not satisfy that separate mandatory qualification."
     },
@@ -1099,9 +1109,11 @@
       "requirement": "Localization limitations are disclosed.",
       "status": "IMPLEMENTED_AND_VERIFIED",
       "evidence": [
-        "docs/Localization.md"
+        "docs/Localization.md",
+        "test-results/regression-workflow/20261225T164557Z-Release-93d4fd75af97/result.json",
+        "docs/DirectGameOpening.md"
       ],
-      "note": "118-key provisional Spanish/human-review, glyph/Unicode and untranslated workspace limits explicit."
+      "note": "Current 131-key provisional Spanish/human-review, Latin-1 glyph/Unicode and untranslated specialist-workspace limits are explicit. Exact current identity is recorded in translationReview and docs/DirectGameOpening.md."
     },
     {
       "id": 83,
@@ -1129,12 +1141,12 @@
     "m275CrashInvestigation": "not resumed",
     "emulatorPins": "unchanged"
   },
-  "translationReview": "Human review not completed (user reconfirmed on resumption). Current 118-entry Spanish SHA256 2ddf94ea743642cdd69c6da18e543bed697057cbdeb1ede8c7527e7b85a18a36 remains provisional-unreviewed; the previous review table has an older identity.",
+  "translationReview": "Human review is not completed. Current 131-entry Spanish SHA256 787dcf4f7ef13676a96dedb0f906738f8d132eb891843de626c6756d22fafaa5 remains provisional-unreviewed. The new local review table is test-results/direct-opening/20261224-01/spanish-review-131.html; prior 118-entry tables do not qualify this identity.",
   "phase": "PHASE_7_QUALIFICATION_RESUMED",
   "blockingQualifications": [
-    "Current-source complete Release/Debug native milestone gates remain pending; the uncommitted library-layout change is not Debug-built, and historical full gates/core-only CI are separately scoped",
+    "Final-source complete Release/Debug milestone gates remain incomplete. Build08 broad allowed Release selection records166/169 passes,3 alias-setup failures,0 skips, with prohibited disc_native_observation excluded. Later build09 two-file UI handoff correction passes8/8 targeted checks. Current direct-opening code is not Debug-qualified; baseline82a4d0c hosted/core-only CI remains separately scoped.",
     "Two historical Debug host timing failures remain unconfirmed; native-disc child crash preserved without resuming M27.5 investigation",
-    "Complete primary keyboard/gamepad launch, authoring and dialog workflows remain partially qualified",
+    "Native file/firmware picker selection, physical drag/controller interaction and complete authoring/dialog journeys remain partly unverified; ordinary desktop recent activation, original/remaster rendering and Scene Editor parent-return now work.",
     "Human review of the current Spanish catalog is not completed",
     "Native accessibility provider/real screen-reader, physical controller, mixed-DPI and physical HDR qualification remain limited or unavailable",
     "Current-source portable/clean-install and broader copied-data migration qualification remain incomplete; previous scoped packages and results are retained"

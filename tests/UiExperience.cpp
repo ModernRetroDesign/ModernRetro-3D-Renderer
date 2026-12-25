@@ -2,6 +2,7 @@
 #define DOCTEST_CONFIG_IMPLEMENT
 #include <doctest/doctest.h>
 #include <ModernRetro3dRenderer/UiPreferences.hpp>
+#include <ModernRetro3dRenderer/RecentFiles.hpp>
 #include <ModernRetro3dRenderer/Localization.hpp>
 #include <ModernRetro3dRenderer/LocalDiagnostics.hpp>
 #include "../src/project/ProjectIo.hpp"
@@ -64,6 +65,44 @@ TEST_CASE("UI preference values and versions are strict without modifying old fo
     CHECK_THROWS(parsePreferences("{\"format\":\"a\",\"format\":\"b\"}"));
     CHECK_THROWS(parsePreferences(std::string(16385,' ')));
 }
+TEST_CASE("Recent local references persist without discovering or touching game files") {
+    namespace fs=std::filesystem;
+    const auto root=fs::temp_directory_path()/("mrr-owned-recents-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
+    REQUIRE(fs::create_directory(root));INFO(root.string());
+    RecentStore first(root),second(root);CHECK(first.load().empty());
+    RecentFile game;game.path=root/fs::path(u8"Unconfigured folder/Espa\u00f1a juego.nes");game.backend="ares";game.system="nes-ntsc";game.sha256=std::string(64,'a');
+    first.remember(game);CHECK_FALSE(fs::exists(game.path.parent_path()));
+    CHECK(RecentStore(root).load()==std::vector<RecentFile>{game});
+    RecentFile project;project.kind=FileKind::project;project.path=root/"Never opened project";
+    second.remember(project);CHECK((first.load()==std::vector<RecentFile>{project,game}));
+    CHECK_FALSE(fs::exists(project.path));
+    first.remember(game);CHECK((second.load()==std::vector<RecentFile>{game,project}));
+    for(unsigned n=0;n<14;++n){auto next=game;next.path=root/("owned-"+std::to_string(n)+".nes");first.remember(next);}
+    const auto bounded=second.load();REQUIRE(bounded.size()==12);CHECK(bounded.front().path.filename()=="owned-13.nes");CHECK(bounded.back().path.filename()=="owned-2.nes");
+    const auto preferences=fs::directory_iterator(root);
+    for(const auto& item:preferences)CHECK((item.path().filename()=="recent-files.json"||item.path().filename()=="recent-files.lock"));
+    // Retain the small owned fixture for evidence; no user media or project was opened.
+}
+TEST_CASE("Recent corruption and remote references are rejected while old bytes survive") {
+    namespace fs=std::filesystem;
+    const auto root=fs::temp_directory_path()/("mrr-owned-recents-invalid-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
+    REQUIRE(fs::create_directory(root));INFO(root.string());RecentStore store(root);
+    RecentFile game;game.path=root/"Missing.nes";game.sha256=std::string(64,'a');
+    for(const auto* path:{"relative.nes","https://example.invalid/game.nes","//server/share/game.nes","\\\\server\\share\\game.nes"}){
+        auto bad=game;bad.path=path;CHECK_THROWS(store.remember(bad));
+    }
+    CHECK_FALSE(fs::exists(root/"recent-files.json"));
+    auto j=Json::parse(serializeRecent({game}));j["version"]=2;
+    mrr::project::atomicJson(root,"recent-files.json",j);
+    const auto before=mrr::project::readFile(root/"recent-files.json",65536);
+    CHECK_THROWS(store.load());CHECK_THROWS(store.remember(game));
+    CHECK(mrr::project::readFile(root/"recent-files.json",65536)==before);
+    CHECK_THROWS(parseRecent("{\"format\":\"mrr-recent-files\",\"format\":\"other\"}"));
+    CHECK_THROWS(serializeRecent({game,game}));
+    CHECK_THROWS(parseRecent(std::string(65537,' ')));
+    j=Json::parse(serializeRecent({game}));j["entries"][0]["unexpected"]=true;CHECK_THROWS(parseRecent(j.dump()));
+    j=Json::parse(serializeRecent({game}));j["entries"][0]["sha256"]="not-a-hash";CHECK_THROWS(parseRecent(j.dump()));
+}
 TEST_CASE("UI high contrast includes disabled text and selection surfaces; scale is finite and bounded") {
     for(auto theme:{Theme::highContrastDark,Theme::highContrastLight}) {
         const auto p=palette(theme);
@@ -105,8 +144,8 @@ TEST_CASE("Private UI settings use optimistic concurrency and existing atomic pu
 }
 TEST_CASE("Localization switches atomically, preserves UTF8, and falls back by stable key") {
     const auto en=parseCatalog(catalog("en",{{"menu.home","Home"},{"error.count","{count} errors"},{"items.one","{count} item"},{"items.other","{count} items"}}).dump());
-    auto es=parseCatalog(catalog("es",{{"menu.home","Inicio — español"},{"items.one","{count} elemento"},{"items.other","{count} elementos"}}).dump());
-    Localization l(en);l.add(es);l.language("es");CHECK(l.text("menu.home")=="Inicio — español");
+    auto es=parseCatalog(catalog("es",{{"menu.home","Inicio â€” espaÃ±ol"},{"items.one","{count} elemento"},{"items.other","{count} elementos"}}).dump());
+    Localization l(en);l.add(es);l.language("es");CHECK(l.text("menu.home")=="Inicio â€” espaÃ±ol");
     CHECK(l.text("error.count",{{"count","3"}})=="3 errors");CHECK(l.missing().contains("error.count"));
     CHECK(l.plural("items",1)=="1 elemento");CHECK(l.plural("items",2)=="2 elementos");
     CHECK_THROWS(l.language("de"));CHECK(l.language()=="es");
@@ -130,9 +169,9 @@ TEST_CASE("Invalid catalogs, duplicate keys and placeholder mismatches fail clos
     CHECK_THROWS(parseCatalog(invalid));
 }
 TEST_CASE("Bundled primary scope has matching placeholders and an explicitly provisional second catalog") {
-    auto language=bundledLocalization();CHECK(language.current().strings.size()==118);
+    auto language=bundledLocalization();CHECK(language.current().strings.size()==131);
     language.language("es");CHECK(language.current().review=="provisional-unreviewed");
-    CHECK(language.current().strings.size()==118);CHECK(language.text("menu.settings")=="Ajustes");
+    CHECK(language.current().strings.size()==131);CHECK(language.text("menu.settings")=="Ajustes");
     CHECK(language.text("setup.progress",{{"current","2"},{"total","10"}})=="Paso 2 de 10");
 }
 TEST_CASE("UI return owns input until held controls are released; reopening never leaks navigation") {

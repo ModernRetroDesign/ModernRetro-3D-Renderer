@@ -23,7 +23,7 @@ import zipfile
 PRIVATE = {'generated', 'analysis', 'community-quarantine', 'test-results', '.git', 'saves', 'private-saves', 'states', 'save-states', 'savestates', 'controllers', 'controller-profiles', 'memory-cards', 'game-saves', 'private', 'captures', 'screenshots', 'private-scene-captures', 'offline-screenshots'}
 PRIVATE_FORMATS = {'mrr-private-progress-export','mrr-private-progress-device','mrr-controller-preferences','mrr-controller-profile','mrr-game-set','mrr-private-launch','mrr-private-offline-usage',
                    'mrr-private-startup-report','mrr-private-renderer-cache-directory','mrr-private-pipeline-cache-index','mrr-private-vulkan-pipeline-cache','mrr-private-photo-bookmark','mrr-private-recording-session','mrr-display-preferences','mrr-presentation-preferences','mrr-display-output-preferences',
-                   'mrr-ui-preferences','mrr-session-marker','mrr-local-diagnostic-bundle','mrr-diagnostic-summary','mrr-diagnostic-process-evidence'}
+                   'mrr-ui-preferences','mrr-recent-files','mrr-session-marker','mrr-local-diagnostic-bundle','mrr-diagnostic-summary','mrr-diagnostic-process-evidence'}
 ROOT_FILES = {'LICENSE', 'THIRD_PARTY_LICENSES.md', 'THIRD_PARTY_NOTICES.txt'}
 PUBLIC_ROOT_FILES = ROOT_FILES | {'README.md'}
 STATE_GUIDES = {'docs/SaveStates.md', 'docs/SaveStateCapabilityAudit.md', 'docs/RemasterProjects.md',
@@ -36,7 +36,7 @@ STATE_GUIDES = {'docs/SaveStates.md', 'docs/SaveStateCapabilityAudit.md', 'docs/
                 'docs/UserGuide.md', 'docs/ApplicationExperience.md', 'docs/Accessibility.md', 'docs/Localization.md',
                 'docs/LocalDiagnostics.md', 'docs/Upgrading.md', 'docs/Milestone29ReleaseNotes.md',
                 'docs/Milestone29Development.md', 'docs/Milestone29Verification.md',
-                'docs/Milestone29ScopeReview.md', 'docs/Milestone29Plan.md'}
+                'docs/Milestone29ScopeReview.md', 'docs/Milestone29Plan.md', 'docs/DirectGameOpening.md'}
 TOOLS = {'mrr_profile_check.exe', 'mrr_profile_workbench.exe', 'mrr_profile_exchange.exe', 'mrr_compatibility_runner.exe', 'mrr_character_bake.exe', 'mrr_art_batch.exe', 'mrr_scene_viewer.exe'}
 
 
@@ -50,7 +50,7 @@ def relative(name: str) -> str:
            'Invalid release path')
     p = PurePosixPath(name)
     demand('.mrrstate' not in p.name.casefold() and not p.name.casefold().startswith('.mrr-state-'), 'Private native state payload rejected')
-    demand(not any(part.casefold().startswith('.mrr-diagnostic-') or part.casefold() in {'session.lock','ui.lock'} for part in p.parts),
+    demand(not any(part.casefold().startswith('.mrr-diagnostic-') or part.casefold() in {'session.lock','ui.lock','recent-files.lock','recent-files.json'} for part in p.parts),
            'Private application journal/staging path rejected')
     demand(not p.is_absolute() and p.as_posix() == name and all(x not in {'.', '..'} for x in p.parts),
            'Release path must be normalized and relative')

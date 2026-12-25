@@ -47,6 +47,7 @@ using Clock = std::chrono::steady_clock;
 using namespace std::chrono_literals;
 RendererOptions applicationRendererOptions=[] {RendererOptions o;o.loadOutputPreferences=true;return o;}();
 ConsoleRunOptions applicationLibraryOptions; // Explicit private roots also govern a later menu-only library handoff.
+bool rendererDemonstration{}; // The former default Mock presentation remains an explicit developer workflow.
 #ifdef MRR_CAPTURE_TESTING
 std::filesystem::path experienceTransitionRoot;
 #endif
@@ -413,7 +414,7 @@ int run(bool smoke, bool spriteSmoke, bool arenaSmoke, bool profileSmoke, const 
     if(smoke||spriteSmoke||arenaSmoke||profileSmoke||graphicsSmoke||enhanced2dSmoke||environmentSmoke||artGpu||compatibilityAcceptance||compatibilityTest||(console&&console->smoke))rendererOptions.loadOutputPreferences=false;
     rendererOptions.applicationInterface=!(smoke||spriteSmoke||arenaSmoke||profileSmoke||graphicsDemo||graphicsSmoke||enhanced2dSmoke||environmentDemo||environmentSmoke||artGpu||compatibilityAcceptance||compatibilityTest||(console&&console->smoke));
 #ifdef MRR_CAPTURE_TESTING
-    if(console&&!console->experienceReport.empty()){rendererOptions.applicationInterface=true;rendererOptions.requestValidation=true;}
+    if(console&&(!console->experienceReport.empty()||!console->directOpeningCase.empty())){rendererOptions.applicationInterface=true;rendererOptions.requestValidation=true;}
 #endif
     constexpr int initialWidth = 1152, initialHeight = 720;
     // Let the window manager use the available work area for ordinary UI
@@ -460,6 +461,16 @@ int run(bool smoke, bool spriteSmoke, bool arenaSmoke, bool profileSmoke, const 
 #endif
     }
     if (arenaSmoke) { testArenaControllerInput(); }
+#ifdef MRR_HAS_CONSOLES
+    if(!smoke&&!arenaSmoke&&!rendererDemonstration&&mrr::ui::applicationUiEnabled()
+#ifdef MRR_CAPTURE_TESTING
+       &&experienceTransitionRoot.empty()
+#endif
+    ) {
+        auto home=applicationLibraryOptions;home.openHome=true;
+        return runConsole(*window,*renderer,root,home);
+    }
+#endif
     bool libraryNext{};
     {
     // End the entire demo authoring lifetime before opening a native workspace.
@@ -548,6 +559,7 @@ int run(bool smoke, bool spriteSmoke, bool arenaSmoke, bool profileSmoke, const 
         ,mrr::ui::Action::library
 #endif
     });
+    mrr::ui::applicationGameActive(true); // Explicit legacy renderer demo, not normal startup.
     std::uint64_t renderFrames = 0;
     double renderCpuMs = 0;
     auto last = Clock::now();
@@ -557,18 +569,18 @@ int run(bool smoke, bool spriteSmoke, bool arenaSmoke, bool profileSmoke, const 
     for (unsigned tick = 0; running && (!smoke || tick < SmokeTest::ticks) && (!arenaSmoke || tick < ArenaSmokeTest::ticks); ++tick) {
 #ifdef MRR_CAPTURE_TESTING
         if(!experienceTransitionRoot.empty()) {
-            const std::array targets{"action.return","menu.settings","setup.title","diagnostics.title","menu.library"};
             if(tick>240)throw std::runtime_error("Owned library transition did not reach its expected navigation path");
-            if(transitionStep<targets.size()&&tick>lastTransitionInput+3) {
+            if(transitionStep<2&&tick>lastTransitionInput+3) {
                 const auto controls=mrr::ui::applicationControls();
-                const auto target=std::ranges::find_if(controls,[&](const auto& item){return item.key==targets[transitionStep]&&item.focused&&item.enabled;});
+                const auto target=std::ranges::find_if(controls,[&](const auto& item){return item.focused&&item.enabled;});
                 if(target!=controls.end()) {
-                    const auto code=transitionStep==4?SDL_SCANCODE_RETURN:SDL_SCANCODE_TAB;
+                    const bool reached=target->key==(transitionStep==0?"menu.tools":"menu.library");
+                    const auto code=reached?SDL_SCANCODE_RETURN:SDL_SCANCODE_TAB;
                     SDL_Event event{};event.type=SDL_EVENT_KEY_DOWN;event.key.windowID=SDL_GetWindowID(window.get());
                     event.key.scancode=code;event.key.key=SDL_GetKeyFromScancode(code,SDL_KMOD_NONE,true);
                     if(!SDL_PushEvent(&event))throw std::runtime_error("Owned library navigation event rejected");
                     event.type=SDL_EVENT_KEY_UP;if(!SDL_PushEvent(&event))throw std::runtime_error("Owned library release event rejected");
-                    ++transitionStep;lastTransitionInput=tick;
+                    if(reached)++transitionStep;lastTransitionInput=tick;
                 }
             }
         }
@@ -877,6 +889,17 @@ int main(int argc, char* argv[]) {
         {"game initialization","separate from renderer startup; only measured when a game is opened"},
         {"audio initialization","lazy session operation, not a zero-cost startup phase"}});
 #ifdef MRR_CAPTURE_TESTING
+#ifdef MRR_HAS_CONSOLES
+    if(argc==3&&std::string_view(argv[1])=="--experience-direct-opening") {
+        const auto root=std::filesystem::absolute(std::filesystem::u8path(argv[2]));
+        mrr::ConsoleRunOptions options;options.openHome=true;options.noSaves=true;options.directOpeningCase=root;
+        options.projectRoot=root/"projects";options.controllerRoot=root/"controllers";options.stateRoot=root/"states";
+        mrr::applicationRendererOptions.uiPreferenceDirectory=root/"interface";
+        mrr::applicationRendererOptions.persistentCache=false;mrr::applicationRendererOptions.loadOutputPreferences=false;
+        try{return mrr::run(false,false,false,false,{},&options);}
+        catch(const std::exception& error){std::cerr<<"Owned direct-opening qualification: "<<error.what()<<'\n';return 1;}
+    }
+#endif
     if(argc==3&&std::string_view(argv[1])=="--experience-library-transition") {
         mrr::experienceTransitionRoot=std::filesystem::absolute(std::filesystem::u8path(argv[2]));
         mrr::applicationRendererOptions.uiPreferenceDirectory=mrr::experienceTransitionRoot/"interface";
@@ -958,6 +981,7 @@ int main(int argc, char* argv[]) {
         for (int i = 1; i < argc && valid; ++i) {
             const std::string_view option = argv[i];
             if(option=="--smoke"&&!smoke&&!console){smoke=true;}
+            else if(option=="--renderer-demo"&&!mrr::rendererDemonstration&&!console){mrr::rendererDemonstration=true;}
             else if (option == "--profiles" && i + 1 < argc && profileRoot.empty()) { profileRoot = argv[++i]; }
             else if(option=="--savestate-smoke"&&!console&&i+1<argc){auto& run=console.emplace();run.stateSmoke=argv[++i];run.smoke=true;
                 if(run.stateSmoke=="gameboy"){run.backend="sameboy";run.system="gameboy";}
@@ -1033,6 +1057,7 @@ int main(int argc, char* argv[]) {
     // A Mock smoke workflow may use explicit private storage roots, but may
     // never silently turn into a selected native-console session.
     if(smoke&&console)valid=false;
+    if(mrr::rendererDemonstration&&(smoke||console))valid=false;
     if(console) {
         // One common root parser preserves duplicates/conflicts checks and
         // works whether explicit private roots precede or follow media options.
@@ -1041,7 +1066,7 @@ int main(int argc, char* argv[]) {
         console->controllerRoot=mrr::applicationLibraryOptions.controllerRoot;
     }
     if (!valid) {
-        std::cerr << "Usage: ModernRetro3dRenderer [--gb-demo | --nes-demo | --console-demo SYSTEM | --rom PATH] [--profiles ROOT]\n"
+        std::cerr << "Usage: ModernRetro3dRenderer [--gb-demo | --nes-demo | --console-demo SYSTEM | --rom PATH | --renderer-demo] [--profiles ROOT]\n"
                      "       Cartridge options: [--backend ID] [--system ID] [--game-profile ID] [--save-root PRIVATE_DIR | --no-saves] [--state-root PRIVATE_DIR] [--controller-root PRIVATE_DIR]\n"
                      "       Explicit storage roots also apply before game selection: [--project-root PRIVATE_DIR] [--controller-root PRIVATE_DIR] [--state-root PRIVATE_DIR] [--save-root PRIVATE_DIR | --no-saves]\n"
                      "       ModernRetro3dRenderer --game-set PRIVATE_JSON --firmware-root PRIVATE_DIR [--save-root PRIVATE_DIR]\n"

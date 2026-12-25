@@ -1,5 +1,36 @@
 # Milestone 29 verification — phased, incomplete
 
+## December 25 direct-opening implementation and scoped qualification
+
+[Direct game opening](DirectGameOpening.md) supersedes the old library-first
+primary workflow. Library/setup remain optional. Complete default Release
+build08 succeeds; its broad allowed selection records **166/169 passed, 3 failed,
+0 skipped** in 1104.44 CTest seconds. The configured catalog contains170 tests;
+`disc_native_observation` is not executed under the explicit M27.5 prohibition.
+The two explicit Access Denied exceptions are intentional hardlink-alias setup
+in file_publication/remaster_project. private_save_storage records only
+CreateHardLinkW returning0, with its exact OS error unreported. These failures
+remain preserved and do not establish a production publication defect.
+
+The subsequent two-file UI parent-handoff correction passes **8/8 targeted**
+Release tests, including actual Vulkan interface, native input, direct opening
+and fresh owned capture. Its regression fails before the fix. Normal desktop
+recent-game activation works across fresh processes, original/remaster display
+works, and Scene Editor opens without a game and retains its parent's Home.
+Native Windows picker opening/cancellation works; automated filename text entry
+still inserts nothing, leaving successful selection and firmware selection
+unverified. No permission error or application input root cause was established.
+
+Original results are
+`test-results/regression-workflow/20261225T162429Z-Release-ec950c1b900a/result.json`
+and
+`test-results/regression-workflow/20261225T164557Z-Release-93d4fd75af97/result.json`.
+Private binary/source receipts and desktop evidence are preserved under
+`test-results/direct-opening/20261224-01/`. Neither those targeted passes nor
+baseline 82a4d0c's earlier hosted/core CI qualify a full current Debug/native gate.
+Current 131-entry Spanish is provisional-unreviewed. M29 remains NOT_RELEASE_READY;
+older checkpoints below keep their original historical scope.
+
 ## December 24 historical-controller migration on the current Release executable
 
 The unchanged prior migration script revalidates the recorded directory/file

@@ -18,13 +18,13 @@ set(public_state_guides docs/SaveStates.md docs/SaveStateCapabilityAudit.md docs
     docs/Milestone28Verification.md docs/Milestone28Baseline.md
     docs/UserGuide.md docs/ApplicationExperience.md docs/Accessibility.md docs/Localization.md docs/LocalDiagnostics.md
     docs/Upgrading.md docs/Milestone29ReleaseNotes.md docs/Milestone29Development.md docs/Milestone29Verification.md
-    docs/Milestone29ScopeReview.md docs/Milestone29Plan.md)
+    docs/Milestone29ScopeReview.md docs/Milestone29Plan.md docs/DirectGameOpening.md)
 foreach(entry IN LISTS entries)
     if(entry MATCHES "^#" OR entry STREQUAL "")
         continue()
     endif()
     string(TOLOWER "${entry}" key)
-    if(key MATCHES "(^|/)\\.mrr-diagnostic-|(^|/)(session|ui)\\.lock($|/)")
+    if(key MATCHES "(^|/)recent-files\\.json$|(^|/)\\.mrr-diagnostic-|(^|/)(session|ui|recent-files)\\.lock($|/)")
         message(FATAL_ERROR "Private application journal/staging path rejected: ${entry}")
     endif()
     if(IS_ABSOLUTE "${entry}" OR entry MATCHES "(^|/)\\.\\.?(/|$)|[\\\\:;]" OR
@@ -62,7 +62,7 @@ foreach(entry IN LISTS entries)
         endif()
         file(READ "${resolved}" document)
         string(JSON source_format ERROR_VARIABLE format_error GET "${document}" format)
-        if(NOT format_error AND source_format MATCHES "^(mrr-private-progress-export|mrr-private-progress-device|mrr-controller-preferences|mrr-controller-profile|mrr-game-set|mrr-private-launch|mrr-private-offline-usage|mrr-private-startup-report|mrr-private-renderer-cache-directory|mrr-private-pipeline-cache-index|mrr-private-vulkan-pipeline-cache|mrr-private-photo-bookmark|mrr-private-recording-session|mrr-display-preferences|mrr-presentation-preferences|mrr-display-output-preferences|mrr-ui-preferences|mrr-session-marker|mrr-local-diagnostic-bundle|mrr-diagnostic-summary|mrr-diagnostic-process-evidence)$")
+        if(NOT format_error AND source_format MATCHES "^(mrr-private-progress-export|mrr-private-progress-device|mrr-controller-preferences|mrr-controller-profile|mrr-game-set|mrr-private-launch|mrr-private-offline-usage|mrr-private-startup-report|mrr-private-renderer-cache-directory|mrr-private-pipeline-cache-index|mrr-private-vulkan-pipeline-cache|mrr-private-photo-bookmark|mrr-private-recording-session|mrr-display-preferences|mrr-presentation-preferences|mrr-display-output-preferences|mrr-ui-preferences|mrr-recent-files|mrr-session-marker|mrr-local-diagnostic-bundle|mrr-diagnostic-summary|mrr-diagnostic-process-evidence)$")
             message(FATAL_ERROR "Private progress/input document rejected: ${entry}")
         endif()
     endif()
