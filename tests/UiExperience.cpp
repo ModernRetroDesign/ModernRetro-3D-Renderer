@@ -27,6 +27,12 @@ TEST_CASE("bundled captured-scene labels and local-only policy survive catalog e
     language.language("es");
     CHECK(language.text("menu.capture") == "Visor de escenas capturadas");
     CHECK(language.current().review == "provisional-unreviewed");
+    // Exact Unicode survives JSON embedding; glyph availability alone also accepts mojibake.
+    CHECK(language.text("settings.targets") == "Controles m\u00e1s grandes");
+    CHECK(language.text("settings.language") == "Idioma de la aplicaci\u00f3n");
+    CHECK(language.text("language.es") == "Espa\u00f1ol (borrador provisional)");
+    CHECK(language.text("open.project") == "Abrir proyecto de remasterizaci\u00f3n");
+    CHECK(language.text("open.hint") == "Elige un archivo de juego local o arr\u00e1stralo aqu\u00ed. La biblioteca y la configuraci\u00f3n inicial son opcionales.");
 }
 int main(int argc,char** argv) {
     if(argc==5&&std::string_view(argv[1])=="--owned-session-process") {
@@ -144,8 +150,8 @@ TEST_CASE("Private UI settings use optimistic concurrency and existing atomic pu
 }
 TEST_CASE("Localization switches atomically, preserves UTF8, and falls back by stable key") {
     const auto en=parseCatalog(catalog("en",{{"menu.home","Home"},{"error.count","{count} errors"},{"items.one","{count} item"},{"items.other","{count} items"}}).dump());
-    auto es=parseCatalog(catalog("es",{{"menu.home","Inicio â€” espaÃ±ol"},{"items.one","{count} elemento"},{"items.other","{count} elementos"}}).dump());
-    Localization l(en);l.add(es);l.language("es");CHECK(l.text("menu.home")=="Inicio â€” espaÃ±ol");
+    auto es=parseCatalog(catalog("es",{{"menu.home","Inicio \u2014 espa\u00f1ol"},{"items.one","{count} elemento"},{"items.other","{count} elementos"}}).dump());
+    Localization l(en);l.add(es);l.language("es");CHECK(l.text("menu.home")=="Inicio \u2014 espa\u00f1ol");
     CHECK(l.text("error.count",{{"count","3"}})=="3 errors");CHECK(l.missing().contains("error.count"));
     CHECK(l.plural("items",1)=="1 elemento");CHECK(l.plural("items",2)=="2 elementos");
     CHECK_THROWS(l.language("de"));CHECK(l.language()=="es");

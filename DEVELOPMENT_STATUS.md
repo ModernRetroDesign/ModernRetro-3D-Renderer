@@ -1,3 +1,29 @@
+# Milestone29 production-package follow-up — still NOT_RELEASE_READY
+
+The existing production Release configuration now builds successfully with
+BUILD_TESTING=OFF. A new ROM-free400-payload package passes independent integrity,
+notice and privacy checks and5/5 bounded portable tests. The historical installed
+M26 owned NES registry/package reopens and activates through normal production
+loading on independent copies; original data remains unchanged. This is scoped
+migration evidence, not all-system save or project qualification.
+
+Packaged GUI inspection exposed47 corrupted Spanish strings. The source catalog
+is corrected without changing keys, words or provisional status. Five exact
+bundled Unicode assertions fail before the correction; rebuilt UI/navigation/
+Vulkan/direct-opening checks pass4/4. The corrected production package repeats
+5/5 portable and1/1 installed-migration checks. Actual Settings Apply and a fresh
+process preserve1.24x, high-contrast-dark and provisional Spanish; both exit0.
+The original failed assertions, diagnostic GUI timeout and all older archives
+remain preserved. No full suite was repeated for this text-only correction.
+
+Spanish human review, native picker selection/firmware correction, physical input,
+broader migration and current complete Release/Debug qualification remain open.
+The84-item matrix remains52 scoped verified/32 partial. Earlier hardlink-alias
+failures and the prohibited native-disc investigation remain unresolved/excluded.
+No emulator, dependency, compiler/security, save-state or disc restriction changed.
+No GitHub upload or Debug verification is claimed. See
+[the exact evidence and limits](docs/Milestone29Verification.md).
+
 # Direct game opening and primary UI simplification — implemented, partial qualification
 
 Open Game (File/Ctrl+O/Home/drop routing), optional library/setup, Play/Remaster/

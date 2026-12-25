@@ -123,7 +123,44 @@ C1902 investigation, manual Debug request, emulator repair or M27.5 investigatio
 was resumed. N64 and retail/disc PS1 production save states remain disabled.
 
 The primary catalogs now contain 131 entries each. Spanish SHA256
-`787dcf4f7ef13676a96dedb0f906738f8d132eb891843de626c6756d22fafaa5`
+`b835278fc6b4aaab989d87efa8682ead60a3eaa200f12e25ed003d1e86c9850e`
 is still provisional and has no human approval. Physical input, complete native
 picker/firmware workflows, full current Release/Debug gates and remaining M29
 acceptance remain outstanding. README AI-agent attribution is preserved.
+
+
+## Production-package follow-up and Spanish encoding correction
+
+The current ROM-free production build (BUILD_TESTING=OFF) succeeds using the
+existing documented configuration and unchanged compiler/security/dependency
+settings. The initial new snapshot contains400 payloads plus its manifest;
+independent hash/notice/privacy checks and five private portable checks pass.
+An independently copied historical M26 installed registry/package/authoring
+fixture also activates through the existing production launch-acceptance path,
+advances the original owned NES fixture, distinguishes original/remastered Vulkan
+output and rejects a wrong target. Original inventories and copied immutable
+assets remain unchanged; no state API is exercised. These are scoped package and
+migration checks, not a whole-project or all-system qualification.
+
+Actual packaged desktop inspection then exposed47 Spanish values containing
+Latin-1 interpretations of UTF-8 bytes. Matching keys/placeholders and available
+font glyphs had not detected this source-data corruption.43 values restore the
+exact pre-direct-opening text; four newer labels restore their intended accents.
+No translation wording,131-key scope, locale identifiers or provisional status
+changes. ASCII JSON Unicode escapes protect the resource against editor/terminal
+codepage conversion. Two corrupted owned UTF-8 test literals are restored too.
+Five new exact bundled-string assertions fail before the catalog correction;
+after rebuilding, catalog/navigation/actual Vulkan interface/direct-opening
+checks pass4/4 with stable inputs:
+`test-results/regression-workflow/20261225T212205Z-Release-48dab2a51ac0/result.json`.
+The negative result and every earlier archive remain preserved. The desktop
+encoding-discovery run reached its bounded deadline without applying settings;
+it is not evidence of successful Apply, persistence or normal exit.
+
+A refreshed human-review table is
+`test-results/milestone29/20261225-portable-followup-01/spanish-review-131-encoding-fixed.html`.
+Human linguistic approval remains outstanding. Current Debug compilation, native
+picker selection, physical input and the final milestone gates remain unverified.
+No emulator code, dependency version, production-state gate or disc restriction
+changed. See [Milestone29 verification](Milestone29Verification.md) for exact
+production-package/migration evidence and limits.

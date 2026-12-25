@@ -208,9 +208,11 @@
         "assets/ui/locales/en.json",
         "assets/ui/locales/es.json",
         "test-results/regression-workflow/20261225T164557Z-Release-93d4fd75af97/result.json",
-        "docs/DirectGameOpening.md"
+        "docs/DirectGameOpening.md",
+        "test-results/milestone29/20261225-portable-followup-01/encoding-correction.private.json",
+        "test-results/regression-workflow/20261225T212205Z-Release-48dab2a51ac0/result.json"
       ],
-      "note": "Strict UTF-8 catalogs now contain 131 primary-shell keys each; updated Release catalog/key/glyph checks pass. Spanish remains provisional-unreviewed."
+      "note": "Strict UTF-8 catalogs now contain 131 primary-shell keys each; updated Release catalog/key/glyph checks pass. Spanish remains provisional-unreviewed. December25:47 source strings were doubly encoded despite valid UTF-8; corrected Unicode retains131 keys and provisional status. Five exact bundled assertions fail before/pass after correction; no human review inferred."
     },
     {
       "id": 17,
@@ -231,9 +233,11 @@
         "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log",
         "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
         "test-results/regression-workflow/20261225T164557Z-Release-93d4fd75af97/result.json",
-        "docs/DirectGameOpening.md"
+        "docs/DirectGameOpening.md",
+        "test-results/milestone29/20261225-portable-followup-01/encoding-correction.private.json",
+        "test-results/regression-workflow/20261225T212205Z-Release-48dab2a51ac0/result.json"
       ],
-      "note": "Spanish draft loads with matching keys/placeholders and atlas glyphs. It has no human review and does not satisfy that separate mandatory qualification."
+      "note": "Spanish draft loads with matching keys/placeholders and atlas glyphs. It has no human review and does not satisfy that separate mandatory qualification. December25: actual production GUI displays corrected Spanish accents. Key/glyph checks alone had missed source mojibake; exact bundled Unicode checks now cover it. Linguistic approval remains pending."
     },
     {
       "id": 19,
@@ -250,9 +254,11 @@
       "status": "PARTIAL",
       "evidence": [
         "test-results/milestone29/20261126-baseline-01/mrr_ui_experience_tests-phase1-01.log",
-        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log"
+        "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
+        "test-results/milestone29/20261225-portable-followup-01/encoding-correction.private.json",
+        "test-results/regression-workflow/20261225T212205Z-Release-48dab2a51ac0/result.json"
       ],
-      "note": "Bundled Latin-1 text has atlas glyphs without substitution; arbitrary Unicode/RTL/IME and rendered desktop language workflow are unverified."
+      "note": "Bundled Latin-1 text has atlas glyphs without substitution; arbitrary Unicode/RTL/IME and rendered desktop language workflow are unverified. December25: corrected bundled Spanish accents observed in actual production Settings and Home, including application/language/large-control labels and direct-opening hint. No arbitrary Unicode/RTL/IME or full legacy-editor qualification."
     },
     {
       "id": 21,
@@ -263,9 +269,12 @@
         "test-results/milestone29/20261126-baseline-01/mrr_ui_navigation_tests-phase1-01.log",
         "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
         "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
-        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json",
+        "test-results/milestone29/20261225-portable-followup-01/encoding-correction.private.json",
+        "test-results/regression-workflow/20261225T212205Z-Release-48dab2a51ac0/result.json",
+        "test-results/milestone29/20261225-portable-followup-01/encoding-fixed-01/desktop-observation.private.json"
       ],
-      "note": "Supported primary-shell EN/provisional-ES locale preference persists in actual fresh-process Vulkan cases in both full configurations. This verifies persistence, not human linguistic review or complete legacy-workspace translation."
+      "note": "Supported primary-shell EN/provisional-ES locale preference persists in actual fresh-process Vulkan cases in both full configurations. This verifies persistence, not human linguistic review or complete legacy-workspace translation. December25 corrected production Apply/restart additionally preserves exact settings bytes, including provisional ES locale, with no library or game running; both processes exit0."
     },
     {
       "id": 22,
@@ -622,9 +631,11 @@
         "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
         "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json",
         "out/m29-port/20261126T194206Z-3bd700f8/archive-verification.private.json",
-        "test-results/regression-workflow/20261126T194323Z-Release-31393b687695/result.json"
+        "test-results/regression-workflow/20261126T194323Z-Release-31393b687695/result.json",
+        "test-results/milestone29/20261225-portable-followup-01/encoding-fixed-01/candidate.private.json",
+        "test-results/regression-workflow/20261225T212407Z-Release-cc78489e05d6/result.json"
       ],
-      "note": "Third corrected-guide ROM-free production snapshot has399 payloads plus manifest (400 files),27,171,791 ZIP bytes; SHA256 d980f998e5381169bb0e2adcdf8764524b0631b3f4b5e97ba9268f568d4e0f86. All15 binaries identical to second candidate; independent extraction and private portable harness4/4 pass. Both older archives and extra inventory-guard false-positive failure retained. NOT_RELEASE_READY."
+      "note": "Third corrected-guide ROM-free production snapshot has399 payloads plus manifest (400 files),27,171,791 ZIP bytes; SHA256 d980f998e5381169bb0e2adcdf8764524b0631b3f4b5e97ba9268f568d4e0f86. All15 binaries identical to second candidate; independent extraction and private portable harness4/4 pass. Both older archives and extra inventory-guard false-positive failure retained. NOT_RELEASE_READY. December25 corrected ROM-free production snapshot:400 payloads plus manifest,15 binaries, SHA256 27a7774daf49ceaa51d693a240ce1122cd38f16117fccbdce35ad8d740665d26; independent verification and5/5 portable checks pass. Original archives retained. This dated snapshot precedes final report updates and remains NOT_RELEASE_READY."
     },
     {
       "id": 49,
@@ -639,9 +650,11 @@
         "out/m29-port/20261126T175052Z-44d34385/archive-verification.private.json",
         "test-results/regression-workflow/20261126T175146Z-Release-746d07aa2578/result.json",
         "out/m29-port/20261126T194206Z-3bd700f8/archive-verification.private.json",
-        "test-results/regression-workflow/20261126T194323Z-Release-31393b687695/result.json"
+        "test-results/regression-workflow/20261126T194323Z-Release-31393b687695/result.json",
+        "test-results/milestone29/20261225-portable-followup-01/encoding-fixed-01/candidate.private.json",
+        "test-results/regression-workflow/20261225T212407Z-Release-cc78489e05d6/result.json"
       ],
-      "note": "All399 payloads and manifest are independently verified in third extraction, with15 unchanged production binary identities and exact allowed source/runtime inputs. Required LICENSE.N64 is a verified notice despite its filename suffix. Payload integrity does not establish authenticity, reproducible builds or release readiness."
+      "note": "All399 payloads and manifest are independently verified in third extraction, with15 unchanged production binary identities and exact allowed source/runtime inputs. Required LICENSE.N64 is a verified notice despite its filename suffix. Payload integrity does not establish authenticity, reproducible builds or release readiness. December25: all400 payloads and manifest independently hash-verified;15 runtime identities match production inputs; pinned native/FFmpeg DLLs/notices and original archive remain unchanged."
     },
     {
       "id": 50,
@@ -678,9 +691,11 @@
         "out/m29-port/20261126T194206Z-3bd700f8/archive-verification.private.json",
         "test-results/regression-workflow/20261126T194323Z-Release-31393b687695/result.json",
         "test-results/regression-workflow/20261126T194636Z-Release-e3192b9232e5/result.json",
-        "test-results/milestone29/20261126-phase4-01/ordinary-packaging-alias-verification.private.json"
+        "test-results/milestone29/20261126-phase4-01/ordinary-packaging-alias-verification.private.json",
+        "test-results/milestone29/20261225-portable-followup-01/encoding-fixed-01/candidate.private.json",
+        "test-results/regression-workflow/20261225T212407Z-Release-cc78489e05d6/result.json"
       ],
-      "note": "Three exact allowlisted development payloads exclude ROM/BIOS/save/card/private project/generated data; current399-payload archive plus manifest independently verified. Unchanged registered packaging tests now pass in ordinary Windows with the formerly host-skipped alias rejection explicitly ok and no nested skips. Both original full-run skips remain preserved. Scope is these formats/payloads and intentional synthetic alias fixture, not universal arbitrary-data redaction."
+      "note": "Three exact allowlisted development payloads exclude ROM/BIOS/save/card/private project/generated data; current399-payload archive plus manifest independently verified. Unchanged registered packaging tests now pass in ordinary Windows with the formerly host-skipped alias rejection explicitly ok and no nested skips. Both original full-run skips remain preserved. Scope is these formats/payloads and intentional synthetic alias fixture, not universal arbitrary-data redaction. December25: exact400-payload allowlist and independently extracted manifest contain no ROM/BIOS/save/card/private capture data; owned runtime fixtures remain outside the archive."
     },
     {
       "id": 52,
@@ -696,9 +711,12 @@
         "out/m29-port/20261126T175052Z-44d34385/manual-first-run/setup-finished.private.json",
         "out/m29-port/20261126T175052Z-44d34385/ordinary-warm-20261126T182505Z-8d753bd8/human-observation.private.json",
         "out/m29-port/20261126T194206Z-3bd700f8/archive-verification.private.json",
-        "test-results/regression-workflow/20261126T194323Z-Release-31393b687695/result.json"
+        "test-results/regression-workflow/20261126T194323Z-Release-31393b687695/result.json",
+        "test-results/milestone29/20261225-portable-followup-01/encoding-fixed-01/candidate.private.json",
+        "test-results/regression-workflow/20261225T212407Z-Release-cc78489e05d6/result.json",
+        "test-results/milestone29/20261225-portable-followup-01/encoding-fixed-01/desktop-observation.private.json"
       ],
-      "note": "Fresh independent ROM-free extraction passes4/4 private portable harness with system-only child PATH. Normal setup/settings and ordinary-desktop restart observed; normal exit0. Windows/MSVC runtime prerequisites remain. Module enumeration inconclusive; full keyboard/gamepad journey and broader clean-machine coverage remain partial."
+      "note": "Fresh independent ROM-free extraction passes4/4 private portable harness with system-only child PATH. Normal setup/settings and ordinary-desktop restart observed; normal exit0. Windows/MSVC runtime prerequisites remain. Module enumeration inconclusive; full keyboard/gamepad journey and broader clean-machine coverage remain partial. December25 corrected production extraction additionally passes5/5 private portable checks and ordinary pointer-operated Settings Apply/restart with both exits0; no library or emulator loaded. Broader clean-machine, native picker and full keyboard/controller journeys remain partial."
     },
     {
       "id": 53,
@@ -714,9 +732,12 @@
         "out/m29-port/20261126T175052Z-44d34385/ordinary-warm-20261126T182505Z-8d753bd8/human-observation.private.json",
         "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
         "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
-        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json",
+        "test-results/milestone29/20261225-portable-followup-01/encoding-correction.private.json",
+        "test-results/regression-workflow/20261225T212205Z-Release-48dab2a51ac0/result.json",
+        "test-results/milestone29/20261225-portable-followup-01/encoding-fixed-01/desktop-observation.private.json"
       ],
-      "note": "Primary UI preferences persist in16 actual edit/restart cases per full configuration and in a human ordinary-desktop restart (1.20x/high-contrast dark/test folder). Ordinary Game library Ctrl+V works; earlier different setup-field paste cause stays unconfirmed. No broad hardware-settings claim."
+      "note": "Primary UI preferences persist in16 actual edit/restart cases per full configuration and in a human ordinary-desktop restart (1.20x/high-contrast dark/test folder). Ordinary Game library Ctrl+V works; earlier different setup-field paste cause stays unconfirmed. No broad hardware-settings claim. December25 actual corrected production Apply/restart saves1.24x/high-contrast-dark/provisional Spanish and preserves exact settings bytes in a second normal process. Privacy controls unchanged; no preseeded preferences."
     },
     {
       "id": 54,
@@ -777,9 +798,10 @@
         "test-results/regression-workflow/20261225T023925Z-Release-968e1b14dbd6/result.json",
         "test-results/milestone29/20261224-migration-01/catalog-review.private.json",
         "out/m29-migration/current-20261224-01/controllers-off-20261225T023932Z-24c8c5a4/result.private.json",
-        "out/m29-migration/current-20261224-01/controllers-on-20261225T023929Z-dac6d2d1/result.private.json"
+        "out/m29-migration/current-20261224-01/controllers-on-20261225T023929Z-dac6d2d1/result.private.json",
+        "test-results/regression-workflow/20261225T212659Z-Release-017fe3741db8/result.json"
       ],
-      "note": "Four historical offline cases pass Release/phase3 Debug and packaged viewer. Historical owned GB/CGB and properly named PS1 normal-save copies pass with source/copy integrity receipts. Older default-card prerequisite mismatch remains failed. Installed packages, other profiles/presets and all-system progress migration remain unqualified; exact owned historical controller profile cases are covered below. Phase5 corrected production package reads exact copied historical M26 controller/card cases on/off2/2, retaining semantic assignments/calibration and both raw card hashes; native two-port input, hotplug and progress3 assertions pass with zero native state calls. Originals unchanged. Not physical controllers, retail/disc, menu journey, pixel-oracle equivalence or all families. December24 same unchanged historical-controller cases pass2/2 on the current rebuilt Release application; original identities remain valid. The isolated two-case full catalog is not a full project gate; installed packages, other profiles/presets, all-system progress and current Debug qualification remain pending."
+      "note": "Four historical offline cases pass Release/phase3 Debug and packaged viewer. Historical owned GB/CGB and properly named PS1 normal-save copies pass with source/copy integrity receipts. Older default-card prerequisite mismatch remains failed. Installed packages, other profiles/presets and all-system progress migration remain unqualified; exact owned historical controller profile cases are covered below. Phase5 corrected production package reads exact copied historical M26 controller/card cases on/off2/2, retaining semantic assignments/calibration and both raw card hashes; native two-port input, hotplug and progress3 assertions pass with zero native state calls. Originals unchanged. Not physical controllers, retail/disc, menu journey, pixel-oracle equivalence or all families. December24 same unchanged historical-controller cases pass2/2 on the current rebuilt Release application; original identities remain valid. The isolated two-case full catalog is not a full project gate; installed packages, other profiles/presets, all-system progress and current Debug qualification remain pending. December25 exact existing M26 installed-registry/package/authoring independent copies activate on current production package1/1; owned original gameplay advances, remastered Vulkan differs and wrong target rejects with nativeStateCalls0. Copied immutable assets and original file/directory inventories unchanged. Provenance is the existing successful report and verified data; full file identities recorded now. Other profile/save families and current Debug remain pending."
     },
     {
       "id": 57,
@@ -996,9 +1018,10 @@
         "test-results/regression-workflow/20261126T153919Z-Release-0964d2eee7fd/result.json",
         "test-results/regression-workflow/20261126T184837Z-Release-ae3e1d2dc7bd/result.json",
         "test-results/regression-workflow/20261126T190632Z-Debug-45b377737e6e/result.json",
-        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json"
+        "test-results/milestone29/20261126-phase4-01/complete-release-debug-gates.private.json",
+        "test-results/regression-workflow/20261225T212659Z-Release-017fe3741db8/result.json"
       ],
-      "note": "Existing project/registry/package integrity, stage/commit/conflict/recovery and native integration tests pass both complete gates; project performance98.31/141.13s within180s. Historical installed-package migration and complete primary navigation remain separate checks."
+      "note": "Existing project/registry/package integrity, stage/commit/conflict/recovery and native integration tests pass both complete gates; project performance98.31/141.13s within180s. Historical installed-package migration and complete primary navigation remain separate checks. December25 current production installed-package historical-copy activation passes1/1 with strict original/remaster/target checks; it adds migration scope but does not erase earlier full-gate hardlink-alias failures."
     },
     {
       "id": 72,
@@ -1111,9 +1134,11 @@
       "evidence": [
         "docs/Localization.md",
         "test-results/regression-workflow/20261225T164557Z-Release-93d4fd75af97/result.json",
-        "docs/DirectGameOpening.md"
+        "docs/DirectGameOpening.md",
+        "test-results/milestone29/20261225-portable-followup-01/encoding-correction.private.json",
+        "test-results/regression-workflow/20261225T212205Z-Release-48dab2a51ac0/result.json"
       ],
-      "note": "Current 131-key provisional Spanish/human-review, Latin-1 glyph/Unicode and untranslated specialist-workspace limits are explicit. Exact current identity is recorded in translationReview and docs/DirectGameOpening.md."
+      "note": "Current 131-key provisional Spanish/human-review, Latin-1 glyph/Unicode and untranslated specialist-workspace limits are explicit. Exact current identity is recorded in translationReview and docs/DirectGameOpening.md. December25 corrected Spanish identity and refreshed131-entry human-review table recorded; linguistic approval remains absent. Source encoding correction is distinguished from arbitrary Unicode and complete legacy-workspace localization."
     },
     {
       "id": 83,
@@ -1141,7 +1166,7 @@
     "m275CrashInvestigation": "not resumed",
     "emulatorPins": "unchanged"
   },
-  "translationReview": "Human review is not completed. Current 131-entry Spanish SHA256 787dcf4f7ef13676a96dedb0f906738f8d132eb891843de626c6756d22fafaa5 remains provisional-unreviewed. The new local review table is test-results/direct-opening/20261224-01/spanish-review-131.html; prior 118-entry tables do not qualify this identity.",
+  "translationReview": "Human review is not completed. Encoding-corrected131-entry Spanish SHA256 b835278fc6b4aaab989d87efa8682ead60a3eaa200f12e25ed003d1e86c9850e remains provisional-unreviewed. Current review table: test-results/milestone29/20261225-portable-followup-01/spanish-review-131-encoding-fixed.html. Earlier tables do not qualify this identity; rendering/encoding tests are separate from human linguistic approval.",
   "phase": "PHASE_7_QUALIFICATION_RESUMED",
   "blockingQualifications": [
     "Final-source complete Release/Debug milestone gates remain incomplete. Build08 broad allowed Release selection records166/169 passes,3 alias-setup failures,0 skips, with prohibited disc_native_observation excluded. Later build09 two-file UI handoff correction passes8/8 targeted checks. Current direct-opening code is not Debug-qualified; baseline82a4d0c hosted/core-only CI remains separately scoped.",

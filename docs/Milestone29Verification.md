@@ -1,5 +1,79 @@
 # Milestone 29 verification — phased, incomplete
 
+## December25 production package, installed-project migration and encoding correction
+
+The existing documented production Release tree now configures and builds with
+BUILD_TESTING=OFF and unchanged compiler flags, SDKs, source overrides and pinned
+dependencies. Native Windows dialogs remain enabled.491 frozen source inputs
+remain unchanged during each build. The initial default production build succeeds;
+the later encoding-corrected application/viewer targets also succeed. No compiler
+or security workaround is used. Earlier production binaries and archives remain
+preserved independently.
+
+| Scoped check | Actual result | Evidence |
+|---|---|---|
+| Initial ROM-free production package |400 payloads plus manifest; all hashes/notices/exclusions verified;15 runtime binaries | `test-results/milestone29/20261225-portable-followup-01/candidate.private.json` |
+| Initial extracted portable catalog |5/5;10.422 CTest seconds | `test-results/regression-workflow/20261225T210255Z-Release-b84e4ecd7f81/result.json` |
+| Historical installed registry/package |1/1;3.025 CTest seconds | `test-results/regression-workflow/20261225T210847Z-Release-6555b4452304/result.json` |
+| Exact bundled Unicode negative regression | Five assertions fail in ui_experience; direct-opening case passes | `test-results/regression-workflow/20261225T211917Z-Release-f79cd1e8e0da/result.json` |
+| Encoding-corrected UI/navigation/Vulkan/direct opening |4/4;29.721 CTest seconds; stable inputs | `test-results/regression-workflow/20261225T212205Z-Release-48dab2a51ac0/result.json` |
+| Encoding-corrected extracted portable catalog |5/5;10.048 CTest seconds | `test-results/regression-workflow/20261225T212407Z-Release-cc78489e05d6/result.json` |
+| Same historical installed fixture on corrected production app |1/1;2.957 CTest seconds | `test-results/regression-workflow/20261225T212659Z-Release-017fe3741db8/result.json` |
+| Ordinary production Settings Apply/restart | Both processes exit0;1.24x/high-contrast-dark/provisional Spanish saved; exact settings bytes unchanged after restart | `test-results/milestone29/20261225-portable-followup-01/encoding-fixed-01/desktop-observation.private.json` |
+
+The corrected archive is
+`out/m29-port/20261225T212345Z-cf60a395/packages/ModernRetro3dRenderer-0.14.0-20261225T212346Z-ll_h_jwv.zip`. Archive SHA256 is
+`27a7774daf49ceaa51d693a240ce1122cd38f16117fccbdce35ad8d740665d26`;
+the production application SHA256 is
+`4e0e28d8df5eecf8841b603a9ff7beed23de814b577d85da3f7a6fcfb6e17249`.
+The receipt independently verifies400 payload files plus manifest, all15 runtime
+binary identities, original archive preservation, unchanged pinned native/FFmpeg
+DLLs/notices, and absence of private media. Five portable checks cover ordinary
+smoke, strict missing-media failure, rejection of two test-only UI probes and
+four independent historical scene copies. They use an unrelated working directory
+and system-only child PATH. This is not universal clean-machine qualification.
+The archive is a dated development snapshot, preceding these final report updates.
+
+Installed migration uses independent copies of an existing completed M26 owned
+NES registry/package/authoring fixture (34/10/25 files). Its successful old report,
+exact ROM identity and self-validated installed data provide provenance; complete
+filesystem identities were recorded now and checked before/after, not represented
+as an earlier external identity baseline. The existing production launch-acceptance
+interface performs normal media/preflight loading, installed activation, native
+steps, original/remastered Vulkan distinction, wrong-target rejection and frozen
+RAM/native-video/frame/PCM observations. Native state calls are0. Immutable copied
+assets and all original inventories remain unchanged. This does not verify retail
+saves, all profile families, a human menu journey or emulator-state restoration.
+No validation-enabled claim is inferred merely from a clean application log;
+the separate16-case Vulkan interface test explicitly enables validation.
+
+Actual packaged desktop inspection revealed47 doubly encoded Spanish values.
+The source already contained Latin-1 interpretations of UTF-8 bytes; keys,
+placeholder parity and glyph availability could all pass while displaying mojibake.
+43 corrected values match the pre-direct-opening catalog exactly; four newer labels
+retain their words and regain intended accents.131 keys and provisional status
+remain unchanged. ASCII JSON escapes and restored owned Unicode test literals
+avoid terminal-codepage damage. Five exact bundled assertions fail before/pass
+after correction. Actual production rendering now shows correct accents in Settings
+and Home, with no game or library configured and no privacy-control changes.
+The first discovery run expired at its supported diagnostic deadline without Apply;
+that receipt is preserved as incomplete, not relabeled a normal exit or persistence
+pass. A malformed target name in the first follow-up build command is also retained;
+the corrected command builds the existing scene-viewer target without source or
+compiler changes.
+
+Current Spanish SHA256 is
+`b835278fc6b4aaab989d87efa8682ead60a3eaa200f12e25ed003d1e86c9850e`.
+The refreshed131-entry table is
+`test-results/milestone29/20261225-portable-followup-01/spanish-review-131-encoding-fixed.html`.
+No human linguistic review is claimed. Arbitrary Unicode/RTL/IME, native picker
+selection/firmware correction, complete keyboard/physical-controller journeys,
+other migration families and current full Release/Debug gates remain incomplete.
+M29 remains NOT_RELEASE_READY with52 scoped verified entries and32 partial entries.
+The earlier three hardlink-alias failures, prohibited disc-test exclusion and
+all historical evidence remain unchanged. No emulator/dependency/state/disc-policy
+change or M27.5/C1902 investigation occurs. Nothing is uploaded by this follow-up.
+
 ## December 25 direct-opening implementation and scoped qualification
 
 [Direct game opening](DirectGameOpening.md) supersedes the old library-first

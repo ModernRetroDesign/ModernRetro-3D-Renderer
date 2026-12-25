@@ -273,3 +273,17 @@ account or upload is introduced. Emulator pins/overlays/hardware, production N64
 and retail/disc PS1 state gates, PS1 disc restrictions and README attribution remain
 unchanged. The M27.5 native crash investigation is not resumed. Native OS selection
 and final current Release/Debug qualification remain incomplete.
+
+
+## December25 production follow-up and encoding correction
+
+Class A only:47 provisional Spanish values regain intended Unicode;43 exactly
+match the prior catalog and four newer labels retain their wording. JSON Unicode
+escapes change storage spelling, not catalog schema or meaning. Two corrupted
+owned test literals are restored and five exact bundled-string checks are added.
+No runtime parser, routing, lifecycle, input, validation, persistence, compiler or
+dependency code changes. Read-only package verification and independent-copy
+historical installed-data qualification use existing production interfaces and
+strict comparisons. Original inventories, old archives and failed evidence remain
+preserved. No emulator source, instrumentation overlay, state gate or disc policy
+is modified. Native picker/hardware/human-language/full-gate limits remain explicit.

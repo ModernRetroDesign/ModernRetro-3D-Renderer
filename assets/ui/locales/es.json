@@ -30,7 +30,7 @@
     },
     {
       "key": "menu.graphics",
-      "value": "GrÃ¡ficos"
+      "value": "Gr\u00e1ficos"
     },
     {
       "key": "menu.controllers",
@@ -46,19 +46,19 @@
     },
     {
       "key": "menu.profiles",
-      "value": "Perfiles grÃ¡ficos"
+      "value": "Perfiles gr\u00e1ficos"
     },
     {
       "key": "menu.analysis",
-      "value": "AnÃ¡lisis del juego"
+      "value": "An\u00e1lisis del juego"
     },
     {
       "key": "menu.reconstruction",
-      "value": "ReconstrucciÃ³n"
+      "value": "Reconstrucci\u00f3n"
     },
     {
       "key": "menu.cinematics",
-      "value": "CinemÃ¡ticas"
+      "value": "Cinem\u00e1ticas"
     },
     {
       "key": "menu.environment",
@@ -66,11 +66,11 @@
     },
     {
       "key": "menu.art",
-      "value": "DirecciÃ³n artÃ­stica"
+      "value": "Direcci\u00f3n art\u00edstica"
     },
     {
       "key": "menu.coverage",
-      "value": "Cobertura de remasterizaciÃ³n"
+      "value": "Cobertura de remasterizaci\u00f3n"
     },
     {
       "key": "menu.comparison",
@@ -82,7 +82,7 @@
     },
     {
       "key": "menu.recording",
-      "value": "GrabaciÃ³n local"
+      "value": "Grabaci\u00f3n local"
     },
     {
       "key": "menu.compatibility",
@@ -94,11 +94,11 @@
     },
     {
       "key": "menu.diagnostics",
-      "value": "DiagnÃ³sticos locales"
+      "value": "Diagn\u00f3sticos locales"
     },
     {
       "key": "action.back",
-      "value": "AtrÃ¡s"
+      "value": "Atr\u00e1s"
     },
     {
       "key": "action.next",
@@ -126,7 +126,7 @@
     },
     {
       "key": "action.finish",
-      "value": "Finalizar configuraciÃ³n"
+      "value": "Finalizar configuraci\u00f3n"
     },
     {
       "key": "action.reopen",
@@ -138,11 +138,11 @@
     },
     {
       "key": "action.launch",
-      "value": "Iniciar configuraciÃ³n revisada"
+      "value": "Iniciar configuraci\u00f3n revisada"
     },
     {
       "key": "action.review",
-      "value": "Revisar configuraciÃ³n de inicio"
+      "value": "Revisar configuraci\u00f3n de inicio"
     },
     {
       "key": "action.export",
@@ -154,11 +154,11 @@
     },
     {
       "key": "action.exit",
-      "value": "Salir de la aplicaciÃ³n"
+      "value": "Salir de la aplicaci\u00f3n"
     },
     {
       "key": "settings.title",
-      "value": "Ajustes de la aplicaciÃ³n"
+      "value": "Ajustes de la aplicaci\u00f3n"
     },
     {
       "key": "settings.scale",
@@ -182,7 +182,7 @@
     },
     {
       "key": "settings.targets",
-      "value": "Controles mÃ¡s grandes"
+      "value": "Controles m\u00e1s grandes"
     },
     {
       "key": "settings.motion",
@@ -194,19 +194,19 @@
     },
     {
       "key": "settings.language",
-      "value": "Idioma de la aplicaciÃ³n"
+      "value": "Idioma de la aplicaci\u00f3n"
     },
     {
       "key": "language.en",
-      "value": "InglÃ©s"
+      "value": "Ingl\u00e9s"
     },
     {
       "key": "language.es",
-      "value": "EspaÃ±ol (borrador provisional)"
+      "value": "Espa\u00f1ol (borrador provisional)"
     },
     {
       "key": "language.review",
-      "value": "El espaÃ±ol es un borrador provisional sin revisiÃ³n lingÃ¼Ã­stica humana. Algunas Ã¡reas siguen en inglÃ©s."
+      "value": "El espa\u00f1ol es un borrador provisional sin revisi\u00f3n ling\u00fc\u00edstica humana. Algunas \u00e1reas siguen en ingl\u00e9s."
     },
     {
       "key": "settings.saved",
@@ -214,7 +214,7 @@
     },
     {
       "key": "settings.changed",
-      "value": "Los ajustes cambiaron en otra ventana. Se conserva el archivo vÃ¡lido anterior. RecÃ¡rgalo y vuelve a aplicar los cambios."
+      "value": "Los ajustes cambiaron en otra ventana. Se conserva el archivo v\u00e1lido anterior. Rec\u00e1rgalo y vuelve a aplicar los cambios."
     },
     {
       "key": "settings.invalid",
@@ -222,11 +222,11 @@
     },
     {
       "key": "settings.failed",
-      "value": "No se pudo confirmar el guardado de los ajustes. Recarga para comprobar los ajustes vÃ¡lidos actuales antes de reintentar."
+      "value": "No se pudo confirmar el guardado de los ajustes. Recarga para comprobar los ajustes v\u00e1lidos actuales antes de reintentar."
     },
     {
       "key": "setup.title",
-      "value": "ConfiguraciÃ³n inicial"
+      "value": "Configuraci\u00f3n inicial"
     },
     {
       "key": "setup.welcome",
@@ -234,7 +234,7 @@
     },
     {
       "key": "setup.graphics",
-      "value": "Dispositivo grÃ¡fico y capacidades del renderizador"
+      "value": "Dispositivo gr\u00e1fico y capacidades del renderizador"
     },
     {
       "key": "setup.display",
@@ -258,11 +258,11 @@
     },
     {
       "key": "setup.privacy",
-      "value": "Privacidad y diagnÃ³sticos locales"
+      "value": "Privacidad y diagn\u00f3sticos locales"
     },
     {
       "key": "setup.presentation",
-      "value": "Elige una preferencia de presentaciÃ³n"
+      "value": "Elige una preferencia de presentaci\u00f3n"
     },
     {
       "key": "setup.summary",
@@ -270,7 +270,7 @@
     },
     {
       "key": "setup.cancelled",
-      "value": "ConfiguraciÃ³n cancelada. No se han reemplazado los ajustes existentes."
+      "value": "Configuraci\u00f3n cancelada. No se han reemplazado los ajustes existentes."
     },
     {
       "key": "path.library",
@@ -278,19 +278,19 @@
     },
     {
       "key": "path.projects",
-      "value": "Carpeta de proyectos de remasterizaciÃ³n"
+      "value": "Carpeta de proyectos de remasterizaci\u00f3n"
     },
     {
       "key": "privacy.local",
-      "value": "Guardar diagnÃ³sticos limitados de la aplicaciÃ³n localmente"
+      "value": "Guardar diagn\u00f3sticos limitados de la aplicaci\u00f3n localmente"
     },
     {
       "key": "privacy.offline",
-      "value": "AplicaciÃ³n de uso exclusivamente local. Sin cuentas, servicios de red, envÃ­os automÃ¡ticos, comprobaciones de actualizaciones ni descargas remotas."
+      "value": "Aplicaci\u00f3n de uso exclusivamente local. Sin cuentas, servicios de red, env\u00edos autom\u00e1ticos, comprobaciones de actualizaciones ni descargas remotas."
     },
     {
       "key": "diagnostics.title",
-      "value": "Revisar informe de diagnÃ³stico"
+      "value": "Revisar informe de diagn\u00f3stico"
     },
     {
       "key": "diagnostics.excluded",
@@ -298,7 +298,7 @@
     },
     {
       "key": "diagnostics.consent",
-      "value": "He revisado estas categorÃ­as y acepto guardar el informe localmente."
+      "value": "He revisado estas categor\u00edas y acepto guardar el informe localmente."
     },
     {
       "key": "diagnostics.destination",
@@ -306,15 +306,15 @@
     },
     {
       "key": "diagnostics.exported",
-      "value": "Informe guardado localmente. TÃº decides si lo compartes y dÃ³nde."
+      "value": "Informe guardado localmente. T\u00fa decides si lo compartes y d\u00f3nde."
     },
     {
       "key": "diagnostics.failed",
-      "value": "No se completÃ³ la exportaciÃ³n. No se han reemplazado informes existentes ni datos del usuario."
+      "value": "No se complet\u00f3 la exportaci\u00f3n. No se han reemplazado informes existentes ni datos del usuario."
     },
     {
       "key": "diagnostics.abnormal",
-      "value": "Una sesiÃ³n anterior no registrÃ³ una salida normal. Esto no identifica la causa. La recuperaciÃ³n de proyectos es independiente."
+      "value": "Una sesi\u00f3n anterior no registr\u00f3 una salida normal. Esto no identifica la causa. La recuperaci\u00f3n de proyectos es independiente."
     },
     {
       "key": "help.navigation",
@@ -322,11 +322,11 @@
     },
     {
       "key": "help.isolation",
-      "value": "El menÃº controla la entrada mientras estÃ¡ abierto. Suelta los controles antes de volver al juego."
+      "value": "El men\u00fa controla la entrada mientras est\u00e1 abierto. Suelta los controles antes de volver al juego."
     },
     {
       "key": "help.screenreader",
-      "value": "La compatibilidad nativa con lectores de pantalla no estÃ¡ verificada. La navegaciÃ³n con teclado no demuestra accesibilidad completa ni conformidad con WCAG."
+      "value": "La compatibilidad nativa con lectores de pantalla no est\u00e1 verificada. La navegaci\u00f3n con teclado no demuestra accesibilidad completa ni conformidad con WCAG."
     },
     {
       "key": "capabilities.title",
@@ -334,23 +334,23 @@
     },
     {
       "key": "capabilities.preflight",
-      "value": "La revisiÃ³n de inicio comprueba la configuraciÃ³n, no la compatibilidad completa del juego."
+      "value": "La revisi\u00f3n de inicio comprueba la configuraci\u00f3n, no la compatibilidad completa del juego."
     },
     {
       "key": "capabilities.n64",
-      "value": "Los estados del emulador N64 estÃ¡n deshabilitados en producciÃ³n. Las partidas del cartucho son independientes. La reconstrucciÃ³n depende de los microcÃ³digos observados y verificados."
+      "value": "Los estados del emulador N64 est\u00e1n deshabilitados en producci\u00f3n. Las partidas del cartucho son independientes. La reconstrucci\u00f3n depende de los microc\u00f3digos observados y verificados."
     },
     {
       "key": "capabilities.ps1",
-      "value": "Los estados del emulador PS1 para discos comerciales estÃ¡n deshabilitados. Las tarjetas de memoria son independientes. La continuidad visual completa entre discos sigue sin verificarse."
+      "value": "Los estados del emulador PS1 para discos comerciales est\u00e1n deshabilitados. Las tarjetas de memoria son independientes. La continuidad visual completa entre discos sigue sin verificarse."
     },
     {
       "key": "capabilities.hdr",
-      "value": "Las pruebas numÃ©ricas de scRGB no demuestran calibraciÃ³n HDR fÃ­sica. La salida HDR10 no estÃ¡ implementada."
+      "value": "Las pruebas num\u00e9ricas de scRGB no demuestran calibraci\u00f3n HDR f\u00edsica. La salida HDR10 no est\u00e1 implementada."
     },
     {
       "key": "capabilities.physical",
-      "value": "La verificaciÃ³n de mandos fÃ­sicos es independiente de las pruebas virtuales."
+      "value": "La verificaci\u00f3n de mandos f\u00edsicos es independiente de las pruebas virtuales."
     },
     {
       "key": "status.detected",
@@ -422,7 +422,7 @@
     },
     {
       "key": "settings.gamepad_menu",
-      "value": "Usar GuÃ­a para abrir el menÃº de la aplicaciÃ³n"
+      "value": "Usar Gu\u00eda para abrir el men\u00fa de la aplicaci\u00f3n"
     },
     {
       "key": "menu.preflight",
@@ -502,15 +502,15 @@
     },
     {
       "key": "open.project",
-      "value": "Abrir proyecto de remasterizaciÃ³n"
+      "value": "Abrir proyecto de remasterizaci\u00f3n"
     },
     {
       "key": "open.hint",
-      "value": "Elige un archivo de juego local o arrÃ¡stralo aquÃ­. La biblioteca y la configuraciÃ³n inicial son opcionales."
+      "value": "Elige un archivo de juego local o arr\u00e1stralo aqu\u00ed. La biblioteca y la configuraci\u00f3n inicial son opcionales."
     },
     {
       "key": "open.unavailable",
-      "value": "Esta compilaciÃ³n no incluye un emulador compatible."
+      "value": "Esta compilaci\u00f3n no incluye un emulador compatible."
     },
     {
       "key": "recent.title",
@@ -518,7 +518,7 @@
     },
     {
       "key": "recent.unavailable",
-      "value": "No se pudieron leer o guardar los archivos recientes. Se conservaron los datos existentes. AÃºn puedes abrir un archivo."
+      "value": "No se pudieron leer o guardar los archivos recientes. Se conservaron los datos existentes. A\u00fan puedes abrir un archivo."
     },
     {
       "key": "file.failed",
