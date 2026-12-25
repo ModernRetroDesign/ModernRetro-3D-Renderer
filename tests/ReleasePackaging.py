@@ -42,7 +42,8 @@ class ReleaseBoundary(unittest.TestCase):
     def test_private_interface_and_diagnostic_formats_are_rejected_under_every_suffix(self):
         import json
         for fmt in ['mrr-ui-preferences','mrr-recent-files','mrr-session-marker','mrr-local-diagnostic-bundle',
-                    'mrr-diagnostic-summary','mrr-diagnostic-process-evidence']:
+                    'mrr-diagnostic-summary','mrr-diagnostic-process-evidence',
+                    'mrr-private-native-ci-settings','mrr-private-native-qualification']:
             for suffix in ['json','bin','png']:
                 name=f'profiles/assets/renamed-interface.{suffix}'
                 payload=json.dumps({'format':fmt,'syntheticSecret':'C:/Fake User/fake.person@example.invalid'}).encode()

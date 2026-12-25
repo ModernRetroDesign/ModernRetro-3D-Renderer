@@ -37,8 +37,15 @@ jobs:
             Sort-Object FullName | ForEach-Object { Get-Content -LiteralPath $_.FullName }
           exit $mrrTestExit
   native:
-    if: github.event_name == 'workflow_dispatch' && inputs.prepared_native
+    if: >-
+      github.repository == 'ModernRetroDesign/ModernRetro-3D-Renderer' &&
+      github.actor == 'ModernRetroDesign' &&
+      github.event_name == 'workflow_dispatch' && inputs.prepared_native &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/m29-qualification-followup')
     runs-on: [self-hosted, Windows, X64, mrr-native]
+    concurrency:
+      group: mrr-native-gpu-qualification
+      cancel-in-progress: false
     env:
       MRR_ARES_SDK: ${{ vars.MRR_ARES_SDK }}
       MRR_ARES_LLVM_DIR: ${{ vars.MRR_ARES_LLVM_DIR }}

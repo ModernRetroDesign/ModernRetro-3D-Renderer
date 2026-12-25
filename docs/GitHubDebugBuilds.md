@@ -10,6 +10,71 @@ No Debug information or compiler/security settings are changed to avoid C1902.
 
 This is a development-time service. The application remains local-only.
 
+## Owner-triggered native/GPU qualification
+
+The Windows Debug workflow now has a separate `qualify_native_gpu` manual input.
+This lane accepts only the repository owner's manual dispatch on `main` or the
+reviewed M29 follow-up branch. Supply the exact40-character `qualification_sha`;
+the driver requires it to match both the workflow SHA and the clean checkout.
+It never accepts PR-triggered work and has no publishing permission or step.
+Native/GPU jobs share an exclusive concurrency group and run Release/Debug
+sequentially. Logs, test results, private migration inputs and packages remain
+on the runner; none are automatically uploaded.
+
+One-time Windows setup uses the existing pinned SDK/toolchain and an ordinary
+logged-in graphical session. It does not install a service or change permissions,
+execution policy, compiler flags, emulator pins or hardware behavior. The prepared
+host uses a short independent root; its work directory and unique checkouts stay
+separate from the original project and evidence. The source workspace is never
+used as an Actions checkout. Only trusted owner-reviewed source may execute on
+this host; a separate folder alone does not isolate untrusted code.
+
+`tools/prepare_native_runner.py prepare` captures the SDK/decoder DLL identities,
+private migration baseline, existing dependency-source overrides, CMake/Ninja/
+shader tools and Vulkan validation settings from a qualified reference build.
+It copies only the allowed validation keys from the reference test environment,
+not credentials, agent-control variables or game/firmware locations.
+`download` verifies the official Actions runner v2.339.1 archive against its
+published SHA256 before bounded safe extraction. It does not execute or register
+the downloaded runner, retrieve stored credentials, or overwrite an existing host.
+The runner is development infrastructure, separate from application runtime.
+
+The generated `RegisterRunner.cmd` invokes GitHub's normal interactive registration.
+The owner obtains the short-lived registration token from the intended repository's
+Settings → Actions → Runners → New self-hosted runner page and enters it directly
+into that console, never into chat or source. Choose **N** for service installation;
+do not replace an existing registered runner. The required labels are `self-hosted`,
+`Windows`, `X64`, `mrr-native` and `mrr-gpu`. Then `StartRunner.cmd` supplies the private
+configuration and starts the ordinary console runner. Keep its graphical desktop
+available and avoid other builds/tests/input during qualification. Existing virtual
+controller fixtures retain their no-physical-controller prerequisite.
+
+In Actions → Windows Debug build → Run workflow, select the reviewed source branch,
+leave `prepared_native` false, enable `qualify_native_gpu`, and supply its exact
+commit SHA. The new driver imports the standard VS2022 x64 developer environment,
+uses the normal `/MDd /Zi /FS` probe, configures a fresh Ninja Multi-Config native
+application/test build with GPU/stress/migration inputs, and builds both variants.
+Actual tests use the unchanged regression wrapper, original test commands,
+assertions, deadlines, exclusive resource scheduling and validation requirements.
+A core-only/missing-GPU catalog is refused; skipped tests cannot count as passes.
+No local execution option fakes GitHub authorization or bypasses the ordinary
+Debug environment limitation. `--plan` validates inputs without compiling/running.
+
+The current catalog still contains the explicitly prohibited
+`disc_native_observation`. The driver never invokes it: all other registered
+cases are planned and executed, and the blocked diagnostic is separately recorded.
+Even if every permitted case passes, **the full gate remains incomplete and the
+job fails closed**. No registration or assertion is removed to manufacture a full
+pass. Any source/SDK drift, failed build/test, missing input or unavailable required
+coverage also prevents a pass. Existing N64/retail-PS1 state and PS1 disc restrictions
+remain unchanged; no M27.5 investigation is resumed. Release readiness still needs
+the existing complete evidence/acceptance gates and human checks; the workflow
+does not publish, enable unsupported features or promote partial results.
+
+Current setup/control-plane evidence is in the private native-runner setup report.
+Runner registration and real native/GPU results must be verified separately;
+successful preparation or public hosted builds are not native qualification.
+
 ## Automatic public configuration
 
 After publication, source/build/resource/test changes on pushes and pull requests

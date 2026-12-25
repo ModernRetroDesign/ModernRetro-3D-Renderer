@@ -23,7 +23,8 @@ import zipfile
 PRIVATE = {'generated', 'analysis', 'community-quarantine', 'test-results', '.git', 'saves', 'private-saves', 'states', 'save-states', 'savestates', 'controllers', 'controller-profiles', 'memory-cards', 'game-saves', 'private', 'captures', 'screenshots', 'private-scene-captures', 'offline-screenshots'}
 PRIVATE_FORMATS = {'mrr-private-progress-export','mrr-private-progress-device','mrr-controller-preferences','mrr-controller-profile','mrr-game-set','mrr-private-launch','mrr-private-offline-usage',
                    'mrr-private-startup-report','mrr-private-renderer-cache-directory','mrr-private-pipeline-cache-index','mrr-private-vulkan-pipeline-cache','mrr-private-photo-bookmark','mrr-private-recording-session','mrr-display-preferences','mrr-presentation-preferences','mrr-display-output-preferences',
-                   'mrr-ui-preferences','mrr-recent-files','mrr-session-marker','mrr-local-diagnostic-bundle','mrr-diagnostic-summary','mrr-diagnostic-process-evidence'}
+                   'mrr-ui-preferences','mrr-recent-files','mrr-session-marker','mrr-local-diagnostic-bundle','mrr-diagnostic-summary','mrr-diagnostic-process-evidence',
+                   'mrr-private-native-ci-settings','mrr-private-native-qualification'}
 ROOT_FILES = {'LICENSE', 'THIRD_PARTY_LICENSES.md', 'THIRD_PARTY_NOTICES.txt'}
 PUBLIC_ROOT_FILES = ROOT_FILES | {'README.md'}
 STATE_GUIDES = {'docs/SaveStates.md', 'docs/SaveStateCapabilityAudit.md', 'docs/RemasterProjects.md',

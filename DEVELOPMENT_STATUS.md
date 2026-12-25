@@ -1,3 +1,28 @@
+# Native/GPU qualification runner setup — in progress
+
+The approved source branch at d3dcd97 passed public-core Release38/38,
+Debug38/38 and hosted Debug application/viewer compilation. Both earlier native
+jobs were skipped by their conditions; no matching runner was registered.
+The user approved the historical references and embedded build paths and then
+authorized native/GPU runner/workflow setup with unchanged emulator/release gates.
+
+The new owner/manual/exact-SHA lane builds native Release and Debug and routes
+actual tests through the existing exclusive regression wrapper. It retains all
+assertions and limits, rejects reduced core-only catalogs, keeps credentials and
+private data out of child environments/public artifacts, and never publishes.
+The existing prohibited diagnostic remains blocked and prevents a full-pass claim.
+No emulator code, pinned SDK, native state/disc restriction or gate is changed.
+
+The isolated Windows host is prepared with the existing pinned SDK identities;
+the official Actions runner archive is verified/extracted. Registration remains
+pending; no service/security setting was changed and no native/GPU qualification
+was executed. All three control/workflow/package checks passed, including twelve
+native-runner contracts; earlier failed attempts remain preserved. Workflow YAML
+owner/concurrency guards and public-file privacy checks passed. Evidence is under
+test-results/native-runner-setup/20261225-01. M29 stays NOT_RELEASE_READY;
+the source changes themselves still require hosted/native verification. See
+[native runner instructions](docs/GitHubDebugBuilds.md).
+
 # Milestone29 native-picker check — qualification still partial
 
 A bounded supported-automation check on the current production package confirms

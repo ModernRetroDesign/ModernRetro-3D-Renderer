@@ -37,6 +37,14 @@ on:
         description: Also compile on an already prepared private mrr-native runner
         type: boolean
         default: false
+      qualify_native_gpu:
+        description: Run owner-approved native/GPU Release and Debug qualification on the dedicated runner
+        type: boolean
+        default: false
+      qualification_sha:
+        description: Exact 40-character checkout SHA required for native/GPU qualification
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -52,6 +60,10 @@ jobs:
           persist-credentials: false
           clean: false
           path: ci-source-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Verify native qualification control-plane contracts
+        shell: pwsh
+        working-directory: ci-source-${{ github.run_id }}-${{ github.run_attempt }}
+        run: python tests/NativeQualificationCi.py
       - name: Compile genuine MSVC Debug and verify compiler PDB generation
         shell: pwsh
         working-directory: ci-source-${{ github.run_id }}-${{ github.run_attempt }}
@@ -71,11 +83,15 @@ jobs:
     name: Debug compilation with prepared pinned native SDKs
     if: >-
       github.repository == 'ModernRetroDesign/ModernRetro-3D-Renderer' &&
+      github.actor == 'ModernRetroDesign' &&
       github.ref == 'refs/heads/main' &&
       ((github.event_name == 'workflow_dispatch' && inputs.prepared_native) ||
        (github.event_name == 'push' && vars.MRR_NATIVE_DEBUG_AUTOMATIC == 'true'))
     runs-on: [self-hosted, Windows, X64, mrr-native]
     timeout-minutes: 90
+    concurrency:
+      group: mrr-native-gpu-qualification
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -96,3 +112,35 @@ jobs:
           SDK paths stay in the runner environment rather than workflow/repository variables and are masked before child-process output. No build products or private logs are uploaded as artifacts.
           Native/GPU/physical-device regression qualification remains a separate evidence-preserving operation.
           '@ >> $env:GITHUB_STEP_SUMMARY
+
+  native-gpu-qualification:
+    name: Exact-source native and GPU Release/Debug qualification
+    needs: hosted-debug
+    if: >-
+      github.repository == 'ModernRetroDesign/ModernRetro-3D-Renderer' &&
+      github.actor == 'ModernRetroDesign' &&
+      github.event_name == 'workflow_dispatch' && inputs.qualify_native_gpu &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/m29-qualification-followup')
+    runs-on: [self-hosted, Windows, X64, mrr-native, mrr-gpu]
+    timeout-minutes: 180
+    concurrency:
+      group: mrr-native-gpu-qualification
+      cancel-in-progress: false
+    env:
+      MRR_EXPECTED_SOURCE_SHA: ${{ inputs.qualification_sha }}
+      MRR_QUALIFICATION_OUTPUT: out/nq/${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          clean: false
+          path: q-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Build and qualify the exact reviewed source with existing pinned SDKs
+        shell: cmd
+        working-directory: q-${{ github.run_id }}-${{ github.run_attempt }}
+        run: python tools\ci_native_qualification.py
+      - name: Report qualification scope without uploading private evidence
+        if: always()
+        shell: cmd
+        run: >-
+          python -c "import os; from pathlib import Path; Path(os.environ['GITHUB_STEP_SUMMARY']).open('a', encoding='utf-8').write('Native/GPU qualification keeps source, SDK identities, original test commands, assertions and limits. Release and Debug execute serially through the regression wrapper. Private logs and artifacts remain on the runner. A prohibited or unexecuted diagnostic, failed test, missing input or source drift prevents a full pass. No release is published by this workflow.\n')"
