@@ -31,8 +31,9 @@ Implementation proceeds in small verified phases:
    capture, hotplug and return-to-game behavior with owned virtual fixtures.
 4. Add strict UTF-8 catalogs, stable keys, English fallback, placeholder/plural
    validation, runtime switching and persistent language. Spanish starts as an
-   explicitly provisional draft pending human linguistic review. No full-workspace
-   or professional-translation claim.
+   explicitly provisional draft. The user has indefinitely deferred human linguistic
+   review and removed it as a requirement; technical localization checks remain.
+   No full-workspace or professional-translation claim.
 5. Implement cancellable/reopenable onboarding and reuse the existing game
    library, launch preflight, projects and hardware/output diagnostics.
 6. Add bounded local allowlisted diagnostics, app-owned abnormal-exit markers,

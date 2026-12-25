@@ -1,3 +1,21 @@
+# Milestone29 resumed without self-hosted runners
+
+The owner withdrew all self-hosted runner setup and resumed M29. All three
+self-hosted workflow paths and activation inputs are removed, along with the
+runner preparation/execution scripts. Hosted-only policy tests guard their
+absence. The prior setup code remains in Git history and all historical evidence
+is preserved. No runner was registered, started or installed as a service by
+this task. The out-of-workspace directory was a scope error; it is not recreated.
+All new work remains inside the approved project folder. M29.5 migration is
+explicitly deferred until M29 completes.
+
+Human review of Spanish is indefinitely deferred and removed from M29 requirements
+and release blockers by the user's explicit instruction. The catalog remains
+provisional-unreviewed; technical localization tests and honest disclosure stay.
+This change does not claim linguistic approval or alter any other release gate.
+Current full native/GPU Release/Debug qualification remains incomplete. No release
+is published and no emulator dependency/state/disc restriction is changed.
+
 # Native/GPU qualification runner setup — in progress
 
 The approved source branch at d3dcd97 passed public-core Release38/38,

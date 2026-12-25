@@ -238,7 +238,7 @@
         "test-results/milestone29/20261225-portable-followup-01/encoding-correction.private.json",
         "test-results/regression-workflow/20261225T212205Z-Release-48dab2a51ac0/result.json"
       ],
-      "note": "Spanish draft loads with matching keys/placeholders and atlas glyphs. It has no human review and does not satisfy that separate mandatory qualification. December25: actual production GUI displays corrected Spanish accents. Key/glyph checks alone had missed source mojibake; exact bundled Unicode checks now cover it. Linguistic approval remains pending."
+      "note": "Spanish draft loads with matching keys/placeholders and atlas glyphs. It has no human review. The user explicitly deferred that review indefinitely and removed it as a milestone/release requirement. December25: actual production GUI displays corrected Spanish accents. Key/glyph checks alone had missed source mojibake; exact bundled Unicode checks now cover it. No linguistic approval is claimed; the review is no longer a blocker."
     },
     {
       "id": 19,
@@ -1139,7 +1139,7 @@
         "test-results/milestone29/20261225-portable-followup-01/encoding-correction.private.json",
         "test-results/regression-workflow/20261225T212205Z-Release-48dab2a51ac0/result.json"
       ],
-      "note": "Current 131-key provisional Spanish/human-review, Latin-1 glyph/Unicode and untranslated specialist-workspace limits are explicit. Exact current identity is recorded in translationReview and docs/DirectGameOpening.md. December25 corrected Spanish identity and refreshed131-entry human-review table recorded; linguistic approval remains absent. Source encoding correction is distinguished from arbitrary Unicode and complete legacy-workspace localization."
+      "note": "Current 131-key provisional Spanish/human-review, Latin-1 glyph/Unicode and untranslated specialist-workspace limits are explicit. Exact current identity is recorded in translationReview and docs/DirectGameOpening.md. December25 corrected Spanish identity and refreshed131-entry human-review table recorded; linguistic approval remains absent. Source encoding correction is distinguished from arbitrary Unicode and complete legacy-workspace localization. Human review is indefinitely deferred and removed as a requirement by the user; provisional disclosure and technical localization checks remain."
     },
     {
       "id": 83,
@@ -1167,13 +1167,12 @@
     "m275CrashInvestigation": "not resumed",
     "emulatorPins": "unchanged"
   },
-  "translationReview": "Human review is not completed. Encoding-corrected131-entry Spanish SHA256 b835278fc6b4aaab989d87efa8682ead60a3eaa200f12e25ed003d1e86c9850e remains provisional-unreviewed. Current review table: test-results/milestone29/20261225-portable-followup-01/spanish-review-131-encoding-fixed.html. Earlier tables do not qualify this identity; rendering/encoding tests are separate from human linguistic approval.",
+  "translationReview": "Deferred indefinitely and removed from Milestone29 requirements and release blockers by explicit user instruction. Spanish remains provisional-unreviewed; no human linguistic approval is claimed. Current131-entry Spanish SHA256 b835278fc6b4aaab989d87efa8682ead60a3eaa200f12e25ed003d1e86c9850e. Encoding, catalog, fallback and rendering checks remain required.",
   "phase": "PHASE_7_QUALIFICATION_RESUMED",
   "blockingQualifications": [
     "Final-source complete Release/Debug milestone gates remain incomplete. Build08 broad allowed Release selection records166/169 passes,3 alias-setup failures,0 skips, with prohibited disc_native_observation excluded. Later build09 two-file UI handoff correction passes8/8 targeted checks. Current direct-opening code is not Debug-qualified; baseline82a4d0c hosted/core-only CI remains separately scoped.",
     "Two historical Debug host timing failures remain unconfirmed; native-disc child crash preserved without resuming M27.5 investigation",
     "Native file/firmware picker selection, physical drag/controller interaction and complete authoring/dialog journeys remain partly unverified; ordinary desktop recent activation, original/remaster rendering and Scene Editor parent-return now work.",
-    "Human review of the current Spanish catalog is not completed",
     "Native accessibility provider/real screen-reader, physical controller, mixed-DPI and physical HDR qualification remain limited or unavailable",
     "Current-source portable/clean-install and broader copied-data migration qualification remain incomplete; previous scoped packages and results are retained"
   ],

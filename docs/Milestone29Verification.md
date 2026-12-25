@@ -1,5 +1,32 @@
 # Milestone 29 verification — phased, incomplete
 
+## Resumption without self-hosted runners
+
+The owner resumed M29, withdrew the self-hosted approach and deferred M29.5
+migration until completion. All three self-hosted jobs, activation inputs and
+the provisioning/execution scripts are removed from the current tree. Their
+Git history and all earlier evidence are preserved. No runner was registered,
+started or installed as a service by this task. The out-of-workspace host was
+a scope error; it must not be recreated. All new generated files stay inside
+the approved project directory.
+
+The control-only catalog passes3/3 after withdrawal, including five hosted-only
+policy contracts, existing regression-coordinator contracts and package privacy
+checks. Original assertions, timeouts, compiler flags, native state/disc gates,
+emulator pins and test scheduling remain unchanged. Result:
+`test-results/regression-workflow/20261225T234413Z-Release-caf0a806b57f/result.json`.
+This is not native/GPU qualification. Hosted Debug compilation on4d3d55e succeeds;
+the withdrawal commit requires its own hosted checks.
+
+The user explicitly deferred human Spanish review indefinitely and removed it
+from M29 requirements and release blockers. Spanish remains provisional-unreviewed;
+technical catalog/Unicode/fallback/rendering tests and honest disclosure remain
+required. Older paragraphs recording a mandatory or pending human-review gate
+are historical and superseded by this scope decision. No linguistic approval is
+claimed and no other release gate is waived. The acceptance counts remain
+52 scoped verified/32 partial; current native/GPU full gates and actual primary
+workflow qualification are still incomplete.
+
 ## December25 bounded native-picker automation follow-up
 
 The same independently verified owned NES remains outside the repository in its

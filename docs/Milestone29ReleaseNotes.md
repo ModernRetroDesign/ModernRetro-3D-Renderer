@@ -1,5 +1,12 @@
 # Milestone 29 development notes — not a release candidate
 
+Current scope: self-hosted runners are withdrawn. Hosted CI remains available;
+native/GPU and final Release/Debug qualification are still incomplete. Human
+Spanish review is deferred indefinitely and removed as a requirement by the user;
+Spanish remains explicitly provisional and its technical tests remain required.
+The historical checkpoints below retain their original evidence and limits.
+M29.5 migration remains deferred. Nothing is published as a qualified release.
+
 Current project version remains 0.14.0. Milestone numbers are development scope,
 not an automatic version bump or release-readiness guarantee.
 

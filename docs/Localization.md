@@ -27,7 +27,12 @@ edit/restart behavior, and the corrected production desktop Apply/restart displa
 Spanish accents with 1.24x/high-contrast-dark saved. These scoped checks do not
 qualify arbitrary Unicode, all translated layouts or human linguistic quality.
 
-Human review should assess meaning, terminology, grammar, accents, keyboard
+The user has deferred human Spanish review indefinitely and removed it from
+Milestone29 requirements and release blockers. Spanish remains provisional;
+this is a scope decision, not translation approval. Technical catalog, fallback,
+Unicode and rendering checks remain required.
+
+Any future voluntary human review should assess meaning, terminology, grammar, accents, keyboard
 instructions, truncation and consistency in the actual interface. Record the
 reviewed catalog SHA-256, reviewer confirmation/date and any unreviewed scope
 before changing its review classification. An offer to arrange review is not
@@ -37,10 +42,11 @@ For the current primary-shell review, use the paired 131-entry English/Spanish H
 `test-results/milestone29/20261225-portable-followup-01/spanish-review-131-encoding-fixed.html`.
 Current Spanish catalog SHA-256:
 `b835278fc6b4aaab989d87efa8682ead60a3eaa200f12e25ed003d1e86c9850e`.
-The user has offered to arrange review, but no completed review, reviewer identifier
-or review date has been received. Earlier 118-entry tables and the first 131-entry
+No completed review, reviewer identifier or review date has been received;
+none is required to close Milestone29 under the revised scope. Earlier 118-entry tables and the first 131-entry
 table remain historical; they cannot qualify this encoding-corrected identity.
-Later string changes need renewed review and a rebuild.
+Later string changes require technical validation and a rebuild; human review
+remains deferred unless the user reinstates it.
 
 The December25 production inspection exposed 47 doubly encoded resource values.
 43 restore exact earlier text and four newer direct-opening labels regain intended

@@ -3,11 +3,6 @@ on:
   push:
   pull_request:
   workflow_dispatch:
-    inputs:
-      prepared_native:
-        description: Run on a prepared Windows mrr-native runner with pinned SDKs and fixture tools
-        type: boolean
-        default: false
 permissions:
   contents: read
 jobs:
@@ -36,32 +31,3 @@ jobs:
           Get-ChildItem test-results/regression-workflow -Recurse -Filter '*.log' |
             Sort-Object FullName | ForEach-Object { Get-Content -LiteralPath $_.FullName }
           exit $mrrTestExit
-  native:
-    if: >-
-      github.repository == 'ModernRetroDesign/ModernRetro-3D-Renderer' &&
-      github.actor == 'ModernRetroDesign' &&
-      github.event_name == 'workflow_dispatch' && inputs.prepared_native &&
-      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/m29-qualification-followup')
-    runs-on: [self-hosted, Windows, X64, mrr-native]
-    concurrency:
-      group: mrr-native-gpu-qualification
-      cancel-in-progress: false
-    env:
-      MRR_ARES_SDK: ${{ vars.MRR_ARES_SDK }}
-      MRR_ARES_LLVM_DIR: ${{ vars.MRR_ARES_LLVM_DIR }}
-      MRR_SAMEBOY_ROOT: ${{ vars.MRR_SAMEBOY_ROOT }}
-      MRR_SAMEBOY_LLVM_DIR: ${{ vars.MRR_SAMEBOY_LLVM_DIR }}
-      MRR_RGBDS_DIR: ${{ vars.MRR_RGBDS_DIR }}
-      MRR_N64_ZIG: ${{ vars.MRR_N64_ZIG }}
-      MRR_ARCHIVE_DIR: ${{ vars.MRR_ARCHIVE_DIR }}
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-        with:
-          persist-credentials: false
-      - name: Configure prepared pinned native toolchains
-        shell: pwsh
-        run: |
-          cmake -S . -B out/ci-native -DMRR_BUILD_APP=OFF -DBUILD_TESTING=ON "-DMRR_ARES_SDK=$env:MRR_ARES_SDK" "-DMRR_ARES_LLVM_DIR=$env:MRR_ARES_LLVM_DIR" "-DMRR_SAMEBOY_ROOT=$env:MRR_SAMEBOY_ROOT" "-DMRR_SAMEBOY_LLVM_DIR=$env:MRR_SAMEBOY_LLVM_DIR" "-DMRR_RGBDS_DIR=$env:MRR_RGBDS_DIR" "-DMRR_N64_ZIG=$env:MRR_N64_ZIG" "-DMRR_ARCHIVE_DIR=$env:MRR_ARCHIVE_DIR"
-      - name: Require all public native scenarios
-        shell: pwsh
-        run: ./tools/compatibility_ci.ps1 -BuildDirectory out/ci-native -Configuration Release -RequireNative
