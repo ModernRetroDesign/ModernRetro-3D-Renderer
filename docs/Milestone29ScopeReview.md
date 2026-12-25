@@ -211,3 +211,30 @@ and actual repeated-Escape desktop observations are retained. These do not repla
 the still-required genuine current Debug build, full current gates or complete
 human primary workflow. No inventory hash was broadly refreshed, dependency or
 core patch changed, or M27.5 investigation resumed.
+
+## December 24 resumption: primary library presentation
+
+The `CompatibilityWorkspace::library()` delta is **A**, presentation within an
+existing **B** integration file. It relabels the results field, moves the filter
+and existing launch-review control ahead of diagnostic options, and groups the
+existing bounded batch/scenario controls under a collapsed Advanced header.
+It reads existing catalog/UI state and writes existing UI selection/request
+fields through the same handlers plus ImGui header state. No public schema,
+storage field, media validation, preflight, core call or dependency changes.
+
+The complete delta and normalized unchanged handler bodies were reviewed before
+updating only this source entry's LF hash in the observation inventory. Its B
+classification, public-interface obligations and named validation list remain.
+The private before-source, before-policy and review receipts are retained under
+`test-results/milestone29/20261224-primary-flow-01/`.
+
+The Release application and library/preflight targets build with unchanged
+settings. Seven targeted library/preflight/navigation/input/handoff/local-policy/
+scope checks pass with stable inputs, including existing Vulkan validation.
+Desktop keyboard navigation opens and closes Advanced and reaches the library;
+it does not complete the setup-to-game journey. The conservative impact plan
+still selects full coverage and was not executed: it includes the prohibited
+native-disc investigation. No regression selection policy, assertion or deadline
+was weakened. New-source Debug, complete final gates, physical gamepad and human
+translation review remain unqualified. No emulator/SDK/serializer/timing, save-
+state gate, PS1 disc restriction or M27.5 investigation changed.

@@ -33,9 +33,11 @@ evidence that the final catalog has been reviewed.
 
 For the current primary-shell review, the paired 118-entry English/Spanish HTML
 is available privately at
-`test-results/milestone29/20261126-phase2-01/spanish-review-118.html`, alongside
-its identity record. The reviewed Spanish catalog SHA-256 must match
-`c412355de84c3e6eb9f402fbf6ad0a78cb24f5c2b2a6dec811b0804358318021`.
-The user can arrange review; completion, review date and any corrections are
-still pending. Do not change the catalog's provisional metadata on that basis
-alone. Later string changes need renewed review and a rebuild.
+`test-results/milestone29/20261224-resume-01/spanish-review-current.html`, alongside
+its identity record. The current Spanish catalog SHA-256 is
+`2ddf94ea743642cdd69c6da18e543bed697057cbdeb1ede8c7527e7b85a18a36`.
+The user reconfirmed on resumption that review has not been completed. The older
+phase-2 table and its `c412355d...` identity remain historical and cannot qualify
+the changed catalog. Completion, reviewer identifier/date, actual-screen scope
+and any corrections must be recorded before promoting the catalog's metadata.
+Later string changes need renewed review and a rebuild.

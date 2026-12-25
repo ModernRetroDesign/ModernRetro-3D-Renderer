@@ -16,8 +16,8 @@ arrow adjustment, press **Escape**, then **Space**, adjust, then **Space** again
 Escape backs out of a menu after active text entry or a popup has been closed;
 from presentation it opens Home. It never quits normal interactive sessions.
 Close the window or use Alt+F4 to request exit; existing unsaved-work protection
-still applies. This phase5 correction is Release-verified and awaits the recorded
-current Debug/whole-workflow qualification.
+still applies. Affected phase5 Release/Debug checks pass; the complete current
+keyboard/gamepad workflow and milestone gates remain under qualification.
 **Ctrl+F1** opens/closes the application menu. **F12** retains Performance.
 
 Gamepad navigation uses the existing SDL/ImGui backend: D-pad/stick navigation,
@@ -56,12 +56,22 @@ The native application's menu reuses the existing library, preflight, projects,
 controller and presentation workspaces. Unavailable actions remain disabled.
 The library entry starts without an implicit game load. Existing exact-media
 preflight, project activation, save/card and disc restrictions still govern launch.
+In **Game library**, enter the game folder and a separate **Library results
+folder**, then choose **Scan library**. Select a game in the resulting list and
+choose **Review selected game for launch** to open the existing preflight.
+Scanning does not start gameplay. The optional **Advanced compatibility tests**
+section contains bounded batch selection, observation analysis, timeouts and
+scenario-runner controls; it is collapsed initially. These diagnostic controls
+are not prerequisites for reviewing one game.
 Opening the library closes the previous demo workspace first. If its project
 has unsaved edits, the existing save/discard/cancel choice governs the transition.
 Cancel keeps that project open. Ctrl+F1 reopens Home from an authoring workspace.
-The isolated handoff/input-isolation checks and complete current Release/Debug
-gates pass. A complete welcome-to-game keyboard/gamepad journey remains pending;
-those full suites are not substituted for that actual user workflow.
+The rebuilt Release library/preflight/input/handoff selection passes seven
+targeted checks. Historical full gates do not qualify the current source; the
+latest layout change has not been Debug-built. A complete welcome-to-game
+keyboard/gamepad journey remains pending. Automated typing has not established
+reliable activation of text editing in the desktop check; it does not establish
+an application input defect.
 The Captured Scene Viewer is launched as the installed separate executable, without
 media arguments or emulator execution; actual installed-launch qualification is
 still pending. A menu button alone is not evidence of a completed workflow.

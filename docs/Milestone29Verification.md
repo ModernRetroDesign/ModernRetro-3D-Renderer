@@ -1,5 +1,167 @@
 # Milestone 29 verification — phased, incomplete
 
+## December 24 historical-controller migration on the current Release executable
+
+The unchanged prior migration script revalidates the recorded directory/file
+identities before copying and again after execution. Each of the two historical
+M26 cases contains 14 files/402,999 bytes; originals are never supplied to the
+application. The copied owned PS1 executable is the existing exact fixture, not
+disc or retail media. No additional game coverage or M27.5 investigation occurs.
+
+Both observation-on/off cases pass on the current Release application SHA256
+`13ae4a58ec128387bfd923bd0c56cba9e74a56bb0af6cc04dd70a1bb3a01f998`.
+Each reports progress3 at boot and continuation, 73 source steps, zero native
+state calls, independent two-port input, affected-device-only disconnect,
+reconnection preserving the other player, mapping-capture isolation, durable
+calibration and explicit confirmation of weak virtual-device identities.
+Controller preferences are semantically unchanged; copied raw cards, copied
+historical evidence and original file/directory inventories are unchanged.
+Vulkan readback succeeds, but this acceptance command does not request validation;
+separate validated UI checks must not be conflated with these two runs.
+
+The wrapper passes **2/2** in 3.986 CTest seconds/5.386 wrapper seconds, stable
+inputs, using an isolated two-test catalog:
+`test-results/regression-workflow/20261225T023925Z-Release-968e1b14dbd6/result.json`.
+Its `FULL_CONFIGURED_SUITE` label means those two private registrations only,
+not the project's 169-test milestone gate. Test bodies, serial execution and
+timeouts are unchanged; only the application and disposable-copy root differ
+from the prior catalog. Runtime receipts are under
+`out/m29-migration/current-20261224-01/` and the catalog/review/logs under
+`test-results/milestone29/20261224-migration-01/`.
+
+The initial disposable-catalog configuration failed because Ninja was absent
+from the default PATH. That failure is preserved. A new build directory configured
+using the same explicit existing Ninja executable used by the original catalog.
+No compiler, production CMake cache, security setting or assertion changed.
+
+Controller menu operation, physical devices, retail/disc saves, other progress
+families, installed-package migration, current-source Debug and full milestone
+gates remain separate incomplete qualifications. Acceptance counts remain
+**52 verified / 32 partial**, **NOT_RELEASE_READY**.
+
+## December 24 primary-library presentation follow-up
+
+The acceptance matrix remains **52 scoped verified / 32 partial** and
+**NOT_RELEASE_READY**. The current uncommitted C++ delta is confined to
+`CompatibilityWorkspace::library()`: scan/filter/selection/review remain
+prominent; unchanged batch/scenario diagnostics move under a collapsed Advanced
+header; the results field has a clearer visible label. Existing preflight,
+path/integrity checks, request handlers and emulator behavior remain unchanged.
+The limited source review and original sources are preserved, rather than
+claiming that a hash update proves native behavior equivalence.
+
+The Release application, `mrr_library_tests` and `mrr_launch_tests` build with
+stable inputs and unchanged toolchain settings. The new application SHA256 is
+`13ae4a58ec128387bfd923bd0c56cba9e74a56bb0af6cc04dd70a1bb3a01f998`.
+The exclusive diagnostic selection passes **7/7**, 10.187 CTest seconds and
+11.948 wrapper seconds, with stable inputs:
+`test-results/regression-workflow/20261225T021902Z-Release-0c161192d442/result.json`.
+It covers `game_library`, `launch_preflight`, `ui_navigation`,
+`renderer_m29_library_transition`, `renderer_m29_native_input`,
+`local_only_policy` and `emulator_scope`. The renderer cases use existing owned
+fixtures and Vulkan validation; they do not qualify commercial gameplay or the
+complete normal welcome-to-game workflow.
+
+Actual desktop Tab/Enter navigation reaches Home and Game library and expands/
+collapses Advanced. The first launcher attempt incorrectly included an unsupported
+`--validation` argument and exited 2 before UI; that is a retained harness error.
+Corrected before/after runs exit normally with unchanged owned NES source/copy
+bytes. Automated text entry did not visibly edit the path field; active editing
+was not reliably established. The user reports pressing Space before typing.
+The cause remains unconfirmed, not a proven application defect. The Explorer
+copy/paste attempt was stopped before pasting, and its window was closed without
+moving/deleting files. The fourth attempt was closed through the isolated app's
+observed native Close control. Its final receipt records exit 0 and unchanged
+source/copy media. It did not complete setup or the launch journey; no preference
+file was saved. Its Git-status comparison changed because the documented review
+and acceptance updates were made while this isolated UI run remained open, not
+because this receipt establishes an application source change.
+
+The normal impact plan conservatively selects all 169 tests because this file
+has no reviewed cosmetic mapping. That plan was preserved, not executed; it
+includes the prohibited PS1 native-disc investigation. The explicit seven-case
+run is diagnostic only, not a full-gate substitute or a regression-policy change.
+New-source Debug compilation and final full gates remain pending; retained CI
+Debug success at `f34b73c` does not qualify this newer local C++ change.
+
+Evidence, unchanged-handler review, before/after screenshots and build receipts
+are under `test-results/milestone29/20261224-primary-flow-01/`. No emulator source,
+SDK, dependency pin, compiler/security setting, test assertion/limit or production
+state/disc restriction changed. Physical-device qualification, the full primary
+journey and the current Spanish human review remain incomplete.
+
+## December 24, 2026 resumption
+
+The goal is active; readiness remains **NOT_RELEASE_READY**. The current
+84-item matrix contains **52 scoped verified / 32 partial** criteria. No broad
+accessibility, gameplay, physical-controller or release qualification is inferred
+from a model test. Earlier sections below remain historical to their source and
+binary identities.
+
+At main `f34b73c188a8ccaf89b036c03bf1d80c330cc88e`, five selected Release
+UI/recording/project targets rebuild successfully using the recorded ordinary
+Release environment, with unchanged compiler/dependency settings and stable
+compilation inputs. The identified binaries pass this exclusive selection:
+
+| Check | Actual result and scope |
+|---|---|
+| `ui_navigation` | Pass; production shell with an owned virtual SDL device, including disconnect with held South and new-device held-axis release/focus behavior |
+| `ui_experience` | Pass; includes two approved diagnostic exports competing for one destination: exactly one wins, complete winner bytes survive, no staged file remains |
+| `local_recording` | Pass; existing bounded AVI/PCM/publication contracts, not renewed physical-audio or maximum-size stress qualification |
+
+The wrapper reports **3/3**, 8.893 CTest seconds, stable inputs:
+`test-results/regression-workflow/20261225T014927Z-Release-573ef59b13da/result.json`.
+Build identities and unchanged settings are recorded in
+`test-results/milestone29/20261224-resume-01/release-target-build.private.json`.
+The result names use UTC; the user's local date is December 24.
+
+The application and scene viewer subsequently rebuild successfully at the same
+compilation inputs. The existing actual Vulkan interface and emulator-scope
+selection passes **2/2**, 20.789 CTest seconds, stable inputs:
+`test-results/regression-workflow/20261225T015804Z-Release-53abdfe019d4/result.json`.
+The interface artifact is
+`out/build/m29-release-20261126-01/q/m29-interface/20261225T015806Z-be2ba48a/result.private.json`.
+All 16 edit/restart cases report validation enabled and zero native calls. Both
+high-contrast themes and requested scales 1/1.25/1.5/2 at observed display scale
+3 yield proportional scales 3/3.75/4.5/6 and text sizes 39/48.75/58.5/78px.
+Fresh-process preference restoration and the bounded single atlas pass.
+The old four-times cap in the matrix was stale: current `effectiveScale` is
+bounded at 12. No new scaling code was needed. Mixed-monitor transitions,
+every legacy panel and physical HDR remain separately unqualified.
+Build hashes are retained in `application-release-build.private.json` beside
+the targeted build receipt above. Existing C++20 `u8path` deprecation warnings
+remain unsuppressed; no compiler flags were changed.
+
+Criteria 12, 13 and 38 now reflect these actual tests instead of their stale
+pending notes. Physical hot-unplug, device assignment and all-console routing
+are not qualified by the shell test. This metadata reconciliation changes no
+production code or assertions and does not replace the remaining full gates.
+
+The retained GitHub receipts and log hashes at current main verify core Release
+38/38, core Debug 38/38 and successful application Debug compilation with no
+C1902. Native jobs were skipped. These are separately scoped CI results;
+no local Debug compilation was retried. See
+`test-results/github-regression-fixes-main-20261127-01/completion-verification.private.json`.
+
+The old complete local Release 169/169 and Debug 166/169 gates predate changes
+to `CMakeLists.txt`, `src/profiles/ProfileManager.cpp`, `tests/Profiles.cpp` and
+`tests/RemasterProject.cpp`. Their preserved source receipts therefore do not
+prove a complete gate at current main. The Debug failures remain the maximum-size
+recording producer-drain deadline, project-performance 180-second timeout and
+native-disc read-child crash. No native-disc reproduction or M27.5 investigation
+was performed. The stored failed recording session records a 9,495.8089-ms
+maximum worker interval, but does not isolate CPU conversion, file I/O or
+scheduling as its cause. No timeout, workload or assertion was weakened.
+
+The user reconfirmed that Spanish has not been human-reviewed. The current
+118-entry catalog differs from the earlier review request; a new static paired
+table and exact SHA256 request are retained under
+`test-results/milestone29/20261224-resume-01/`. Catalog metadata remains
+`provisional-unreviewed`. Current primary workflows, high-DPI behavior, broader
+copied-data migration, current-source portable/full native gates and physical
+hardware still require their actual scoped qualification. Emulator authority,
+pins, state/disc restrictions, project data and all historical evidence remain.
+
 November 26, 2026. Readiness is **NOT_RELEASE_READY**. Milestone 29 remains in
 progress; targeted results do not replace complete rebuilt Release/Debug gates.
 The 84-item [acceptance matrix](../compatibility/experience-m29-acceptance.json)

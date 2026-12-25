@@ -559,7 +559,7 @@ void CompatibilityWorkspace::library() {
     text("Local game directory",libraryPath_);
     ImGui::TextWrapped("Choose the folder containing your games, not a parent folder that also contains this application's output.");
     text("Local BIOS directory (optional)",firmwarePath_);
-    text("Local test output",libraryOutput_);
+    text("Library results folder###Local test output",libraryOutput_);
     try {
         std::u8string utf8;for(const unsigned char byte:libraryOutput_)utf8.push_back(char8_t(byte));
         const auto path=std::filesystem::absolute(std::filesystem::path(utf8)).lexically_normal().u8string();
@@ -569,43 +569,48 @@ void CompatibilityWorkspace::library() {
     if(ImGui::Button("Scan library"))scanLibrary_=true;
     ImGui::SameLine();
     if(ImGui::Button("Clear selection"))selectedHashes_.clear();
-    ImGui::TextWrapped("After scanning: select games, then review a selected game before launch. Scanning alone does not start gameplay.");
-    if(ImGui::Button("Select bounded filtered games")) {
-        selectedHashes_.clear();std::map<std::string,int> counts;
-        for(const auto &e:library_.entries)if(e.available&&e.executable&&!e.member&&e.duplicateOf.empty()&&
-            (libraryFilter_.empty()||e.system.find(libraryFilter_)!=std::string::npos||e.title.find(libraryFilter_)!=std::string::npos)&&counts[e.system]++<libraryMaximum_)
-            selectedHashes_.push_back(e.sha256);
-    }
+    ImGui::TextWrapped("After scanning, choose a game from the list below and review it before launch. Scanning alone does not start gameplay.");
+    text("Filter system or title",libraryFilter_);
     ImGui::BeginDisabled(selectedHashes_.empty());
     if(ImGui::Button("Review selected game for launch")) {
         const auto it=std::ranges::find(library_.entries,selectedHashes_.front(),&LibraryEntry::sha256);
         if(it!=library_.entries.end()){authoringLaunch_=AuthoringLaunch{it->path,firmwarePath_,it->backend,it->system};authoringLaunch_->sha256=it->sha256;}
     }
     ImGui::EndDisabled();
-    ImGui::InputInt("Maximum games per system",&libraryMaximum_);libraryMaximum_=std::clamp(libraryMaximum_,1,10);
-    ImGui::InputInt("Per-game timeout (seconds)",&libraryTimeout_);libraryTimeout_=std::clamp(libraryTimeout_,1,600);
-    ImGui::Checkbox("Resume matching completed scenarios",&resumeLibrary_);
-    ImGui::Checkbox("Analyze bounded observations and save inactive drafts",&analyzeLibraryProfiles_);
-    if(analyzeLibraryProfiles_) {
-        text("Generated draft directory",generatedProfiles_);
-        ImGui::InputInt("Analysis sample frames",&analysisFrames_);analysisFrames_=std::clamp(analysisFrames_,2,128);
-        ImGui::InputInt("Memory scan bytes per game",&analysisBytes_);analysisBytes_=std::clamp(analysisBytes_,0,4096);
-        ImGui::TextWrapped("A generic input sequence may remain in menus. Drafts contain candidates and missing-data diagnostics; no automatic player/enemy assignments or activation.");
+    if(selectedHashes_.size()>1)ImGui::TextWrapped("Launch review uses the first selected game. Batch tests are available under Advanced compatibility tests.");
+    if(ImGui::CollapsingHeader("Advanced compatibility tests")) {
+        ImGui::TextWrapped("Optional bounded diagnostic runs. These are separate from reviewing and playing one game.");
+        if(ImGui::Button("Select bounded filtered games")) {
+            selectedHashes_.clear();std::map<std::string,int> counts;
+            for(const auto &e:library_.entries)if(e.available&&e.executable&&!e.member&&e.duplicateOf.empty()&&
+                (libraryFilter_.empty()||e.system.find(libraryFilter_)!=std::string::npos||e.title.find(libraryFilter_)!=std::string::npos)&&counts[e.system]++<libraryMaximum_)
+                selectedHashes_.push_back(e.sha256);
+        }
+        ImGui::InputInt("Maximum games per system",&libraryMaximum_);libraryMaximum_=std::clamp(libraryMaximum_,1,10);
+        ImGui::InputInt("Per-game timeout (seconds)",&libraryTimeout_);libraryTimeout_=std::clamp(libraryTimeout_,1,600);
+        ImGui::Checkbox("Resume matching completed scenarios",&resumeLibrary_);
+        ImGui::Checkbox("Analyze bounded observations and save inactive drafts",&analyzeLibraryProfiles_);
+        if(analyzeLibraryProfiles_) {
+            text("Generated draft directory",generatedProfiles_);
+            ImGui::InputInt("Analysis sample frames",&analysisFrames_);analysisFrames_=std::clamp(analysisFrames_,2,128);
+            ImGui::InputInt("Memory scan bytes per game",&analysisBytes_);analysisBytes_=std::clamp(analysisBytes_,0,4096);
+            ImGui::TextWrapped("A generic input sequence may remain in menus. Drafts contain candidates and missing-data diagnostics; no automatic player/enemy assignments or activation.");
+        }
+        ImGui::InputInt("Child process memory limit (MiB)",&processMemoryMiB_);processMemoryMiB_=std::clamp(processMemoryMiB_,256,8192);
+        ImGui::BeginDisabled(selectedHashes_.empty());
+        if(ImGui::Button("Run selected local batch"))runLibrary_=true;
+        ImGui::SameLine();
+        if(ImGui::Button("Open selected game in scenario runner"))try {
+            const auto it=std::ranges::find(library_.entries,selectedHashes_.front(),&LibraryEntry::sha256);
+            if(it==library_.entries.end())throw std::runtime_error("Selected content is unavailable");
+            std::filesystem::create_directories(libraryOutput_);
+            analysis::writeLocalJson(libraryOutput_,"interactive-scenario.json",libraryScenario(*it).serialize());
+            manifestPath_=(std::filesystem::path(libraryOutput_)/"interactive-scenario.json").string();
+            content_=it->path.string();output_=libraryOutput_;start_=true;
+        }catch(const std::exception &error){message_=error.what();}
+        ImGui::EndDisabled();
     }
-    ImGui::InputInt("Child process memory limit (MiB)",&processMemoryMiB_);processMemoryMiB_=std::clamp(processMemoryMiB_,256,8192);
-    text("Filter system or title",libraryFilter_);
-    ImGui::BeginDisabled(selectedHashes_.empty());
-    if(ImGui::Button("Run selected local batch"))runLibrary_=true;
-    ImGui::SameLine();
-    if(ImGui::Button("Open selected game in scenario runner"))try {
-        const auto it=std::ranges::find(library_.entries,selectedHashes_.front(),&LibraryEntry::sha256);
-        if(it==library_.entries.end())throw std::runtime_error("Selected content is unavailable");
-        std::filesystem::create_directories(libraryOutput_);
-        analysis::writeLocalJson(libraryOutput_,"interactive-scenario.json",libraryScenario(*it).serialize());
-        manifestPath_=(std::filesystem::path(libraryOutput_)/"interactive-scenario.json").string();
-        content_=it->path.string();output_=libraryOutput_;start_=true;
-    }catch(const std::exception &error){message_=error.what();}
-    ImGui::EndDisabled();ImGui::EndDisabled();
+    ImGui::EndDisabled();
     if(busy){ImGui::TextUnformatted("Local library job is active. Emulator work is isolated per game.");if(ImGui::Button("Cancel library job"))libraryStop_=true;}
     ImGui::Text("%u scanned files / %u hashes / %u duplicate files / %zu selected",library_.files,library_.hashed,library_.duplicates,selectedHashes_.size());
     ImGui::TextWrapped("Header recognition does not prove boot or semantic compatibility. Disc tracks are grouped under their CUE. Missing profiles retain original output; accuracy without independent references stays unavailable. Captures remain local.");

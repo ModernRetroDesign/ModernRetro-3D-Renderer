@@ -5,9 +5,11 @@ bddace8792a9e1386b77d8fd4c9fc3acf229eb43 plus the preserved dirty workspace.
 The private baseline checkpoints 1,382 source/configuration/report files and all
 867 Git status entries. None of that pre-existing work is discarded.
 
-The latest same-runtime-source complete suites are Release 144/154 and Debug
-146/154, zero skips. Earlier M28 154/154 qualifications remain historical evidence.
-The current failed gates are not replaced by that older success. The benchmark's
+At the initial baseline, the same-runtime-source complete suites were Release
+144/154 and Debug 146/154, zero skips. These and the earlier M28 154/154 results
+remain historical evidence. Later complete gates and the current-source scope
+are recorded in [the verification report](Milestone29Verification.md); old
+successes do not replace current-source qualification. The benchmark's
 180-second limit and strict recording/input comparisons remain unchanged.
 
 Implementation proceeds in small verified phases:

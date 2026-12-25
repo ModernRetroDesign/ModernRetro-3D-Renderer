@@ -1223,7 +1223,7 @@
     {
       "path": "src/application/CompatibilityWorkspace.cpp",
       "classification": "B",
-      "reason": "Frontend media/configuration integration. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md. M26 increment 11: full-application two-controller routing/queued-save observations, exact library/reviewed media identity gates and explicit native loader diagnostics; no emulator execution semantics changed. See docs/Milestone26ScopeReview.md. M29 phase 1: application UI ownership, workspace entry/scale and menu-only library integration; no upstream/core/serializer/timing/source-observation change. See docs/Milestone29ScopeReview.md. Separately reviewed inherited M29 phase6 frontend help/absolute-output display and relocation of unchanged bounded-selection/launch controls; no native behavior change. See docs/LocalOnlyVerification.md.",
+      "reason": "Frontend media/configuration integration. M26 increment 8: normal native tray and exact ordered media/group card identity, owner-queued desktop disc controls, read-only launch configuration inspection and full-application progress observations. No upstream source/SDK/serializer/timing changes. See docs/Milestone26ScopeReview.md. M26 increment 11: full-application two-controller routing/queued-save observations, exact library/reviewed media identity gates and explicit native loader diagnostics; no emulator execution semantics changed. See docs/Milestone26ScopeReview.md. M29 phase 1: application UI ownership, workspace entry/scale and menu-only library integration; no upstream/core/serializer/timing/source-observation change. See docs/Milestone29ScopeReview.md. Separately reviewed inherited M29 phase6 frontend help/absolute-output display and relocation of unchanged bounded-selection/launch controls; no native behavior change. See docs/LocalOnlyVerification.md. M29 resumed primary-library layout: unchanged scan/filter/selection/review actions remain prominent; existing bounded batch/scenario controls are grouped under an Advanced header. Presentation only; no media, emulator, preflight, storage or validation semantics changed.",
       "publicInterface": "Existing public backend and native tray/input/progress interfaces; bounded host file reads/writes and existing published observations. No new emulator source instrumentation.",
       "validation": [
         "launch_preflight",
@@ -1235,7 +1235,7 @@
         "application_controller_process",
         "n64_native_controllers"
       ],
-      "sha256Lf": "a8916d63bf4953f0f3fd4aa2617e5ebb4f83bc9b88456e2f8c7be7869047f99d"
+      "sha256Lf": "89c5780cc3585ff091687cf084792921640139b04302b567fa34d0adcda1aa78"
     },
     {
       "path": "include/ModernRetro3dRenderer/LaunchPreflight.hpp",

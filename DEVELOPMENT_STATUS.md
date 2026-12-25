@@ -1,3 +1,60 @@
+# Milestone 29 resumed — December 24, 2026
+
+Current Release historical-controller migration also passes **2/2** in a separate
+two-case exclusive catalog. Independent copies of the exact old M26 owned
+controller/card fixtures restore progress3 with observations on/off. Assignments,
+calibration, original evidence and raw card contents survive, with zero state
+calls. This is not the main project full gate, physical-controller qualification,
+retail/disc restoration or all-family migration. Current Debug and the remaining
+installed-package/profile-family checks remain outstanding.
+
+The latest primary-library presentation change keeps scan, filter, game selection
+and launch review prominent and places existing batch/scenario diagnostics under
+**Advanced compatibility tests**. The Release application and library/preflight
+targets build; seven affected checks pass with stable inputs, including actual
+Vulkan handoff/input checks. Desktop Tab/Enter navigation opens/closes Advanced
+and reaches the library. The complete keyboard/gamepad launch journey is not
+verified. Text-edit activation in the automation check remains inconclusive;
+the user reports needing Space before typing. This is not a confirmed input
+defect. The new layout has not been Debug-built; earlier CI Debug success applies
+to the baseline commit, not this uncommitted C++ change. See the latest section
+of [Milestone 29 verification](docs/Milestone29Verification.md).
+
+Milestone 29 is active and **NOT_RELEASE_READY**. The 84-item matrix now has
+52 scoped verified entries and 32 partial entries. Existing production-shell
+tests close the owned virtual-device disconnect/reconnect checks, and the actual
+two-export race closes diagnostic no-replace publication. Physical-controller
+qualification is separate. Spanish remains provisional; the user reconfirmed
+that human review has not been completed.
+
+The baseline main `f34b73c` builds the Release application, scene viewer and five
+selected supporting targets with unchanged toolchain settings and stable source
+inputs. The current targeted
+`ui_experience`, `local_recording` and `ui_navigation` run passes **3/3**, with
+stable inputs. This is not a complete milestone gate. Retained GitHub evidence
+at that same commit verifies application Debug compilation and core Debug
+38/38; its skipped native jobs establish no native/GPU qualification.
+
+The current actual Vulkan interface and emulator-scope checks pass **2/2**.
+All 16 UI edit/restart cases report validation enabled and zero native calls;
+the observed 300% display supports proportional application scales through 200%.
+The obsolete cap-4 blocker is removed; the existing implementation is bounded
+at 12. Mixed-monitor transitions and broader physical qualification remain open.
+
+The old complete Release 169/169 and Debug 166/169 results are preserved with
+their actual inputs. Four current compilation/test files differ from that
+checkpoint; the new library presentation is an additional source delta. Those
+results are historical rather than fresh whole-project
+qualification. The two Debug host timing failures remain unconfirmed. The
+native-disc crash is preserved without rerunning or investigating M27.5.
+Current full native gates, primary end-to-end workflows, broader migration,
+mixed-DPI and physical-hardware qualification remain outstanding.
+
+No emulator, dependency, compiler/security, save-state or disc restriction changed.
+No libraries or test evidence were deleted on resumption. See
+[the updated verification](docs/Milestone29Verification.md). Sections below
+retain their historical dates and results.
+
 # Local-only application policy and captured-scene terminology — qualification pending
 
 November26,2026: application-facing scene/capture/photo terminology now describes

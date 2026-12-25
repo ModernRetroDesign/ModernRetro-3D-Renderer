@@ -19,9 +19,10 @@ theme/scale/language configurations. Actual 300% display scaling covers effectiv
 An intermediate translated-button overflow was corrected while retaining the
 original confirmation-bounds assertions. These checks do not establish physical
 display contrast, all legacy editors, minimum touch-target dimensions or complete
-accessibility. Current phase4 complete Release/Debug gates pass168/168 each;
-both include the actual16-case interface probe with validation enabled. Their
-success does not qualify the still-pending complete keyboard/gamepad journeys.
+accessibility. Historical phase4 complete Release/Debug gates passed168/168
+each, including the actual16-case interface probe with validation enabled.
+These results apply to that checkpoint; current-source complete gates and the
+complete keyboard/gamepad journeys remain pending.
 
 Actual UI fixtures require real foreground focus. They use an ordinary SDL
 window-raise request and verify focused frames; refused/lost focus fails rather
@@ -63,6 +64,11 @@ The user also entered the empty test library path and completed setup. Ctrl+V
 works in the ordinary-desktop Game library field. Its earlier failure in the
 setup field has a different field/workspace/launch context, so the cause remains
 unconfirmed; no clipboard or SDL workaround has been introduced.
+The December24 automated retry reaches Home and Game library and operates the
+new Advanced header by keyboard. Text-edit activation remains inconclusive;
+the user reports needing Space before typing. Neither a running window nor a
+highlighted item proves that its text field is actively editing. No input-code
+change or application-defect conclusion follows from that automation result.
 The captured desktop image was cropped with an intermittent left strip; its cause
 and physical display appearance are unconfirmed. Physical controller use, mixed
 DPI, screen magnification and full primary game-launch navigation remain separate
