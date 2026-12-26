@@ -548,7 +548,7 @@
     {
       "id": 46,
       "requirement": "Release build is verified.",
-      "status": "PARTIAL",
+      "status": "IMPLEMENTED_AND_VERIFIED",
       "evidence": [
         "test-results/milestone29/20261126-baseline-01/phase1-independent-build-01.log",
         "test-results/milestone29/20261126-baseline-01/release-ui-shell-build-01.log",
@@ -581,14 +581,16 @@
         "test-results/regression-workflow/20261225T015804Z-Release-53abdfe019d4/result.json",
         "test-results/regression-workflow/20261225T021902Z-Release-0c161192d442/result.json",
         "test-results/milestone29/20261224-primary-flow-01/layout-release-build.private.json",
-        "test-results/milestone29/20261224-primary-flow-01/desktop-observations.private.json"
+        "test-results/milestone29/20261224-primary-flow-01/desktop-observations.private.json",
+        "test-results/milestone29/20261225-resume-without-runners-01/desktop-normal-env-20261226T002742Z-67df9561/result.private.json",
+        "test-results/milestone29/20261225-resume-without-runners-01/production-20261226T043713Z-8c30b9ce/result.private.json"
       ],
-      "note": "Current-main Release application, scene viewer and five selected supporting test/project targets rebuild with unchanged toolchain settings and stable compilation inputs. Three unit checks and two actual Vulkan-interface/scope checks pass in scoped runs. The prior complete 169/169 Release gate predates four current compilation/test files and remains historical; the current complete native milestone gate is pending. A newer uncommitted CompatibilityWorkspace library-presentation change also rebuilds Main/library/preflight targets and passes seven exclusive Release diagnostic checks. This is not a current full milestone gate."
+      "note": "At d9e5e79, the complete existing native Release build succeeds in the ordinary desktop environment with unchanged source/SDK identities. The existing BUILD_TESTING=OFF production Release tree also configures/builds successfully. This verifies compilation, not a passing full regression gate: the permitted169-case selection records163 passed and6 state-location privacy failures; prohibited native-disc observation remains unrun."
     },
     {
       "id": 47,
       "requirement": "Debug build is verified.",
-      "status": "PARTIAL",
+      "status": "IMPLEMENTED_AND_VERIFIED",
       "evidence": [
         "test-results/milestone29/20261126-baseline-01/phase1-build-request.source.private.json",
         "test-results/milestone29/20261126-baseline-01/interactive-phase1-20261126T142218Z-2094fe75/result.private.json",
@@ -614,9 +616,12 @@
         "test-results/local-only-20261126-01/FINAL_REVIEW.private.json",
         "test-results/regression-workflow/20261225T021902Z-Release-0c161192d442/result.json",
         "test-results/milestone29/20261224-primary-flow-01/layout-release-build.private.json",
-        "test-results/milestone29/20261224-primary-flow-01/desktop-observations.private.json"
+        "test-results/milestone29/20261224-primary-flow-01/desktop-observations.private.json",
+        "test-results/milestone29/20261225-resume-without-runners-01/desktop-normal-env-20261226T002742Z-67df9561/result.private.json",
+        "test-results/milestone29/20261225-resume-without-runners-01/native-debug-pdb-verification.private.json",
+        "test-results/milestone29/20261225-resume-without-runners-01/main-ci-verified.private.json"
       ],
-      "note": "Retained GitHub evidence at the current main commit verifies application Debug compilation without C1902 and core Debug 38/38. Native jobs were skipped, so it is not full native/GPU qualification. The last complete local Debug gate was 166/169 with two host timing failures and a native-disc child crash; it predates four current files. No local Debug compiler attempt, flag change, security change or PS1 crash investigation was made on resumption. The newer uncommitted CompatibilityWorkspace layout has not been Debug-built. Baseline CI compilation and core passes do not qualify this change. No local C1902 investigation, compiler/security change or native-disc investigation was resumed."
+      "note": "At d9e5e79, the complete existing native Debug build succeeds in the ordinary desktop environment without C1902. Actual Debug flags, /FS compile rule and nonempty app/viewer linker PDBs are retained. Hosted current-main Debug compilation/PDB probe and core38/38 also pass. This does not establish Codex Debug build support or full native regression qualification:163/169 permitted tests pass and6 state-location privacy failures remain; prohibited native-disc observation is unrun."
     },
     {
       "id": 48,
@@ -1170,11 +1175,11 @@
   "translationReview": "Deferred indefinitely and removed from Milestone29 requirements and release blockers by explicit user instruction. Spanish remains provisional-unreviewed; no human linguistic approval is claimed. Current131-entry Spanish SHA256 b835278fc6b4aaab989d87efa8682ead60a3eaa200f12e25ed003d1e86c9850e. Encoding, catalog, fallback and rendering checks remain required.",
   "phase": "PHASE_7_QUALIFICATION_RESUMED",
   "blockingQualifications": [
-    "Final-source complete Release/Debug milestone gates remain incomplete. Build08 broad allowed Release selection records166/169 passes,3 alias-setup failures,0 skips, with prohibited disc_native_observation excluded. Later build09 two-file UI handoff correction passes8/8 targeted checks. Current direct-opening code is not Debug-qualified; baseline82a4d0c hosted/core-only CI remains separately scoped.",
-    "Two historical Debug host timing failures remain unconfirmed; native-disc child crash preserved without resuming M27.5 investigation",
-    "Native file/firmware picker selection, physical drag/controller interaction and complete authoring/dialog journeys remain partly unverified; ordinary desktop recent activation, original/remaster rendering and Scene Editor parent-return now work.",
-    "Native accessibility provider/real screen-reader, physical controller, mixed-DPI and physical HDR qualification remain limited or unavailable",
-    "Current-source portable/clean-install and broader copied-data migration qualification remain incomplete; previous scoped packages and results are retained"
+    "At d9e5e79 native Release and Debug builds pass, but each permitted selection records163/169 passed,6 failed,0 skipped. All six failures are the existing state-storage privacy boundary rejecting in-checkout TEMP. An explicitly approved external private state-test location is required; no guard or assertion is relaxed. Prohibited disc_native_observation remains unrun; no full gate passes.",
+    "Historical native-disc child crash remains preserved without resuming M27.5. Earlier host-timing/alias setup failures are retained; those cases pass in the latest permitted selections without assertion or security changes.",
+    "Owned game/native-picker opening, Home/Settings keyboard focus and Escape safety are observed. Manual filename typing works but paste fails in that launch; selection mechanism and clipboard cause are unconfirmed. Firmware-picker, physical drag/controller and complete authoring/dialog journeys remain partly unverified.",
+    "Native accessibility provider/real screen-reader, physical controller, mixed-DPI and physical HDR qualification remain limited or unavailable.",
+    "Current d9e5e79 ROM-free production archive passes5/5 portable checks including four independent historical captured scenes. Universal clean-install and broader all-family copied-data migration remain incomplete."
   ],
   "verificationReport": "docs/Milestone29Verification.md"
 }

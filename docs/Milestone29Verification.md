@@ -1,5 +1,72 @@
 # Milestone 29 verification — phased, incomplete
 
+## Current native, hosted and production evidence at d9e5e79
+
+These observations supersede older current-status statements below; previous
+failures, counts and reports remain historical evidence. Only build requirements
+46 and47 move to IMPLEMENTED_AND_VERIFIED. The matrix is now54 scoped verified
+and30 partial, with IN_PROGRESS and NOT_RELEASE_READY unchanged.
+
+| Scope | Actual result | Evidence |
+|---|---|---|
+| Ordinary desktop native Release and Debug builds | Both exit0; source and nine SDK identities unchanged | `test-results/milestone29/20261225-resume-without-runners-01/desktop-normal-env-20261226T002742Z-67df9561/result.private.json` |
+| Native Debug PDB verification | Actual Debug flags, /FS compile rule and nonempty application/viewer PDBs; no C1902 | `test-results/milestone29/20261225-resume-without-runners-01/native-debug-pdb-verification.private.json` |
+| Native Release permitted selection |163 passed,6 failed,0 skipped;169 selected of170 registered;1034.846 CTest seconds | `test-results/regression-workflow/20261226T002859Z-Release-32621133f108/result.json` |
+| Native Debug permitted selection |163 passed,6 failed,0 skipped;169 selected of170 registered;1912.144 CTest seconds | `test-results/regression-workflow/20261226T004746Z-Debug-b65bd25ac9ce/result.json` |
+| Current main hosted CI | Release38/38, Debug38/38; hosted Debug application/viewer/PDB probe passes | `test-results/milestone29/20261225-resume-without-runners-01/main-ci-verified.private.json` |
+| Existing production Release tree | Configure/build0; BUILD_TESTING=OFF, source unchanged, no new tree or compiler/security change | `test-results/milestone29/20261225-resume-without-runners-01/production-20261226T043713Z-8c30b9ce/result.private.json` |
+| Current ROM-free production archive |400 payloads plus manifest,15 binary identities; pinned DLLs/notices and older archive unchanged | `out/m29-port/20261226T044152Z-54a6f40c/archive-verification.private.json` |
+| Extracted portable catalog |5/5;11.589 CTest seconds; targeted only, stable inputs | `test-results/regression-workflow/20261226T044213Z-Release-afcf281cf00f/result.json` |
+| Bounded native primary UI | Owned game, Home/Settings keyboard navigation and Escape safety observed; normal exit0; app and original/copied ROM unchanged | `test-results/milestone29/20261225-resume-without-runners-01/primary-20261226T041351Z-db44fa01/desktop-observation.private.json` and sibling `result.private.json` |
+
+Both native configurations fail the same six cases: `savestate_storage`,
+`vulkan_savestate_gameboy`, `vulkan_savestate_ui`, `vulkan_savestate_audio`,
+`vulkan_savestate_cinematic`, and `vulkan_savestate_ps1`. The storage case throws
+`Save-state directory must be outside source checkouts`; the five presentation
+cases report `Quick Save did not create a private slot: Save-state directory must
+be outside the source repository`. Exact stdout for all12 failures is retained in
+`test-results/milestone29/20261225-resume-without-runners-01/native-final-six-failure-classification.private.json`.
+This is a confirmed test-location/privacy-policy conflict: short TEMP is within
+the approved project folder, while StateFiles.cpp rejects state storage beneath
+source checkouts. It does not establish an emulator continuation defect. Neither
+assertions nor the production privacy boundary should change. No external
+directory is created or proposed as already authorized. A narrowly scoped external
+private fixture location needs explicit user authorization before use.
+
+The prohibited `disc_native_observation` remains unrun, not skipped or passed.
+Neither169-case selection is a complete170-case gate. N64 and retail/disc PS1
+production states remain disabled and disc restrictions remain unchanged.
+
+Earlier helper failures remain preserved: the first used an excessively long
+temporary path and an incomplete replacement environment; the second fixed path
+length but retained the incomplete environment. The final helper inherits normal
+Windows runtime variables, uses the existing private firmware configuration and
+passes8/8 preflight checks in each configuration. No driver override, permissions,
+security settings, compiler flags or emulator behavior were changed. Old failures
+are not erased by the later passes. The production build is an ordinary Release
+build; it does not establish that Codex can build Debug or resume that investigation.
+
+The portable catalog checks actual Vulkan smoke, normal missing-media reporting,
+two rejected test-only entry points and four independently copied historical
+captured scenes. It does not prove universal Windows support, physical hardware
+coverage or all-family save/project migration. The new local archive is not
+published. Initial preparation-helper errors (an incorrect helper-relative root,
+then classification of LICENSE.N64 by its suffix) are preserved separately; the
+final check requires the exact existing notice/owned-asset identities rather than
+allowing arbitrary media. No original artifact was removed or overwritten.
+
+The normal UI initially had no library or implicit game. Ctrl+O opened the native
+picker. Two bounded automation filename-entry attempts inserted no visible text;
+no equivalent retries followed. After user interaction the exact owned NES was
+running and present in recents, but the successful selection mechanism/actor is
+unconfirmed. The user explicitly reports: "Typing works; only paste fails".
+This establishes a clipboard-specific symptom in that launch, not its cause.
+Ctrl+F1, visible Tab focus through Open Game/Open Project/Scene Editor/Settings,
+Enter into Settings, Escape return and two Escape presses keeping the app alive
+were observed. No privacy/settings controls were changed. Native-picker clipboard
+comparison in an ordinary desktop launch, firmware selection, physical controller
+input and complete authoring/dialog journeys remain incomplete.
+
 ## Resumption without self-hosted runners
 
 The owner resumed M29, withdrew the self-hosted approach and deferred M29.5

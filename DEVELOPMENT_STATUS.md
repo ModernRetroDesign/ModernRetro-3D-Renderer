@@ -1,4 +1,35 @@
-# Milestone29 resumed without self-hosted runners
+# Milestone29 current qualification — incomplete
+
+At source commit `d9e5e79`, ordinary-desktop native Release and Debug builds both
+finish with exit0, unchanged source/SDK identities and normal Debug PDB output.
+Each configuration discovers170 tests, runs169 permitted cases, and records
+**163 passed,6 failed,0 skipped**. The six failures are the same save-state cases
+in both configurations: their temporary storage is inside this checkout, and
+the existing privacy guard requires state storage outside source checkouts.
+No guard or assertion is relaxed. An explicitly approved external private test
+location is needed before these cases can be requalified. The prohibited
+`disc_native_observation` case remains unrun; neither gate is a full pass.
+
+Current-main hosted CI passes Release38/38, Debug38/38 and Debug application/viewer
+compilation with its ordinary PDB probe. Self-hosted setup remains withdrawn.
+The existing production Release tree also builds with BUILD_TESTING=OFF; its new
+ROM-free400-payload archive passes5/5 bounded portable checks, including four
+independent historical captured-scene copies. This is not universal clean-install
+or complete migration qualification, and no release is published.
+
+A bounded native UI observation shows the owned NES running, Ctrl+F1 Home,
+keyboard focus through the primary actions into Settings, and two Escape presses
+keeping the application open. The user confirms manual filename typing works
+while paste fails in that launch. Successful selection occurred, but its exact
+input mechanism is unconfirmed; clipboard cause and broader native-dialog,
+physical-input and accessibility qualification remain open. No settings/privacy
+controls or original data were changed.
+
+The84-item matrix now records **54 scoped verified/30 partial**: only the two
+build requirements are newly verified. M29 remains **NOT_RELEASE_READY** and
+M29.5 migration remains deferred. See [actual evidence, failed runs and limits](docs/Milestone29Verification.md).
+
+# Milestone29 resumed without self-hosted runners (historical checkpoint)
 
 The owner withdrew all self-hosted runner setup and resumed M29. All three
 self-hosted workflow paths and activation inputs are removed, along with the
@@ -16,7 +47,7 @@ This change does not claim linguistic approval or alter any other release gate.
 Current full native/GPU Release/Debug qualification remains incomplete. No release
 is published and no emulator dependency/state/disc restriction is changed.
 
-# Native/GPU qualification runner setup — in progress
+# Native/GPU qualification runner setup — historical, withdrawn
 
 The approved source branch at d3dcd97 passed public-core Release38/38,
 Debug38/38 and hosted Debug application/viewer compilation. Both earlier native
